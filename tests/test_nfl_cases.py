@@ -225,6 +225,25 @@ class SavedFiles(unittest.TestCase):
             re.findall(r"\b20\d\d\b|\d{4}_\d\d_|play_id|game_id", text), []
         )
 
+    def test_chosen_cases_file_is_the_legend_and_the_table(self):
+        text = (CASES_DIR / "chosen_cases.md").read_text()
+        self.assertEqual(text, bc.table_file_text(KEY))
+        self.assertEqual(text.count("\n| c"), 50)
+
+    def test_coach_deficit(self):
+        # c05: the try is best, the coach kicked a field goal, and the kick gives up 1.27 points
+        c05 = next(k for k in KEY if k["case_id"] == "c05")
+        self.assertEqual(c05["coach_action"], "field_goal")
+        self.assertAlmostEqual(bc.coach_deficit_pp(c05), 1.27, places=2)
+        cds = [bc.coach_deficit_pp(k) for k in KEY]
+        self.assertEqual(sum(d is None for d in cds), 4)  # the four cancelled plays
+        self.assertEqual(sum(d is not None and d > 0 for d in cds), 7)
+        self.assertTrue(all(d is None or d >= 0 for d in cds))
+        self.assertEqual(
+            {k["case_id"] for k in KEY if k["coach_action"] == "no_play"},
+            {"c22", "c37", "c40", "c50"},
+        )
+
     def test_provenance_matches_the_files_beside_it(self):
         prov = KEY_FILE["provenance"]
         self.assertEqual(

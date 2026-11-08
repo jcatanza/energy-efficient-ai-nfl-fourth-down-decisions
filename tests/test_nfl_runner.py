@@ -1,0 +1,294 @@
+"""
+Offline tests for checkpoint6/nfl-fourth-down/run_trial.py. No network and no API key: the HTTP
+call is replaced by a fake function.
+
+Run from the repo root:
+    python -m unittest discover -s tests -v
+"""
+
+import json
+import os
+import sys
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RUN_DIR = ROOT / "checkpoint6" / "nfl-fourth-down"
+sys.path.insert(0, str(RUN_DIR))
+sys.path.insert(0, str(ROOT / "checkpoint3"))
+
+import run_trial as rt  # noqa: E402
+
+TWO = ["try_for_first_down", "field_goal"]
+THREE = TWO + ["punt"]
+
+
+def reply(action="field_goal", rationale="Take the points."):
+    return json.dumps({"recommended_action": action, "rationale": rationale})
+
+
+def body(content, finish="stop"):
+    return {
+        "choices": [{"message": {"content": content}, "finish_reason": finish}],
+        "usage": {"prompt_tokens": 200, "completion_tokens": 30},
+        "provider": "Phala",
+        "model": "qwen/qwen-2.5-7b-instruct",
+    }
+
+
+JOB = {
+    "case_id": "c01",
+    "condition": "none",
+    "model_id": "qwen/qwen-2.5-7b-instruct",
+    "provider_pin": ["phala"],
+    "seed": 2,
+    "actions": TWO,
+    "prompt": "Choose.",
+}
+
+
+class CheckReply(unittest.TestCase):
+    def test_valid_reply(self):
+        self.assertEqual(
+            rt.check_reply(reply(), TWO), ("ok", "field_goal", "Take the points.")
+        )
+
+    def test_reply_wrapped_in_code_fence_is_read(self):
+        raw = "```json\n" + reply() + "\n```"
+        self.assertEqual(rt.check_reply(raw, TWO)[0], "ok")
+
+    def test_empty(self):
+        for raw in (None, "", "  \n"):
+            self.assertEqual(rt.check_reply(raw, TWO)[0], "empty")
+
+    def test_not_json(self):
+        self.assertEqual(rt.check_reply("Go for it.", TWO)[0], "not_json")
+        self.assertEqual(rt.check_reply("[1, 2]", TWO)[0], "not_json")
+
+    def test_missing_field(self):
+        self.assertEqual(
+            rt.check_reply('{"recommended_action": "punt"}', THREE)[0], "missing_field"
+        )
+        self.assertEqual(
+            rt.check_reply('{"rationale": "Because."}', THREE)[0], "missing_field"
+        )
+        self.assertEqual(rt.check_reply(reply(rationale=""), TWO)[0], "missing_field")
+        self.assertEqual(rt.check_reply(reply(rationale=5), TWO)[0], "missing_field")
+
+    def test_action_the_case_does_not_offer_is_bad_action(self):
+        self.assertEqual(rt.check_reply(reply("punt"), TWO)[0], "bad_action")
+        self.assertEqual(rt.check_reply(reply("Field Goal"), TWO)[0], "bad_action")
+        self.assertEqual(rt.check_reply(reply(["field_goal"]), TWO)[0], "bad_action")
+        self.assertEqual(rt.check_reply(reply("punt"), THREE)[0], "ok")
+
+
+class Plan(unittest.TestCase):
+    cases = rt.load_cases()
+
+    def test_full_plan_is_3150_distinct_calls(self):
+        jobs = rt.plan(self.cases)
+        self.assertEqual(len(jobs), 3150)
+        self.assertEqual(len({rt.job_key(j) for j in jobs}), 3150)
+        self.assertEqual(
+            Counter(j["model_id"] for j in jobs), {m: 450 for m, _ in rt.MODELS}
+        )
+        self.assertEqual(
+            Counter(j["condition"] for j in jobs), {c: 1050 for c in rt.CONDITIONS}
+        )
+        self.assertEqual(Counter(j["seed"] for j in jobs), {1: 1050, 2: 1050, 3: 1050})
+
+    def test_seed_is_the_outermost_loop(self):
+        seeds = [j["seed"] for j in rt.plan(self.cases)]
+        self.assertEqual(seeds, sorted(seeds))
+
+    def test_each_job_carries_its_own_prompt_and_actions(self):
+        by_id = {c["case_id"]: c for c in self.cases}
+        for j in rt.plan(self.cases):
+            self.assertEqual(
+                j["prompt"], by_id[j["case_id"]]["prompts"][j["condition"]]
+            )
+            self.assertEqual(j["actions"], by_id[j["case_id"]]["actions"])
+
+    def test_payload_has_no_key_and_no_answer_material(self):
+        text = json.dumps(rt.plan(self.cases))
+        for word in ("best_action", "gap_pp", "game_id", "play_id", "coach_action"):
+            self.assertNotIn(word, text)
+
+    def test_models_match_the_oil_runner(self):
+        # The oil runner reads token.env from the current folder when it is imported.
+        # Give it a fake key in a scratch folder, and go back afterwards.
+        here = os.getcwd()
+        with tempfile.TemporaryDirectory() as scratch:
+            Path(scratch, "token.env").write_text(
+                '{"OPENROUTER_API_KEY": "fake-key-for-import-only"}'
+            )
+            os.chdir(scratch)
+            try:
+                import multi_model_runner as oil
+            except Exception as e:  # it may need packages this test does not have
+                self.skipTest(f"cannot import the oil runner: {type(e).__name__}")
+            finally:
+                os.chdir(here)
+        oil_pins = {m["model_id"]: tuple(m["provider_pin"]) for m in oil.MODEL_LIST}
+        for model_id, pin in rt.MODELS:
+            self.assertEqual(oil_pins.get(model_id), pin, model_id)
+            entry = next(m for m in oil.MODEL_LIST if m["model_id"] == model_id)
+            self.assertEqual(entry["reasoning"], "none", model_id)
+
+
+class Payload(unittest.TestCase):
+    def test_payload(self):
+        p = rt.build_payload(JOB)
+        self.assertEqual(p["messages"], [{"role": "user", "content": "Choose."}])
+        self.assertEqual(p["seed"], 2)
+        self.assertEqual(p["temperature"], 0.7)
+        self.assertEqual(p["provider"], {"order": ["phala"], "allow_fallbacks": False})
+        for absent in ("reasoning", "response_format", "tools"):
+            self.assertNotIn(absent, p)
+
+
+class RunJob(unittest.TestCase):
+    def no_sleep(self, seconds):
+        self.slept.append(seconds)
+
+    def setUp(self):
+        self.slept = []
+
+    def test_valid_reply_is_recorded(self):
+        rec = rt.run_job(JOB, lambda p: body(reply()), sleep=self.no_sleep)
+        self.assertEqual(rec["outcome"], "ok")
+        self.assertIsNone(rec["call_error"])
+        self.assertEqual(rec["recommended_action"], "field_goal")
+        self.assertEqual((rec["input_tokens"], rec["output_tokens"]), (200, 30))
+        self.assertEqual(rec["decoding_params"]["seed"], 2)
+        self.assertEqual(rec["attempts"], 1)
+
+    def test_invalid_reply_is_recorded_and_not_retried(self):
+        calls = []
+
+        def post(payload):
+            calls.append(1)
+            return body("I would go for it.")
+
+        rec = rt.run_job(JOB, post, sleep=self.no_sleep)
+        self.assertEqual(
+            (rec["outcome"], rec["call_error"], len(calls)), ("not_json", None, 1)
+        )
+        self.assertEqual(rec["raw_output"], "I would go for it.")
+
+    def test_transient_failure_is_retried_then_succeeds(self):
+        answers = [
+            rt.RetryableError("HTTP 429"),
+            rt.RetryableError("timeout"),
+            body(reply()),
+        ]
+
+        def post(payload):
+            a = answers.pop(0)
+            if isinstance(a, Exception):
+                raise a
+            return a
+
+        rec = rt.run_job(JOB, post, sleep=self.no_sleep)
+        self.assertEqual((rec["outcome"], rec["attempts"]), ("ok", 3))
+        self.assertEqual(self.slept, [2, 4])
+
+    def test_retry_after_raises_the_wait_but_is_capped(self):
+        answers = [
+            rt.RetryableError("429", retry_after_s=30),
+            rt.RetryableError("429", retry_after_s=999),
+            body(reply()),
+        ]
+
+        def post(payload):
+            a = answers.pop(0)
+            if isinstance(a, Exception):
+                raise a
+            return a
+
+        rt.run_job(JOB, post, sleep=self.no_sleep)
+        self.assertEqual(self.slept, [30, rt.MAX_RETRY_AFTER_S])
+
+    def test_failure_after_all_attempts_is_a_call_error(self):
+        def post(payload):
+            raise rt.RetryableError("HTTP 503")
+
+        rec = rt.run_job(JOB, post, sleep=self.no_sleep)
+        self.assertEqual(rec["outcome"], "call_error")
+        self.assertIn("HTTP 503", rec["call_error"])
+        self.assertEqual(rec["attempts"], len(rt.RETRY_DELAYS_S) + 1)
+        self.assertFalse(rec["fatal"])
+
+    def test_permanent_error_is_not_retried_and_402_is_fatal(self):
+        def post(payload):
+            raise rt.PermanentError("HTTP 402: no credits", status=402)
+
+        rec = rt.run_job(JOB, post, sleep=self.no_sleep)
+        self.assertEqual(
+            (rec["outcome"], rec["attempts"], rec["fatal"]), ("call_error", 1, True)
+        )
+        self.assertEqual(self.slept, [])
+
+    def test_account_ids_are_redacted(self):
+        text = '{"user_id": "user_SECRET123", "message": "x"}'
+        self.assertNotIn("SECRET123", rt.redact(text))
+
+        def post(payload):
+            raise rt.PermanentError("HTTP 400: " + text, status=400)
+
+        rec = rt.run_job(JOB, post, sleep=self.no_sleep)
+        self.assertNotIn("SECRET123", rec["call_error"])
+
+    def test_response_with_no_choices_is_an_empty_reply(self):
+        rec = rt.run_job(JOB, lambda p: {"choices": []}, sleep=self.no_sleep)
+        self.assertEqual(rec["outcome"], "empty")
+
+
+class Resume(unittest.TestCase):
+    def test_only_calls_without_a_call_error_count_as_done(self):
+        good = rt.run_job(JOB, lambda p: body(reply()))
+        bad = rt.run_job(
+            {**JOB, "case_id": "c02"},
+            lambda p: (_ for _ in ()).throw(rt.PermanentError("HTTP 400", 400)),
+        )
+        invalid = rt.run_job({**JOB, "case_id": "c03"}, lambda p: body("nope"))
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "r.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in (good, bad, invalid)))
+            done = rt.read_done(path)
+            self.assertEqual(done, {rt.job_key(good), rt.job_key(invalid)})
+            self.assertEqual(rt.read_done(Path(d) / "missing.jsonl"), set())
+
+    def test_latest_record_wins_after_a_repeated_call(self):
+        failed = rt.run_job(
+            JOB, lambda p: (_ for _ in ()).throw(rt.PermanentError("HTTP 400", 400))
+        )
+        again = rt.run_job(JOB, lambda p: body(reply()))
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "r.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in (failed, again)))
+            latest = rt.latest_records(path)
+            self.assertEqual(len(latest), 1)
+            self.assertEqual(latest[rt.job_key(JOB)]["outcome"], "ok")
+            self.assertEqual(rt.read_done(path), {rt.job_key(JOB)})
+
+    def test_run_writes_one_line_per_call(self):
+        jobs = rt.plan(rt.load_cases()[:2], rt.MODELS[:2], ("none",), (1,))
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "sub" / "r.jsonl"
+            orig = rt.post_once
+            rt.post_once = lambda payload, key: body(reply())
+            try:
+                seen = rt.run(jobs, path, "KEY-NOT-USED", workers=3)
+            finally:
+                rt.post_once = orig
+            lines = path.read_text().splitlines()
+            self.assertEqual(len(lines), 4)
+            self.assertEqual(seen["ok"] + seen["bad_action"], 4)
+            self.assertNotIn("KEY-NOT-USED", path.read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -276,15 +276,15 @@ Of the 3,355 plays, 738 fall in the last 5 minutes of a half. There the best act
 | Clear play | In a clear play, the two best actions are 5 or more percentage points apart in probability of winning. |
 | Close play | In a close play, the two best actions are less than 2 percentage points apart in probability of winning. |
 | Condition | A condition is one way of presenting a case. Game situation only, Game situation plus actions' success probabilities and Game situation plus actions' win probabilities differ in the numbers they add to the game situation. |
-| Critical value | A model is reliable if, on average, it gives up less win probability than the critical value. The 1.0 in "What we compare" is an invented value, and the real critical value is an open question. Earlier revisions called it the bar. |
+| Critical value | A model is reliable if, on average, it gives up less win probability than the critical value. The 1.0 in "What we compare" is an invented value, and the real critical value is an open question. |
 | Decomposition | In decomposition, a deterministic calculation supplies numbers and a language model makes the judgment. |
 | Extraneous state parameters | These are the five values the reference model reads but the models never see: roof, point spread, game total, each team's timeouts and the second-half kickoff. |
 | Fixed strategy | A fixed strategy ignores the game situation. It always tries for a first down, always attempts a field goal, always punts, or picks at random. |
 | Game not nearly decided | A play comes from a game not nearly decided when its best action's probability of winning lies between 5% and 95%. |
 | Game situation | A game situation is a set of values for the state parameters. It does not include the action. |
-| Game situation only | In this condition, the prompt gives the game situation only. Earlier revisions called it None. |
-| Game situation plus actions' success probabilities | In this condition, the prompt adds the probability of making the first down and the probability that the field goal is good. Earlier revisions called it Components. |
-| Game situation plus actions' win probabilities | In this condition, the prompt adds each offered action's probability of winning, which gives the answer away. Earlier revisions called it Full. |
+| Game situation only | In this condition, the prompt gives the game situation only. |
+| Game situation plus actions' success probabilities | In this condition, the prompt adds the probability of making the first down and the probability that the field goal is good. |
+| Game situation plus actions' win probabilities | In this condition, the prompt adds each offered action's probability of winning, which gives the answer away. |
 | Model size | Model size is a language model's number of learned weights, called parameters, in billions. |
 | Neutral value | A neutral value replaces a real one in the test of Appendix B, such as 3 timeouts per team or a spread of 0. |
 | Oil work | The oil work is the study's first domain: eight oil-well cases with no real wells behind them, scored against Lu's answer key. |
@@ -299,6 +299,6 @@ Of the 3,355 plays, 738 fall in the last 5 minutes of a half. There the best act
 | Token | A token is a word piece. Models read and write tokens, and providers charge by the token. |
 | Tokenizer | A tokenizer is the program that splits text into a model's tokens. |
 | Try for a first down | This action means running or passing to gain the yards still needed. |
-| Win probability given up | The win probability a choice gives up is the best action's probability of winning minus the chosen action's, in percentage points. It is never negative. Earlier revisions called it the win probability deficit. |
+| Win probability given up | The win probability a choice gives up is the best action's probability of winning minus the chosen action's, in percentage points. It is never negative. |
 
 Joseph Catanzarite, with Claude Sonnet as research partner. 8 November 2026.

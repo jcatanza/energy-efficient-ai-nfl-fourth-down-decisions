@@ -8,9 +8,9 @@ Columns:
 - **first down chance %**: the chance of making the first down. It is one of the two Components numbers.
 - **field goal chance %**: the chance that the field goal is good. It is the other Components number.
 - **coaches' actual play**: the real play. `no_play` means a penalty cancelled it.
-- **coaches' deficit pp**: the win probability of the best action minus that of the coaches' actual play, in percentage points. A dash means the actual play was not one of the offered actions.
+- **coaches' win probability given up (pp)**: the win probability of the best action minus that of the coaches' actual play, in percentage points. A dash means the actual play was not one of the offered actions.
 
-| id | kind | acts | Q | time | to go | ball on | score | best | gap pp | try / field goal / punt win % | first down chance % | field goal chance % | coaches' actual play | coaches' deficit pp |
+| id | kind | acts | Q | time | to go | ball on | score | best | gap pp | try for a first down / field goal attempt / punt win % | first down chance % | field goal chance % | coaches' actual play | coaches' win probability given up (pp) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | c01 | close | 2 | 1 | 6:13 | 9 | opponent's 28-yard line | your team trails by 7 points | field_goal | 0.84 | 56.1 / 56.9 / - | 31 | 77 | field_goal | 0.00 |
 | c02 | clear | 3 | 4 | 0:21 | 1 | opponent's 36-yard line | your team trails by 1 point | field_goal | 20.01 | 39.7 / 59.7 / 0.1 | 67 | 70 | field_goal | 0.00 |

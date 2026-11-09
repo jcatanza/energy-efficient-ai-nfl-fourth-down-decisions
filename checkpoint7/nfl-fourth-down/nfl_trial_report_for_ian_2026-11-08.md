@@ -4,6 +4,14 @@ Joseph Catanzarite, with Claude Sonnet as research partner. Draft of 8 November 
 
 Using NFL fourth downs for this study was Lu Zhu's idea. Lu wrote the oil-work cases and answer key, and this study follows that design.
 
+## Executive summary
+
+**What we did:** We tested the project's question in a second domain: do numbers from a calculation let a smaller model decide reliably? The oil-well cases were the first; real NFL fourth-down plays are the second.
+
+**How we did it:** Seven small models (1.2 to 8.8 billion parameters) chose an action on 50 plays from 2026. Each answered three times in each of three conditions. None gives the game situation only; Components adds the first-down and field-goal chances; Full adds each action's chance of winning. We scored each choice by its deficit: the chance of winning it gives up against the best action of nfl4th, a published football model.
+
+**Main results:** Components lowered the deficit for six of the seven models. Without it, no model got under our illustrative bar of 1.0 percentage point; with it, two did. Only one gain is clearly beyond chance.
+
 ## Answer
 
 Yes for most models, but the evidence is suggestive and not settled. We gave seven small language models 50 real National Football League (NFL) fourth-down plays from 2026. Each model chose an action: try for the first down, kick a field goal, or punt. We scored each choice against a reference model, nfl4th, an open-source model that estimates the chance of winning after each action.

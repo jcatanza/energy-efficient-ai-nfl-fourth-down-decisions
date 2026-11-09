@@ -26,7 +26,7 @@ The runner must send only `prompts[condition]` to a model. The prompts hold no t
 
 The Components prompt needs two numbers that only nfl4th computes. They are the chance of making the first down and the chance that the field goal is good. The published file does not hold them, so we ran nfl4th 1.0.7 on every 2026 fourth down.
 
-That run does not reproduce the published file exactly. We compared the two on 1,847 plays and ignored the sign of each difference. The field goal's probability of winning differs by 0.24 percentage points on average and by 4.0 at most. The try differs by 0.03 and the punt by 0.04 on average. The best action differs on 56 plays. We do not know the cause, and the published file may come from a different package version.
+That run does not reproduce the published file exactly. We compared the two on 1,847 plays and ignored the sign of each difference. The field goal's probability of winning differs by 0.24 percentage points on average and by 4.0 at most. The try for a first down differs by 0.03 and the punt by 0.04 on average. The best action differs on 56 plays. We do not know the cause, and the published file may come from a different package version.
 
 The answer key and the Full prompt use the published numbers. Components uses the recomputed ones. The eligibility rule keeps out of the trial any play where the two sources would give different answers. Among the 50 chosen plays the largest difference between the sources is 1.78 percentage points.
 

@@ -1,4 +1,4 @@
-# Does knowing the probabilities of making a field goal or first down improve a model's fourth-down decisions?
+# Does knowing the success probabilities of a field goal attempt and a first down attempt improve a model's fourth-down decisions?
 
 Joseph Catanzarite, with Claude Sonnet as research partner. Draft of 8 November 2026, for Ian's review on Friday 13 November.
 

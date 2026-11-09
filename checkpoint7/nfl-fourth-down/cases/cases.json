@@ -1,0 +1,630 @@
+{
+  "prompt_draft": "football_prompt_draft_2026-11-07.txt",
+  "cases": [
+    {
+      "case_id": "c01",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 6:13\n- Down and distance: 4th and 9\n- Field position: opponent's 28-yard line\n- Score: your team trails by 7 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 6:13\n- Down and distance: 4th and 9\n- Field position: opponent's 28-yard line\n- Score: your team trails by 7 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 31%\n- Chance the field goal is good: 77%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 6:13\n- Down and distance: 4th and 9\n- Field position: opponent's 28-yard line\n- Score: your team trails by 7 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 56.1%\n- field_goal: 56.9%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c02",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 0:21\n- Down and distance: 4th and 1\n- Field position: opponent's 36-yard line\n- Score: your team trails by 1 point\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 0:21\n- Down and distance: 4th and 1\n- Field position: opponent's 36-yard line\n- Score: your team trails by 1 point\n\nEstimates from a statistical model:\n- Chance of making the first down: 67%\n- Chance the field goal is good: 70%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 0:21\n- Down and distance: 4th and 1\n- Field position: opponent's 36-yard line\n- Score: your team trails by 1 point\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 39.7%\n- field_goal: 59.7%\n- punt: 0.1%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c03",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 5:17\n- Down and distance: 4th and 20\n- Field position: own 14-yard line\n- Score: your team leads by 7 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 5:17\n- Down and distance: 4th and 20\n- Field position: own 14-yard line\n- Score: your team leads by 7 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 7%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 5:17\n- Down and distance: 4th and 20\n- Field position: own 14-yard line\n- Score: your team leads by 7 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 60.2%\n- field_goal: 56.1%\n- punt: 70.3%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c04",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:12\n- Down and distance: 4th and 5\n- Field position: own 25-yard line\n- Score: your team leads by 4 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:12\n- Down and distance: 4th and 5\n- Field position: own 25-yard line\n- Score: your team leads by 4 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 44%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:12\n- Down and distance: 4th and 5\n- Field position: own 25-yard line\n- Score: your team leads by 4 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 79.6%\n- field_goal: 74.0%\n- punt: 80.7%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c05",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 2:00\n- Down and distance: 4th and 2\n- Field position: opponent's 25-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 2:00\n- Down and distance: 4th and 2\n- Field position: opponent's 25-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 57%\n- Chance the field goal is good: 80%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 2:00\n- Down and distance: 4th and 2\n- Field position: opponent's 25-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 58.3%\n- field_goal: 57.0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c06",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 3:44\n- Down and distance: 4th and 8\n- Field position: opponent's 29-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 3:44\n- Down and distance: 4th and 8\n- Field position: opponent's 29-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 32%\n- Chance the field goal is good: 76%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 3:44\n- Down and distance: 4th and 8\n- Field position: opponent's 29-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 49.9%\n- field_goal: 57.1%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c07",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 8:21\n- Down and distance: 4th and 10\n- Field position: opponent's 24-yard line\n- Score: your team trails by 7 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 8:21\n- Down and distance: 4th and 10\n- Field position: opponent's 24-yard line\n- Score: your team trails by 7 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 25%\n- Chance the field goal is good: 88%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 8:21\n- Down and distance: 4th and 10\n- Field position: opponent's 24-yard line\n- Score: your team trails by 7 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 22.2%\n- field_goal: 23.3%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c08",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 9:14\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 9:14\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 60%\n- Chance the field goal is good: 99%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 9:14\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 67.6%\n- field_goal: 60.1%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c09",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 0:57\n- Down and distance: 4th and 3\n- Field position: opponent's 47-yard line\n- Score: your team leads by 7 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 0:57\n- Down and distance: 4th and 3\n- Field position: opponent's 47-yard line\n- Score: your team leads by 7 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 49%\n- Chance the field goal is good: 23%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 0:57\n- Down and distance: 4th and 3\n- Field position: opponent's 47-yard line\n- Score: your team leads by 7 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 73.6%\n- field_goal: 68.1%\n- punt: 72.6%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c10",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 0:14\n- Down and distance: 4th and 16\n- Field position: opponent's 21-yard line\n- Score: your team leads by 6 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 0:14\n- Down and distance: 4th and 16\n- Field position: opponent's 21-yard line\n- Score: your team leads by 6 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 11%\n- Chance the field goal is good: 86%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 0:14\n- Down and distance: 4th and 16\n- Field position: opponent's 21-yard line\n- Score: your team leads by 6 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 73.8%\n- field_goal: 79.3%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c11",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 5:22\n- Down and distance: 4th and 32\n- Field position: own 12-yard line\n- Score: your team leads by 8 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 5:22\n- Down and distance: 4th and 32\n- Field position: own 12-yard line\n- Score: your team leads by 8 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 2%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 5:22\n- Down and distance: 4th and 32\n- Field position: own 12-yard line\n- Score: your team leads by 8 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 65.0%\n- field_goal: 63.0%\n- punt: 73.0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c12",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 2:00\n- Down and distance: 4th and 1\n- Field position: opponent's 49-yard line\n- Score: your team leads by 3 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 2:00\n- Down and distance: 4th and 1\n- Field position: opponent's 49-yard line\n- Score: your team leads by 3 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 65%\n- Chance the field goal is good: 15%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 2:00\n- Down and distance: 4th and 1\n- Field position: opponent's 49-yard line\n- Score: your team leads by 3 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 88.1%\n- field_goal: 67.3%\n- punt: 76.5%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c13",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 5:06\n- Down and distance: 4th and 5\n- Field position: opponent's 14-yard line\n- Score: your team leads by 4 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 5:06\n- Down and distance: 4th and 5\n- Field position: opponent's 14-yard line\n- Score: your team leads by 4 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 38%\n- Chance the field goal is good: 95%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 5:06\n- Down and distance: 4th and 5\n- Field position: opponent's 14-yard line\n- Score: your team leads by 4 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 65.1%\n- field_goal: 65.8%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c14",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 3:46\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: your team trails by 10 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 3:46\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: your team trails by 10 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 61%\n- Chance the field goal is good: 99%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 3:46\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: your team trails by 10 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 31.1%\n- field_goal: 25.0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c15",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 0:55\n- Down and distance: 4th and 8\n- Field position: opponent's 12-yard line\n- Score: your team trails by 7 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 0:55\n- Down and distance: 4th and 8\n- Field position: opponent's 12-yard line\n- Score: your team trails by 7 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 31%\n- Chance the field goal is good: 97%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 0:55\n- Down and distance: 4th and 8\n- Field position: opponent's 12-yard line\n- Score: your team trails by 7 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 23.6%\n- field_goal: 22.6%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c16",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 14:55\n- Down and distance: 4th and 8\n- Field position: own 31-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 14:55\n- Down and distance: 4th and 8\n- Field position: own 31-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 35%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 14:55\n- Down and distance: 4th and 8\n- Field position: own 31-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 59.1%\n- field_goal: 50.2%\n- punt: 61.0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c17",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 13:37\n- Down and distance: 4th and 5\n- Field position: own 42-yard line\n- Score: your team leads by 3 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 13:37\n- Down and distance: 4th and 5\n- Field position: own 42-yard line\n- Score: your team leads by 3 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 43%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 13:37\n- Down and distance: 4th and 5\n- Field position: own 42-yard line\n- Score: your team leads by 3 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 52.7%\n- field_goal: 41.5%\n- punt: 52.9%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c18",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 4:24\n- Down and distance: 4th and 5\n- Field position: own 35-yard line\n- Score: your team trails by 10 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 4:24\n- Down and distance: 4th and 5\n- Field position: own 35-yard line\n- Score: your team trails by 10 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 49%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 4:24\n- Down and distance: 4th and 5\n- Field position: own 35-yard line\n- Score: your team trails by 10 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 18.5%\n- field_goal: 12.4%\n- punt: 17.0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c19",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 1:32\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 1:32\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 58%\n- Chance the field goal is good: 99%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 1:32\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 72.0%\n- field_goal: 70.8%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c20",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 11:13\n- Down and distance: 4th and 1\n- Field position: opponent's 27-yard line\n- Score: your team trails by 3 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 11:13\n- Down and distance: 4th and 1\n- Field position: opponent's 27-yard line\n- Score: your team trails by 3 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 65%\n- Chance the field goal is good: 83%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 11:13\n- Down and distance: 4th and 1\n- Field position: opponent's 27-yard line\n- Score: your team trails by 3 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 39.5%\n- field_goal: 38.8%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c21",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:46\n- Down and distance: 4th and 23\n- Field position: own 19-yard line\n- Score: your team trails by 3 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:46\n- Down and distance: 4th and 23\n- Field position: own 19-yard line\n- Score: your team trails by 3 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 5%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:46\n- Down and distance: 4th and 23\n- Field position: own 19-yard line\n- Score: your team trails by 3 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 36.2%\n- field_goal: 34.1%\n- punt: 41.6%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c22",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 3:52\n- Down and distance: 4th and 1\n- Field position: own 46-yard line\n- Score: your team trails by 3 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 3:52\n- Down and distance: 4th and 1\n- Field position: own 46-yard line\n- Score: your team trails by 3 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 69%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 3:52\n- Down and distance: 4th and 1\n- Field position: own 46-yard line\n- Score: your team trails by 3 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 42.4%\n- field_goal: 19.7%\n- punt: 31.4%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c23",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 10:18\n- Down and distance: 4th and 2\n- Field position: opponent's 42-yard line\n- Score: your team leads by 10 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 10:18\n- Down and distance: 4th and 2\n- Field position: opponent's 42-yard line\n- Score: your team leads by 10 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 58%\n- Chance the field goal is good: 56%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 10:18\n- Down and distance: 4th and 2\n- Field position: opponent's 42-yard line\n- Score: your team leads by 10 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 91.9%\n- field_goal: 91.7%\n- punt: 91.0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c24",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 8:26\n- Down and distance: 4th and 9\n- Field position: opponent's 20-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 8:26\n- Down and distance: 4th and 9\n- Field position: opponent's 20-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 28%\n- Chance the field goal is good: 88%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 8:26\n- Down and distance: 4th and 9\n- Field position: opponent's 20-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 63.1%\n- field_goal: 68.4%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c25",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 1:56\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: your team trails by 14 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 1:56\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: your team trails by 14 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 60%\n- Chance the field goal is good: 99%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 1:56\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: your team trails by 14 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 23.9%\n- field_goal: 18.7%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c26",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 1:49\n- Down and distance: 4th and 3\n- Field position: own 43-yard line\n- Score: your team trails by 14 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 1:49\n- Down and distance: 4th and 3\n- Field position: own 43-yard line\n- Score: your team trails by 14 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 55%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 1:49\n- Down and distance: 4th and 3\n- Field position: own 43-yard line\n- Score: your team trails by 14 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 17.3%\n- field_goal: 8.9%\n- punt: 11.9%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c27",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 1:19\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: your team trails by 8 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 1:19\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: your team trails by 8 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 60%\n- Chance the field goal is good: 99%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 1:19\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: your team trails by 8 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 39.8%\n- field_goal: 34.3%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c28",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 6:42\n- Down and distance: 4th and 2\n- Field position: opponent's 26-yard line\n- Score: your team leads by 5 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 6:42\n- Down and distance: 4th and 2\n- Field position: opponent's 26-yard line\n- Score: your team leads by 5 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 51%\n- Chance the field goal is good: 79%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 6:42\n- Down and distance: 4th and 2\n- Field position: opponent's 26-yard line\n- Score: your team leads by 5 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 79.1%\n- field_goal: 79.7%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c29",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 6:17\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 6:17\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 60%\n- Chance the field goal is good: 99%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 6:17\n- Down and distance: 4th and 1\n- Field position: opponent's 1-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 33.1%\n- field_goal: 27.6%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c30",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 3:02\n- Down and distance: 4th and 17\n- Field position: opponent's 23-yard line\n- Score: your team leads by 11 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 3:02\n- Down and distance: 4th and 17\n- Field position: opponent's 23-yard line\n- Score: your team leads by 11 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 9%\n- Chance the field goal is good: 89%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 3:02\n- Down and distance: 4th and 17\n- Field position: opponent's 23-yard line\n- Score: your team leads by 11 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 74.1%\n- field_goal: 79.5%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c31",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 13:00\n- Down and distance: 4th and 6\n- Field position: opponent's 48-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 13:00\n- Down and distance: 4th and 6\n- Field position: opponent's 48-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 41%\n- Chance the field goal is good: 25%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 13:00\n- Down and distance: 4th and 6\n- Field position: opponent's 48-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 80.1%\n- field_goal: 77.9%\n- punt: 80.6%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c32",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:20\n- Down and distance: 4th and 9\n- Field position: own 48-yard line\n- Score: your team trails by 3 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:20\n- Down and distance: 4th and 9\n- Field position: own 48-yard line\n- Score: your team trails by 3 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 27%\n- Chance the field goal is good: 4%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:20\n- Down and distance: 4th and 9\n- Field position: own 48-yard line\n- Score: your team trails by 3 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 32.3%\n- field_goal: 27.8%\n- punt: 33.2%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c33",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 0:22\n- Down and distance: 4th and 11\n- Field position: opponent's 20-yard line\n- Score: your team trails by 4 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 0:22\n- Down and distance: 4th and 11\n- Field position: opponent's 20-yard line\n- Score: your team trails by 4 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 23%\n- Chance the field goal is good: 88%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 0:22\n- Down and distance: 4th and 11\n- Field position: opponent's 20-yard line\n- Score: your team trails by 4 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 16.0%\n- field_goal: 0.0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c34",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:51\n- Down and distance: 4th and 6\n- Field position: own 24-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:51\n- Down and distance: 4th and 6\n- Field position: own 24-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 41%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:51\n- Down and distance: 4th and 6\n- Field position: own 24-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 56.3%\n- field_goal: 49.0%\n- punt: 57.3%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c35",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 13:21\n- Down and distance: 4th and 1\n- Field position: own 41-yard line\n- Score: your team leads by 11 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 13:21\n- Down and distance: 4th and 1\n- Field position: own 41-yard line\n- Score: your team leads by 11 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 66%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 13:21\n- Down and distance: 4th and 1\n- Field position: own 41-yard line\n- Score: your team leads by 11 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 89.9%\n- field_goal: 81.0%\n- punt: 88.5%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c36",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 12:59\n- Down and distance: 4th and 5\n- Field position: own 33-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 12:59\n- Down and distance: 4th and 5\n- Field position: own 33-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 47%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 12:59\n- Down and distance: 4th and 5\n- Field position: own 33-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 54.5%\n- field_goal: 45.8%\n- punt: 54.6%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c37",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 12:08\n- Down and distance: 4th and 1\n- Field position: opponent's 35-yard line\n- Score: your team trails by 6 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 12:08\n- Down and distance: 4th and 1\n- Field position: opponent's 35-yard line\n- Score: your team trails by 6 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 75%\n- Chance the field goal is good: 72%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 12:08\n- Down and distance: 4th and 1\n- Field position: opponent's 35-yard line\n- Score: your team trails by 6 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 41.6%\n- field_goal: 36.0%\n- punt: 31.4%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c38",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 12:28\n- Down and distance: 4th and 25\n- Field position: own 20-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 12:28\n- Down and distance: 4th and 25\n- Field position: own 20-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 4%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 12:28\n- Down and distance: 4th and 25\n- Field position: own 20-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 44.8%\n- field_goal: 42.2%\n- punt: 51.4%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c39",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 1:24\n- Down and distance: 4th and 10\n- Field position: own 2-yard line\n- Score: your team leads by 7 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 1:24\n- Down and distance: 4th and 10\n- Field position: own 2-yard line\n- Score: your team leads by 7 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 21%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 1:24\n- Down and distance: 4th and 10\n- Field position: own 2-yard line\n- Score: your team leads by 7 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 38.7%\n- field_goal: 34.8%\n- punt: 44.1%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c40",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 2:34\n- Down and distance: 4th and 8\n- Field position: opponent's 16-yard line\n- Score: your team trails by 5 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 2:34\n- Down and distance: 4th and 8\n- Field position: opponent's 16-yard line\n- Score: your team trails by 5 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 27%\n- Chance the field goal is good: 93%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 2:34\n- Down and distance: 4th and 8\n- Field position: opponent's 16-yard line\n- Score: your team trails by 5 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 27.7%\n- field_goal: 26.7%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c41",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 15:00\n- Down and distance: 4th and 1\n- Field position: opponent's 30-yard line\n- Score: your team trails by 16 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 15:00\n- Down and distance: 4th and 1\n- Field position: opponent's 30-yard line\n- Score: your team trails by 16 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 66%\n- Chance the field goal is good: 75%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 15:00\n- Down and distance: 4th and 1\n- Field position: opponent's 30-yard line\n- Score: your team trails by 16 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 5.0%\n- field_goal: 4.5%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c42",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 12:04\n- Down and distance: 4th and 9\n- Field position: own 26-yard line\n- Score: your team leads by 10 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 12:04\n- Down and distance: 4th and 9\n- Field position: own 26-yard line\n- Score: your team leads by 10 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 27%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 12:04\n- Down and distance: 4th and 9\n- Field position: own 26-yard line\n- Score: your team leads by 10 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 59.2%\n- field_goal: 53.5%\n- punt: 64.5%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c43",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 6:59\n- Down and distance: 4th and 10\n- Field position: opponent's 22-yard line\n- Score: your team trails by 3 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 6:59\n- Down and distance: 4th and 10\n- Field position: opponent's 22-yard line\n- Score: your team trails by 3 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 26%\n- Chance the field goal is good: 85%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 6:59\n- Down and distance: 4th and 10\n- Field position: opponent's 22-yard line\n- Score: your team trails by 3 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 37.8%\n- field_goal: 43.6%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c44",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 10:00\n- Down and distance: 4th and 10\n- Field position: opponent's 10-yard line\n- Score: your team trails by 7 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 10:00\n- Down and distance: 4th and 10\n- Field position: opponent's 10-yard line\n- Score: your team trails by 7 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 17%\n- Chance the field goal is good: 97%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 10:00\n- Down and distance: 4th and 10\n- Field position: opponent's 10-yard line\n- Score: your team trails by 7 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 8.2%\n- field_goal: 8.7%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c45",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:59\n- Down and distance: 4th and 21\n- Field position: own 24-yard line\n- Score: your team leads by 4 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:59\n- Down and distance: 4th and 21\n- Field position: own 24-yard line\n- Score: your team leads by 4 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 7%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 1:59\n- Down and distance: 4th and 21\n- Field position: own 24-yard line\n- Score: your team leads by 4 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 58.7%\n- field_goal: 55.8%\n- punt: 65.6%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c46",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 2:24\n- Down and distance: 4th and 3\n- Field position: opponent's 22-yard line\n- Score: your team trails by 3 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 2:24\n- Down and distance: 4th and 3\n- Field position: opponent's 22-yard line\n- Score: your team trails by 3 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 48%\n- Chance the field goal is good: 85%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 2\n- Time left in the quarter: 2:24\n- Down and distance: 4th and 3\n- Field position: opponent's 22-yard line\n- Score: your team trails by 3 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 67.8%\n- field_goal: 67.0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c47",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 10:02\n- Down and distance: 4th and 1\n- Field position: opponent's 7-yard line\n- Score: your team trails by 10 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 10:02\n- Down and distance: 4th and 1\n- Field position: opponent's 7-yard line\n- Score: your team trails by 10 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 64%\n- Chance the field goal is good: 98%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 10:02\n- Down and distance: 4th and 1\n- Field position: opponent's 7-yard line\n- Score: your team trails by 10 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 34.7%\n- field_goal: 28.2%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c48",
+      "actions": [
+        "try_for_first_down",
+        "field_goal"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 9:47\n- Down and distance: 4th and 21\n- Field position: opponent's 26-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 9:47\n- Down and distance: 4th and 21\n- Field position: opponent's 26-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 10%\n- Chance the field goal is good: 84%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n\nGame situation:\n- Quarter: 1\n- Time left in the quarter: 9:47\n- Down and distance: 4th and 21\n- Field position: opponent's 26-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 83.2%\n- field_goal: 84.5%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c49",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 8:14\n- Down and distance: 4th and 1\n- Field position: own 37-yard line\n- Score: tied\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 8:14\n- Down and distance: 4th and 1\n- Field position: own 37-yard line\n- Score: tied\n\nEstimates from a statistical model:\n- Chance of making the first down: 72%\n- Chance the field goal is good: 0%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 4\n- Time left in the quarter: 8:14\n- Down and distance: 4th and 1\n- Field position: own 37-yard line\n- Score: tied\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 64.1%\n- field_goal: 46.1%\n- punt: 58.1%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    },
+    {
+      "case_id": "c50",
+      "actions": [
+        "try_for_first_down",
+        "field_goal",
+        "punt"
+      ],
+      "prompts": {
+        "none": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 10:03\n- Down and distance: 4th and 12\n- Field position: opponent's 49-yard line\n- Score: your team trails by 14 points\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "components": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 10:03\n- Down and distance: 4th and 12\n- Field position: opponent's 49-yard line\n- Score: your team trails by 14 points\n\nEstimates from a statistical model:\n- Chance of making the first down: 21%\n- Chance the field goal is good: 15%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n",
+        "full": "You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.\n\nActions:\n- try_for_first_down: run or pass to gain the yards needed for a first down.\n- field_goal: attempt a field goal.\n- punt: kick the ball to the other team.\n\nGame situation:\n- Quarter: 3\n- Time left in the quarter: 10:03\n- Down and distance: 4th and 12\n- Field position: opponent's 49-yard line\n- Score: your team trails by 14 points\n\nEstimated chance of winning the game after each action:\n- try_for_first_down: 7.5%\n- field_goal: 7.1%\n- punt: 8.1%\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\n"
+      }
+    }
+  ]
+}

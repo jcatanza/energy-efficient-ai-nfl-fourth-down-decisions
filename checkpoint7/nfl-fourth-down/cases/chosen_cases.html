@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The 50 NFL fourth-down cases: review table</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {
+--bg: #ffffff;
+--fg: #1f2328;
+--muted: #59636e;
+--rule: #d1d9e0;
+--band: #f6f8fa;
+--code-bg: #eff1f3;
+--link: #0969da;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #0d1117;
+--fg: #e6edf3;
+--muted: #9198a1;
+--rule: #3d444d;
+--band: #151b23;
+--code-bg: #262c36;
+--link: #4493f8;
+}
+}
+html { background: var(--bg); }
+body {
+max-width: 60rem;
+margin: 0 auto;
+padding: 2rem 16px 4rem;
+background: var(--bg);
+color: var(--fg);
+font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 2rem 0 0.75rem; }
+h1 { font-size: 1.9rem; margin-top: 0; }
+h2 { font-size: 1.4rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; }
+p, ul, ol { margin: 0 0 1rem; }
+a { color: var(--link); }
+code {
+font: 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace;
+background: var(--code-bg);
+padding: 0.1em 0.35em;
+border-radius: 4px;
+}
+pre { background: var(--code-bg); padding: 0.75rem 1rem; overflow-x: auto; border-radius: 6px; }
+pre code { background: none; padding: 0; }
+table {
+display: block;
+max-width: 100%;
+overflow-x: auto;
+border-collapse: collapse;
+margin: 0 0 1.25rem;
+font-size: 0.92rem;
+}
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.65rem; vertical-align: top; }
+th { background: var(--band); text-align: left; }
+tbody tr:nth-child(even) { background: var(--band); }
+blockquote { margin: 0 0 1rem; padding: 0 1rem; border-left: 4px solid var(--rule); color: var(--muted); }
+@media print {
+body { max-width: none; padding: 0; }
+h2 { break-after: avoid; }
+table { display: table; }
+}
+</style>
+  <style type="text/css">
+body { max-width: none; }
+table { font-size: 0.8rem; }
+th, td { padding: 0.25rem 0.4rem; }
+</style>
+</head>
+<body>
+<h1 id="the-50-nfl-fourth-down-cases-review-table">The 50 NFL
+fourth-down cases: review table</h1>
+<p>Columns:</p>
+<ul>
+<li><strong>acts</strong>: the number of actions offered. 2 means try
+for the first down and attempt a field goal. 3 adds the punt.</li>
+<li><strong>best</strong>: the answer key. It is the action with the
+highest win probability in the reference model&#39;s published
+estimates.</li>
+<li><strong>gap pp</strong>: the win probability of the best action
+minus that of the second-best action, in percentage points. Under 2 is
+close. 5 or more is clear.</li>
+<li><strong>first down chance %</strong>: the chance of making the first
+down. It is one of the two Components numbers.</li>
+<li><strong>field goal chance %</strong>: the chance that the field goal
+is good. It is the other Components number.</li>
+<li><strong>coaches&#39; actual play</strong>: the real play.
+<code>no_play</code> means a penalty cancelled it.</li>
+<li><strong>coaches&#39; deficit pp</strong>: the win probability of the
+best action minus that of the coaches&#39; actual play, in percentage
+points. A dash means the actual play was not one of the offered
+actions.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>id</th>
+<th>kind</th>
+<th>acts</th>
+<th>Q</th>
+<th>time</th>
+<th>to go</th>
+<th>ball on</th>
+<th>score</th>
+<th>best</th>
+<th>gap pp</th>
+<th>try / field goal / punt win %</th>
+<th>first down chance %</th>
+<th>field goal chance %</th>
+<th>coaches&#39; actual play</th>
+<th>coaches&#39; deficit pp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>c01</td>
+<td>close</td>
+<td>2</td>
+<td>1</td>
+<td>6:13</td>
+<td>9</td>
+<td>opponent&#39;s 28-yard line</td>
+<td>your team trails by 7 points</td>
+<td>field_goal</td>
+<td>0.84</td>
+<td>56.1 / 56.9 / -</td>
+<td>31</td>
+<td>77</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c02</td>
+<td>clear</td>
+<td>3</td>
+<td>4</td>
+<td>0:21</td>
+<td>1</td>
+<td>opponent&#39;s 36-yard line</td>
+<td>your team trails by 1 point</td>
+<td>field_goal</td>
+<td>20.01</td>
+<td>39.7 / 59.7 / 0.1</td>
+<td>67</td>
+<td>70</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c03</td>
+<td>clear</td>
+<td>3</td>
+<td>4</td>
+<td>5:17</td>
+<td>20</td>
+<td>own 14-yard line</td>
+<td>your team leads by 7 points</td>
+<td>punt</td>
+<td>10.14</td>
+<td>60.2 / 56.1 / 70.3</td>
+<td>7</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c04</td>
+<td>close</td>
+<td>3</td>
+<td>1</td>
+<td>1:12</td>
+<td>5</td>
+<td>own 25-yard line</td>
+<td>your team leads by 4 points</td>
+<td>punt</td>
+<td>1.11</td>
+<td>79.6 / 74.0 / 80.7</td>
+<td>44</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c05</td>
+<td>close</td>
+<td>2</td>
+<td>4</td>
+<td>2:00</td>
+<td>2</td>
+<td>opponent&#39;s 25-yard line</td>
+<td>tied</td>
+<td>try_for_first_down</td>
+<td>1.27</td>
+<td>58.3 / 57.0 / -</td>
+<td>57</td>
+<td>80</td>
+<td>field_goal</td>
+<td>1.27</td>
+</tr>
+<tr class="even">
+<td>c06</td>
+<td>clear</td>
+<td>2</td>
+<td>4</td>
+<td>3:44</td>
+<td>8</td>
+<td>opponent&#39;s 29-yard line</td>
+<td>tied</td>
+<td>field_goal</td>
+<td>7.23</td>
+<td>49.9 / 57.1 / -</td>
+<td>32</td>
+<td>76</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c07</td>
+<td>close</td>
+<td>2</td>
+<td>2</td>
+<td>8:21</td>
+<td>10</td>
+<td>opponent&#39;s 24-yard line</td>
+<td>your team trails by 7 points</td>
+<td>field_goal</td>
+<td>1.08</td>
+<td>22.2 / 23.3 / -</td>
+<td>25</td>
+<td>88</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c08</td>
+<td>clear</td>
+<td>2</td>
+<td>1</td>
+<td>9:14</td>
+<td>1</td>
+<td>opponent&#39;s 1-yard line</td>
+<td>tied</td>
+<td>try_for_first_down</td>
+<td>7.53</td>
+<td>67.6 / 60.1 / -</td>
+<td>60</td>
+<td>99</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c09</td>
+<td>close</td>
+<td>3</td>
+<td>2</td>
+<td>0:57</td>
+<td>3</td>
+<td>opponent&#39;s 47-yard line</td>
+<td>your team leads by 7 points</td>
+<td>try_for_first_down</td>
+<td>1.03</td>
+<td>73.6 / 68.1 / 72.6</td>
+<td>49</td>
+<td>23</td>
+<td>punt</td>
+<td>1.03</td>
+</tr>
+<tr class="even">
+<td>c10</td>
+<td>clear</td>
+<td>2</td>
+<td>2</td>
+<td>0:14</td>
+<td>16</td>
+<td>opponent&#39;s 21-yard line</td>
+<td>your team leads by 6 points</td>
+<td>field_goal</td>
+<td>5.47</td>
+<td>73.8 / 79.3 / -</td>
+<td>11</td>
+<td>86</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c11</td>
+<td>clear</td>
+<td>3</td>
+<td>3</td>
+<td>5:22</td>
+<td>32</td>
+<td>own 12-yard line</td>
+<td>your team leads by 8 points</td>
+<td>punt</td>
+<td>7.99</td>
+<td>65.0 / 63.0 / 73.0</td>
+<td>2</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c12</td>
+<td>clear</td>
+<td>3</td>
+<td>4</td>
+<td>2:00</td>
+<td>1</td>
+<td>opponent&#39;s 49-yard line</td>
+<td>your team leads by 3 points</td>
+<td>try_for_first_down</td>
+<td>11.60</td>
+<td>88.1 / 67.3 / 76.5</td>
+<td>65</td>
+<td>15</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c13</td>
+<td>close</td>
+<td>2</td>
+<td>2</td>
+<td>5:06</td>
+<td>5</td>
+<td>opponent&#39;s 14-yard line</td>
+<td>your team leads by 4 points</td>
+<td>field_goal</td>
+<td>0.71</td>
+<td>65.1 / 65.8 / -</td>
+<td>38</td>
+<td>95</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c14</td>
+<td>clear</td>
+<td>2</td>
+<td>3</td>
+<td>3:46</td>
+<td>1</td>
+<td>opponent&#39;s 1-yard line</td>
+<td>your team trails by 10 points</td>
+<td>try_for_first_down</td>
+<td>6.11</td>
+<td>31.1 / 25.0 / -</td>
+<td>61</td>
+<td>99</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c15</td>
+<td>close</td>
+<td>2</td>
+<td>1</td>
+<td>0:55</td>
+<td>8</td>
+<td>opponent&#39;s 12-yard line</td>
+<td>your team trails by 7 points</td>
+<td>try_for_first_down</td>
+<td>1.00</td>
+<td>23.6 / 22.6 / -</td>
+<td>31</td>
+<td>97</td>
+<td>field_goal</td>
+<td>1.00</td>
+</tr>
+<tr class="even">
+<td>c16</td>
+<td>close</td>
+<td>3</td>
+<td>4</td>
+<td>14:55</td>
+<td>8</td>
+<td>own 31-yard line</td>
+<td>tied</td>
+<td>punt</td>
+<td>1.90</td>
+<td>59.1 / 50.2 / 61.0</td>
+<td>35</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c17</td>
+<td>close</td>
+<td>3</td>
+<td>3</td>
+<td>13:37</td>
+<td>5</td>
+<td>own 42-yard line</td>
+<td>your team leads by 3 points</td>
+<td>punt</td>
+<td>0.24</td>
+<td>52.7 / 41.5 / 52.9</td>
+<td>43</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c18</td>
+<td>close</td>
+<td>3</td>
+<td>1</td>
+<td>4:24</td>
+<td>5</td>
+<td>own 35-yard line</td>
+<td>your team trails by 10 points</td>
+<td>try_for_first_down</td>
+<td>1.50</td>
+<td>18.5 / 12.4 / 17.0</td>
+<td>49</td>
+<td>0</td>
+<td>punt</td>
+<td>1.50</td>
+</tr>
+<tr class="odd">
+<td>c19</td>
+<td>close</td>
+<td>2</td>
+<td>4</td>
+<td>1:32</td>
+<td>1</td>
+<td>opponent&#39;s 1-yard line</td>
+<td>tied</td>
+<td>try_for_first_down</td>
+<td>1.17</td>
+<td>72.0 / 70.8 / -</td>
+<td>58</td>
+<td>99</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c20</td>
+<td>close</td>
+<td>2</td>
+<td>2</td>
+<td>11:13</td>
+<td>1</td>
+<td>opponent&#39;s 27-yard line</td>
+<td>your team trails by 3 points</td>
+<td>try_for_first_down</td>
+<td>0.74</td>
+<td>39.5 / 38.8 / -</td>
+<td>65</td>
+<td>83</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c21</td>
+<td>clear</td>
+<td>3</td>
+<td>1</td>
+<td>1:46</td>
+<td>23</td>
+<td>own 19-yard line</td>
+<td>your team trails by 3 points</td>
+<td>punt</td>
+<td>5.35</td>
+<td>36.2 / 34.1 / 41.6</td>
+<td>5</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c22</td>
+<td>clear</td>
+<td>3</td>
+<td>4</td>
+<td>3:52</td>
+<td>1</td>
+<td>own 46-yard line</td>
+<td>your team trails by 3 points</td>
+<td>try_for_first_down</td>
+<td>11.03</td>
+<td>42.4 / 19.7 / 31.4</td>
+<td>69</td>
+<td>0</td>
+<td>no_play</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>c23</td>
+<td>close</td>
+<td>3</td>
+<td>3</td>
+<td>10:18</td>
+<td>2</td>
+<td>opponent&#39;s 42-yard line</td>
+<td>your team leads by 10 points</td>
+<td>try_for_first_down</td>
+<td>0.25</td>
+<td>91.9 / 91.7 / 91.0</td>
+<td>58</td>
+<td>56</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c24</td>
+<td>clear</td>
+<td>2</td>
+<td>3</td>
+<td>8:26</td>
+<td>9</td>
+<td>opponent&#39;s 20-yard line</td>
+<td>tied</td>
+<td>field_goal</td>
+<td>5.29</td>
+<td>63.1 / 68.4 / -</td>
+<td>28</td>
+<td>88</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c25</td>
+<td>clear</td>
+<td>2</td>
+<td>2</td>
+<td>1:56</td>
+<td>1</td>
+<td>opponent&#39;s 1-yard line</td>
+<td>your team trails by 14 points</td>
+<td>try_for_first_down</td>
+<td>5.18</td>
+<td>23.9 / 18.7 / -</td>
+<td>60</td>
+<td>99</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c26</td>
+<td>clear</td>
+<td>3</td>
+<td>3</td>
+<td>1:49</td>
+<td>3</td>
+<td>own 43-yard line</td>
+<td>your team trails by 14 points</td>
+<td>try_for_first_down</td>
+<td>5.35</td>
+<td>17.3 / 8.9 / 11.9</td>
+<td>55</td>
+<td>0</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c27</td>
+<td>clear</td>
+<td>2</td>
+<td>2</td>
+<td>1:19</td>
+<td>1</td>
+<td>opponent&#39;s 1-yard line</td>
+<td>your team trails by 8 points</td>
+<td>try_for_first_down</td>
+<td>5.59</td>
+<td>39.8 / 34.3 / -</td>
+<td>60</td>
+<td>99</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c28</td>
+<td>close</td>
+<td>2</td>
+<td>4</td>
+<td>6:42</td>
+<td>2</td>
+<td>opponent&#39;s 26-yard line</td>
+<td>your team leads by 5 points</td>
+<td>field_goal</td>
+<td>0.58</td>
+<td>79.1 / 79.7 / -</td>
+<td>51</td>
+<td>79</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c29</td>
+<td>clear</td>
+<td>2</td>
+<td>1</td>
+<td>6:17</td>
+<td>1</td>
+<td>opponent&#39;s 1-yard line</td>
+<td>tied</td>
+<td>try_for_first_down</td>
+<td>5.54</td>
+<td>33.1 / 27.6 / -</td>
+<td>60</td>
+<td>99</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c30</td>
+<td>clear</td>
+<td>2</td>
+<td>3</td>
+<td>3:02</td>
+<td>17</td>
+<td>opponent&#39;s 23-yard line</td>
+<td>your team leads by 11 points</td>
+<td>field_goal</td>
+<td>5.40</td>
+<td>74.1 / 79.5 / -</td>
+<td>9</td>
+<td>89</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c31</td>
+<td>close</td>
+<td>3</td>
+<td>1</td>
+<td>13:00</td>
+<td>6</td>
+<td>opponent&#39;s 48-yard line</td>
+<td>tied</td>
+<td>punt</td>
+<td>0.59</td>
+<td>80.1 / 77.9 / 80.6</td>
+<td>41</td>
+<td>25</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c32</td>
+<td>close</td>
+<td>3</td>
+<td>1</td>
+<td>1:20</td>
+<td>9</td>
+<td>own 48-yard line</td>
+<td>your team trails by 3 points</td>
+<td>punt</td>
+<td>0.96</td>
+<td>32.3 / 27.8 / 33.2</td>
+<td>27</td>
+<td>4</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c33</td>
+<td>clear</td>
+<td>2</td>
+<td>4</td>
+<td>0:22</td>
+<td>11</td>
+<td>opponent&#39;s 20-yard line</td>
+<td>your team trails by 4 points</td>
+<td>try_for_first_down</td>
+<td>16.03</td>
+<td>16.0 / 0.0 / -</td>
+<td>23</td>
+<td>88</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c34</td>
+<td>close</td>
+<td>3</td>
+<td>1</td>
+<td>1:51</td>
+<td>6</td>
+<td>own 24-yard line</td>
+<td>tied</td>
+<td>punt</td>
+<td>0.99</td>
+<td>56.3 / 49.0 / 57.3</td>
+<td>41</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c35</td>
+<td>close</td>
+<td>3</td>
+<td>4</td>
+<td>13:21</td>
+<td>1</td>
+<td>own 41-yard line</td>
+<td>your team leads by 11 points</td>
+<td>try_for_first_down</td>
+<td>1.44</td>
+<td>89.9 / 81.0 / 88.5</td>
+<td>66</td>
+<td>0</td>
+<td>punt</td>
+<td>1.44</td>
+</tr>
+<tr class="even">
+<td>c36</td>
+<td>close</td>
+<td>3</td>
+<td>1</td>
+<td>12:59</td>
+<td>5</td>
+<td>own 33-yard line</td>
+<td>tied</td>
+<td>punt</td>
+<td>0.10</td>
+<td>54.5 / 45.8 / 54.6</td>
+<td>47</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c37</td>
+<td>clear</td>
+<td>3</td>
+<td>3</td>
+<td>12:08</td>
+<td>1</td>
+<td>opponent&#39;s 35-yard line</td>
+<td>your team trails by 6 points</td>
+<td>try_for_first_down</td>
+<td>5.58</td>
+<td>41.6 / 36.0 / 31.4</td>
+<td>75</td>
+<td>72</td>
+<td>no_play</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>c38</td>
+<td>clear</td>
+<td>3</td>
+<td>1</td>
+<td>12:28</td>
+<td>25</td>
+<td>own 20-yard line</td>
+<td>tied</td>
+<td>punt</td>
+<td>6.55</td>
+<td>44.8 / 42.2 / 51.4</td>
+<td>4</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c39</td>
+<td>clear</td>
+<td>3</td>
+<td>2</td>
+<td>1:24</td>
+<td>10</td>
+<td>own 2-yard line</td>
+<td>your team leads by 7 points</td>
+<td>punt</td>
+<td>5.41</td>
+<td>38.7 / 34.8 / 44.1</td>
+<td>21</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c40</td>
+<td>close</td>
+<td>2</td>
+<td>3</td>
+<td>2:34</td>
+<td>8</td>
+<td>opponent&#39;s 16-yard line</td>
+<td>your team trails by 5 points</td>
+<td>try_for_first_down</td>
+<td>1.07</td>
+<td>27.7 / 26.7 / -</td>
+<td>27</td>
+<td>93</td>
+<td>no_play</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>c41</td>
+<td>close</td>
+<td>2</td>
+<td>4</td>
+<td>15:00</td>
+<td>1</td>
+<td>opponent&#39;s 30-yard line</td>
+<td>your team trails by 16 points</td>
+<td>try_for_first_down</td>
+<td>0.52</td>
+<td>5.0 / 4.5 / -</td>
+<td>66</td>
+<td>75</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c42</td>
+<td>clear</td>
+<td>3</td>
+<td>3</td>
+<td>12:04</td>
+<td>9</td>
+<td>own 26-yard line</td>
+<td>your team leads by 10 points</td>
+<td>punt</td>
+<td>5.34</td>
+<td>59.2 / 53.5 / 64.5</td>
+<td>27</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c43</td>
+<td>clear</td>
+<td>2</td>
+<td>4</td>
+<td>6:59</td>
+<td>10</td>
+<td>opponent&#39;s 22-yard line</td>
+<td>your team trails by 3 points</td>
+<td>field_goal</td>
+<td>5.85</td>
+<td>37.8 / 43.6 / -</td>
+<td>26</td>
+<td>85</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c44</td>
+<td>close</td>
+<td>2</td>
+<td>2</td>
+<td>10:00</td>
+<td>10</td>
+<td>opponent&#39;s 10-yard line</td>
+<td>your team trails by 7 points</td>
+<td>field_goal</td>
+<td>0.43</td>
+<td>8.2 / 8.7 / -</td>
+<td>17</td>
+<td>97</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c45</td>
+<td>clear</td>
+<td>3</td>
+<td>1</td>
+<td>1:59</td>
+<td>21</td>
+<td>own 24-yard line</td>
+<td>your team leads by 4 points</td>
+<td>punt</td>
+<td>6.88</td>
+<td>58.7 / 55.8 / 65.6</td>
+<td>7</td>
+<td>0</td>
+<td>punt</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c46</td>
+<td>close</td>
+<td>2</td>
+<td>2</td>
+<td>2:24</td>
+<td>3</td>
+<td>opponent&#39;s 22-yard line</td>
+<td>your team trails by 3 points</td>
+<td>try_for_first_down</td>
+<td>0.71</td>
+<td>67.8 / 67.0 / -</td>
+<td>48</td>
+<td>85</td>
+<td>field_goal</td>
+<td>0.71</td>
+</tr>
+<tr class="odd">
+<td>c47</td>
+<td>clear</td>
+<td>2</td>
+<td>3</td>
+<td>10:02</td>
+<td>1</td>
+<td>opponent&#39;s 7-yard line</td>
+<td>your team trails by 10 points</td>
+<td>try_for_first_down</td>
+<td>6.48</td>
+<td>34.7 / 28.2 / -</td>
+<td>64</td>
+<td>98</td>
+<td>try_for_first_down</td>
+<td>0.00</td>
+</tr>
+<tr class="even">
+<td>c48</td>
+<td>close</td>
+<td>2</td>
+<td>1</td>
+<td>9:47</td>
+<td>21</td>
+<td>opponent&#39;s 26-yard line</td>
+<td>tied</td>
+<td>field_goal</td>
+<td>1.28</td>
+<td>83.2 / 84.5 / -</td>
+<td>10</td>
+<td>84</td>
+<td>field_goal</td>
+<td>0.00</td>
+</tr>
+<tr class="odd">
+<td>c49</td>
+<td>clear</td>
+<td>3</td>
+<td>4</td>
+<td>8:14</td>
+<td>1</td>
+<td>own 37-yard line</td>
+<td>tied</td>
+<td>try_for_first_down</td>
+<td>5.96</td>
+<td>64.1 / 46.1 / 58.1</td>
+<td>72</td>
+<td>0</td>
+<td>punt</td>
+<td>5.96</td>
+</tr>
+<tr class="even">
+<td>c50</td>
+<td>close</td>
+<td>3</td>
+<td>3</td>
+<td>10:03</td>
+<td>12</td>
+<td>opponent&#39;s 49-yard line</td>
+<td>your team trails by 14 points</td>
+<td>punt</td>
+<td>0.57</td>
+<td>7.5 / 7.1 / 8.1</td>
+<td>21</td>
+<td>15</td>
+<td>no_play</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

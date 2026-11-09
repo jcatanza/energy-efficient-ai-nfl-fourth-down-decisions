@@ -1,0 +1,441 @@
+"""Run the NFL fourth-down trial: send each case's prompt to the seven small models.
+
+The plan is 50 cases x 3 conditions x 7 models x 3 seeds = 3,150 calls. The script sends
+only `prompts[condition]` from cases/cases.json. It never reads key.json, so the answer key
+cannot leak into a prompt.
+
+Each reply gets a plain check of two fields and one outcome:
+
+    ok             valid JSON with "recommended_action" (one of the case's actions) and a "rationale"
+    empty          the model returned no text
+    not_json       the text holds no JSON object
+    missing_field  "recommended_action" or "rationale" is absent, or "rationale" is not text
+    bad_action     "recommended_action" is not one of the actions the case offers
+    call_error     the call failed (network, HTTP error) after the retries
+
+An invalid reply (not "ok") is a result of its own and is never retried. Only failed calls are
+retried: timeouts, HTTP 429 and HTTP 5xx, with a wait between attempts. A call that still fails
+is recorded as call_error, and --resume repeats it.
+
+Results go to one JSON Lines file, one record per call, appended as each call finishes. So a
+stopped run loses nothing, and --resume sends only the calls that have no record yet.
+A repeated call leaves its failed record in the file, so score with latest_records(), which
+keeps the last record of each call.
+
+    export OPENROUTER_API_KEY=...        # or: --key-file PATH to a JSON file holding it
+    python run_trial.py --dry-run                      # count the calls, send nothing
+    python run_trial.py --limit 1 --output /tmp/t.jsonl     # one test call
+    python run_trial.py                                # the whole trial
+    python run_trial.py --resume                       # after a stop
+
+The seven models and their provider pins are the ones from the oil work
+(checkpoint3/multi_model_runner.py). tests/test_nfl_runner.py checks that they still match.
+"""
+
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CASES_JSON = HERE / "cases" / "cases.json"
+DEFAULT_OUTPUT = HERE / "results" / "trial.jsonl"
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+
+# The decoding settings of the oil work's run of these seven models (temperature 0.7, seeds 1 to 3).
+# The scope does not state them. Joseph Catanzarite confirmed them on 8 November 2026.
+TEMPERATURE = 0.7
+MAX_TOKENS = 1500
+SEEDS = (1, 2, 3)
+CONDITIONS = ("none", "components", "full")
+REQUEST_TIMEOUT_S = 120
+RETRY_DELAYS_S = (2, 4, 8, 16, 32, 64)
+MAX_RETRY_AFTER_S = 60
+DEFAULT_WORKERS = 8
+
+# (OpenRouter model ID, provider pin). The pin is sent as provider={"order": pin,
+# "allow_fallbacks": False}, so a call never runs on a host we did not choose.
+MODELS = (
+    ("qwen/qwen-2.5-7b-instruct", ("phala",)),
+    ("google/gemma-3-4b-it", ("deepinfra/bf16", "parasail/bf16")),
+    ("meta-llama/llama-3.2-3b-instruct", ("parasail/bf16",)),
+    ("meta-llama/llama-3.2-1b-instruct", ("cloudflare",)),
+    ("meta-llama/llama-3.1-8b-instruct", ("deepinfra/fp8", "coreweave/bf16")),
+    ("mistralai/ministral-8b-2512", ("mistral",)),
+    ("cohere/command-r7b-12-2024", ("cohere",)),
+)
+
+# HTTP statuses that stop the whole run: the key is wrong or the credits are gone.
+FATAL_STATUSES = (401, 402)
+_ACCOUNT_ID_RE = re.compile(r'("user_id\\*"\s*:\s*\\*")[^"\\]*')
+
+
+class RetryableError(Exception):
+    def __init__(self, message, retry_after_s=None):
+        super().__init__(message)
+        self.retry_after_s = retry_after_s
+
+
+class PermanentError(Exception):
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status
+
+
+def redact(text):
+    """Strip OpenRouter account identifiers from response text before it is stored."""
+    return _ACCOUNT_ID_RE.sub(r"\1[redacted]", text)
+
+
+# ---------------------------------------------------------------- the plan
+
+
+def load_cases(path=CASES_JSON):
+    cases = json.loads(Path(path).read_text(encoding="utf-8"))["cases"]
+    ids = [c["case_id"] for c in cases]
+    if len(set(ids)) != len(ids):
+        raise ValueError("duplicate case IDs in " + str(path))
+    for c in cases:
+        for cond in CONDITIONS:
+            if not isinstance(c["prompts"].get(cond), str) or not c["prompts"][cond]:
+                raise ValueError(f"{c['case_id']} has no {cond} prompt")
+    return cases
+
+
+def plan(cases, models=MODELS, conditions=CONDITIONS, seeds=SEEDS):
+    """Every call as a dict. Seed is the outermost loop, so a stopped run holds whole seeds."""
+    jobs = []
+    for seed in seeds:
+        for cond in conditions:
+            for case in cases:
+                for model_id, pin in models:
+                    jobs.append(
+                        {
+                            "case_id": case["case_id"],
+                            "condition": cond,
+                            "model_id": model_id,
+                            "provider_pin": list(pin),
+                            "seed": seed,
+                            "actions": list(case["actions"]),
+                            "prompt": case["prompts"][cond],
+                        }
+                    )
+    return jobs
+
+
+def job_key(job_or_record):
+    r = job_or_record
+    return (r["model_id"], r["case_id"], r["condition"], r["seed"])
+
+
+def latest_records(path):
+    """One record per call: the last one written. A repeated call leaves its failed record behind."""
+    latest = {}
+    p = Path(path)
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                latest[job_key(rec)] = rec
+    return latest
+
+
+def read_done(path):
+    """Keys of the calls whose latest record has no call error."""
+    return {k for k, r in latest_records(path).items() if r.get("call_error") is None}
+
+
+# ---------------------------------------------------------------- reading a reply
+
+
+def _json_object(raw):
+    """The first JSON object in the text, or None. Models sometimes wrap it in code fences."""
+    try:
+        value = json.loads(raw)
+    except ValueError:
+        start, end = raw.find("{"), raw.rfind("}")
+        if start == -1 or end <= start:
+            return None
+        try:
+            value = json.loads(raw[start : end + 1])
+        except ValueError:
+            return None
+    return value if isinstance(value, dict) else None
+
+
+def check_reply(raw, actions):
+    """Return (outcome, recommended_action, rationale). See the outcomes in the module docstring."""
+    if not isinstance(raw, str) or not raw.strip():
+        return "empty", None, None
+    obj = _json_object(raw)
+    if obj is None:
+        return "not_json", None, None
+    action, rationale = obj.get("recommended_action"), obj.get("rationale")
+    if (
+        "recommended_action" not in obj
+        or not isinstance(rationale, str)
+        or not rationale.strip()
+    ):
+        return "missing_field", None, None
+    if not isinstance(action, str) or action not in actions:
+        return "bad_action", action if isinstance(action, str) else None, rationale
+    return "ok", action, rationale
+
+
+# ---------------------------------------------------------------- one call
+
+
+def build_payload(job):
+    """What is sent: the prompt as the only message, plain sampling settings and the provider pin.
+
+    There is no system message, no reasoning field and no JSON mode.
+    """
+    return {
+        "model": job["model_id"],
+        "messages": [{"role": "user", "content": job["prompt"]}],
+        "temperature": TEMPERATURE,
+        "max_tokens": MAX_TOKENS,
+        "seed": job["seed"],
+        "provider": {"order": job["provider_pin"], "allow_fallbacks": False},
+    }
+
+
+def post_once(payload, api_key):
+    """One HTTP attempt. Raises RetryableError for transient failures, PermanentError otherwise."""
+    import requests
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    try:
+        resp = requests.post(
+            OPENROUTER_URL, headers=headers, json=payload, timeout=REQUEST_TIMEOUT_S
+        )
+    except (requests.Timeout, requests.ConnectionError) as e:
+        raise RetryableError(type(e).__name__)
+    if resp.status_code == 429 or resp.status_code >= 500:
+        wait = resp.headers.get("Retry-After")
+        raise RetryableError(
+            f"HTTP {resp.status_code}: {redact(resp.text[:500])}",
+            float(wait) if wait and wait.isdigit() else None,
+        )
+    if not resp.ok:
+        raise PermanentError(
+            f"HTTP {resp.status_code}: {redact(resp.text[:500])}", resp.status_code
+        )
+    try:
+        body = resp.json()
+    except ValueError:
+        raise RetryableError("the response was not JSON")
+    if "choices" not in body and isinstance(body.get("error"), dict):
+        code = body["error"].get("code")
+        message = (
+            f"upstream error {code}: {redact(str(body['error'].get('message'))[:300])}"
+        )
+        if isinstance(code, int) and (code == 429 or code >= 500):
+            raise RetryableError(message)
+        raise PermanentError(message)
+    return body
+
+
+def call_with_retry(post, payload, sleep=time.sleep):
+    """Return (body, attempts). Retry transient failures; raise the last error when they run out."""
+    attempts = len(RETRY_DELAYS_S) + 1
+    for attempt in range(1, attempts + 1):
+        try:
+            return post(payload), attempt
+        except RetryableError as e:
+            if attempt == attempts:
+                e.attempts = attempt
+                raise
+            wait = RETRY_DELAYS_S[attempt - 1]
+            if e.retry_after_s is not None:
+                wait = max(wait, min(e.retry_after_s, MAX_RETRY_AFTER_S))
+            sleep(wait)
+        except Exception as e:
+            e.attempts = attempt
+            raise
+
+
+def run_job(job, post, code_version=None, sleep=time.sleep):
+    """Send one call and return its record. Never raises for a failed call."""
+    payload = build_payload(job)
+    started = time.monotonic()
+    rec = {
+        "case_id": job["case_id"],
+        "condition": job["condition"],
+        "model_id": job["model_id"],
+        "seed": job["seed"],
+        "prompt_sha256": hashlib.sha256(job["prompt"].encode()).hexdigest(),
+        "decoding_params": {
+            k: payload[k] for k in ("temperature", "max_tokens", "seed", "provider")
+        },
+        "code_version": code_version,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+    try:
+        body, attempts = call_with_retry(post, payload, sleep)
+    except Exception as e:
+        rec.update(
+            outcome="call_error",
+            call_error=f"{type(e).__name__}: {redact(str(e))[:500]}",
+            fatal=isinstance(e, PermanentError) and e.status in FATAL_STATUSES,
+            attempts=getattr(e, "attempts", 1),
+            elapsed_s=round(time.monotonic() - started, 2),
+        )
+        return rec
+    choice = (body.get("choices") or [{}])[0]
+    raw = (choice.get("message") or {}).get("content")
+    outcome, action, rationale = check_reply(raw, job["actions"])
+    usage = body.get("usage") or {}
+    rec.update(
+        outcome=outcome,
+        call_error=None,
+        recommended_action=action,
+        rationale=rationale,
+        raw_output=raw,
+        finish_reason=choice.get("finish_reason"),
+        attempts=attempts,
+        provider=body.get("provider"),
+        resolved_model=body.get("model"),
+        input_tokens=usage.get("prompt_tokens"),
+        output_tokens=usage.get("completion_tokens"),
+        elapsed_s=round(time.monotonic() - started, 2),
+    )
+    return rec
+
+
+# ---------------------------------------------------------------- the run
+
+
+def load_key(key_file=None):
+    if os.environ.get("OPENROUTER_API_KEY"):
+        return os.environ["OPENROUTER_API_KEY"]
+    if key_file:
+        return json.loads(Path(key_file).read_text())["OPENROUTER_API_KEY"]
+    sys.exit(
+        "Set OPENROUTER_API_KEY, or give --key-file PATH to a JSON file that holds it."
+    )
+
+
+def code_version():
+    def git(*args):
+        done = subprocess.run(
+            ["git", *args], cwd=HERE, capture_output=True, text=True, check=True
+        )
+        return done.stdout.strip()
+
+    try:
+        return {
+            "commit": git("rev-parse", "HEAD"),
+            "dirty": bool(git("status", "--porcelain")),
+        }
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def run(jobs, output, api_key, workers=DEFAULT_WORKERS):
+    """Send the jobs on several threads and append each record to output as it arrives."""
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    lock, stop = threading.Lock(), threading.Event()
+    version = code_version()
+
+    def post(payload):
+        return post_once(payload, api_key)
+
+    seen = Counter()
+
+    def work(job):
+        if stop.is_set():
+            return None
+        rec = run_job(job, post, version)
+        with lock:
+            with output.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            seen[rec["outcome"]] += 1
+            if rec.get("fatal"):
+                stop.set()
+            n = sum(seen.values())
+            if n % 50 == 0 or rec.get("fatal"):
+                print(f"  {n}/{len(jobs)} done: {dict(seen)}", flush=True)
+        return rec
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(work, jobs))
+    if stop.is_set():
+        print(
+            "Stopped early: the key was refused or the credits ran out (HTTP 401 or 402)."
+        )
+    return seen
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--cases", default=str(CASES_JSON), help="the cases.json to read")
+    ap.add_argument(
+        "--output", default=str(DEFAULT_OUTPUT), help="the JSON Lines results file"
+    )
+    ap.add_argument("--models", nargs="+", help="only these model IDs")
+    ap.add_argument("--conditions", nargs="+", choices=CONDITIONS)
+    ap.add_argument(
+        "--case-ids", nargs="+", help="only these case IDs, such as c01 c02"
+    )
+    ap.add_argument("--seeds", nargs="+", type=int)
+    ap.add_argument("--limit", type=int, help="send at most this many calls")
+    ap.add_argument("--workers", type=int, default=DEFAULT_WORKERS)
+    ap.add_argument("--key-file", help="a JSON file with an OPENROUTER_API_KEY entry")
+    ap.add_argument(
+        "--resume", action="store_true", help="skip calls that already have a record"
+    )
+    ap.add_argument(
+        "--dry-run", action="store_true", help="count the calls and send nothing"
+    )
+    args = ap.parse_args()
+
+    cases = load_cases(args.cases)
+    if args.case_ids:
+        unknown = set(args.case_ids) - {c["case_id"] for c in cases}
+        if unknown:
+            ap.error(f"unknown case IDs: {sorted(unknown)}")
+        cases = [c for c in cases if c["case_id"] in args.case_ids]
+    models = MODELS
+    if args.models:
+        unknown = set(args.models) - {m for m, _ in MODELS}
+        if unknown:
+            ap.error(f"unknown model IDs: {sorted(unknown)}")
+        models = tuple(m for m in MODELS if m[0] in args.models)
+    seeds = tuple(dict.fromkeys(args.seeds)) if args.seeds else SEEDS
+    jobs = plan(cases, models, args.conditions or CONDITIONS, seeds)
+
+    out = Path(args.output)
+    if out.exists() and out.stat().st_size and not args.resume and not args.dry_run:
+        ap.error(
+            f"{out} already holds results; use --resume to continue or pick another --output"
+        )
+    if args.resume:
+        done = read_done(out)
+        jobs = [j for j in jobs if job_key(j) not in done]
+    if args.limit is not None:
+        jobs = jobs[: args.limit]
+
+    per_model = Counter(j["model_id"] for j in jobs)
+    print(f"{len(jobs)} calls to send; per model: {dict(per_model)}")
+    if args.dry_run or not jobs:
+        return
+    seen = run(jobs, out, load_key(args.key_file), args.workers)
+    print(f"finished: {dict(seen)}")
+
+
+if __name__ == "__main__":
+    main()

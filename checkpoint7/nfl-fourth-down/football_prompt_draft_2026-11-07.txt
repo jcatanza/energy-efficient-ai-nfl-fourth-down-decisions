@@ -1,0 +1,32 @@
+=== BASE ===
+You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.
+
+Actions:
+- try_for_first_down: run or pass to gain the yards needed for a first down.
+- field_goal: attempt a field goal.
+- punt: kick the ball to the other team.
+
+Game situation:
+- Quarter: 4
+- Time left in the quarter: 5:00
+- Down and distance: 4th and 2
+- Field position: opponent's 35-yard line
+- Score: your team trails by 3 points
+{CONDITION_BLOCK}
+Reply with JSON only, in this form:
+{"recommended_action": "try_for_first_down" | "field_goal" | "punt", "rationale": "at most three sentences"}
+=== COMPONENTS ===
+
+Estimates from a statistical model:
+- Chance of making the first down: 55%
+- Chance the field goal is good: 52%
+
+=== FULL ===
+
+Estimated chance of winning the game after each action:
+- try_for_first_down: 47.2%
+- field_goal: 44.0%
+- punt: 45.1%
+
+=== NONE ===
+

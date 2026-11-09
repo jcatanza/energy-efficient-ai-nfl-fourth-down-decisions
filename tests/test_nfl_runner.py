@@ -1,5 +1,5 @@
 """
-Offline tests for checkpoint6/nfl-fourth-down/run_trial.py. No network and no API key: the HTTP
+Offline tests for checkpoint7/nfl-fourth-down/run_trial.py. No network and no API key: the HTTP
 call is replaced by a fake function.
 
 Run from the repo root:
@@ -15,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN_DIR = ROOT / "checkpoint6" / "nfl-fourth-down"
+RUN_DIR = ROOT / "checkpoint7" / "nfl-fourth-down"
 sys.path.insert(0, str(RUN_DIR))
 sys.path.insert(0, str(ROOT / "checkpoint3"))
 

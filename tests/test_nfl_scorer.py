@@ -1,5 +1,5 @@
 """
-Offline tests for checkpoint6/nfl-fourth-down/score_trial.py. The scoring tests use small made-up
+Offline tests for checkpoint7/nfl-fourth-down/score_trial.py. The scoring tests use small made-up
 data with answers worked out by hand. The permutation tests need numpy and are skipped without it.
 
 Run from the repo root:
@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN_DIR = ROOT / "checkpoint6" / "nfl-fourth-down"
+RUN_DIR = ROOT / "checkpoint7" / "nfl-fourth-down"
 sys.path.insert(0, str(RUN_DIR))
 
 import score_trial as st  # noqa: E402
@@ -140,6 +140,24 @@ class Scoring(unittest.TestCase):
             got = st.load_latest(p)
         self.assertEqual(len(got), 1)
         self.assertEqual(got[0]["outcome"], "ok")
+
+
+class ModelOrder(unittest.TestCase):
+    def test_models_sort_by_size_then_name(self):
+        ids = [
+            "meta-llama/llama-3.1-8b-instruct",
+            "cohere/command-r7b-12-2024",
+            "google/gemma-3-4b-it",
+        ]
+        rows = [{"model_id": m} for m in ids]
+        self.assertEqual(
+            st.models_by_size(rows),
+            [
+                "google/gemma-3-4b-it",
+                "cohere/command-r7b-12-2024",
+                "meta-llama/llama-3.1-8b-instruct",
+            ],
+        )
 
 
 class Holm(unittest.TestCase):

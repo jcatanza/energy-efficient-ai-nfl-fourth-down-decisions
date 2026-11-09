@@ -258,7 +258,8 @@ def short(model_id):
 
 
 def models_by_size(rows):
-    return sorted({r["model_id"] for r in rows}, key=lambda m: SIZE_B.get(m, 99))
+    # Two models share 8.0B, so the name breaks the tie; a set alone has no fixed order.
+    return sorted({r["model_id"] for r in rows}, key=lambda m: (SIZE_B.get(m, 99), m))
 
 
 def report(rows, key):

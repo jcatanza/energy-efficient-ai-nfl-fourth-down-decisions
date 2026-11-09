@@ -142,6 +142,24 @@ class Scoring(unittest.TestCase):
         self.assertEqual(got[0]["outcome"], "ok")
 
 
+class ModelOrder(unittest.TestCase):
+    def test_models_sort_by_size_then_name(self):
+        ids = [
+            "meta-llama/llama-3.1-8b-instruct",
+            "cohere/command-r7b-12-2024",
+            "google/gemma-3-4b-it",
+        ]
+        rows = [{"model_id": m} for m in ids]
+        self.assertEqual(
+            st.models_by_size(rows),
+            [
+                "google/gemma-3-4b-it",
+                "cohere/command-r7b-12-2024",
+                "meta-llama/llama-3.1-8b-instruct",
+            ],
+        )
+
+
 class Holm(unittest.TestCase):
     def test_holm(self):
         # sorted: 0.01*3 = 0.03, 0.02*2 = 0.04, 0.03*1 = 0.03 -> raised to 0.04 to stay in order

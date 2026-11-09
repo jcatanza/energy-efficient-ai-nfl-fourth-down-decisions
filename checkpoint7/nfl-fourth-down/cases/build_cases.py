@@ -508,7 +508,7 @@ TABLE_LEGEND = """Columns:
 - **first down chance %**: the chance of making the first down. It is one of the two Components numbers.
 - **field goal chance %**: the chance that the field goal is good. It is the other Components number.
 - **coaches' actual play**: the real play. `no_play` means a penalty cancelled it.
-- **coaches' deficit pp**: the win probability of the best action minus that of the coaches' actual play, in percentage points. A dash means the actual play was not one of the offered actions."""
+- **coaches' win probability given up (pp)**: the win probability of the best action minus that of the coaches' actual play, in percentage points. A dash means the actual play was not one of the offered actions."""
 
 
 def coach_deficit_pp(k):
@@ -522,8 +522,8 @@ def coach_deficit_pp(k):
 def make_table(key):
     head = (
         "| id | kind | acts | Q | time | to go | ball on | score | best | gap pp "
-        "| try / field goal / punt win % | first down chance % | field goal chance % "
-        "| coaches' actual play | coaches' deficit pp |"
+        "| try for a first down / field goal attempt / punt win % | first down chance % | field goal chance % "
+        "| coaches' actual play | coaches' win probability given up (pp) |"
     )
     lines = [head, "|" + "---|" * 15]
     for k in key:

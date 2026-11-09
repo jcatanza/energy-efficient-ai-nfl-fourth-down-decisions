@@ -4,8 +4,9 @@ This folder holds the scope for National Football League (NFL) fourth-down decis
 
 | File | What it is |
 |---|---|
-| `scope_nfl_fourth_down_2026-11-07-rev37.md` | The current scope, as Markdown. Edit this file. Rev37 credits Lu Zhu with the idea. |
-| `scope_nfl_fourth_down_2026-11-07-rev37.html` | The current edition, built from the Markdown. Do not edit it by hand. |
+| `scope_nfl_fourth_down_2026-11-07-rev38.md` | The current scope, as Markdown. Edit this file. Rev38 uses the agreed names: win probability given up, critical value, the three condition names, and the actions in full. |
+| `scope_nfl_fourth_down_2026-11-07-rev38.html` | The current edition, built from the Markdown. Do not edit it by hand. |
+| `scope_nfl_fourth_down_2026-11-07-rev37.md`, `.html` | Rev37 credits Lu Zhu with the idea. Posted on Teams on 8 November 2026. |
 | `scope_nfl_fourth_down_2026-11-07-rev36.md`, `.html` | Rev36 states the run settings and the 921-play frame. Posted on Teams on 8 November 2026. |
 | `scope_nfl_fourth_down_2026-11-07-rev35.md`, `.html` | The first edition posted on Teams, on 8 November 2026. Kept for the record. |
 | `nfl_trial_report_for_ian_2026-11-08.md`, `.html` | The report on the trial. The Markdown is the source, and the HTML is built from it. |
@@ -15,4 +16,4 @@ This folder holds the scope for National Football League (NFL) fourth-down decis
 | `football_prompt_draft_2026-11-07.txt` | The prompt the models will see in each of the three conditions. |
 | `scripts/` | The scripts behind the scope's numbers, with their own README. |
 
-To rebuild the HTML after an edit, run `./make_report_html.sh scope_nfl_fourth_down_2026-11-07-rev37.md scope_nfl_fourth_down_2026-11-07-rev37.html` from this folder. The script needs pandoc. On 8 November 2026, with pandoc 3.1.3, the build reproduced the posted rev35 HTML byte for byte.
+To rebuild the HTML after an edit, run `./make_report_html.sh scope_nfl_fourth_down_2026-11-07-rev38.md scope_nfl_fourth_down_2026-11-07-rev38.html` from this folder. The script needs pandoc. On 8 November 2026, with pandoc 3.1.3, the build reproduced the posted rev35 HTML byte for byte.

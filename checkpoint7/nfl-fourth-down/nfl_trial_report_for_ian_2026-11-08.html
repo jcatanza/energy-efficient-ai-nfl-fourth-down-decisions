@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Does knowing the probabilities of making a field goal or first
+down improve a model&#39;s fourth-down decisions?</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {
+--bg: #ffffff;
+--fg: #1f2328;
+--muted: #59636e;
+--rule: #d1d9e0;
+--band: #f6f8fa;
+--code-bg: #eff1f3;
+--link: #0969da;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #0d1117;
+--fg: #e6edf3;
+--muted: #9198a1;
+--rule: #3d444d;
+--band: #151b23;
+--code-bg: #262c36;
+--link: #4493f8;
+}
+}
+html { background: var(--bg); }
+body {
+max-width: 60rem;
+margin: 0 auto;
+padding: 2rem 16px 4rem;
+background: var(--bg);
+color: var(--fg);
+font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 2rem 0 0.75rem; }
+h1 { font-size: 1.9rem; margin-top: 0; }
+h2 { font-size: 1.4rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; }
+p, ul, ol { margin: 0 0 1rem; }
+a { color: var(--link); }
+code {
+font: 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace;
+background: var(--code-bg);
+padding: 0.1em 0.35em;
+border-radius: 4px;
+}
+pre { background: var(--code-bg); padding: 0.75rem 1rem; overflow-x: auto; border-radius: 6px; }
+pre code { background: none; padding: 0; }
+table {
+display: block;
+max-width: 100%;
+overflow-x: auto;
+border-collapse: collapse;
+margin: 0 0 1.25rem;
+font-size: 0.92rem;
+}
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.65rem; vertical-align: top; }
+th { background: var(--band); text-align: left; }
+tbody tr:nth-child(even) { background: var(--band); }
+blockquote { margin: 0 0 1rem; padding: 0 1rem; border-left: 4px solid var(--rule); color: var(--muted); }
+@media print {
+body { max-width: none; padding: 0; }
+h2 { break-after: avoid; }
+table { display: table; }
+}
+</style>
+</head>
+<body>
+<h1 id="does-knowing-the-probabilities-of-making-a-field-goal-or-first-down-improve-a-models-fourth-down-decisions">Does
+knowing the probabilities of making a field goal or first down improve a
+model&#39;s fourth-down decisions?</h1>
+<p>Joseph Catanzarite, with Claude Sonnet as research partner. Draft of
+8 November 2026, for Ian&#39;s review on Friday 13 November.</p>
+<p>Using NFL fourth downs for this study was Lu Zhu&#39;s idea. Lu wrote the
+oil-work cases and answer key, and this study follows that design.</p>
+<h2 id="answer">Answer</h2>
+<p>Yes for most models, but the evidence is suggestive and not settled.
+We gave seven small language models 50 real National Football League
+(NFL) fourth-down plays from 2026. Each model chose an action: try for
+the first down, kick a field goal, or punt. We scored each choice
+against a reference model, nfl4th, an open-source model that estimates
+the chance of winning after each action.</p>
+<p>A model&#39;s score is its win probability deficit: the chance of winning
+that its choice gives up against the reference model&#39;s best action.
+Example: if the best action gives a 47.2% chance of winning and the
+model&#39;s choice gives 45.1%, the deficit is 2.1 percentage points. Lower
+is better.</p>
+<p>We then added two reference-model numbers to the prompt: the chance
+of making the first down and the chance that the field goal is good. Six
+of the seven models improved. Without them, no model got under our
+illustrative bar of 1.0 point. With them, two did. Only one improvement,
+Qwen&#39;s, stays clearly beyond chance after we allow for the many tests we
+ran.</p>
+<h2 id="what-we-ran">What we ran</h2>
+<ol type="1">
+<li><strong>Plays:</strong> We chose 50 plays. 25 are close: the two
+best actions differ by less than 2 points. 25 are clear: they differ by
+5 or more.</li>
+<li><strong>Actions:</strong> 25 of the 50 plays offer two actions (try,
+field goal). The other 25 add the punt.</li>
+<li><strong>Models:</strong> We used the seven small models from the oil
+work. They range from 1.2 to 8.8 billion parameters (the model&#39;s learned
+weights).</li>
+<li><strong>Conditions:</strong> None gives only the game situation.
+Components adds the two numbers above. Full adds the reference model&#39;s
+win probability for each action.</li>
+<li><strong>Calls:</strong> 50 plays × 3 conditions × 7 models × 3 seeds
+make 3,150 calls at temperature 0.7. A seed fixes a model&#39;s random
+choices, so three seeds give three answers per play. Together the calls
+cost under $0.10.</li>
+</ol>
+<h2 id="results">Results</h2>
+<p>Table 1 gives each model&#39;s average deficit over its valid replies, in
+percentage points, on all 50 plays.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Size (billions)</th>
+<th>None</th>
+<th>Components</th>
+<th>Full</th>
+<th>Invalid replies (of 450)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Llama 3.2 1B</td>
+<td>1.24</td>
+<td>2.93</td>
+<td>2.25</td>
+<td>2.82</td>
+<td>76</td>
+</tr>
+<tr class="even">
+<td>Llama 3.2 3B</td>
+<td>3.21</td>
+<td>2.61</td>
+<td>2.33</td>
+<td>1.85</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Gemma 3 4B</td>
+<td>4.3</td>
+<td>1.40</td>
+<td>1.89</td>
+<td>0.93</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Qwen 2.5 7B</td>
+<td>7.6</td>
+<td>2.30</td>
+<td>0.95</td>
+<td>1.25</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Command R7B</td>
+<td>8.0</td>
+<td>2.30</td>
+<td>1.78</td>
+<td>2.04</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Llama 3.1 8B</td>
+<td>8.0</td>
+<td>1.58</td>
+<td>1.15</td>
+<td>2.09</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Ministral 8B</td>
+<td>8.8</td>
+<td>2.03</td>
+<td>0.91</td>
+<td>0.20</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>Average of the seven</strong></td>
+<td></td>
+<td><strong>2.16</strong></td>
+<td><strong>1.61</strong></td>
+<td><strong>1.60</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Fixed rules on the same 50 plays give a scale. A random pick gives up
+3.63 points. Always trying for the first down gives up 2.17. Always
+kicking gives up 5.63. Always punting, on the 25 plays that offer a
+punt, gives up 4.34. The coaches&#39; actual play gives up 0.28 points,
+because they took the reference model&#39;s best action on 39 of 46
+plays.</p>
+<h3 id="does-components-help-at-a-given-size">Does Components help at a
+given size?</h3>
+<p>It lowers the deficit for six of seven models. Gemma is the
+exception, going from 1.40 to 1.89.</p>
+<ul>
+<li>Qwen 7.6B fell from 2.30 to 0.95, a change of −1.35 points (95%
+interval −2.28 to −0.56). This is the only change that stays clearly
+beyond chance after we adjust for 21 tests at once (adjusted p = 0.032).
+On the 25 clear plays alone, it fell from 4.15 to 1.51.</li>
+<li>Command R7B changed by −0.52 (−1.04 to −0.13). The adjusted p is
+0.081.</li>
+<li>Ministral 8.8B changed by −1.12 (−2.07 to −0.08). The adjusted p is
+0.43.</li>
+<li>Gemma 4B changed by +0.50 (−0.38 to 1.49). The adjusted p is 1.</li>
+</ul>
+<p>The p-value is the chance of seeing a difference this large if the
+condition made no difference. The adjustment allows for running many
+tests, which makes any single result look stronger than it is.</p>
+<h3 id="does-it-lower-the-size-needed">Does it lower the size
+needed?</h3>
+<p>Within our range, it does. At a bar of 1.0 point, none of the seven
+models gets under the bar in None. Qwen (7.6B, 0.95) and Ministral
+(8.8B, 0.91) get under it in Components.</p>
+<p>Size alone predicts little. Gemma at 4.3B beats Qwen at 7.6B in None
+(1.40 against 2.30). Llama 3.1 8B (1.15) and Command R7B (1.78) miss the
+bar even in Components. Our largest model is 8.8B, so we can say only
+that None needs more than 8.8B. We cannot say how much more.</p>
+<h3 id="what-full-shows">What Full shows</h3>
+<p>Full shows each action&#39;s win probability, so the largest number wins
+and a good score proves little. Ministral reaches 0.20 (adjusted p =
+0.001 against None). Llama 3.1 8B gets worse, from 1.58 to 2.09. We
+report Full as a check on whether a model can read numbers, not as a
+test of judgment.</p>
+<h3 id="against-chance">Against chance</h3>
+<p>Against a random pick, 19 of the 21 model-and-condition pairs do
+better on the raw tests. Llama 3.2 1B does not in None or Full. After
+the adjustment, 18 of the 21 still beat it.</p>
+<h2 id="limits">Limits</h2>
+<ol type="1">
+<li><strong>Sample size:</strong> Of the 21 comparisons between
+conditions on all 50 plays, 12 have a 95% interval that includes zero.
+Eight have a raw p-value under 0.05, and two stay under it after the
+adjustment.</li>
+<li><strong>Meaning of the scores:</strong> They measure agreement with
+the reference model. We do not know that model&#39;s own error.</li>
+<li><strong>Invalid replies:</strong> 82 of 3,150 replies were invalid
+(2.6%). Llama 3.2 1B wrote 75 action names that no case offered, mostly
+&quot;run for first down&quot;. It also wrote 1 reply that was not valid JSON (the
+code format the prompt requires). Llama 3.1 8B wrote 6 replies that were
+not valid JSON. The scope treats an invalid reply as its own outcome, so
+our averages skip it. If we count each as the worst offered action, the
+1B model&#39;s None deficit rises from 2.93 to 4.49.</li>
+<li><strong>The reference model did not reproduce itself:</strong> Our
+local run of nfl4th differs from the published estimates. On field goals
+the gap averages 0.24 points and reaches 4.0. The best action differs on
+56 of 1,847 plays. We therefore kept a play only if both sources agree
+on three things. They are the offered actions, the best action, and
+close or clear. That leaves 921 of 1,004 plays, which changes the frame
+in the scope.</li>
+<li><strong>Settings:</strong> Temperature 0.7, seeds 1 to 3 and 1,500
+output tokens come from the oil run of the same models. The scope does
+not state them.</li>
+<li><strong>Many tests:</strong> We ran 84 tests in four groups of 21.
+We apply the adjustment within each group.</li>
+</ol>
+<h2 id="decisions-for-the-group">Decisions for the group</h2>
+<ol type="1">
+<li><strong>The bar:</strong> What bar counts as reliable? We invented
+the 1.0. At a bar of 1.5, Gemma gets under it in None without help. Then
+the answer to the second question changes.</li>
+<li><strong>Larger models:</strong> Should we add models between 9B and
+30B? They would show where None reaches the bar. Without them, the
+second question has only a lower bound.</li>
+<li><strong>More plays:</strong> Should we run more plays? The frame
+holds 1,004 eligible plays. Running 200 would cost under $0.50 and would
+narrow most intervals by about half.</li>
+</ol>
+<h2 id="where-the-files-are">Where the files are</h2>
+<p>Everything is in the team repository, in
+<code>checkpoint7/nfl-fourth-down/</code> on the
+<code>checkpoint7</code> branch. The 50 cases are in
+<code>cases/</code>, and the raw replies are in
+<code>results/trial.jsonl</code>. The scorer is
+<code>score_trial.py</code>, and every table above is in
+<code>results/scores.md</code>. Pull requests #47 to #52 built this
+folder under <code>checkpoint6</code>. It now sits under
+<code>checkpoint7</code>, where the project continues.</p>
+</body>
+</html>

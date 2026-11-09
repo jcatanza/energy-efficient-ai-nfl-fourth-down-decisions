@@ -1,0 +1,7 @@
+lib <- file.path(Sys.getenv("HOME"), "R", "library")
+dir.create(lib, recursive = TRUE, showWarnings = FALSE)
+.libPaths(c(lib, .libPaths()))
+options(repos = c(CRAN = "https://cloud.r-project.org"), Ncpus = 8)
+install.packages("nfl4th", lib = lib)
+stopifnot(requireNamespace("nfl4th", quietly = TRUE))
+cat("nfl4th version:", as.character(packageVersion("nfl4th")), "\n")

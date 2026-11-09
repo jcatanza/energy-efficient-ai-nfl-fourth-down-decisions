@@ -1,5 +1,5 @@
 """
-Offline tests for checkpoint6/nfl-fourth-down/cases: the prompt text, the formatting rules and the
+Offline tests for checkpoint7/nfl-fourth-down/cases: the prompt text, the formatting rules and the
 saved cases.json and key.json. They need no data folder and no R.
 
 Run from the repo root:
@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CASES_DIR = ROOT / "checkpoint6" / "nfl-fourth-down" / "cases"
+CASES_DIR = ROOT / "checkpoint7" / "nfl-fourth-down" / "cases"
 sys.path.insert(0, str(CASES_DIR))
 
 import build_cases as bc  # noqa: E402

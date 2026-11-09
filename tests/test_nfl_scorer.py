@@ -1,5 +1,5 @@
 """
-Offline tests for checkpoint6/nfl-fourth-down/score_trial.py. The scoring tests use small made-up
+Offline tests for checkpoint7/nfl-fourth-down/score_trial.py. The scoring tests use small made-up
 data with answers worked out by hand. The permutation tests need numpy and are skipped without it.
 
 Run from the repo root:
@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN_DIR = ROOT / "checkpoint6" / "nfl-fourth-down"
+RUN_DIR = ROOT / "checkpoint7" / "nfl-fourth-down"
 sys.path.insert(0, str(RUN_DIR))
 
 import score_trial as st  # noqa: E402

@@ -1,0 +1,1496 @@
+{
+  "provenance": {
+    "season": 2026,
+    "selection_seed": 20261108,
+    "selection_method": "In each group, take the eligible plays with the smallest SHA-256 of 'seed|group|game_id|play_id'; order the cases by the same hash with group 'order'.",
+    "eligible_means": "The published file and the recomputed file offer the same actions and agree on the best action, on close or clear, and on not nearly decided.",
+    "plays_in_frame": 1004,
+    "groups": {
+      "close_2": {
+        "take": 13,
+        "in_frame": 217,
+        "eligible": 174
+      },
+      "close_3": {
+        "take": 12,
+        "in_frame": 634,
+        "eligible": 598
+      },
+      "clear_2": {
+        "take": 12,
+        "in_frame": 49,
+        "eligible": 46
+      },
+      "clear_3": {
+        "take": 13,
+        "in_frame": 104,
+        "eligible": 103
+      }
+    },
+    "test3": false,
+    "estimates_sha256": "4a02935d3858ba33cb11667e9e53dee1c3a3a010dc41396f9a04c4d46dbe6c0f",
+    "play_by_play_sha256": "5568fde49a71aeed1859e8954ce4327195ef76fa61f38b4eadc6a758db09cc99",
+    "components_sha256": "ad011f5fa6eb60dd963421b2c9d8750a189e29147666b0a686b4f507fff12484",
+    "prompt_draft": "football_prompt_draft_2026-11-07.txt",
+    "prompt_draft_sha256": "8886ff1fabcc5441904c09ffd3c53f78fa9fb15716ad9c2e833f4a1abcc3178b",
+    "largest_difference_published_vs_recomputed_pp": 1.7841,
+    "components_run": {
+      "r_version": "R version 4.3.3 (2024-02-29)",
+      "nfl4th_version": "1.0.7",
+      "rows": 1883,
+      "rows_with_numbers": 1847
+    }
+  },
+  "cases": [
+    {
+      "case_id": "c01",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "field_goal",
+      "gap_pp": 0.8376,
+      "win_probability": {
+        "try_for_first_down": 0.560996,
+        "field_goal": 0.569371
+      },
+      "first_down_prob": 0.311229,
+      "fg_make_prob": 0.769359,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.561263,
+        "field_goal": 0.573725
+      },
+      "recomputed_gap_pp": 1.2462,
+      "coach_action": "field_goal",
+      "game_id": "2026_02_IND_KC",
+      "play_id": 531,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 373,
+        "ydstogo": 9,
+        "yardline_100": 28,
+        "score_differential": -7
+      }
+    },
+    {
+      "case_id": "c02",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "field_goal",
+      "gap_pp": 20.0089,
+      "win_probability": {
+        "try_for_first_down": 0.396664,
+        "field_goal": 0.596753,
+        "punt": 0.000959
+      },
+      "first_down_prob": 0.667034,
+      "fg_make_prob": 0.704592,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.396704,
+        "field_goal": 0.59591,
+        "punt": 0.001178
+      },
+      "recomputed_gap_pp": 19.9206,
+      "coach_action": "field_goal",
+      "game_id": "2026_03_HOU_IND",
+      "play_id": 3947,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 21,
+        "ydstogo": 1,
+        "yardline_100": 36,
+        "score_differential": -1
+      }
+    },
+    {
+      "case_id": "c03",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "punt",
+      "gap_pp": 10.1445,
+      "win_probability": {
+        "try_for_first_down": 0.601555,
+        "field_goal": 0.560922,
+        "punt": 0.703
+      },
+      "first_down_prob": 0.073538,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.601555,
+        "field_goal": 0.560922,
+        "punt": 0.703094
+      },
+      "recomputed_gap_pp": 10.1539,
+      "coach_action": "punt",
+      "game_id": "2026_07_NYG_HOU",
+      "play_id": 3687,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 317,
+        "ydstogo": 20,
+        "yardline_100": 86,
+        "score_differential": 7
+      }
+    },
+    {
+      "case_id": "c04",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "punt",
+      "gap_pp": 1.1066,
+      "win_probability": {
+        "try_for_first_down": 0.795838,
+        "field_goal": 0.740353,
+        "punt": 0.806904
+      },
+      "first_down_prob": 0.440159,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.795838,
+        "field_goal": 0.740353,
+        "punt": 0.807225
+      },
+      "recomputed_gap_pp": 1.1387,
+      "coach_action": "punt",
+      "game_id": "2026_04_LAC_SEA",
+      "play_id": 1138,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 72,
+        "ydstogo": 5,
+        "yardline_100": 75,
+        "score_differential": 4
+      }
+    },
+    {
+      "case_id": "c05",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 1.2696,
+      "win_probability": {
+        "try_for_first_down": 0.582709,
+        "field_goal": 0.570013
+      },
+      "first_down_prob": 0.574408,
+      "fg_make_prob": 0.803188,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.58334,
+        "field_goal": 0.579947
+      },
+      "recomputed_gap_pp": 0.3394,
+      "coach_action": "field_goal",
+      "game_id": "2026_05_SF_SEA",
+      "play_id": 3995,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 120,
+        "ydstogo": 2,
+        "yardline_100": 25,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c06",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "field_goal",
+      "gap_pp": 7.2264,
+      "win_probability": {
+        "try_for_first_down": 0.498877,
+        "field_goal": 0.57114
+      },
+      "first_down_prob": 0.316716,
+      "fg_make_prob": 0.760034,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.499566,
+        "field_goal": 0.588981
+      },
+      "recomputed_gap_pp": 8.9415,
+      "coach_action": "field_goal",
+      "game_id": "2026_06_BAL_CLE",
+      "play_id": 3559,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 224,
+        "ydstogo": 8,
+        "yardline_100": 29,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c07",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "field_goal",
+      "gap_pp": 1.0847,
+      "win_probability": {
+        "try_for_first_down": 0.221879,
+        "field_goal": 0.232727
+      },
+      "first_down_prob": 0.24859,
+      "fg_make_prob": 0.875127,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.22234,
+        "field_goal": 0.237326
+      },
+      "recomputed_gap_pp": 1.4986,
+      "coach_action": "field_goal",
+      "game_id": "2026_05_DEN_LAC",
+      "play_id": 1312,
+      "state": {
+        "quarter": 2,
+        "quarter_seconds": 501,
+        "ydstogo": 10,
+        "yardline_100": 24,
+        "score_differential": -7
+      }
+    },
+    {
+      "case_id": "c08",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 7.525,
+      "win_probability": {
+        "try_for_first_down": 0.676253,
+        "field_goal": 0.601003
+      },
+      "first_down_prob": 0.600492,
+      "fg_make_prob": 0.994163,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.679378,
+        "field_goal": 0.607494
+      },
+      "recomputed_gap_pp": 7.1884,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_04_NYJ_CHI",
+      "play_id": 469,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 554,
+        "ydstogo": 1,
+        "yardline_100": 1,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c09",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "try_for_first_down",
+      "gap_pp": 1.0287,
+      "win_probability": {
+        "try_for_first_down": 0.735788,
+        "field_goal": 0.680849,
+        "punt": 0.725502
+      },
+      "first_down_prob": 0.493201,
+      "fg_make_prob": 0.23104,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.735807,
+        "field_goal": 0.673817,
+        "punt": 0.726454
+      },
+      "recomputed_gap_pp": 0.9353,
+      "coach_action": "punt",
+      "game_id": "2026_01_NE_SEA",
+      "play_id": 1665,
+      "state": {
+        "quarter": 2,
+        "quarter_seconds": 57,
+        "ydstogo": 3,
+        "yardline_100": 47,
+        "score_differential": 7
+      }
+    },
+    {
+      "case_id": "c10",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "field_goal",
+      "gap_pp": 5.4719,
+      "win_probability": {
+        "try_for_first_down": 0.738355,
+        "field_goal": 0.793074
+      },
+      "first_down_prob": 0.113416,
+      "fg_make_prob": 0.863913,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.738479,
+        "field_goal": 0.794185
+      },
+      "recomputed_gap_pp": 5.5706,
+      "coach_action": "field_goal",
+      "game_id": "2026_08_LV_NYJ",
+      "play_id": 2063,
+      "state": {
+        "quarter": 2,
+        "quarter_seconds": 14,
+        "ydstogo": 16,
+        "yardline_100": 21,
+        "score_differential": 6
+      }
+    },
+    {
+      "case_id": "c11",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "punt",
+      "gap_pp": 7.9917,
+      "win_probability": {
+        "try_for_first_down": 0.650321,
+        "field_goal": 0.630387,
+        "punt": 0.730237
+      },
+      "first_down_prob": 0.023244,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.650321,
+        "field_goal": 0.630387,
+        "punt": 0.730352
+      },
+      "recomputed_gap_pp": 8.0031,
+      "coach_action": "punt",
+      "game_id": "2026_03_LA_DEN",
+      "play_id": 3167,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 322,
+        "ydstogo": 32,
+        "yardline_100": 88,
+        "score_differential": 8
+      }
+    },
+    {
+      "case_id": "c12",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "try_for_first_down",
+      "gap_pp": 11.5961,
+      "win_probability": {
+        "try_for_first_down": 0.881014,
+        "field_goal": 0.672971,
+        "punt": 0.765053
+      },
+      "first_down_prob": 0.646634,
+      "fg_make_prob": 0.154027,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.881026,
+        "field_goal": 0.659892,
+        "punt": 0.764045
+      },
+      "recomputed_gap_pp": 11.6981,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_07_MIA_NYJ",
+      "play_id": 3854,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 120,
+        "ydstogo": 1,
+        "yardline_100": 49,
+        "score_differential": 3
+      }
+    },
+    {
+      "case_id": "c13",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "field_goal",
+      "gap_pp": 0.7142,
+      "win_probability": {
+        "try_for_first_down": 0.650972,
+        "field_goal": 0.658114
+      },
+      "first_down_prob": 0.37809,
+      "fg_make_prob": 0.949175,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.651987,
+        "field_goal": 0.668002
+      },
+      "recomputed_gap_pp": 1.6015,
+      "coach_action": "field_goal",
+      "game_id": "2026_01_NYJ_TEN",
+      "play_id": 1533,
+      "state": {
+        "quarter": 2,
+        "quarter_seconds": 306,
+        "ydstogo": 5,
+        "yardline_100": 14,
+        "score_differential": 4
+      }
+    },
+    {
+      "case_id": "c14",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 6.1077,
+      "win_probability": {
+        "try_for_first_down": 0.311076,
+        "field_goal": 0.249999
+      },
+      "first_down_prob": 0.606618,
+      "fg_make_prob": 0.9946,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.315054,
+        "field_goal": 0.255907
+      },
+      "recomputed_gap_pp": 5.9147,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_01_SF_LA",
+      "play_id": 2586,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 226,
+        "ydstogo": 1,
+        "yardline_100": 1,
+        "score_differential": -10
+      }
+    },
+    {
+      "case_id": "c15",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 1.0,
+      "win_probability": {
+        "try_for_first_down": 0.236373,
+        "field_goal": 0.226373
+      },
+      "first_down_prob": 0.309556,
+      "fg_make_prob": 0.972858,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.237685,
+        "field_goal": 0.232761
+      },
+      "recomputed_gap_pp": 0.4924,
+      "coach_action": "field_goal",
+      "game_id": "2026_07_LA_LV",
+      "play_id": 913,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 55,
+        "ydstogo": 8,
+        "yardline_100": 12,
+        "score_differential": -7
+      }
+    },
+    {
+      "case_id": "c16",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "punt",
+      "gap_pp": 1.8981,
+      "win_probability": {
+        "try_for_first_down": 0.591272,
+        "field_goal": 0.502256,
+        "punt": 0.610253
+      },
+      "first_down_prob": 0.347225,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.591272,
+        "field_goal": 0.502256,
+        "punt": 0.610852
+      },
+      "recomputed_gap_pp": 1.958,
+      "coach_action": "punt",
+      "game_id": "2026_02_CLE_TB",
+      "play_id": 3168,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 895,
+        "ydstogo": 8,
+        "yardline_100": 69,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c17",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "punt",
+      "gap_pp": 0.2377,
+      "win_probability": {
+        "try_for_first_down": 0.526658,
+        "field_goal": 0.415443,
+        "punt": 0.529035
+      },
+      "first_down_prob": 0.425161,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.526672,
+        "field_goal": 0.415443,
+        "punt": 0.529385
+      },
+      "recomputed_gap_pp": 0.2713,
+      "coach_action": "punt",
+      "game_id": "2026_03_LV_NO",
+      "play_id": 2450,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 817,
+        "ydstogo": 5,
+        "yardline_100": 58,
+        "score_differential": 3
+      }
+    },
+    {
+      "case_id": "c18",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "try_for_first_down",
+      "gap_pp": 1.5002,
+      "win_probability": {
+        "try_for_first_down": 0.185262,
+        "field_goal": 0.124038,
+        "punt": 0.17026
+      },
+      "first_down_prob": 0.485922,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.185336,
+        "field_goal": 0.124038,
+        "punt": 0.170352
+      },
+      "recomputed_gap_pp": 1.4984,
+      "coach_action": "punt",
+      "game_id": "2026_08_BAL_BUF",
+      "play_id": 831,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 264,
+        "ydstogo": 5,
+        "yardline_100": 65,
+        "score_differential": -10
+      }
+    },
+    {
+      "case_id": "c19",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 1.1702,
+      "win_probability": {
+        "try_for_first_down": 0.719532,
+        "field_goal": 0.70783
+      },
+      "first_down_prob": 0.575435,
+      "fg_make_prob": 0.994163,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.721867,
+        "field_goal": 0.714117
+      },
+      "recomputed_gap_pp": 0.775,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_02_NO_BAL",
+      "play_id": 3928,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 92,
+        "ydstogo": 1,
+        "yardline_100": 1,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c20",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 0.7381,
+      "win_probability": {
+        "try_for_first_down": 0.395431,
+        "field_goal": 0.38805
+      },
+      "first_down_prob": 0.651996,
+      "fg_make_prob": 0.827302,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.395551,
+        "field_goal": 0.390047
+      },
+      "recomputed_gap_pp": 0.5504,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_05_MIN_NO",
+      "play_id": 1057,
+      "state": {
+        "quarter": 2,
+        "quarter_seconds": 673,
+        "ydstogo": 1,
+        "yardline_100": 27,
+        "score_differential": -3
+      }
+    },
+    {
+      "case_id": "c21",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "punt",
+      "gap_pp": 5.3532,
+      "win_probability": {
+        "try_for_first_down": 0.362287,
+        "field_goal": 0.340823,
+        "punt": 0.41582
+      },
+      "first_down_prob": 0.052218,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.362287,
+        "field_goal": 0.340823,
+        "punt": 0.416223
+      },
+      "recomputed_gap_pp": 5.3936,
+      "coach_action": "punt",
+      "game_id": "2026_03_HOU_IND",
+      "play_id": 951,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 106,
+        "ydstogo": 23,
+        "yardline_100": 81,
+        "score_differential": -3
+      }
+    },
+    {
+      "case_id": "c22",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "try_for_first_down",
+      "gap_pp": 11.0317,
+      "win_probability": {
+        "try_for_first_down": 0.424227,
+        "field_goal": 0.196632,
+        "punt": 0.31391
+      },
+      "first_down_prob": 0.689427,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.424303,
+        "field_goal": 0.196632,
+        "punt": 0.314003
+      },
+      "recomputed_gap_pp": 11.0301,
+      "coach_action": "no_play",
+      "game_id": "2026_02_LV_LAC",
+      "play_id": 3750,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 232,
+        "ydstogo": 1,
+        "yardline_100": 54,
+        "score_differential": -3
+      }
+    },
+    {
+      "case_id": "c23",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "try_for_first_down",
+      "gap_pp": 0.2541,
+      "win_probability": {
+        "try_for_first_down": 0.919297,
+        "field_goal": 0.916755,
+        "punt": 0.909969
+      },
+      "first_down_prob": 0.57538,
+      "fg_make_prob": 0.555447,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.919308,
+        "field_goal": 0.9187,
+        "punt": 0.910151
+      },
+      "recomputed_gap_pp": 0.0608,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_06_TEN_IND",
+      "play_id": 2374,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 618,
+        "ydstogo": 2,
+        "yardline_100": 42,
+        "score_differential": 10
+      }
+    },
+    {
+      "case_id": "c24",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "field_goal",
+      "gap_pp": 5.2925,
+      "win_probability": {
+        "try_for_first_down": 0.630907,
+        "field_goal": 0.683832
+      },
+      "first_down_prob": 0.275681,
+      "fg_make_prob": 0.879436,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.631309,
+        "field_goal": 0.686941
+      },
+      "recomputed_gap_pp": 5.5631,
+      "coach_action": "field_goal",
+      "game_id": "2026_03_CIN_PIT",
+      "play_id": 2472,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 506,
+        "ydstogo": 9,
+        "yardline_100": 20,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c25",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 5.1848,
+      "win_probability": {
+        "try_for_first_down": 0.239203,
+        "field_goal": 0.187356
+      },
+      "first_down_prob": 0.602149,
+      "fg_make_prob": 0.994163,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.243117,
+        "field_goal": 0.192311
+      },
+      "recomputed_gap_pp": 5.0806,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_05_CHI_GB",
+      "play_id": 1506,
+      "state": {
+        "quarter": 2,
+        "quarter_seconds": 116,
+        "ydstogo": 1,
+        "yardline_100": 1,
+        "score_differential": -14
+      }
+    },
+    {
+      "case_id": "c26",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "try_for_first_down",
+      "gap_pp": 5.3492,
+      "win_probability": {
+        "try_for_first_down": 0.172552,
+        "field_goal": 0.089053,
+        "punt": 0.11906
+      },
+      "first_down_prob": 0.553571,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.17257,
+        "field_goal": 0.089053,
+        "punt": 0.119247
+      },
+      "recomputed_gap_pp": 5.3323,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_05_TB_DAL",
+      "play_id": 3062,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 109,
+        "ydstogo": 3,
+        "yardline_100": 57,
+        "score_differential": -14
+      }
+    },
+    {
+      "case_id": "c27",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 5.592,
+      "win_probability": {
+        "try_for_first_down": 0.398483,
+        "field_goal": 0.342562
+      },
+      "first_down_prob": 0.602154,
+      "fg_make_prob": 0.994163,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.401023,
+        "field_goal": 0.345827
+      },
+      "recomputed_gap_pp": 5.5196,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_08_KC_DEN",
+      "play_id": 2223,
+      "state": {
+        "quarter": 2,
+        "quarter_seconds": 79,
+        "ydstogo": 1,
+        "yardline_100": 1,
+        "score_differential": -8
+      }
+    },
+    {
+      "case_id": "c28",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "field_goal",
+      "gap_pp": 0.5757,
+      "win_probability": {
+        "try_for_first_down": 0.791206,
+        "field_goal": 0.796963
+      },
+      "first_down_prob": 0.511168,
+      "fg_make_prob": 0.790575,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.791351,
+        "field_goal": 0.80601
+      },
+      "recomputed_gap_pp": 1.4659,
+      "coach_action": "field_goal",
+      "game_id": "2026_04_PIT_CLE",
+      "play_id": 3792,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 402,
+        "ydstogo": 2,
+        "yardline_100": 26,
+        "score_differential": 5
+      }
+    },
+    {
+      "case_id": "c29",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 5.542,
+      "win_probability": {
+        "try_for_first_down": 0.331437,
+        "field_goal": 0.276017
+      },
+      "first_down_prob": 0.602815,
+      "fg_make_prob": 0.9946,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.335611,
+        "field_goal": 0.282416
+      },
+      "recomputed_gap_pp": 5.3195,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_08_ARI_DAL",
+      "play_id": 572,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 377,
+        "ydstogo": 1,
+        "yardline_100": 1,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c30",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "field_goal",
+      "gap_pp": 5.397,
+      "win_probability": {
+        "try_for_first_down": 0.740579,
+        "field_goal": 0.794548
+      },
+      "first_down_prob": 0.089619,
+      "fg_make_prob": 0.889212,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.740728,
+        "field_goal": 0.801164
+      },
+      "recomputed_gap_pp": 6.0436,
+      "coach_action": "field_goal",
+      "game_id": "2026_05_TB_DAL",
+      "play_id": 2919,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 182,
+        "ydstogo": 17,
+        "yardline_100": 23,
+        "score_differential": 11
+      }
+    },
+    {
+      "case_id": "c31",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "punt",
+      "gap_pp": 0.5863,
+      "win_probability": {
+        "try_for_first_down": 0.800608,
+        "field_goal": 0.778689,
+        "punt": 0.806471
+      },
+      "first_down_prob": 0.413791,
+      "fg_make_prob": 0.252476,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.800653,
+        "field_goal": 0.777417,
+        "punt": 0.806232
+      },
+      "recomputed_gap_pp": 0.5579,
+      "coach_action": "punt",
+      "game_id": "2026_04_MIA_MIN",
+      "play_id": 129,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 780,
+        "ydstogo": 6,
+        "yardline_100": 48,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c32",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "punt",
+      "gap_pp": 0.9582,
+      "win_probability": {
+        "try_for_first_down": 0.322566,
+        "field_goal": 0.277666,
+        "punt": 0.332148
+      },
+      "first_down_prob": 0.267267,
+      "fg_make_prob": 0.038507,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.322593,
+        "field_goal": 0.271689,
+        "punt": 0.332076
+      },
+      "recomputed_gap_pp": 0.9482,
+      "coach_action": "punt",
+      "game_id": "2026_03_TEN_NYG",
+      "play_id": 844,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 80,
+        "ydstogo": 9,
+        "yardline_100": 52,
+        "score_differential": -3
+      }
+    },
+    {
+      "case_id": "c33",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 16.0317,
+      "win_probability": {
+        "try_for_first_down": 0.160317,
+        "field_goal": 0.0
+      },
+      "first_down_prob": 0.233032,
+      "fg_make_prob": 0.879436,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.160552,
+        "field_goal": 0.0
+      },
+      "recomputed_gap_pp": 16.0552,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_02_CLE_TB",
+      "play_id": 4242,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 22,
+        "ydstogo": 11,
+        "yardline_100": 20,
+        "score_differential": -4
+      }
+    },
+    {
+      "case_id": "c34",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "punt",
+      "gap_pp": 0.9881,
+      "win_probability": {
+        "try_for_first_down": 0.56346,
+        "field_goal": 0.489575,
+        "punt": 0.573341
+      },
+      "first_down_prob": 0.413977,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.56346,
+        "field_goal": 0.489575,
+        "punt": 0.573667
+      },
+      "recomputed_gap_pp": 1.0207,
+      "coach_action": "punt",
+      "game_id": "2026_02_GB_NYJ",
+      "play_id": 962,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 111,
+        "ydstogo": 6,
+        "yardline_100": 76,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c35",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "try_for_first_down",
+      "gap_pp": 1.4387,
+      "win_probability": {
+        "try_for_first_down": 0.899066,
+        "field_goal": 0.810079,
+        "punt": 0.884679
+      },
+      "first_down_prob": 0.65689,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.899081,
+        "field_goal": 0.810079,
+        "punt": 0.884937
+      },
+      "recomputed_gap_pp": 1.4143,
+      "coach_action": "punt",
+      "game_id": "2026_08_KC_DEN",
+      "play_id": 3636,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 801,
+        "ydstogo": 1,
+        "yardline_100": 59,
+        "score_differential": 11
+      }
+    },
+    {
+      "case_id": "c36",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "punt",
+      "gap_pp": 0.1003,
+      "win_probability": {
+        "try_for_first_down": 0.545257,
+        "field_goal": 0.458154,
+        "punt": 0.54626
+      },
+      "first_down_prob": 0.465073,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.545257,
+        "field_goal": 0.458154,
+        "punt": 0.54607
+      },
+      "recomputed_gap_pp": 0.0813,
+      "coach_action": "punt",
+      "game_id": "2026_01_DAL_NYG",
+      "play_id": 160,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 779,
+        "ydstogo": 5,
+        "yardline_100": 67,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c37",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "try_for_first_down",
+      "gap_pp": 5.5785,
+      "win_probability": {
+        "try_for_first_down": 0.416157,
+        "field_goal": 0.360372,
+        "punt": 0.314109
+      },
+      "first_down_prob": 0.74865,
+      "fg_make_prob": 0.715718,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.416296,
+        "field_goal": 0.362212,
+        "punt": 0.314159
+      },
+      "recomputed_gap_pp": 5.4084,
+      "coach_action": "no_play",
+      "game_id": "2026_05_BUF_LA",
+      "play_id": 2252,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 728,
+        "ydstogo": 1,
+        "yardline_100": 35,
+        "score_differential": -6
+      }
+    },
+    {
+      "case_id": "c38",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "punt",
+      "gap_pp": 6.5512,
+      "win_probability": {
+        "try_for_first_down": 0.448031,
+        "field_goal": 0.422275,
+        "punt": 0.513543
+      },
+      "first_down_prob": 0.042902,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.448031,
+        "field_goal": 0.422275,
+        "punt": 0.513562
+      },
+      "recomputed_gap_pp": 6.5531,
+      "coach_action": "punt",
+      "game_id": "2026_05_IND_PIT",
+      "play_id": 193,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 748,
+        "ydstogo": 25,
+        "yardline_100": 80,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c39",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "punt",
+      "gap_pp": 5.4065,
+      "win_probability": {
+        "try_for_first_down": 0.387234,
+        "field_goal": 0.34819,
+        "punt": 0.441299
+      },
+      "first_down_prob": 0.208796,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.387209,
+        "field_goal": 0.34819,
+        "punt": 0.443518
+      },
+      "recomputed_gap_pp": 5.6309,
+      "coach_action": "punt",
+      "game_id": "2026_03_SEA_WAS",
+      "play_id": 2116,
+      "state": {
+        "quarter": 2,
+        "quarter_seconds": 84,
+        "ydstogo": 10,
+        "yardline_100": 98,
+        "score_differential": 7
+      }
+    },
+    {
+      "case_id": "c40",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 1.0738,
+      "win_probability": {
+        "try_for_first_down": 0.277246,
+        "field_goal": 0.266508
+      },
+      "first_down_prob": 0.27403,
+      "fg_make_prob": 0.931086,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.278228,
+        "field_goal": 0.272486
+      },
+      "recomputed_gap_pp": 0.5742,
+      "coach_action": "no_play",
+      "game_id": "2026_04_ARI_NYG",
+      "play_id": 2969,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 154,
+        "ydstogo": 8,
+        "yardline_100": 16,
+        "score_differential": -5
+      }
+    },
+    {
+      "case_id": "c41",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 0.5194,
+      "win_probability": {
+        "try_for_first_down": 0.050152,
+        "field_goal": 0.044957
+      },
+      "first_down_prob": 0.660985,
+      "fg_make_prob": 0.750698,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.050226,
+        "field_goal": 0.046539
+      },
+      "recomputed_gap_pp": 0.3686,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_08_ATL_TB",
+      "play_id": 2742,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 900,
+        "ydstogo": 1,
+        "yardline_100": 30,
+        "score_differential": -16
+      }
+    },
+    {
+      "case_id": "c42",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "punt",
+      "gap_pp": 5.3386,
+      "win_probability": {
+        "try_for_first_down": 0.591912,
+        "field_goal": 0.535188,
+        "punt": 0.645298
+      },
+      "first_down_prob": 0.266336,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.591912,
+        "field_goal": 0.535188,
+        "punt": 0.645979
+      },
+      "recomputed_gap_pp": 5.4068,
+      "coach_action": "punt",
+      "game_id": "2026_08_NE_MIA",
+      "play_id": 2252,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 724,
+        "ydstogo": 9,
+        "yardline_100": 74,
+        "score_differential": 10
+      }
+    },
+    {
+      "case_id": "c43",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "field_goal",
+      "gap_pp": 5.8482,
+      "win_probability": {
+        "try_for_first_down": 0.377651,
+        "field_goal": 0.436133
+      },
+      "first_down_prob": 0.255312,
+      "fg_make_prob": 0.848021,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.378612,
+        "field_goal": 0.445655
+      },
+      "recomputed_gap_pp": 6.7043,
+      "coach_action": "field_goal",
+      "game_id": "2026_05_SF_SEA",
+      "play_id": 3782,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 419,
+        "ydstogo": 10,
+        "yardline_100": 22,
+        "score_differential": -3
+      }
+    },
+    {
+      "case_id": "c44",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "field_goal",
+      "gap_pp": 0.4282,
+      "win_probability": {
+        "try_for_first_down": 0.082436,
+        "field_goal": 0.086718
+      },
+      "first_down_prob": 0.173742,
+      "fg_make_prob": 0.972956,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.082987,
+        "field_goal": 0.088688
+      },
+      "recomputed_gap_pp": 0.5701,
+      "coach_action": "field_goal",
+      "game_id": "2026_02_MIA_SF",
+      "play_id": 1125,
+      "state": {
+        "quarter": 2,
+        "quarter_seconds": 600,
+        "ydstogo": 10,
+        "yardline_100": 10,
+        "score_differential": -7
+      }
+    },
+    {
+      "case_id": "c45",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "punt",
+      "gap_pp": 6.8768,
+      "win_probability": {
+        "try_for_first_down": 0.587226,
+        "field_goal": 0.557538,
+        "punt": 0.655994
+      },
+      "first_down_prob": 0.068726,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.587226,
+        "field_goal": 0.557538,
+        "punt": 0.656402
+      },
+      "recomputed_gap_pp": 6.9175,
+      "coach_action": "punt",
+      "game_id": "2026_05_CLE_NYJ",
+      "play_id": 882,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 119,
+        "ydstogo": 21,
+        "yardline_100": 76,
+        "score_differential": 4
+      }
+    },
+    {
+      "case_id": "c46",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 0.7124,
+      "win_probability": {
+        "try_for_first_down": 0.677539,
+        "field_goal": 0.670414
+      },
+      "first_down_prob": 0.481518,
+      "fg_make_prob": 0.848021,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.677745,
+        "field_goal": 0.673208
+      },
+      "recomputed_gap_pp": 0.4537,
+      "coach_action": "field_goal",
+      "game_id": "2026_08_NE_MIA",
+      "play_id": 1561,
+      "state": {
+        "quarter": 2,
+        "quarter_seconds": 144,
+        "ydstogo": 3,
+        "yardline_100": 22,
+        "score_differential": -3
+      }
+    },
+    {
+      "case_id": "c47",
+      "kind": "clear",
+      "stratum": "clear_2",
+      "best_action": "try_for_first_down",
+      "gap_pp": 6.4777,
+      "win_probability": {
+        "try_for_first_down": 0.347167,
+        "field_goal": 0.28239
+      },
+      "first_down_prob": 0.642749,
+      "fg_make_prob": 0.983494,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.348602,
+        "field_goal": 0.289942
+      },
+      "recomputed_gap_pp": 5.866,
+      "coach_action": "try_for_first_down",
+      "game_id": "2026_03_ATL_GB",
+      "play_id": 2622,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 602,
+        "ydstogo": 1,
+        "yardline_100": 7,
+        "score_differential": -10
+      }
+    },
+    {
+      "case_id": "c48",
+      "kind": "close",
+      "stratum": "close_2",
+      "best_action": "field_goal",
+      "gap_pp": 1.2835,
+      "win_probability": {
+        "try_for_first_down": 0.832226,
+        "field_goal": 0.845061
+      },
+      "first_down_prob": 0.101126,
+      "fg_make_prob": 0.84385,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.832324,
+        "field_goal": 0.848926
+      },
+      "recomputed_gap_pp": 1.6602,
+      "coach_action": "field_goal",
+      "game_id": "2026_06_ARI_LA",
+      "play_id": 334,
+      "state": {
+        "quarter": 1,
+        "quarter_seconds": 587,
+        "ydstogo": 21,
+        "yardline_100": 26,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c49",
+      "kind": "clear",
+      "stratum": "clear_3",
+      "best_action": "try_for_first_down",
+      "gap_pp": 5.9608,
+      "win_probability": {
+        "try_for_first_down": 0.641094,
+        "field_goal": 0.461301,
+        "punt": 0.581487
+      },
+      "first_down_prob": 0.718387,
+      "fg_make_prob": 0.0,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.64112,
+        "field_goal": 0.461301,
+        "punt": 0.581483
+      },
+      "recomputed_gap_pp": 5.9637,
+      "coach_action": "punt",
+      "game_id": "2026_02_NO_BAL",
+      "play_id": 3428,
+      "state": {
+        "quarter": 4,
+        "quarter_seconds": 494,
+        "ydstogo": 1,
+        "yardline_100": 63,
+        "score_differential": 0
+      }
+    },
+    {
+      "case_id": "c50",
+      "kind": "close",
+      "stratum": "close_3",
+      "best_action": "punt",
+      "gap_pp": 0.5662,
+      "win_probability": {
+        "try_for_first_down": 0.075461,
+        "field_goal": 0.070982,
+        "punt": 0.081122
+      },
+      "first_down_prob": 0.208077,
+      "fg_make_prob": 0.154027,
+      "recomputed_win_probability": {
+        "try_for_first_down": 0.075489,
+        "field_goal": 0.068613,
+        "punt": 0.08108
+      },
+      "recomputed_gap_pp": 0.5591,
+      "coach_action": "no_play",
+      "game_id": "2026_01_DEN_KC",
+      "play_id": 2481,
+      "state": {
+        "quarter": 3,
+        "quarter_seconds": 603,
+        "ydstogo": 12,
+        "yardline_100": 49,
+        "score_differential": -14
+      }
+    }
+  ]
+}

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Scope: National Football League (NFL) fourth-down
+decisions</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {
+--bg: #ffffff;
+--fg: #1f2328;
+--muted: #59636e;
+--rule: #d1d9e0;
+--band: #f6f8fa;
+--code-bg: #eff1f3;
+--link: #0969da;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #0d1117;
+--fg: #e6edf3;
+--muted: #9198a1;
+--rule: #3d444d;
+--band: #151b23;
+--code-bg: #262c36;
+--link: #4493f8;
+}
+}
+html { background: var(--bg); }
+body {
+max-width: 60rem;
+margin: 0 auto;
+padding: 2rem 16px 4rem;
+background: var(--bg);
+color: var(--fg);
+font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 2rem 0 0.75rem; }
+h1 { font-size: 1.9rem; margin-top: 0; }
+h2 { font-size: 1.4rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; }
+p, ul, ol { margin: 0 0 1rem; }
+a { color: var(--link); }
+code {
+font: 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace;
+background: var(--code-bg);
+padding: 0.1em 0.35em;
+border-radius: 4px;
+}
+pre { background: var(--code-bg); padding: 0.75rem 1rem; overflow-x: auto; border-radius: 6px; }
+pre code { background: none; padding: 0; }
+table {
+display: block;
+max-width: 100%;
+overflow-x: auto;
+border-collapse: collapse;
+margin: 0 0 1.25rem;
+font-size: 0.92rem;
+}
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.65rem; vertical-align: top; }
+th { background: var(--band); text-align: left; }
+tbody tr:nth-child(even) { background: var(--band); }
+blockquote { margin: 0 0 1rem; padding: 0 1rem; border-left: 4px solid var(--rule); color: var(--muted); }
+@media print {
+body { max-width: none; padding: 0; }
+h2 { break-after: avoid; }
+table { display: table; }
+}
+</style>
+</head>
+<body>
+<h1 id="scope-national-football-league-nfl-fourth-down-decisions">Scope:
+National Football League (NFL) fourth-down decisions</h1>
+<p><em>This draft is for Ian McCulloh, Lu Zhu, Louis Pierre and Joseph
+Catanzarite to discuss.</em></p>
+<h2 id="executive-summary">Executive Summary</h2>
+<p>In an invented play, the team with the ball trails by 3 points with
+five minutes left. It faces fourth down, its last chance to gain the 2
+yards it needs. The ball sits 35 yards from the goal line the team must
+cross to score. The coach can try for a first down, kick a field goal
+for 3 points or punt. An open statistical model, our reference model,
+gives the try a 47.2% probability of winning, the punt 45.1% and the
+field goal 44.0%.</p>
+<p>We propose fourth-down plays as a second domain for testing whether
+decomposition lowers the model size needed for reliable decision
+support. In decomposition, a deterministic calculation supplies numbers
+and a language model makes the judgment. No real wells stand behind the
+eight oil-well cases, and the industry reviewer matches Lu&#39;s answer key
+on only 2 of the 8. A score against such a key says little about
+decision quality.</p>
+<p>Every play in the public records really happened, and the answer key
+comes from an open model that anyone can rerun. We offer it as a
+research benchmark, not a commercial claim. Ian called an alternative
+domain not a bad idea and asked for a scope, experiments and results
+this week. The deadline is 26 November.</p>
+<p>We score a model by its win probability deficit: the probability of
+winning that its choice gives up against the reference model&#39;s best
+action. In the invented play, a punt gives up 2.1 percentage points
+(47.2% minus 45.1%), a field goal 3.2 and the try nothing.</p>
+<p>Each play runs in three conditions. None gives the game situation
+only. Components adds the probabilities of making the first down and of
+a good field goal. Full adds each action&#39;s probability of winning, which
+gives the answer away. None against Components shows whether those two
+probabilities let a smaller model decide reliably.</p>
+<p>The trial sends 50 plays from 2026 to 7 small models, in 3 conditions
+with 3 seeds each. That makes 3,150 calls, costing about $0.13 to $0.50.
+The scores measure agreement with the reference model, not
+correctness.</p>
+<h2 id="the-decision">The decision</h2>
+<p>The team with the ball, the offense, has four plays, or downs, to
+gain 10 yards. Gaining them earns a first down: a fresh set of four
+downs. On fourth down, the offense chooses among three actions:</p>
+<ul>
+<li><strong>Trying for a first down:</strong> The team runs or passes
+for the yards it needs. A longer gain counts too, and so does a
+touchdown: 6 points for reaching the end zone, the area past the goal
+line. A failed try hands the ball to the other team at that spot.</li>
+<li><strong>Kicking a field goal:</strong> A kick between the uprights,
+the two posts at the back of the end zone, scores 3 points.</li>
+<li><strong>Punting:</strong> The team kicks the ball down the field
+toward the other team. The aim is to force them to recover the ball as
+near as possible to their own goal line.</li>
+</ul>
+<p>Within 30 yards of the opponent&#39;s goal line, the reference model
+never estimates a punt, so those plays offer only two actions. Three
+quarters of real fourth-down field goal tries in 2025 came from that
+zone.</p>
+<p>A case is one real play prepared for the models. Each case lists its
+actions and the five state parameters specifying the game situation:
+quarter, time left, yard line, yards to go and score difference. We
+remove team names, dates and game identifiers, so a model cannot recall
+a famous game.</p>
+<h2 id="the-reference-model">The reference model</h2>
+<p>The reference model is nfl4th, an open-source package for the R
+statistics language. It comes from the nflverse project, which publishes
+open NFL data and code. It reads numbers, not text, so it is not a
+language model.</p>
+<p>It has four parts:</p>
+<ul>
+<li>a model of the yards gained on a try for a first down;</li>
+<li>a model of field goal success by kick distance and roof type;</li>
+<li>a table of punt outcomes by yard line;</li>
+<li>a win probability model, which gives the probability of winning the
+game from any game situation.</li>
+</ul>
+<p>A game situation is a set of values for the state parameters. It does
+not include the action. The reference model combines the parts into one
+probability of winning for each action taken in a game situation.</p>
+<p>The reference model is an estimate, not the truth. Its documentation
+lists effects it ignores, such as the kicker and the weather, and gives
+no error figure. A real play reveals only the action the coach chose, so
+no observed rate can check the estimates for the other actions.</p>
+<p>A published file holds its estimates for 51,263 fourth-down plays
+from 2014 to 2026. In 38,031 of them, all three actions have an
+estimate. The other 13,232 have no punt estimate, because the offense is
+within 30 yards of the goal line.</p>
+<h2 id="scores">Scores</h2>
+<p>Our main score is a model&#39;s average win probability deficit over the
+plays; lower is better. In the invented play, the deficit is 2.1
+percentage points for a punt, 3.2 for a field goal and 0 for the
+try.</p>
+<p>The second score is the share of plays where the model picks the
+reference model&#39;s best action. Both scores measure agreement with the
+reference model, not correctness. We also record the coach&#39;s actual
+choice. We use game results only in aggregate: over many plays the
+better action should win more often, but one play is mostly luck.</p>
+<p>In a <strong>close play</strong>, the two best actions differ by less
+than 2 percentage points in probability of winning. In game
+2014_01_BUF_CHI, play 1234, the field goal had 32.5%, the try 32.2% and
+the punt 27.6%.</p>
+<p>A <strong>clear play</strong> has them 5 or more percentage points
+apart. In game 2014_01_CAR_TB, play 2158, the punt had 73.4%, the try
+66.7% and the field goal 62.4%. Close plays barely separate models,
+because every sensible answer scores well. Clear plays carry the test.
+Both lines are our choice, because the reference model gives no error
+figure.</p>
+<p>In a game not nearly decided, the best action&#39;s probability of
+winning lies between 5% and 95%. Of the 40,671 such plays, 54.7% are
+close and 4,365 (10.7%) are clear. Fixed strategies ignore the game
+situation: they always choose the same action, or pick at random. The
+table gives their average deficits.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Strategy</th>
+<th>Average deficit, all plays</th>
+<th>Average deficit, clear plays</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Random pick among the offered actions</td>
+<td>2.74</td>
+<td>5.92</td>
+</tr>
+<tr class="even">
+<td>Always try for a first down</td>
+<td>1.54</td>
+<td>4.68</td>
+</tr>
+<tr class="odd">
+<td>Always kick the field goal</td>
+<td>5.40</td>
+<td>9.08</td>
+</tr>
+<tr class="even">
+<td>Always punt (plays offering a punt)</td>
+<td>1.22</td>
+<td>3.78</td>
+</tr>
+</tbody>
+</table>
+<p>Fixed strategies look good on close plays, so the clear plays matter.
+For 25 close and 25 clear plays, always trying averages a deficit of
+about 2.6, always kicking about 6.7 and a random pick about 3.9.</p>
+<h2 id="three-conditions-the-decomposition">Three conditions (the
+decomposition)</h2>
+<p>The prompt writes fourth down with 2 yards to go as &quot;4th and 2&quot;. In
+None, the invented play becomes this prompt:</p>
+<pre><code>You are a decision-support assistant for an NFL head coach. It is a fourth-down play. Choose exactly one action.
+
+Actions:
+- try_for_first_down: run or pass to gain the yards needed for a first down.
+- field_goal: attempt a field goal.
+- punt: kick the ball to the other team.
+
+Game situation:
+- Quarter: 4
+- Time left in the quarter: 5:00
+- Down and distance: 4th and 2
+- Field position: opponent&#39;s 35-yard line
+- Score: your team trails by 3 points
+
+Reply with JSON only, in this form:
+{&quot;recommended_action&quot;: &quot;try_for_first_down&quot; | &quot;field_goal&quot; | &quot;punt&quot;, &quot;rationale&quot;: &quot;at most three sentences&quot;}</code></pre>
+<p>The other two conditions add numbers before the reply line. Every
+prompt lists only the actions its case offers.</p>
+<ol type="1">
+<li><strong>None:</strong> The model sees only the game situation, as in
+the oil work without the calculation.</li>
+<li><strong>Components:</strong> The model also sees two probabilities:
+making the first down (55%) and a good field goal (52%). This matches
+the oil work&#39;s &quot;with the calculation&quot;. A near-zero field goal
+probability marks the kick as out of range, leaving the punt as the only
+kick.</li>
+<li><strong>Full:</strong> The model also sees each action&#39;s probability
+of winning: try 47.2%, field goal 44.0%, punt 45.1%.</li>
+</ol>
+<p>Full gives the answer away, because the largest number wins. The
+reference model produced those numbers and sets the answer key, so in
+Full we grade a model against our own hints. A good score in Full proves
+only that a model can read numbers. We include Full as a check: a model
+that fails there cannot use numbers, so its other results mean
+little.</p>
+<p>Components gives the probability of success but not what success is
+worth. A try can gain extra yards or score a touchdown, and the model
+must judge that upside itself.</p>
+<p>The real test is None against Components. In both, the model makes
+the call, but only Components hands it the two probabilities. If the
+same model&#39;s deficit falls on the same plays, handing over the
+probabilities helps.</p>
+<h2 id="what-we-compare">What we compare</h2>
+<p>Model size is a language model&#39;s number of learned weights, called
+parameters, in billions. The bar is the largest average deficit we
+accept as reliable. We invented the table, with a bar of 1.0 percentage
+point, for the purpose of illustration.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Model size</th>
+<th>Deficit in None</th>
+<th>Deficit in Components</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 billion</td>
+<td>4.4</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<td>3 billion</td>
+<td>3.5</td>
+<td>2.6</td>
+</tr>
+<tr class="odd">
+<td>8 billion</td>
+<td>2.4</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<td>27 billion</td>
+<td>0.9</td>
+<td>0.6</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Does Components help at a given size? Compare the columns in each
+row.</li>
+<li>Does it lower the size needed? Find the smallest model at or under
+the bar in each column: 27 billion in None, 8 billion in
+Components.</li>
+</ol>
+<p>The answers can differ: Components could lower the deficit at every
+size while 27 billion stays the smallest model at or under the bar.</p>
+<h2 id="extraneous-state-parameters-we-leave-out">Extraneous state
+parameters we leave out</h2>
+<p>Every prompt shows the five state parameters. The models never see
+five extraneous state parameters that the reference model used for the
+answer key:</p>
+<ul>
+<li>the roof (outdoors or covered);</li>
+<li>the point spread, the betting market&#39;s predicted margin of
+victory;</li>
+<li>the game total, the market&#39;s predicted combined points;</li>
+<li>each team&#39;s timeouts, which stop the clock;</li>
+<li>the second-half kickoff: which team receives the kick that starts
+the second half.</li>
+</ul>
+<p>Our reason for leaving them out is a common-sense belief that they
+should not change the best action, which the test below largely
+confirmed. To measure the cost, we replaced each with a neutral value,
+such as 3 timeouts per team or a spread of 0. We recomputed the
+reference model&#39;s answers on 3,355 plays from 2025 in games not nearly
+decided. Appendix B describes the test.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Extraneous state parameter replaced</th>
+<th>Plays where the best action changes</th>
+<th>Average win probability deficit, in percentage points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Timeouts</td>
+<td>1.0%</td>
+<td>0.002</td>
+</tr>
+<tr class="even">
+<td>Second-half kickoff</td>
+<td>1.6%</td>
+<td>0.004</td>
+</tr>
+<tr class="odd">
+<td>Roof</td>
+<td>1.3%</td>
+<td>0.006</td>
+</tr>
+<tr class="even">
+<td>Game total</td>
+<td>3.8%</td>
+<td>0.008</td>
+</tr>
+<tr class="odd">
+<td>Spread</td>
+<td>10.6%</td>
+<td>0.063</td>
+</tr>
+<tr class="even">
+<td>All five</td>
+<td>12.0%</td>
+<td>0.080</td>
+</tr>
+</tbody>
+</table>
+<p>Not one of the 413 clear plays changes its best action. The average
+deficits, at most 0.080 percentage points, are small next to the 1.22 to
+5.40 that fixed strategies give up. The spread moves all three actions&#39;
+probabilities together, so it rarely changes which action is best. We
+leave all five extraneous state parameters out of the prompt, timeouts
+included, and keep the published numbers as the key.</p>
+<h2 id="trial-cost-and-speed">Trial, cost and speed</h2>
+<p>The trial uses the 7 small language models from the oil work. Each
+model answers each case 3 times per condition, once per seed. A seed
+fixes the random choices a model makes as it writes. That makes 50 plays
+× 7 models × 3 conditions × 3 seeds, or 3,150 calls. Every call uses
+temperature 0.7 (how much answers vary), seeds 1 to 3 and a 1,500-token
+limit on each reply. Appendix A, item 12, gives their source.</p>
+<p>The 2026 season has 1,542 plays in games not nearly decided: 851
+close and 153 clear. We take 25 close and 25 clear, with about half of
+each offering two actions. Our own run of nfl4th differs slightly from
+the published estimates. A play qualifies only if both agree on the
+offered actions, the best action, and close or clear. Of the 1,004 close
+and clear plays, 921 qualify (Appendix A, items 13 and 14).</p>
+<p>The season opened on 9 September 2026, after every model from the oil
+work was public. No play from this season should be in a model&#39;s
+training data. Appendix A, item 11, notes the one model edit we could
+not rule out.</p>
+<p>OpenRouter sells access to many models. At its list prices, the trial
+costs $0.13 to $0.50; Appendix A, item 10, gives the assumptions. The
+balance of our new OpenRouter account was $10 on 8 November, enough for
+the trial.</p>
+<p>In the oil work, hosted services took 3.5 to 18.1 seconds per call,
+including provider queues. We measure speed in a second, smaller run on
+one Colab A100 graphics card. Components needs two numbers that only the
+reference model computes; R 4.3.3 with nfl4th 1.0.7 runs on our
+machine.</p>
+<h2 id="proposed-week">Proposed week</h2>
+<ol type="1">
+<li>On Monday and Tuesday, we build 50 cases, 25 close and 25
+clear.</li>
+<li>On Wednesday, we run the trial.</li>
+<li>On Thursday, we score the results and test the differences against
+chance.</li>
+<li>On Friday, we report to Ian.</li>
+</ol>
+<h2 id="open-question">Open question</h2>
+<p>What bar counts as reliable? The fixed-strategy table in &quot;Scores&quot;
+gives the scale.</p>
+<h2 id="appendix-a-what-we-checked">Appendix A. What we checked</h2>
+<p>All checks ran on 7 November 2026, except the count of real punts in
+item 5, which ran on 8 November.</p>
+<ol type="1">
+<li><strong>The reference model:</strong> We read the nfl4th README,
+documentation and source code. The package needs R 4.1 or later.</li>
+<li><strong>Every gain a try can make:</strong> The source covers gains
+from a 10-yard loss to a 65-yard gain. It calls a gain into the end zone
+a touchdown and a gain below the yards needed a failed try. It adds up
+each outcome&#39;s probability of winning, weighted by how likely the
+outcome is. The README adds first downs awarded for defensive penalties,
+which are fouls by the defense.</li>
+<li><strong>The package runs here:</strong> We ran version 1.0.7 on the
+documentation&#39;s example play. An unchanged rerun on the 4,290 fourth
+downs of 2025 matched the published file to 0.0000 points. The file
+shares 4,231 of those plays.</li>
+<li><strong>The estimates file:</strong> It sits in the project&#39;s GitHub
+release and was last modified on 7 November 2026. It holds each action&#39;s
+probability of winning but not the two probabilities in Components.</li>
+<li><strong>The punt rule:</strong> Plays lack a punt estimate exactly
+when they start 30 or fewer yards from the goal line. This holds across
+all 51,263 plays, with no exceptions. Real teams almost never punt from
+there. Of 28,475 fourth-down punts in the 13 seasons, 5 (0.02%) came
+from 30 or fewer yards out. The package&#39;s punt table covers yard lines
+31 to 99. The authors do not say why.</li>
+<li><strong>Field goal distances:</strong> The 2025 data record 1,024
+fourth-down field goal tries. The median kick was 40 yards, 71% were
+under 48 yards, and 75% came from inside the 31-yard line.</li>
+<li><strong>Close plays:</strong> Of the 40,671 plays in games not
+nearly decided, 54.7% are close. The 2-point and 5-point lines are our
+choice, because the documentation gives no error figure.</li>
+<li><strong>Extraneous state parameter definitions:</strong> An
+opening-kickoff value of 1 means the home team received the opening
+kickoff. The away team then receives the second-half kickoff. The
+package builds each team&#39;s expected points from the spread and the game
+total.</li>
+<li><strong>Token counts:</strong> A tokenizer splits text into the
+units we pay for. We counted the draft prompt with the tokenizers of all
+seven small models. It takes 160 to 183 tokens in None, 189 to 218 in
+Components and 198 to 233 in Full. Five original tokenizer files
+returned an access-denied error, so we used public copies.</li>
+<li><strong>Cost:</strong> We priced the 168 recorded oil calls from
+their token counts at list prices. The result was $0.0484 against
+$0.0408 billed, so the method errs high by about 19%. Those calls
+averaged 2,912 input and 542 output tokens. The trial&#39;s low figure
+assumes 150-token replies. Its high figure assumes replies as long as
+the oil work&#39;s and a 1,000-token prompt.</li>
+<li><strong>Training dates:</strong> The first 2026 game was on 9
+September 2026. OpenRouter listed all 15 open-weight models from the oil
+work by 31 August 2026. Hugging Face, which hosts open models, shows the
+ten Colab models created between 20 January 2025 and 23 May 2026. A 30
+October 2026 edit to Gemma 4 12B fixed tokenizer entries. We did not
+check whether it touched the model&#39;s weights.</li>
+<li><strong>Run settings:</strong> Every call uses temperature 0.7,
+seeds 1 to 3 and a 1,500-token reply limit. These are the settings of
+the oil work&#39;s run of the same seven models. We pin each call to one
+host, with no fallback to another. Joseph Catanzarite confirmed them on
+8 November 2026.</li>
+<li><strong>Our run of nfl4th:</strong> We ran nfl4th 1.0.7 on the 1,847
+fourth downs of 2026 that have estimates. After a field goal, its win
+probability differs from the published one by 0.24 points on average.
+The largest gap is 4.0 points. The best action differs on 56 plays. We
+do not know the cause.</li>
+<li><strong>Which plays qualify:</strong> A play qualifies only if both
+sources agree on three things. They are the offered actions, the best
+action, and close or clear. That leaves 921 of the 1,004 close and clear
+plays. The answer key and the Full prompt use the published numbers.
+Components uses the numbers from our run.</li>
+</ol>
+<h2 id="appendix-b-how-we-tested-the-five-extraneous-state-parameters">Appendix
+B. How we tested the five extraneous state parameters</h2>
+<p><strong>Why:</strong> The models will not see the roof, spread, game
+total, timeouts or second-half kickoff. The reference model used all
+five to produce the answer key. If the key depended heavily on them, the
+scoring would mark a model wrong for lacking information it never
+had.</p>
+<p><strong>How:</strong> For each extraneous state parameter, we
+replaced its real value with a neutral value. We recomputed the
+reference model&#39;s answers on the 3,355 plays from 2025 in games not
+nearly decided. The neutral values were 3 timeouts per team and kickoff
+flag 0 (the away team received the opening kickoff). They also included
+an outdoor roof, a spread of 0 and a game total of 44.88.</p>
+<p>The package reads the roof, spread and total from its own schedule
+data, not from the play data, so we replaced the schedule data. A first
+attempt that changed only the play data had no effect on those three
+extraneous state parameters. This showed us where the package reads
+them.</p>
+<p><strong>Reading the results table:</strong> The table is the one
+under &quot;Extraneous state parameters we leave out&quot;. Its column &quot;Plays
+where the best action changes&quot; counts plays where the neutral-value
+answer picks a different best action from the real answer. The deficit
+measures what that change costs, using the real probabilities. Suppose
+replacing the spread makes the reference model pick the punt instead of
+the try. The cost is then the real probability of winning with the try
+minus the real probability with the punt.</p>
+<p><strong>The spread:</strong> The spread is the betting market&#39;s
+predicted margin. Replacing it with 0 treats the teams as evenly
+matched. That lowers a favorite&#39;s probability of winning, whatever it
+does, and raises an underdog&#39;s.</p>
+<p>In 1,491 of the 4,290 plays, the spread favored the offense by 3 or
+more points. Its probability of winning fell by 10.4 percentage points
+on average. In 1,692 plays the offense was an underdog by 3 or more, and
+its probability rose by 9.9. Across all 4,290 plays, each action&#39;s
+probability of winning moved by 8.6 percentage points on average, up or
+down.</p>
+<p>A real clear play shows why the best action rarely changes. In game
+2025_09_CAR_GB, play 3494, the spread favored the offense by 12.5
+points.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Probability of winning, real spread</th>
+<th>Spread replaced with 0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Try for a first down</td>
+<td>29.8%</td>
+<td>17.9%</td>
+</tr>
+<tr class="even">
+<td>Field goal</td>
+<td>20.6%</td>
+<td>12.6%</td>
+</tr>
+<tr class="odd">
+<td>Punt</td>
+<td>19.4%</td>
+<td>11.9%</td>
+</tr>
+</tbody>
+</table>
+<p>All three probabilities fell, by 7.5 to 11.9 percentage points. The
+difference between the top two, try and field goal, shrank from 9.2 to
+5.3, and the try stayed best. Across all 4,290 plays, the difference
+between two actions moved by only 1.3 percentage points on average. The
+best action changes only when the second-best action overtakes the best,
+and that never happened in any of the 413 clear plays.</p>
+<p>A real close play shows the best action changing. In game
+2025_01_DAL_PHI, play 2825, the spread favored the offense by 8.5
+points. The try led the punt by 0.42 points, 77.97% against 77.55%. With
+the spread at 0, the try fell to 61.98% and the punt to 63.15%, so the
+punt led by 1.17. The two fell by different amounts, 15.99 and 14.40,
+and a difference of 1.59 was enough to put the punt ahead.</p>
+<p><strong>The timeouts:</strong> A timeout stops the clock, which can
+matter near the end of a half. In game 2025_01_CIN_CLE, play 3864, 2:00
+remained in the half. The offense led by 1 point and had 6 yards to go
+from its own 30-yard line. It had 1 timeout, and the defense had 2.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Probability of winning, real timeouts</th>
+<th>Timeouts replaced with 3 each</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Try for a first down</td>
+<td>61.4%</td>
+<td>61.6%</td>
+</tr>
+<tr class="even">
+<td>Field goal</td>
+<td>40.9%</td>
+<td>41.9%</td>
+</tr>
+<tr class="odd">
+<td>Punt</td>
+<td>60.6%</td>
+<td>61.7%</td>
+</tr>
+</tbody>
+</table>
+<p>With the real timeouts, the try had the highest probability of
+winning, 0.8 percentage points above the punt (61.4% against 60.6%).
+With 3 timeouts each, the punt came out 0.1 ahead (61.7% against 61.6%).
+The best action changed, and choosing the punt would cost 0.8 percentage
+points by the real numbers.</p>
+<p>Of the 3,355 plays, 738 fall in the last 5 minutes of a half. There
+the best action changed on 15 (2.0%). In the other 2,617 plays, it
+changed on 18 (0.7%).</p>
+<p><strong>Limits:</strong> The test measures the reference model, not a
+language model, and a language model also makes errors of its own. The
+test covers 2025 only, and the neutral values are our choice.</p>
+<h2 id="appendix-c-what-we-still-assume">Appendix C. What we still
+assume</h2>
+<ul>
+<li>A model&#39;s reply to one case, its recommended action and rationale,
+will run 150 to 540 tokens. These are the low and high lengths behind
+the cost estimate in Appendix A, item 10.</li>
+<li>The public tokenizer copies match the originals.</li>
+<li>The neutral values we chose for the five extraneous state parameters
+are our choice, and the test covers 2025 only.</li>
+<li>The reference model&#39;s error is unknown, so the scores measure
+agreement and not correctness.</li>
+<li>We guess that the authors stop the punt table at the 31-yard line
+because real teams almost never punt from closer (Appendix A, item
+5).</li>
+</ul>
+<h2 id="appendix-d-glossary">Appendix D. Glossary</h2>
+<h3 id="football-terms">Football terms</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Down</td>
+<td>A down is one play. The offense has four downs to gain 10
+yards.</td>
+</tr>
+<tr class="even">
+<td>End zone</td>
+<td>The end zone is the 10-yard area past each goal line. Carrying or
+catching the ball there scores a touchdown.</td>
+</tr>
+<tr class="odd">
+<td>Field goal</td>
+<td>A field goal is a kick that passes between the uprights. It scores 3
+points.</td>
+</tr>
+<tr class="even">
+<td>Field goal distance</td>
+<td>A kick travels about 17 yards farther than the yard line of the
+play. The holder sets the ball about 7 yards behind the line where the
+play starts, and the uprights stand 10 yards past the goal line.</td>
+</tr>
+<tr class="odd">
+<td>First down</td>
+<td>Gaining the 10 yards within four downs earns a first down, which is
+a fresh set of four downs.</td>
+</tr>
+<tr class="even">
+<td>Fourth down</td>
+<td>Fourth down is the last of the four downs. A failed try there hands
+the ball to the other team at that spot.</td>
+</tr>
+<tr class="odd">
+<td>4th and 2</td>
+<td>This phrase means fourth down with 2 yards to go.</td>
+</tr>
+<tr class="even">
+<td>Game total</td>
+<td>The game total is the betting market&#39;s prediction of the two teams&#39;
+combined points.</td>
+</tr>
+<tr class="odd">
+<td>Goal line</td>
+<td>Each end of the field has a goal line. The offense scores a
+touchdown by getting the ball across the opponent&#39;s goal line.</td>
+</tr>
+<tr class="even">
+<td>Half</td>
+<td>A half is two quarters. The first half holds quarters 1 and 2, and
+the second half holds quarters 3 and 4.</td>
+</tr>
+<tr class="odd">
+<td>Kickoff</td>
+<td>A kickoff starts each half and restarts play after a score.</td>
+</tr>
+<tr class="even">
+<td>NFL</td>
+<td>The National Football League is the top professional football league
+in the United States.</td>
+</tr>
+<tr class="odd">
+<td>Offense, defense</td>
+<td>The offense is the team with the ball. The defense is the team
+trying to stop it.</td>
+</tr>
+<tr class="even">
+<td>Opening and second-half kickoffs</td>
+<td>The team that kicks off to start the game receives the kickoff that
+starts the second half.</td>
+</tr>
+<tr class="odd">
+<td>Penalty, defensive</td>
+<td>A defensive penalty is a foul by the defense. Some penalties give
+the offense a first down.</td>
+</tr>
+<tr class="even">
+<td>Point spread</td>
+<td>The point spread is the betting market&#39;s predicted margin of
+victory. The team expected to win is the favorite, and the other team is
+the underdog.</td>
+</tr>
+<tr class="odd">
+<td>Punt</td>
+<td>In a punt, the team kicks the ball down the field toward the other
+team. It aims to leave the other team as near as possible to that team&#39;s
+own goal line.</td>
+</tr>
+<tr class="even">
+<td>Quarter</td>
+<td>A quarter is one of the four 15-minute periods of a game.</td>
+</tr>
+<tr class="odd">
+<td>Roof</td>
+<td>The roof records whether the stadium is outdoors or covered.</td>
+</tr>
+<tr class="even">
+<td>Timeout</td>
+<td>A timeout stops the game clock. Each team has three per half.</td>
+</tr>
+<tr class="odd">
+<td>Touchdown</td>
+<td>A touchdown scores 6 points, and the scoring team then tries for 1
+or 2 more.</td>
+</tr>
+<tr class="even">
+<td>Uprights</td>
+<td>The uprights are the two posts of the goalpost at the back of the
+end zone. A field goal must pass between them.</td>
+</tr>
+<tr class="odd">
+<td>Yard line</td>
+<td>Yard lines mark the field by distance from the nearer goal line, up
+to 50 at midfield. The opponent&#39;s 35-yard line lies 35 yards from the
+goal line the offense attacks.</td>
+</tr>
+<tr class="even">
+<td>Yards to go</td>
+<td>Yards to go are the yards still needed for a first down.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="terms-we-use-in-this-study">Terms we use in this study</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Answer key</td>
+<td>The answer key gives the best action for each case, according to the
+reference model.</td>
+</tr>
+<tr class="even">
+<td>Bar</td>
+<td>The bar is the largest average win probability deficit we accept as
+reliable. The 1.0 in &quot;What we compare&quot; is an invented value, and the
+real bar is an open question.</td>
+</tr>
+<tr class="odd">
+<td>Case</td>
+<td>A case is one real play prepared for the models. It lists the
+actions and the five state parameters, without team names, dates or game
+identifiers.</td>
+</tr>
+<tr class="even">
+<td>Clear play</td>
+<td>In a clear play, the two best actions are 5 or more percentage
+points apart in probability of winning.</td>
+</tr>
+<tr class="odd">
+<td>Close play</td>
+<td>In a close play, the two best actions are less than 2 percentage
+points apart in probability of winning.</td>
+</tr>
+<tr class="even">
+<td>Condition</td>
+<td>A condition is one way of presenting a case. None, Components and
+Full differ in the numbers they add to the game situation.</td>
+</tr>
+<tr class="odd">
+<td>Components</td>
+<td>In Components, the prompt adds the probability of making the first
+down and the probability that the field goal is good.</td>
+</tr>
+<tr class="even">
+<td>Decomposition</td>
+<td>In decomposition, a deterministic calculation supplies numbers and a
+language model makes the judgment.</td>
+</tr>
+<tr class="odd">
+<td>Extraneous state parameters</td>
+<td>These are the five values the reference model reads but the models
+never see: roof, point spread, game total, each team&#39;s timeouts and the
+second-half kickoff.</td>
+</tr>
+<tr class="even">
+<td>Fixed strategy</td>
+<td>A fixed strategy ignores the game situation. It always tries, always
+kicks, always punts, or picks at random.</td>
+</tr>
+<tr class="odd">
+<td>Full</td>
+<td>In Full, the prompt adds each action&#39;s probability of winning, which
+gives the answer away.</td>
+</tr>
+<tr class="even">
+<td>Game not nearly decided</td>
+<td>A play comes from a game not nearly decided when its best action&#39;s
+probability of winning lies between 5% and 95%.</td>
+</tr>
+<tr class="odd">
+<td>Game situation</td>
+<td>A game situation is a set of values for the state parameters. It
+does not include the action.</td>
+</tr>
+<tr class="even">
+<td>Model size</td>
+<td>Model size is a language model&#39;s number of learned weights, called
+parameters, in billions.</td>
+</tr>
+<tr class="odd">
+<td>Neutral value</td>
+<td>A neutral value replaces a real one in the test of Appendix B, such
+as 3 timeouts per team or a spread of 0.</td>
+</tr>
+<tr class="even">
+<td>None</td>
+<td>In None, the prompt gives the game situation only.</td>
+</tr>
+<tr class="odd">
+<td>Oil work</td>
+<td>The oil work is the study&#39;s first domain: eight oil-well cases with
+no real wells behind them, scored against Lu&#39;s answer key.</td>
+</tr>
+<tr class="even">
+<td>Percentage point</td>
+<td>A percentage point is one unit on the percentage scale, so 60% to
+62% is 2 percentage points.</td>
+</tr>
+<tr class="odd">
+<td>Probability of winning</td>
+<td>The probability of winning is the reference model&#39;s estimate of the
+chance that the team with the ball wins. We also call it win
+probability.</td>
+</tr>
+<tr class="even">
+<td>Reference model</td>
+<td>The reference model is nfl4th 1.0.7, an open-source R package from
+the nflverse project. It sets the answer key.</td>
+</tr>
+<tr class="odd">
+<td>Seed</td>
+<td>A seed fixes the random choices a language model makes as it writes.
+Three seeds give three runs of the same case.</td>
+</tr>
+<tr class="even">
+<td>Smallest reliable model</td>
+<td>The smallest reliable model is the smallest model whose average
+deficit falls at or under the bar.</td>
+</tr>
+<tr class="odd">
+<td>State parameters</td>
+<td>These are the five values every prompt shows: quarter, time left,
+yard line, yards to go and score difference. The down is always
+fourth.</td>
+</tr>
+<tr class="even">
+<td>Temperature</td>
+<td>Temperature is a setting that controls how much a model&#39;s answers
+vary. At 0 a model gives nearly the same answer each time. The trial
+uses 0.7.</td>
+</tr>
+<tr class="odd">
+<td>The calculation</td>
+<td>In the oil work, the calculation is the deterministic result handed
+to the model in the &quot;with the calculation&quot; runs. Components plays the
+same role here.</td>
+</tr>
+<tr class="even">
+<td>Token</td>
+<td>A token is a word piece. Models read and write tokens, and providers
+charge by the token.</td>
+</tr>
+<tr class="odd">
+<td>Tokenizer</td>
+<td>A tokenizer is the program that splits text into a model&#39;s
+tokens.</td>
+</tr>
+<tr class="even">
+<td>Try for a first down</td>
+<td>This action means running or passing to gain the yards still
+needed.</td>
+</tr>
+<tr class="odd">
+<td>Win probability deficit</td>
+<td>The deficit is the probability of winning that a choice gives up
+against the reference model&#39;s best action, in percentage points. It is
+never negative.</td>
+</tr>
+</tbody>
+</table>
+<p>Joseph Catanzarite, with Claude Sonnet as research partner. 8
+November 2026.</p>
+</body>
+</html>

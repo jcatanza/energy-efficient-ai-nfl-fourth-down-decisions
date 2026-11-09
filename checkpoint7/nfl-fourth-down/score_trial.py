@@ -3,26 +3,27 @@
 Reads results/trial.jsonl (from run_trial.py) and cases/key.json (the answer key) and writes
 results/scores.md and results/scored_calls.csv.
 
-The scores follow the scope (scope_nfl_fourth_down_2026-11-07-rev35.md, "Scores"):
+The scores follow the "Scores" section of the scope:
 
-    win probability deficit   the best action's probability of winning minus the chosen action's,
+    win probability given up  the best action's probability of winning minus the chosen action's,
                               in percentage points; 0 means the model chose the best action
+                              (the code calls it the deficit: deficit_pp in scored_calls.csv)
     best-action share         the share of replies that name the reference model's best action
 
 The key is the published estimates. Both scores measure agreement with the reference model,
 not correctness.
 
-An invalid reply (any outcome except "ok") has no chosen action, so it has no deficit. The main
+An invalid reply (any outcome except "ok") has no chosen action, so it gives up nothing we can score. The main
 tables average over valid replies and show how many replies were valid. A second table counts
 each invalid reply as the worst offered action, so a model cannot look better by failing to answer.
 
 Tests against chance. A play is one sample, and the three seeds of a play are not independent, so
-the tests work on one number per play: the model's mean deficit over its valid replies. Two kinds:
+the tests work on one number per play: the win probability the model gave up, averaged over its valid replies. Two kinds:
 
-    A  paired, between two conditions of one model (Components vs None, Full vs None,
-       Full vs Components): a sign-flip permutation test on the 50 per-play differences
+    A  paired, between two conditions of one model: a sign-flip permutation test on the 50
+       per-play differences (see CONDITION_NAMES for the three conditions)
     B  paired, one condition of one model against a random pick among the offered actions:
-       the same test against each play's expected deficit under a random pick
+       the same test against what a random pick gives up on each play
 
 A sign-flip test asks: if the condition made no difference, each play's difference could as
 likely have had the opposite sign. It flips the signs at random 20,000 times and counts how
@@ -59,7 +60,15 @@ SIZE_B = {
     "cohere/command-r7b-12-2024": 8.0,
     "mistralai/ministral-8b-2512": 8.8,
 }
-BAR_PP = 1.0  # the scope's invented bar, shown for scale only
+CRITICAL_VALUE_PP = (
+    1.0  # set arbitrarily; a model is reliable if it gives up less, on average
+)
+# The code keeps the short keys none, components and full; the tables print these names.
+CONDITION_NAMES = {
+    "none": "Game situation only",
+    "components": "Game situation plus actions' success probabilities",
+    "full": "Game situation plus actions' win probabilities",
+}
 
 
 # ---------------------------------------------------------------- the scores
@@ -274,19 +283,19 @@ def report(rows, key):
     w("# Scores of the NFL fourth-down trial\n")
     w(
         f"Source: `results/trial.jsonl`, {len(rows)} calls on {n_cases} plays ({n_clear} clear, "
-        f"{n_cases - n_clear} close), scored against `cases/key.json`. All deficits are in "
-        "percentage points of win probability; lower is better. Both scores measure agreement "
+        f"{n_cases - n_clear} close), scored against `cases/key.json`. Every figure is the "
+        "win probability given up, in percentage points; lower is better. Both scores measure agreement "
         "with the reference model, not correctness.\n"
     )
 
     w("## Table 1. Scores for each model and condition\n")
     w(
-        'Deficit and best-action share use valid replies only. "Best action" is the share of valid '
+        'Win probability given up and best-action share use valid replies only. "Best action" is the share of valid '
         'replies that name the reference model\'s best action. "Valid" counts the calls with a '
         "valid reply out of 150 (50 plays × 3 seeds).\n"
     )
     w(
-        "| Model | Size (B) | Condition | Deficit, all plays | Deficit, clear | Deficit, close | Best action | Valid |"
+        "| Model | Size (B) | Condition | Given up, all plays | Given up, clear | Given up, close | Best action | Valid |"
     )
     w("|---|---|---|---|---|---|---|---|")
     for m in models:
@@ -294,13 +303,13 @@ def report(rows, key):
             rs = by[(m, c)]
             s, sc, so = summarize(rs), summarize(rs, "clear"), summarize(rs, "close")
             w(
-                f"| {short(m)} | {SIZE_B.get(m, '?')} | {c} | {f2(s['deficit'])} | {f2(sc['deficit'])} "
+                f"| {short(m)} | {SIZE_B.get(m, '?')} | {CONDITION_NAMES[c]} | {f2(s['deficit'])} | {f2(sc['deficit'])} "
                 f"| {f2(so['deficit'])} | {pc(s['best_share'])} | {s['valid']}/{s['calls']} |"
             )
 
     w("\n## Table 2. Fixed strategies on the same plays\n")
     w(
-        "| Strategy | Deficit, all plays | Deficit, clear plays | Plays used (all / clear) |"
+        "| Strategy | Given up, all plays | Given up, clear plays | Plays used (all / clear) |"
     )
     w("|---|---|---|---|")
     for name, fn in fixed_strategies(key).items():
@@ -310,10 +319,10 @@ def report(rows, key):
     w("\n## Table 3. Invalid replies counted as the worst offered action\n")
     w(
         "Only models with an invalid reply are listed. The invalid reply counts as the offered "
-        "action with the largest deficit and as a miss for the best-action share.\n"
+        "action that gives up the most and as a miss for the best-action share.\n"
     )
     w(
-        "| Model | Condition | Invalid calls | Deficit (valid only) | Deficit (invalid = worst) | Best action (valid only) | Best action (invalid = miss) |"
+        "| Model | Condition | Invalid calls | Given up (valid only) | Given up (invalid = worst) | Best action (valid only) | Best action (invalid = miss) |"
     )
     w("|---|---|---|---|---|---|---|")
     for m in models:
@@ -321,26 +330,28 @@ def report(rows, key):
             s = summarize(by[(m, c)])
             if s["valid"] < s["calls"]:
                 w(
-                    f"| {short(m)} | {c} | {s['calls'] - s['valid']} | {f2(s['deficit'])} "
+                    f"| {short(m)} | {CONDITION_NAMES[c]} | {s['calls'] - s['valid']} | {f2(s['deficit'])} "
                     f"| {f2(s['deficit_invalid_worst'])} | {pc(s['best_share'])} "
                     f"| {pc(s['best_share_invalid_wrong'])} |"
                 )
 
-    w("\n## Table 4. Smallest model at or under the bar\n")
     w(
-        f"The bar is the scope's invented {BAR_PP:.1f} percentage point, shown for scale only; "
-        "the real bar is an open question. A model is listed if its mean deficit on all 50 plays "
-        "is at or under the bar.\n"
+        "\n## Table 4. Reliable models: those that give up less than the critical value\n"
     )
-    w("| Condition | Models at or under the bar (smallest first) |")
+    w(
+        f"The critical value is {CRITICAL_VALUE_PP:.1f} percentage point, set arbitrarily; the "
+        "real value is an open question. A model is listed if the win probability it gives up, "
+        "averaged over all 50 plays, is smaller than the critical value.\n"
+    )
+    w("| Condition | Reliable models (smallest first) |")
     w("|---|---|")
     for c in CONDITIONS:
         under = [
             short(m)
             for m in models
-            if (summarize(by[(m, c)])["deficit"] or 99) <= BAR_PP
+            if (summarize(by[(m, c)])["deficit"] or 99) < CRITICAL_VALUE_PP
         ]
-        w(f"| {c} | {', '.join(under) if under else 'none'} |")
+        w(f"| {CONDITION_NAMES[c]} | {', '.join(under) if under else 'no model'} |")
 
     all_cases = set(key)
     clear_cases = {c for c, k in key.items() if k["kind"] == "clear"}
@@ -351,8 +362,8 @@ def report(rows, key):
         fam_a, fam_b = run_families(rows, key, models, subset)
         w(f"\n## Tests A, {title}: one condition against another, same model\n")
         w(
-            "Difference = mean deficit in the left condition minus the right one, over the plays; "
-            "negative means the left condition has the smaller deficit. p is the sign-flip p-value, "
+            "Difference = the win probability given up in the left condition minus the right one, "
+            "over the plays; negative means the model gives up less in the left condition. p is the sign-flip p-value, "
             "Holm is the same p-value adjusted for the 21 tests of this table. The tests use valid "
             "replies only, so a model with many invalid replies (see Table 3) is tested on the plays it answered.\n"
         )
@@ -360,19 +371,19 @@ def report(rows, key):
         w("|---|---|---|---|---|---|---|---|")
         for t in fam_a:
             w(
-                f"| {short(t['model'])} | {t['left']} | {t['right']} | {t['n']} | {f2(t['diff'])} "
+                f"| {short(t['model'])} | {CONDITION_NAMES[t['left']]} | {CONDITION_NAMES[t['right']]} | {t['n']} | {f2(t['diff'])} "
                 f"| {f2(t['lo'])} to {f2(t['hi'])} | {pv(t['p'])} | {pv(t.get('p_holm'))} |"
             )
         w(f"\n## Tests B, {title}: each model and condition against a random pick\n")
         w(
-            "Difference = the model's mean deficit minus the expected deficit of a random pick "
-            "among the offered actions; negative means the model beats a random pick.\n"
+            "Difference = the win probability the model gives up minus what a random pick among "
+            "the offered actions gives up; negative means the model beats a random pick.\n"
         )
         w("| Model | Condition | Plays | Difference | 95% interval | p | Holm |")
         w("|---|---|---|---|---|---|---|")
         for t in fam_b:
             w(
-                f"| {short(t['model'])} | {t['left']} | {t['n']} | {f2(t['diff'])} "
+                f"| {short(t['model'])} | {CONDITION_NAMES[t['left']]} | {t['n']} | {f2(t['diff'])} "
                 f"| {f2(t['lo'])} to {f2(t['hi'])} | {pv(t['p'])} | {pv(t.get('p_holm'))} |"
             )
     return "\n".join(out) + "\n"

@@ -73,7 +73,7 @@ The page shows only the reason and the offered actions, which is what the judge 
 | `judge_reasons.py` | Writes the labeling sheet (`--sheet`) and sends the judge calls. |
 | `own_numbers.py` | The cited-figures check. |
 | `score_judge.py` | Writes `../results/judge_scores.md` and `../results/judged_replies.csv`. |
-| `make_label_page.py` | Builds the labeling page from `labels_sheet.csv`. |
+| `make_label_page.py` | Builds the labeling page from `labels_sheet.csv`; the facts check uses it too. |
 | `labels_sheet.csv`, `labels_sheet_2.csv` | The two sheets of 50 reasons, with the hand labels. |
 | `labels_page.html`, `labels_page_2.html` | The labeling pages, built by `make_label_page.py`. |
 | `../results/judge.jsonl` | One record per judge call: 6,136 calls, two runs over 3,068 reasons. |

@@ -289,6 +289,29 @@ def check2_lines(check2):
     return lines
 
 
+def other_trial_report(rows):
+    """The report for a trial other than the main one: the hand labels were drawn from the main
+    trial, so the section that checks them is replaced by a note."""
+    text = report(rows, None)
+    head = "## Check against the hand labels\n"
+    start = text.index(head)
+    end = text.index("\n## ", start + len(head))
+    note = (
+        "## Check against the hand labels\n\nThe hand labels were drawn from the main trial "
+        "(`results/trial.jsonl`), so they are checked in `judge_scores.md`, not here. The judge "
+        "and its settings are the same.\n"
+    )
+    text = text[:start] + note + text[end:]
+    head = "## The judge against itself\n"
+    start = text.index(head)
+    end = text.index("\n## ", start + len(head))
+    note = (
+        "## The judge against itself\n\nThis trial was judged once (run 1), so there is no "
+        "second run to compare.\n"
+    )
+    return text[:start] + note + text[end:]
+
+
 def report(rows, check, check2=None):
     lines = []
     w = lines.append
@@ -455,6 +478,11 @@ def main():
         action="store_true",
         help="write judge/labels_sheet_2.csv and stop",
     )
+    ap.add_argument(
+        "--tag",
+        help="score another trial: write judge_scores_TAG.md and judged_replies_TAG.csv; the "
+        "hand labels, drawn from the main trial, are not checked",
+    )
     args = ap.parse_args()
     replies = jr.valid_replies(args.trial)
     verdicts = jr.latest_judgements(args.judge)
@@ -464,6 +492,13 @@ def main():
         sample2 = draw_sample_2(replies, rows)
         path = jr.write_sheet(sample2, jr.actions_of(), jr.SHEET2, prefix="M")
         print(f"wrote {len(sample2)} rows to {path}")
+        return
+    if args.tag:
+        out_md = OUT_MD.with_name(f"judge_scores_{args.tag}.md")
+        out_csv = OUT_CSV.with_name(f"judged_replies_{args.tag}.csv")
+        out_md.write_text(other_trial_report(rows), encoding="utf-8")
+        write_csv(rows, out_csv)
+        print(f"wrote {out_md} and {out_csv}")
         return
     labels = read_labels()
     check = (

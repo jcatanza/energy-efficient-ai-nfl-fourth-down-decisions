@@ -1,0 +1,60 @@
+{
+  "source": "Hugging Face model API (https://huggingface.co/api/models/<weights>), fields cardData.license and safetensors.total, read on 10 November 2026. The weights page for each OpenRouter model is the hugging_face_id OpenRouter lists; Command R7B has none there, so its Cohere page was used.",
+  "note": "Parameters are the total the weights files hold. Ministral 8B's files hold 8.92 billion; Mistral's model page gives 8.4 billion for the language model and 0.4 billion for the image encoder, 8.8 in all, the figure Table 1 uses. Our prompts are text only, so the image encoder plays no part. Anthropic and OpenAI publish neither the size nor the weights of their models.",
+  "models": {
+    "meta-llama/llama-3.2-1b-instruct": {
+      "weights": "meta-llama/Llama-3.2-1B-Instruct",
+      "parameters": 1235814400,
+      "licence": "Llama 3.2 Community License",
+      "open_weights": true
+    },
+    "meta-llama/llama-3.2-3b-instruct": {
+      "weights": "meta-llama/Llama-3.2-3B-Instruct",
+      "parameters": 3212749824,
+      "licence": "Llama 3.2 Community License",
+      "open_weights": true
+    },
+    "google/gemma-3-4b-it": {
+      "weights": "google/gemma-3-4b-it",
+      "parameters": 4300079472,
+      "licence": "Gemma Terms of Use",
+      "open_weights": true
+    },
+    "qwen/qwen-2.5-7b-instruct": {
+      "weights": "Qwen/Qwen2.5-7B-Instruct",
+      "parameters": 7615616512,
+      "licence": "Apache 2.0",
+      "open_weights": true
+    },
+    "cohere/command-r7b-12-2024": {
+      "weights": "CohereLabs/c4ai-command-r7b-12-2024",
+      "parameters": 8028033024,
+      "licence": "CC BY-NC 4.0 (no commercial use)",
+      "open_weights": true
+    },
+    "meta-llama/llama-3.1-8b-instruct": {
+      "weights": "meta-llama/Llama-3.1-8B-Instruct",
+      "parameters": 8030261248,
+      "licence": "Llama 3.1 Community License",
+      "open_weights": true
+    },
+    "mistralai/ministral-8b-2512": {
+      "weights": "mistralai/Ministral-3-8B-Instruct-2512",
+      "parameters": 8918026240,
+      "licence": "Apache 2.0",
+      "open_weights": true
+    },
+    "anthropic/claude-opus-5.5": {
+      "weights": null,
+      "parameters": null,
+      "licence": "Proprietary; used through Anthropic's service",
+      "open_weights": false
+    },
+    "openai/gpt-5.6-sol": {
+      "weights": null,
+      "parameters": null,
+      "licence": "Proprietary; used through OpenAI's service",
+      "open_weights": false
+    }
+  }
+}

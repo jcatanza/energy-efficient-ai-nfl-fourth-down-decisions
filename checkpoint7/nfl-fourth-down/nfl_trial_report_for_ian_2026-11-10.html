@@ -515,6 +515,94 @@ about 0.003 seconds. The first call of a session took 2 to 3 seconds
 longer, because nfl4th downloads the game schedule from the internet. A
 small model&#39;s decision with nfl4th&#39;s numbers therefore takes about 2 to
 5 seconds, most of it in nfl4th.</p>
+<h3 id="the-models">The models</h3>
+<p>Table 3 gives each model&#39;s size, how its host stores the weights, and
+its licence. Size is the number of parameters, the model&#39;s learned
+weights. Quantization is the number format the host stores them in; bf16
+uses 16 bits per weight and fp8 uses 8. OpenRouter names it for only
+three of our hosts.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Size (billions of parameters)</th>
+<th>Quantization on our host</th>
+<th>Open weights</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Llama 3.2 1B</td>
+<td>1.24</td>
+<td>not stated</td>
+<td>yes</td>
+<td>Llama 3.2 Community License</td>
+</tr>
+<tr class="even">
+<td>Llama 3.2 3B</td>
+<td>3.21</td>
+<td>bf16</td>
+<td>yes</td>
+<td>Llama 3.2 Community License</td>
+</tr>
+<tr class="odd">
+<td>Gemma 3 4B</td>
+<td>4.30</td>
+<td>bf16</td>
+<td>yes</td>
+<td>Gemma Terms of Use</td>
+</tr>
+<tr class="even">
+<td>Qwen 2.5 7B</td>
+<td>7.62</td>
+<td>not stated</td>
+<td>yes</td>
+<td>Apache 2.0</td>
+</tr>
+<tr class="odd">
+<td>Command R7B</td>
+<td>8.03</td>
+<td>not stated</td>
+<td>yes</td>
+<td>CC BY-NC 4.0, no commercial use</td>
+</tr>
+<tr class="even">
+<td>Llama 3.1 8B</td>
+<td>8.03</td>
+<td>fp8</td>
+<td>yes</td>
+<td>Llama 3.1 Community License</td>
+</tr>
+<tr class="odd">
+<td>Ministral 8B</td>
+<td>8.8</td>
+<td>not stated</td>
+<td>yes</td>
+<td>Apache 2.0</td>
+</tr>
+<tr class="even">
+<td>Claude Opus 5.5</td>
+<td>not published</td>
+<td>not stated</td>
+<td>no</td>
+<td>Proprietary</td>
+</tr>
+<tr class="odd">
+<td>GPT-5.6 Sol</td>
+<td>not published</td>
+<td>not stated</td>
+<td>no</td>
+<td>Proprietary</td>
+</tr>
+</tbody>
+</table>
+<p>All seven small models have open weights, so a team could run them on
+its own computer; Command R7B&#39;s licence bars commercial use. The two
+large models can be used only through their makers&#39; services, and their
+makers publish neither size. Ministral 8B&#39;s weights files hold 8.92
+billion parameters, but 0.4 billion of them encode images, which our
+text prompts never use.</p>
 <h2 id="limits">Limits</h2>
 <ol type="1">
 <li><strong>Sample size:</strong> For Qwen 2.5 7B, the actions&#39; success
@@ -593,7 +681,8 @@ in <code>reason_first/</code> (pull request #58), the inference test in
 <code>nli/</code> and the count of repeated reasons in
 <code>reasons/</code>. Cost and time are computed by
 <code>costs/cost_time.py</code>, and nfl4th&#39;s time by
-<code>costs/time_nfl4th.py</code>. Each folder&#39;s README says how to
+<code>costs/time_nfl4th.py</code>. The model facts are in
+<code>models/model_facts.json</code>. Each folder&#39;s README says how to
 rerun it.</p>
 <h2 id="appendix-does-a-models-reason-support-its-decision">Appendix:
 does a model&#39;s reason support its decision?</h2>

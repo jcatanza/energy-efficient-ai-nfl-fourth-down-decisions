@@ -16,7 +16,7 @@ A fixed rule sets the bar higher than chance. Always trying for a first down giv
 
 Two large models, Claude Opus 5.5 and GPT-5.6 Sol, gave up only 0.10 to 0.17 points, far under the critical value. They did not need the actions' success probabilities: with them, neither changed by more than 0.02 points. Both beat always trying for a first down by about 2 points.
 
-A model counts as reliable if, on average, it gives up less win probability than a critical value, here arbitrarily set to one percentage point. With the game situation only, no model was reliable, i.e. gave up less than the critical value of one percentage point of win probability. With the actions' success probabilities added, Qwen 2.5 7B and Ministral 8B were reliable. Only Qwen 2.5 7B gave up so much less that luck alone would rarely explain it.
+A model counts as reliable if, on average, it gives up less win probability than a critical value, here arbitrarily set to one percentage point. With the game situation only, no model was reliable, i.e. gave up less than the critical value of one percentage point of win probability. With the actions' success probabilities added, Qwen 2.5 7B and Ministral 8B were reliable. Only Qwen 2.5 7B gave up so much less that luck alone would rarely explain it. Fifty plays cannot settle whether the two are reliable, though: the 95% range of each average includes the critical value.
 
 ## What we ran
 
@@ -73,6 +73,14 @@ Each line below gives a 95% interval: the range of average changes the data supp
 The project's second question asks for the smallest model that gives up less than the critical value, on average. Among our seven models, the actions' success probabilities lower that size. With the game situation only, no model gives up less than 1.0 percentage point. With the actions' success probabilities, Qwen 2.5 7B (7.6 billion parameters, 0.95) and Ministral 8B (8.8 billion, 0.91) do.
 
 Size alone predicts little. With the game situation only, Gemma 3 4B gives up less than Qwen 2.5 7B (1.40 against 2.30). Llama 3.1 8B (1.15) and Command R7B (1.78) stay above the critical value even with the actions' success probabilities. Our largest model has 8.8 billion parameters. So with the game situation only, a reliable model must be larger than that, and we cannot say how much larger.
+
+### How sure the averages are
+
+Each average in Tables 1 and 2 depends on which 50 plays we drew. To measure how much, we drew 50 plays at random from our 50, with replacement, and averaged a model's replies on them. We repeated this 10,000 times and kept the middle 95% of the averages as the range. The three runs of a play stay together, because they are not independent.
+
+- **The two small models under the critical value are not clearly under it.** With the actions' success probabilities, Qwen 2.5 7B gave up 0.95 points (95% range 0.17 to 2.07). Ministral 8B gave up 0.91 (0.15 to 2.03). Both ranges include 1.0.
+- **The two large models are clearly under it.** In both conditions, their ranges run from 0.02 to at most 0.30 points.
+- **With the game situation only, no small model's range lies wholly under 1.0.** Gemma 3 4B comes closest, at 0.63 to 2.43.
 
 ### What the actions' win probabilities show
 
@@ -176,7 +184,7 @@ All seven small models have open weights, so a team could run them on its own co
 
 Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. The large-model replies are in `results/trial_large.jsonl`, scored by `large/score_large.py` into `results/large_scores.md`. The comparison with always trying is `baseline/always_try.py`, and its table is in `results/always_try_scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
 
-The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), the inference test in `nli/` and the count of repeated reasons in `reasons/`. Cost and time are computed by `costs/cost_time.py`, and nfl4th's time by `costs/time_nfl4th.py`. The model facts are in `models/model_facts.json`. Each folder's README says how to rerun it.
+The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), the inference test in `nli/` and the count of repeated reasons in `reasons/`. Cost and time are computed by `costs/cost_time.py`, and nfl4th's time by `costs/time_nfl4th.py`. The model facts are in `models/model_facts.json`. The ranges are computed by `ranges/play_ranges.py`. Each folder's README says how to rerun it.
 
 ## Appendix: does a model's reason support its decision?
 

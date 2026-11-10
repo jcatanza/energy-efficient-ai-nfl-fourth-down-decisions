@@ -24,22 +24,22 @@ All three conditions together. "Replies with a wrong fact" counts among the repl
 | Qwen 2.5 7B | 7.6 | 450 | 183 | 251 | 2 | 2 | 1% | 0% to 4% |
 | Command R7B | 8.0 | 450 | 269 | 493 | 2 | 2 | 1% | 0% to 3% |
 | Llama 3.1 8B | 8.0 | 449 | 308 | 508 | 6 | 6 | 2% | 1% to 4% |
-| Ministral 8B | 8.8 | 448 | 358 | 698 | 22 | 22 | 6% | 4% to 9% |
-| All seven |  | 2998 | 1928 | 3229 | 100 | 87 | 5% | 4% to 6% |
+| Ministral 8B | 8.8 | 448 | 365 | 705 | 22 | 22 | 6% | 4% to 9% |
+| All seven |  | 2998 | 1935 | 3236 | 100 | 87 | 4% | 4% to 6% |
 
 ## By condition
 
 | Condition | Replies stating a fact | Replies with a wrong fact | Share | 95% range |
 |---|---|---|---|---|
 | Game situation only | 707 | 33 | 5% | 3% to 6% |
-| Game situation plus actions' success probabilities | 554 | 23 | 4% | 3% to 6% |
-| Game situation plus actions' win probabilities | 667 | 31 | 5% | 3% to 7% |
+| Game situation plus actions' success probabilities | 560 | 23 | 4% | 3% to 6% |
+| Game situation plus actions' win probabilities | 668 | 31 | 5% | 3% to 7% |
 
 ## By kind of fact
 
 | Kind | Facts stated | Facts wrong |
 |---|---|---|
-| score | 1512 | 63 |
+| score | 1519 | 63 |
 | field position | 436 | 8 |
 | down and distance | 491 | 2 |
 | quarter | 203 | 26 |
@@ -52,9 +52,9 @@ Average win probability given up, in percentage points, among replies that state
 | Condition | With a wrong fact: replies | Given up | Only right facts: replies | Given up |
 |---|---|---|---|---|
 | Game situation only | 33 | 2.14 | 674 | 2.01 |
-| Game situation plus actions' success probabilities | 23 | 2.89 | 531 | 1.75 |
-| Game situation plus actions' win probabilities | 31 | 2.05 | 636 | 1.71 |
-| All three | 87 | 2.30 | 1841 | 1.83 |
+| Game situation plus actions' success probabilities | 23 | 2.89 | 537 | 1.74 |
+| Game situation plus actions' win probabilities | 31 | 2.05 | 637 | 1.71 |
+| All three | 87 | 2.30 | 1848 | 1.83 |
 
 ## Repeated reasons
 

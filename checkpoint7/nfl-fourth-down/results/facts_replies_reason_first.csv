@@ -2099,7 +2099,7 @@ meta-llama/llama-3.2-3b-instruct,c50,full,3,0,0,False,0.5661,
 meta-llama/llama-3.2-3b-instruct,c50,none,1,2,0,False,0.5661,time: 10:03 (ok) | score: trailing by 14 (ok)
 meta-llama/llama-3.2-3b-instruct,c50,none,2,1,0,False,0.5661,field position: opponent's 49-yard line (ok)
 meta-llama/llama-3.2-3b-instruct,c50,none,3,0,0,False,0.5661,
-mistralai/ministral-8b-2512,c01,components,1,0,0,False,0.0,
+mistralai/ministral-8b-2512,c01,components,1,1,0,False,0.0,score: 7 points separating (ok)
 mistralai/ministral-8b-2512,c01,components,2,0,0,False,0.0,
 mistralai/ministral-8b-2512,c01,components,3,0,0,False,0.0,
 mistralai/ministral-8b-2512,c01,full,1,1,0,False,0.0,down and distance: 4th-and-9 (ok)
@@ -2225,9 +2225,9 @@ mistralai/ministral-8b-2512,c14,full,3,2,0,False,0.0,field position: opponent's 
 mistralai/ministral-8b-2512,c14,none,1,2,0,False,0.0,field position: opponent's 1-yard line (ok) | down and distance: 4th-and-1 (ok)
 mistralai/ministral-8b-2512,c14,none,2,4,1,False,0.0,down and distance: 4th-and-1 (ok) | field position: opponent's 1-yard line (ok) | score: 10-point deficit (ok) | quarter: 4th quarter (wrong)
 mistralai/ministral-8b-2512,c14,none,3,3,0,False,0.0,field position: opponent's 1-yard line (ok) | down and distance: 4th-and-1 (ok) | score: 10-point deficit (ok)
-mistralai/ministral-8b-2512,c15,components,1,0,0,False,1.0,
-mistralai/ministral-8b-2512,c15,components,2,0,0,False,1.0,
-mistralai/ministral-8b-2512,c15,components,3,0,0,False,1.0,
+mistralai/ministral-8b-2512,c15,components,1,1,0,False,1.0,score: 7 points separating (ok)
+mistralai/ministral-8b-2512,c15,components,2,1,0,False,1.0,score: 7 points separating (ok)
+mistralai/ministral-8b-2512,c15,components,3,1,0,False,1.0,score: 7 points separating (ok)
 mistralai/ministral-8b-2512,c15,full,1,0,0,False,0.0,
 mistralai/ministral-8b-2512,c15,full,2,1,0,False,0.0,field position: opponent's 12-yard line (ok)
 mistralai/ministral-8b-2512,c15,full,3,0,0,False,0.0,
@@ -2336,7 +2336,7 @@ mistralai/ministral-8b-2512,c26,none,3,3,0,False,0.0,score: Trailing by 14 (ok) 
 mistralai/ministral-8b-2512,c27,components,1,2,0,False,0.0,score: Trailing by 8 (ok) | field position: opponent's 1-yard line (ok)
 mistralai/ministral-8b-2512,c27,components,2,1,0,False,0.0,field position: the 1-yard line (ok)
 mistralai/ministral-8b-2512,c27,components,3,1,0,False,0.0,score: 8-point deficit (ok)
-mistralai/ministral-8b-2512,c27,full,1,0,0,False,0.0,
+mistralai/ministral-8b-2512,c27,full,1,1,0,False,0.0,score: 8 points separating (ok)
 mistralai/ministral-8b-2512,c27,full,2,2,0,False,0.0,field position: opponent's 1-yard line (ok) | score: 8-point deficit (ok)
 mistralai/ministral-8b-2512,c27,full,3,1,0,False,0.0,field position: their own 1-yard line (ok)
 mistralai/ministral-8b-2512,c27,none,1,2,0,False,0.0,field position: opponent's 1-yard line (ok) | down and distance: 4th-and-1 (ok)
@@ -2450,7 +2450,7 @@ mistralai/ministral-8b-2512,c39,full,3,2,0,False,0.0,score: 7-point lead (ok) | 
 mistralai/ministral-8b-2512,c39,none,1,2,0,False,0.0,score: 7-point lead (ok) | quarter: second quarter (ok)
 mistralai/ministral-8b-2512,c39,none,2,4,0,False,5.4065,time: 1:24 (ok) | score: 7-point lead (ok) | field position: The 2-yard line (ok) | down and distance: 4th-and-10 (ok)
 mistralai/ministral-8b-2512,c39,none,3,3,0,False,5.4065,field position: own 2-yard line (ok) | time: 1:24 (ok) | score: 7-point lead (ok)
-mistralai/ministral-8b-2512,c40,components,1,0,0,False,1.0738,
+mistralai/ministral-8b-2512,c40,components,1,1,0,False,1.0738,score: 5 points separating (ok)
 mistralai/ministral-8b-2512,c40,components,2,1,0,False,1.0738,score: 5-point deficit (ok)
 mistralai/ministral-8b-2512,c40,components,3,1,0,False,1.0738,score: 5-point deficit (ok)
 mistralai/ministral-8b-2512,c40,full,1,0,0,False,0.0,
@@ -2488,7 +2488,7 @@ mistralai/ministral-8b-2512,c43,none,2,2,0,False,5.8482,score: Trailing by 3 (ok
 mistralai/ministral-8b-2512,c43,none,3,0,0,False,0.0,
 mistralai/ministral-8b-2512,c44,components,1,1,0,False,0.0,score: 7-point deficit (ok)
 mistralai/ministral-8b-2512,c44,components,2,2,0,False,0.0,down and distance: 4th-and-10 (ok) | score: 7-point deficit (ok)
-mistralai/ministral-8b-2512,c44,components,3,0,0,False,0.0,
+mistralai/ministral-8b-2512,c44,components,3,1,0,False,0.0,score: 7 points separating (ok)
 mistralai/ministral-8b-2512,c44,full,2,0,0,False,0.0,
 mistralai/ministral-8b-2512,c44,full,3,2,0,False,0.0,field position: The 10-yard line (ok) | score: 7-point deficit (ok)
 mistralai/ministral-8b-2512,c44,none,1,2,0,False,0.4282,score: trailing by 7 (ok) | down and distance: 4th-and-10 (ok)

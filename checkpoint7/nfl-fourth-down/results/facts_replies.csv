@@ -194,7 +194,7 @@ cohere/command-r7b-12-2024,c22,components,3,0,0,False,0.0,
 cohere/command-r7b-12-2024,c22,full,1,0,0,False,0.0,
 cohere/command-r7b-12-2024,c22,full,2,0,0,False,0.0,
 cohere/command-r7b-12-2024,c22,full,3,0,0,False,0.0,
-cohere/command-r7b-12-2024,c22,none,1,1,0,False,0.0,down and distance: 4th-and-1 (ok)
+cohere/command-r7b-12-2024,c22,none,1,2,0,False,0.0,score: three points separating (ok) | down and distance: 4th-and-1 (ok)
 cohere/command-r7b-12-2024,c22,none,2,4,1,False,0.0,time: 3:52 (ok) | score: trailing by 3 (ok) | down and distance: 4th and 1 (ok) | time: 2:52 (wrong)
 cohere/command-r7b-12-2024,c22,none,3,0,0,False,0.0,
 cohere/command-r7b-12-2024,c23,components,1,1,0,False,0.0,down and distance: fourth-and-two (ok)
@@ -2070,7 +2070,7 @@ meta-llama/llama-3.2-3b-instruct,c39,none,2,2,0,False,5.4065,time: 1:24 (ok) | s
 meta-llama/llama-3.2-3b-instruct,c39,none,3,2,0,False,5.4065,field position: the 2-yard line (ok) | time: 1:24 (ok)
 meta-llama/llama-3.2-3b-instruct,c40,components,1,0,0,False,0.0,
 meta-llama/llama-3.2-3b-instruct,c40,components,2,0,0,False,1.0738,
-meta-llama/llama-3.2-3b-instruct,c40,components,3,0,0,True,1.0738,
+meta-llama/llama-3.2-3b-instruct,c40,components,3,1,1,True,1.0738,score: 2 points required to tie (wrong)
 meta-llama/llama-3.2-3b-instruct,c40,full,1,0,0,False,0.0,
 meta-llama/llama-3.2-3b-instruct,c40,full,2,1,0,False,0.0,time: 2:34 (ok)
 meta-llama/llama-3.2-3b-instruct,c40,full,3,0,0,False,0.0,
@@ -2106,7 +2106,7 @@ meta-llama/llama-3.2-3b-instruct,c43,none,2,2,0,False,5.8482,time: 6:59 (ok) | s
 meta-llama/llama-3.2-3b-instruct,c43,none,3,2,0,False,5.8482,score: trailing by 3 (ok) | time: 6:59 (ok)
 meta-llama/llama-3.2-3b-instruct,c44,components,1,2,0,False,0.4282,down and distance: 4th and 10 (ok) | time: 10:00 (ok)
 meta-llama/llama-3.2-3b-instruct,c44,components,2,0,0,False,0.0,
-meta-llama/llama-3.2-3b-instruct,c44,components,3,0,0,True,0.0,
+meta-llama/llama-3.2-3b-instruct,c44,components,3,1,1,True,0.0,score: 2 points required to tie (wrong)
 meta-llama/llama-3.2-3b-instruct,c44,full,1,1,0,False,0.4282,down and distance: 4th and 10 (ok)
 meta-llama/llama-3.2-3b-instruct,c44,full,2,0,0,False,0.0,
 meta-llama/llama-3.2-3b-instruct,c44,full,3,0,0,False,0.0,
@@ -2249,7 +2249,7 @@ mistralai/ministral-8b-2512,c09,none,1,2,0,False,0.0,score: 7-point lead (ok) | 
 mistralai/ministral-8b-2512,c09,none,2,2,0,False,0.0,score: 7-point lead (ok) | down and distance: 4th-and-3 (ok)
 mistralai/ministral-8b-2512,c09,none,3,1,0,False,0.0,score: 7-point lead (ok)
 mistralai/ministral-8b-2512,c10,components,1,0,0,False,0.0,
-mistralai/ministral-8b-2512,c10,components,2,0,0,False,0.0,
+mistralai/ministral-8b-2512,c10,components,2,1,0,False,0.0,score: 6 points separating (ok)
 mistralai/ministral-8b-2512,c10,components,3,1,0,False,0.0,score: 6-point lead (ok)
 mistralai/ministral-8b-2512,c10,full,1,1,0,False,0.0,down and distance: 4th-and-16 (ok)
 mistralai/ministral-8b-2512,c10,full,2,1,0,False,0.0,field position: their 21-yard line (ok)

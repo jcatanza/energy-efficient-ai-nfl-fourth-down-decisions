@@ -135,6 +135,26 @@ class StatedFactsTests(unittest.TestCase):
             [("score is only by 3 points", False)],
         )
 
+    def test_points_required_to_tie_means_trailing_by_that_many(self):
+        self.assertEqual(
+            found("That is more than the 2 points required to tie the game."),
+            [("2 points required to tie", False)],
+        )
+        self.assertEqual(
+            found("We have the 7 points needed to tie the game."),
+            [("7 points needed to tie", True)],
+        )
+
+    def test_points_separating_is_compared_by_size(self):
+        self.assertEqual(
+            found("With only 7 points separating the teams, kick."),
+            [("7 points separating", True)],
+        )
+        self.assertEqual(
+            found("The teams are separated by just 6 points."),
+            [("separated by just 6 points", False)],
+        )
+
     def test_within_is_not_read_as_an_exact_score(self):
         self.assertEqual(found("The game is within 3 points."), [])
 

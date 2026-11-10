@@ -17,8 +17,9 @@ are wrong. The reason "We trail by 7 on 4th and 9" states two facts, and both ar
 2. **A wrong fact** is one whose value differs from the prompt. Every play is a fourth down, so
    any other down ("we're 3rd and 1") is wrong.
 3. **A score needs a direction word** (trail, lead, down, up, ahead, behind, deficit, tied), so
-   "a field goal is worth 3 points" is not a score. "The score is only by 3 points" has a size
-   but no direction, and the program compares the size alone.
+   "a field goal is worth 3 points" is not a score. "The score is only by 3 points" and "6 points
+   separating the teams" have a size but no direction, and the program compares the size alone.
+   "The 2 points required to tie the game" says the team trails by 2.
 4. **"Their own N-yard line"** takes its side from the clause's subject. "The team is on their
    own 37" means the team's own 37. "The opponent is on their own 42" means the opponent's 42.
 5. **Statements about a later moment are skipped.** "A field goal gives us a 3-point lead" in a
@@ -61,7 +62,10 @@ value, as defined above. `python facts/score_facts.py --write-sheet-2` draws it,
 On sheet 2, labeled on 10 November 2026, he judged the program right on 45 of 50 (95% range 79%
 to 96%), so it passes. It was right on all 20 replies where it found a wrong fact and all 20
 where it found only right facts. All five misses are among the 10 where it found no fact, so the
-program undercounts facts more than it misreads them.
+program undercounts facts more than it misreads them. Two of those five held a score phrase the
+program did not know ("the 2 points required to tie the game", F07; "only 6 points separating
+the teams", F47). The program learned both afterwards, so the report lists those two rows as
+changed after labeling.
 
 To label a sheet:
 

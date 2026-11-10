@@ -135,6 +135,10 @@ Each call records its tokens and elapsed time. We priced the tokens at the rate 
 
 Per 1,000 decisions, GPT-5.6 Sol costs $2.81 and Claude Opus 5.5 costs $7.46, against 1 to 4 cents for a small model. In exchange, a large model gives up at most one eighth as much win probability as the best small model. Even so, 1,000 decisions by Claude Opus 5.5 cost under $8. A large model usually answers in 4 to 5 seconds, but one call in ten takes over 35.
 
+Systems A, C and D also need nfl4th's numbers before each decision, so its time belongs to them. nfl4th runs on our computer, a laptop with an Intel Core i7-12700H, so it charges no fee. After loading, one call on our 50 plays took 1.8 seconds. One call on all 1,883 fourth downs of the season took 6.9 seconds.
+
+So a call has a fixed part of about 1.7 seconds, and each play adds about 0.003 seconds. The first call of a session took 2 to 3 seconds longer, because nfl4th downloads the game schedule from the internet. A small model's decision with nfl4th's numbers therefore takes about 2 to 5 seconds, most of it in nfl4th.
+
 ## Limits
 
 1. **Sample size:** For Qwen 2.5 7B, the actions' success probabilities cut the win probability given up by more than luck would explain. It passes even after the Holm adjustment, which allows for running 21 comparisons at once. Two more models, Command R7B and Ministral 8B, have p-values under 0.05 before the adjustment, but not after it. Fifty plays leave the rest uncertain: 12 of the 21 comparisons between conditions have a 95% interval that includes zero.
@@ -154,7 +158,7 @@ Per 1,000 decisions, GPT-5.6 Sol costs $2.81 and Claude Opus 5.5 costs $7.46, ag
 
 Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. The large-model replies are in `results/trial_large.jsonl`, scored by `large/score_large.py` into `results/large_scores.md`. The comparison with always trying is `baseline/always_try.py`, and its table is in `results/always_try_scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
 
-The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), the inference test in `nli/` and the count of repeated reasons in `reasons/`. Cost and time are computed by `costs/cost_time.py`. Each folder's README says how to rerun it.
+The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), the inference test in `nli/` and the count of repeated reasons in `reasons/`. Cost and time are computed by `costs/cost_time.py`, and nfl4th's time by `costs/time_nfl4th.py`. Each folder's README says how to rerun it.
 
 ## Appendix: does a model's reason support its decision?
 

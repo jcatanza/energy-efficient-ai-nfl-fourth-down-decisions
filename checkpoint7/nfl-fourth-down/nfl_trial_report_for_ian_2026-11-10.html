@@ -505,6 +505,16 @@ large model gives up at most one eighth as much win probability as the
 best small model. Even so, 1,000 decisions by Claude Opus 5.5 cost under
 $8. A large model usually answers in 4 to 5 seconds, but one call in ten
 takes over 35.</p>
+<p>Systems A, C and D also need nfl4th&#39;s numbers before each decision,
+so its time belongs to them. nfl4th runs on our computer, a laptop with
+an Intel Core i7-12700H, so it charges no fee. After loading, one call
+on our 50 plays took 1.8 seconds. One call on all 1,883 fourth downs of
+the season took 6.9 seconds.</p>
+<p>So a call has a fixed part of about 1.7 seconds, and each play adds
+about 0.003 seconds. The first call of a session took 2 to 3 seconds
+longer, because nfl4th downloads the game schedule from the internet. A
+small model&#39;s decision with nfl4th&#39;s numbers therefore takes about 2 to
+5 seconds, most of it in nfl4th.</p>
 <h2 id="limits">Limits</h2>
 <ol type="1">
 <li><strong>Sample size:</strong> For Qwen 2.5 7B, the actions&#39; success
@@ -582,8 +592,9 @@ built this folder under <code>checkpoint6</code>. It now sits under
 in <code>reason_first/</code> (pull request #58), the inference test in
 <code>nli/</code> and the count of repeated reasons in
 <code>reasons/</code>. Cost and time are computed by
-<code>costs/cost_time.py</code>. Each folder&#39;s README says how to rerun
-it.</p>
+<code>costs/cost_time.py</code>, and nfl4th&#39;s time by
+<code>costs/time_nfl4th.py</code>. Each folder&#39;s README says how to
+rerun it.</p>
 <h2 id="appendix-does-a-models-reason-support-its-decision">Appendix:
 does a model&#39;s reason support its decision?</h2>
 <p>Every reply gives an action and a short reason, of about 52 words.

@@ -101,11 +101,11 @@ The coaches' actual plays beat a random pick by far more. They gave up 0.28 poin
 
 Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
 
-The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), and the reason-first rerun in `reason_first/` (pull request #58). Each folder's README says how to rerun it.
+The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), and the inference test in `nli/`. Each folder's README says how to rerun it.
 
 ## Appendix: does a model's reason support its decision?
 
-Every reply gives an action and a short reason, of about 52 words. The scores above judge only the action. This appendix asks three questions about the reason. Does it argue for the chosen action? Are the facts it states about the play true? And does asking for the reason before the action change the decision?
+Every reply gives an action and a short reason, of about 52 words. The scores above judge only the action. This appendix asks three questions about the reason. Does it argue for the chosen action? Are the facts it states about the play true? And does asking for the reason before the action change the decision? It also tests a cheaper way to answer the first question.
 
 ### A.1 Does the reason argue for the chosen action?
 
@@ -168,8 +168,24 @@ The change is clear for the models that rarely change their minds on their own. 
 
 With the reason first, these three models changed 15% to 27% of their decisions, and all three gave up more win probability. Llama 3.2 1B often broke the reply format when the action came last, and only 301 of its 450 replies were valid.
 
-### A.4 What the appendix means for the study
+### A.4 Can a small inference model replace the judge?
+
+The judge, gpt-oss-120b, is a large model reached over the internet. We tested whether a small model on our own machine could do its job.
+
+A natural-language inference model reads two texts and gives the probability that the first implies the second. We used DeBERTa-v3-base, an open-weight model with 184 million parameters. For each reason, it scored the sentence "The best choice is to <action>" once for each offered action. Its verdict is the action with the highest probability, or "unclear" when none is above 0.5. We fixed these rules before seeing any result.
+
+The check is the judge's. The model must agree with the hand labels on whether the reason argues for the model's choice, on at least 45 of 50 per sheet. The last column scores a rule that always answers "try for a first down". Most reasons argue for that action, so the rule shows how much agreement comes for free.
+
+| Sheet | Inference model agrees | Judge agrees | "Always try" agrees |
+|---|---|---|---|
+| 1 | 37 of 50 | 50 of 50 | 42 of 50 |
+| 2 | 40 of 50 | 45 of 50 | 28 of 50 |
+
+**Result:** the inference model fails both sheets. On sheet 1 it agrees less often than the "always try" rule. It calls 611 of 3,068 reasons "unclear", because many reasons weigh two actions before concluding. It cannot replace the judge.
+
+### A.5 What the appendix means for the study
 
 1. A reason almost always argues for its own choice. So a reason is weak evidence that the choice is good.
 2. The smallest model states wrong facts about the play several times as often as the others. That is a size effect the decision scores alone do not show.
 3. Putting the reason first is not a cheap way to improve small models' decisions.
+4. A small inference model cannot check the reasons; the larger judge is needed.

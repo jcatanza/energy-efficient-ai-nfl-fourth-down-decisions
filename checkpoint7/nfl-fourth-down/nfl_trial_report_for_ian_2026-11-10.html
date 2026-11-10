@@ -408,16 +408,17 @@ folder under <code>checkpoint6</code>. It now sits under
 <code>checkpoint7</code>, where the project continues.</p>
 <p>The appendix&#39;s work is in the same folder. The judge is in
 <code>judge/</code> (pull request #57), the facts check in
-<code>facts/</code> (pull requests #58 and #59), and the reason-first
-rerun in <code>reason_first/</code> (pull request #58). Each folder&#39;s
-README says how to rerun it.</p>
+<code>facts/</code> (pull requests #58 and #59), the reason-first rerun
+in <code>reason_first/</code> (pull request #58), and the inference test
+in <code>nli/</code>. Each folder&#39;s README says how to rerun it.</p>
 <h2 id="appendix-does-a-models-reason-support-its-decision">Appendix:
 does a model&#39;s reason support its decision?</h2>
 <p>Every reply gives an action and a short reason, of about 52 words.
 The scores above judge only the action. This appendix asks three
 questions about the reason. Does it argue for the chosen action? Are the
 facts it states about the play true? And does asking for the reason
-before the action change the decision?</p>
+before the action change the decision? It also tests a cheaper way to
+answer the first question.</p>
 <h3 id="a1-does-the-reason-argue-for-the-chosen-action">A.1 Does the
 reason argue for the chosen action?</h3>
 <p>A second model, the judge, read each reason and named the action it
@@ -615,7 +616,51 @@ prompt pick different actions some of the time. For Gemma 3 4B, Qwen 2.5
 decisions, and all three gave up more win probability. Llama 3.2 1B
 often broke the reply format when the action came last, and only 301 of
 its 450 replies were valid.</p>
-<h3 id="a4-what-the-appendix-means-for-the-study">A.4 What the appendix
+<h3 id="a4-can-a-small-inference-model-replace-the-judge">A.4 Can a
+small inference model replace the judge?</h3>
+<p>The judge, gpt-oss-120b, is a large model reached over the internet.
+We tested whether a small model on our own machine could do its job.</p>
+<p>A natural-language inference model reads two texts and gives the
+probability that the first implies the second. We used DeBERTa-v3-base,
+an open-weight model with 184 million parameters. For each reason, it
+scored the sentence &quot;The best choice is to <action>&quot; once for each
+offered action. Its verdict is the action with the highest probability,
+or &quot;unclear&quot; when none is above 0.5. We fixed these rules before seeing
+any result.</p>
+<p>The check is the judge&#39;s. The model must agree with the hand labels
+on whether the reason argues for the model&#39;s choice, on at least 45 of
+50 per sheet. The last column scores a rule that always answers &quot;try for
+a first down&quot;. Most reasons argue for that action, so the rule shows how
+much agreement comes for free.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Sheet</th>
+<th>Inference model agrees</th>
+<th>Judge agrees</th>
+<th>&quot;Always try&quot; agrees</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>37 of 50</td>
+<td>50 of 50</td>
+<td>42 of 50</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>40 of 50</td>
+<td>45 of 50</td>
+<td>28 of 50</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong> the inference model fails both sheets. On
+sheet 1 it agrees less often than the &quot;always try&quot; rule. It calls 611 of
+3,068 reasons &quot;unclear&quot;, because many reasons weigh two actions before
+concluding. It cannot replace the judge.</p>
+<h3 id="a5-what-the-appendix-means-for-the-study">A.5 What the appendix
 means for the study</h3>
 <ol type="1">
 <li>A reason almost always argues for its own choice. So a reason is
@@ -625,6 +670,8 @@ as often as the others. That is a size effect the decision scores alone
 do not show.</li>
 <li>Putting the reason first is not a cheap way to improve small models&#39;
 decisions.</li>
+<li>A small inference model cannot check the reasons; the larger judge
+is needed.</li>
 </ol>
 </body>
 </html>

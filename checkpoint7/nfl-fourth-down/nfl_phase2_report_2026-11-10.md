@@ -15,9 +15,10 @@ A model counts as reliable if it gives up less than 1.0 point per play on averag
 **What we found:**
 
 1. **Two large models are reliable.** Claude Opus 5.5 and GPT-5.6 Sol gave up 0.10 to 0.17 points per play. When we redrew the 50 plays at random 10,000 times, 95% of their averages fell between 0.02 and 0.30.
-2. **No small model is clearly reliable.** With the success probabilities, Qwen 2.5 7B and Ministral 8B gave up 0.95 and 0.91 points. But about 4 in 10 redraws of the plays put each over 1.0. Given the game situation only, the seven small models gave up 2.16 points on average. A rule that always tries for a first down gives up 2.17.
-3. **The large models cost far more.** Per 1,000 decisions, they cost $2.81 and $7.46; a small model costs 1 to 4 cents.
-4. **A rationale almost always argues for its own choice**, in 99% of replies. So a rationale is weak evidence that the choice is good. The smallest model, Llama 3.2 1B, states a wrong fact about the play in 28% of the replies that state one.
+2. **No small model is clearly reliable on its own judgment.** With the success probabilities, Qwen 2.5 7B and Ministral 8B gave up 0.95 and 0.91 points. But about 4 in 10 redraws of the plays put each over 1.0. Given the game situation only, the seven small models gave up 2.16 points on average. A rule that always tries for a first down gives up 2.17.
+3. **Printing the answer does not fix the small models.** In system D the prompt prints each action's win probability. Yet 43% of the small models' replies chose another action, mostly trying for a first down. Only Ministral 8B is clearly reliable there, at 0.20 points.
+4. **The large models cost far more.** Per 1,000 decisions, they cost $2.81 and $7.46; a small model costs 1 to 4 cents.
+5. **A rationale almost always argues for its own choice**, in 99% of replies. So a rationale is weak evidence that the choice is good. The smallest model, Llama 3.2 1B, states a wrong fact about the play in 28% of the replies that state one.
 
 ## The six systems and the baselines
 
@@ -32,7 +33,7 @@ Ian defined six systems. Each makes the same decision on each of the 50 plays: t
 | E | Claude Opus 5.5, GPT-5.6 Sol | Nothing | 0.10, 0.17 |
 | F | Claude Opus 5.5, GPT-5.6 Sol | As in C | 0.12, 0.16 |
 
-For B, C and D, the figure is the average of the seven models; for E and F, the table gives each large model's own figure. Each model answered every play three times, and the figure averages its valid replies. A reply is valid when it names one offered action in the required format. All 600 replies of the large models were valid, and 3,068 of the small models' 3,150.
+For B, C and D, the figure is the average of the seven models. For E and F, it is each large model's own figure. Each model answered every play three times, and the figure averages its valid replies. A reply is valid when it names one offered action in the required format. All 600 replies of the large models were valid, and 3,068 of the small models' 3,150.
 
 System A gives up nothing by construction, because nfl4th is what we score against. In system D the prompt prints nfl4th's win probability for each action, so the best action carries the largest number. D tests whether a model can read numbers, not whether it can judge football.
 
@@ -72,6 +73,7 @@ Each average depends on which 50 plays we drew. To measure that dependence, we d
 - **The large models are clearly under the critical value.** Their ranges run from 0.02 to at most 0.30 points, in both systems.
 - **Two small models are under it on our plays, but not clearly.** In system C, Qwen 2.5 7B gave up 0.95 points (range 0.17 to 2.07) and Ministral 8B 0.91 (range 0.15 to 2.03). Both ranges include 1.0.
 - **In system B, no small model's range lies wholly under 1.0.** Gemma 3 4B comes closest, at 0.63 to 2.43.
+- **In system D, one small model is clearly under it.** Ministral 8B gave up 0.20 points, with a range of 0.08 to 0.34. System D prints the answer, though, so this shows that Ministral 8B reads numbers well, not that it judges football.
 
 ![Figure 2](figures/fig1_size.png)
 
@@ -131,15 +133,15 @@ The win probability given up rose from 1.72 to 1.97 points per reply. Matched pl
 2. **Fifty plays are few.** Only differences that survive the Holm adjustment are beyond luck, and two small models' ranges straddle the critical value.
 3. **The large models ran differently.** Neither accepts a temperature, the setting that controls how much replies vary, so each ran at its default. The small models ran at 0.7. The large models could also reason before replying, within 16,000 tokens.
 4. **We chose the large models' tests after a first look at their scores.** Their p-values are therefore less firm than the small models' tests, which we fixed in advance.
-5. **One person labeled the rationales.** Lu Zhu is labeling the second set, so we will learn how often two people agree.
+5. **One person labeled the rationales.** Lu Zhu is labeling the judge's second set independently, so we will learn how often two people agree.
 6. **Prices date from 10 November.** The small models ran on 8 November, so a price change between those dates would not show.
 
 ## What remains
 
 1. **Lu Zhu's labels:** they will give a fair target for the judge's agreement.
-2. **A run on a Colab graphics processor:** one small model on hardware we control, for time and hardware figures. It would take about 1½ hours, mostly waiting.
+2. **A run on a Colab graphics processor:** one small reasoning model on hardware we control, for time and hardware figures. It would take about 2½ to 3 hours, mostly waiting.
 3. **Two paused tests:** asking for structured claims, and changing one fact of a play to see whether the rationale follows. Both wait until the next report.
-4. **Small reasoning models:** open-weight models that work through a problem before they answer. They have not yet met the fourth-down plays; the next report will cover them.
+4. **Small reasoning models:** open-weight models that work through a problem before they answer. Five of them are now answering 200 plays, which include the 50 of this report. The next report will cover them, with every system on all 200 plays.
 
 ## Appendix A: the models
 
@@ -165,7 +167,7 @@ Two words recur. A call is one request to a model; its reply is what the model s
 
 ### B.1 Why we count each play, not each reply, as one piece of evidence
 
-Each model answered every play three times, so it has 150 replies in each system. The three replies to one play are not three separate pieces of evidence. They answer the same situation, so they usually agree. Counting them as independent would be like asking one person the same question three times and calling it a survey of three people.
+Each model answered every play three times, so it has 150 calls, and up to 150 valid replies, in each system. The three replies to one play are not three separate pieces of evidence. They answer the same situation, so they usually agree. Counting them as independent would be like asking one person the same question three times and calling it a survey of three people.
 
 So we first average each play's valid replies into one number per play. The 50 per-play numbers are the evidence. When we redraw at random to measure uncertainty, we redraw whole plays, keeping all the replies to a play together. Counting the 150 replies as independent would make every range too narrow.
 
@@ -223,7 +225,7 @@ The ranges and p-values cover two sources of variation: which plays we drew, and
 
 ### B.7 Settings
 
-Each range uses 10,000 redraws, and each p-value 20,000 sign patterns. The random draws start from a fixed number, 20261110, called a seed, so every rerun gives the same numbers. With 20,000 patterns, the smallest possible p-value is 1 in 20,001, about 0.00005; the report prints any value under 0.001 as "under 0.001". The test and the adjustment are in `score_trial.py`, and the ranges of averages in `ranges/play_ranges.py`.
+Each range uses 10,000 redraws, and each p-value 20,000 sign patterns. The random choices of plays and of signs start from a fixed number, 20261110, called a seed, so every rerun gives the same numbers. With 20,000 patterns, the smallest possible p-value is 1 in 20,001, about 0.00005; the report prints any value under 0.001 as "under 0.001". The test and the adjustment are in `score_trial.py`, and the ranges of averages in `ranges/play_ranges.py`.
 
 ## Appendix C: where the files are
 

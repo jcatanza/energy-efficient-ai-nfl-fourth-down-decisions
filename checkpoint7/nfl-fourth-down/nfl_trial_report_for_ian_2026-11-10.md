@@ -1,6 +1,6 @@
 # Does knowing the success probabilities of a field goal attempt and a first down attempt improve a model's fourth-down decisions?
 
-Joseph Catanzarite, with Claude Sonnet as research partner. Draft of 10 November 2026, for Ian's review on Friday 13 November. It adds a comparison with always trying for a first down and an appendix on whether each model's written reason supports its decision.
+Joseph Catanzarite, with Claude Sonnet as research partner. Draft of 10 November 2026, for Ian's review on Friday 13 November. It adds two large models, a comparison with always trying for a first down and an appendix on whether each model's written reason supports its decision.
 
 Using NFL fourth downs for this study was Lu Zhu's idea. Lu wrote the oil-work cases and answer key, and this study follows that design.
 
@@ -13,6 +13,8 @@ Using NFL fourth downs for this study was Lu Zhu's idea. Lu wrote the oil-work c
 **Main results:** With the actions' success probabilities added, six of the seven models gave up less win probability on average. Giving up less means that, on average, the model's choices are more consistent with the best action. Across the seven models, the average share of choices that named the best action rose from 49% to 62%.
 
 A fixed rule sets the bar higher than chance. Always trying for a first down gives up 2.17 points, because that action is best on 23 of the 50 plays. With the game situation only, the seven models average 2.16, no better than the rule. With the actions' success probabilities, five models give up less than the rule. After the Holm adjustment, none does so by more than luck would explain.
+
+Two large models, Claude Opus 5.5 and GPT-5.6 Sol, gave up only 0.10 to 0.17 points, far under the critical value. They did not need the actions' success probabilities: with them, neither changed by more than 0.02 points. Both beat always trying for a first down by about 2 points.
 
 A model counts as reliable if, on average, it gives up less win probability than a critical value, here arbitrarily set to one percentage point. With the game situation only, no model was reliable, i.e. gave up less than the critical value of one percentage point of win probability. With the actions' success probabilities added, Qwen 2.5 7B and Ministral 8B were reliable. Only Qwen 2.5 7B gave up so much less that luck alone would rarely explain it.
 
@@ -98,6 +100,26 @@ We compared each model and condition with the rule, play by play, with the same 
 
 So Qwen 2.5 7B's gain from the actions' success probabilities is beyond chance against its own game-situation-only replies. Fifty plays cannot yet show that it beats a model that always tries.
 
+### Large models: systems E and F
+
+Ian asked for two more systems, both large proprietary models. System E gets the game situation only, and system F adds the actions' success probabilities. We ran Claude Opus 5.5 and GPT-5.6 Sol on the same 50 plays, three times per condition. Neither model accepts a temperature, so each ran at its default. Both reason before they answer, so we raised the output limit from 1,500 to 16,000 tokens.
+
+All 600 replies were valid. Table 2 gives the win probability each model gave up, in percentage points as in Table 1. It also gives the share of replies that chose the best action, and the share that tried for a first down.
+
+| Model | Game situation only (E) | Game situation plus actions' success probabilities (F) | Best action chosen (E, F) | Tried for a first down (E, F) |
+|---|---|---|---|---|
+| Claude Opus 5.5 | 0.10 | 0.12 | 91%, 88% | 41%, 38% |
+| GPT-5.6 Sol | 0.17 | 0.16 | 88%, 85% | 35%, 33% |
+| Seven small models, average (B, C) | 2.16 | 1.61 | 49%, 62% | 83%, 63% |
+
+1. **Both pass the critical value** of 1.0 point in both conditions, by a wide margin.
+2. **The actions' success probabilities add nothing.** Claude changes by +0.02 points and GPT by −0.01 (adjusted p-values 1).
+3. **Both beat always trying for a first down,** by about 2 points (adjusted p-values 0.002 or less). They try for a first down in about a third of replies, where the small models try in 83%.
+4. **Both give up less than the coaches,** who gave up 0.28 points on 46 plays. The gap is 0.12 to 0.20 points, which luck could explain (adjusted p-values 0.58 to 1).
+5. **On the 25 clear plays,** they give up 0.00 to 0.08 points; nearly all their loss comes on close plays.
+
+The run cost $3.08: $0.0075 per call for Claude and $0.0028 for GPT. A call took 11 to 12 seconds, against under $0.00003 per small-model call. We chose the 10 tests in this section after a first look at the scores, so the p-values here are less firm than those above.
+
 ## Limits
 
 1. **Sample size:** For Qwen 2.5 7B, the actions' success probabilities cut the win probability given up by more than luck would explain. It passes even after the Holm adjustment, which allows for running 21 comparisons at once. Two more models, Command R7B and Ministral 8B, have p-values under 0.05 before the adjustment, but not after it. Fifty plays leave the rest uncertain: 12 of the 21 comparisons between conditions have a 95% interval that includes zero.
@@ -110,12 +132,12 @@ So Qwen 2.5 7B's gain from the actions' success probabilities is beyond chance a
 ## Decisions for the group
 
 1. **The critical value:** How much win probability may a reliable model give up, on average? We set 1.0 percentage point arbitrarily. At 1.5, Gemma 3 4B gives up less than the critical value with the game situation only. The smallest reliable model would then have 4.3 billion parameters with the game situation only. With the actions' success probabilities, it would have 7.6 billion. So the actions' success probabilities would no longer lower the size needed.
-2. **Larger models:** Should we add models between 9 and 30 billion parameters? They would show the smallest model that gives up less than the critical value with the game situation only. Today we know only that it is larger than 8.8 billion.
+2. **Larger models:** Should we add models between 9 and 30 billion parameters? They would show the smallest model that gives up less than the critical value with the game situation only. Today we know only that it is larger than 8.8 billion. The two large models pass easily, but their makers do not publish their sizes.
 3. **More plays:** Should we run more plays? 921 plays qualify, so there is room for more. Running 200 would cost under $0.50 and would make most 95% intervals about half as wide.
 
 ## Where the files are
 
-Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. The comparison with always trying is `baseline/always_try.py`, and its table is in `results/always_try_scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
+Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. The large-model replies are in `results/trial_large.jsonl`, scored by `large/score_large.py` into `results/large_scores.md`. The comparison with always trying is `baseline/always_try.py`, and its table is in `results/always_try_scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
 
 The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), and the inference test in `nli/`. Each folder's README says how to rerun it.
 

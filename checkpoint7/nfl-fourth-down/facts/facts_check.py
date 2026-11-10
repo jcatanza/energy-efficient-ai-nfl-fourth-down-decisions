@@ -11,7 +11,8 @@ Each prompt gave the model five facts about the play, in fixed forms:
 This module finds statements of those five kinds in a reason and compares each with the prompt.
 It makes no model call. Any down other than fourth ("we're 3rd and 1") is wrong, because every
 play is a fourth down. A score with a size but no direction ("the score is only by 3 points") is
-compared by its size alone. For example, "Since we're down 14 points and we're on the opponent's
+compared by its size alone, as is "6 points separating the teams". "The 2 points required to tie the
+game" says the team trails by 2. For example, "Since we're down 14 points and we're on the opponent's
 43-yard line" states two facts, and both contradict the play above.
 
 What it skips, on purpose:
@@ -141,6 +142,11 @@ PATTERNS = [
     ("score", "lead", re.compile(r"\blead\s+of\s+" + _N + r"\b", re.I)),
     ("score", "trail", re.compile(r"\bdeficit\s+of\s+" + _N + r"\b", re.I)),
     ("score", "any", re.compile(r"\b(?:score|game)\s+is\s+(?:only\s+|just\s+)?(?:by\s+)?" + _N + r"\s*(?:points?|pts)\b", re.I)),
+    # "the 2 points required to tie the game" says the team trails by 2
+    ("score", "trail", re.compile(r"\b" + _N + r"\s*(?:points?|pts)\s+(?:required|needed|necessary)\s+to\s+tie\b", re.I)),
+    # "only 6 points separating the teams" gives the size but not the direction
+    ("score", "any", re.compile(r"\b" + _N + r"\s*(?:points?|pts)\s+separating\b", re.I)),
+    ("score", "any", re.compile(r"\bseparated\s+by\s+(?:only\s+|just\s+)?" + _N + r"\s*(?:points?|pts)\b", re.I)),
     ("score", "tied", re.compile(r"\b(?:tied(?:\s+(?:game|score))?|tie\s+game|score\s+is\s+(?:tied|even))\b", re.I)),
     # field position
     ("field position", "their own", re.compile(r"\btheir\s+own\s+(\d{1,2})[- ]?yard[- ]line\b", re.I)),

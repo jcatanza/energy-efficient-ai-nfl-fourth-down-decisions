@@ -20,11 +20,13 @@ The program changed after labeling, and its findings now differ on 7 rows (F06, 
 
 Sheet 2 tests the program as fixed after sheet 1 was labeled, on 50 replies whose reasons sheet 1 does not hold. Its page counts only statements that give a value. The labeler judged the program right on 45 of 50 replies (range 79% to 96%). It passes the check, which needs at least 45.
 
-| The program finds | Replies | Labeler says the program is right |
+The program changed after labeling, and its findings now differ on 2 rows (F07, F47). Those labels judge the earlier findings, so the result above is for the program as labeled.
+
+| The program now finds | Replies | Labeler says the program is right |
 |---|---|---|
-| a wrong fact | 20 | 20 |
-| only right facts | 20 | 20 |
-| no fact | 10 | 5 |
+| a wrong fact | 21 | 20 |
+| only right facts | 21 | 20 |
+| no fact | 8 | 5 |
 
 ## What the program cannot check
 
@@ -39,27 +41,27 @@ All three conditions together. "Replies with a wrong fact" counts among the repl
 | Model | Size (billions) | Valid replies | Replies stating a fact | Facts stated | Facts wrong | Replies with a wrong fact | Share | 95% range |
 |---|---|---|---|---|---|---|---|---|
 | Llama 3.2 1B | 1.24 | 374 | 233 | 409 | 89 | 66 | 28% | 23% to 34% |
-| Llama 3.2 3B | 3.21 | 450 | 295 | 460 | 15 | 15 | 5% | 3% to 8% |
+| Llama 3.2 3B | 3.21 | 450 | 297 | 462 | 17 | 17 | 6% | 4% to 9% |
 | Gemma 3 4B | 4.3 | 450 | 425 | 675 | 10 | 10 | 2% | 1% to 4% |
 | Qwen 2.5 7B | 7.6 | 450 | 144 | 181 | 3 | 3 | 2% | 1% to 6% |
-| Command R7B | 8.0 | 450 | 128 | 171 | 3 | 3 | 2% | 1% to 7% |
+| Command R7B | 8.0 | 450 | 128 | 172 | 3 | 3 | 2% | 1% to 7% |
 | Llama 3.1 8B | 8.0 | 444 | 302 | 475 | 4 | 4 | 1% | 1% to 3% |
-| Ministral 8B | 8.8 | 450 | 361 | 596 | 13 | 13 | 4% | 2% to 6% |
-| All seven |  | 3068 | 1888 | 2967 | 137 | 114 | 6% | 5% to 7% |
+| Ministral 8B | 8.8 | 450 | 362 | 597 | 13 | 13 | 4% | 2% to 6% |
+| All seven |  | 3068 | 1891 | 2971 | 139 | 116 | 6% | 5% to 7% |
 
 ## By condition
 
 | Condition | Replies stating a fact | Replies with a wrong fact | Share | 95% range |
 |---|---|---|---|---|
 | Game situation only | 746 | 45 | 6% | 5% to 8% |
-| Game situation plus actions' success probabilities | 556 | 32 | 6% | 4% to 8% |
+| Game situation plus actions' success probabilities | 559 | 34 | 6% | 4% to 8% |
 | Game situation plus actions' win probabilities | 586 | 37 | 6% | 5% to 9% |
 
 ## By kind of fact
 
 | Kind | Facts stated | Facts wrong |
 |---|---|---|
-| score | 1345 | 62 |
+| score | 1349 | 64 |
 | field position | 481 | 52 |
 | down and distance | 558 | 7 |
 | quarter | 107 | 12 |
@@ -72,9 +74,9 @@ Average win probability given up, in percentage points, among replies that state
 | Condition | With a wrong fact: replies | Given up | Only right facts: replies | Given up |
 |---|---|---|---|---|
 | Game situation only | 45 | 2.25 | 701 | 1.91 |
-| Game situation plus actions' success probabilities | 32 | 2.39 | 524 | 1.46 |
+| Game situation plus actions' success probabilities | 34 | 2.28 | 525 | 1.45 |
 | Game situation plus actions' win probabilities | 37 | 3.22 | 549 | 1.28 |
-| All three | 114 | 2.60 | 1774 | 1.58 |
+| All three | 116 | 2.57 | 1775 | 1.58 |
 
 ## Repeated reasons
 

@@ -356,8 +356,17 @@ def report(rows, check, check2=None):
             f"{rng(right, len(check2))}). It {verdict} the check, which needs at least "
             f"{PASS_MARK}."
         )
+        changed2 = [c["label_id"] for c in check2 if c["changed"]]
+        if changed2:
+            w("")
+            w(
+                f"The program changed after labeling, and its findings now differ on "
+                f"{len(changed2)} row{'s' if len(changed2) != 1 else ''} "
+                f"({', '.join(changed2)}). Those labels judge the earlier findings, so the "
+                "result above is for the program as labeled."
+            )
         w("")
-        w("| The program finds | Replies | Labeler says the program is right |")
+        w("| The program now finds | Replies | Labeler says the program is right |")
         w("|---|---|---|")
         names = {
             "wrong": "a wrong fact",

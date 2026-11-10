@@ -49,6 +49,15 @@ def baselines(key):
     return {"always try for a first down": rule, "the coaches": coach}
 
 
+def system_a(key):
+    """System A: nfl4th with the rule "pick the highest win probability". It always takes the
+    key's best action, so it gives up 0 points on every play by construction. Returns the mean
+    given up and the share of plays where that action is trying for a first down."""
+    given = [k["deficit"][k["best"]] for k in key.values()]
+    tries = [k["best"] == ALWAYS for k in key.values()]
+    return st.mean(given), sum(tries) / len(tries)
+
+
 def share(rows, action):
     valid = [r for r in rows if r["outcome"] == "ok"]
     return sum(r["chosen"] == action for r in valid) / len(valid) if valid else None
@@ -112,6 +121,13 @@ def report(records, key):
         f"{st.f2(st.mean(base['always try for a first down'].values()))} points on the 50 plays, "
         f"and the coaches' real choices give up {st.f2(st.mean(base['the coaches'].values()))} "
         f"on the {len(base['the coaches'])} plays where the coach took an offered action."
+    )
+    a_given, a_try = system_a(key)
+    w("")
+    w(
+        f'System A, nfl4th with the rule "pick the highest win probability", gives up '
+        f"{st.f2(a_given)} points by construction: it is the reference the scores are measured "
+        f"against. Its action is to try for a first down on {st.pc(a_try)} of the plays."
     )
     w("")
     w("## Cost and time")

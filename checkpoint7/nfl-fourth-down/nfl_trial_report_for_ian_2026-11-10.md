@@ -111,6 +111,9 @@ All 600 replies were valid. Table 2 gives the win probability each model gave up
 | Claude Opus 5.5 | 0.10 | 0.12 | 91%, 88% | 41%, 38% |
 | GPT-5.6 Sol | 0.17 | 0.16 | 88%, 85% | 35%, 33% |
 | Seven small models, average (B, C) | 2.16 | 1.61 | 49%, 62% | 83%, 63% |
+| System A: nfl4th, highest win probability | 0.00 | 0.00 | 100%, 100% | 46%, 46% |
+
+System A is Ian's reference system: nfl4th alone, picking the action with the highest win probability. It gives up 0 points by construction, because nfl4th is what we score against. We kept only plays where our local run of nfl4th and its published estimates agree on the best action (Limits, item 4). So either version gives the same 0. It needs no language model and no run.
 
 1. **Both pass the critical value** of 1.0 point in both conditions, by a wide margin.
 2. **The actions' success probabilities add nothing.** Claude changes by +0.02 points and GPT by −0.01 (adjusted p-values 1).

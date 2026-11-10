@@ -77,6 +77,11 @@ class LargeScoreTests(unittest.TestCase):
         self.assertIn("| Claude Opus 5.5 | 4 | 0.04 | 0.0100 | 100 | 2.0 |", md)
         self.assertIn("2 of 2", md)
 
+    def test_system_a_gives_up_nothing(self):
+        given, tries = sl.system_a(KEY)
+        self.assertEqual(given, 0.0)
+        self.assertEqual(tries, 0.5)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -48,7 +48,7 @@ Five baselines set a scale. The four fixed rules never read a prompt, so each gi
 
 ### What the comparisons show
 
-We compared two systems by the win probability each gave up, play by play. A p-value is the chance that luck alone, with no real difference, would produce a difference this large. Because we made several comparisons at once, the Holm adjustment raises each p-value to allow for their number. We count a difference as beyond luck when its adjusted p-value is under 0.05.
+We compared two systems by the win probability each gave up, play by play. A p-value is the chance that luck alone, with no real difference, would produce a difference this large. Because we made several comparisons at once, the Holm adjustment raises each p-value to allow for their number. We count a difference as beyond luck when its adjusted p-value is under 0.05. Appendix B explains the method.
 
 1. **Both large models beat always trying for a first down.** In systems E and F, they give up about 2 points less per play (adjusted p-values 0.002 or less).
 2. **They give up less than the coaches, but not beyond luck.** The difference is 0.12 to 0.20 points per play (adjusted p-values 0.58 to 1).
@@ -67,7 +67,7 @@ On a close play the two best actions differ by less than 2 points; on a clear pl
 
 ## How sure the results are
 
-Each average depends on which 50 plays we drew. To measure that dependence, we drew 50 plays at random from our 50, with replacement, and averaged a model's replies on them. We repeated the draw 10,000 times and kept the middle 95% of the averages as the model's 95% range. The three replies to one play stay together, because they are not independent.
+Each average depends on which 50 plays we drew. To measure that dependence, we drew 50 plays at random from our 50, with replacement, and averaged a model's replies on them. We repeated the draw 10,000 times and kept the middle 95% of the averages as the model's 95% range. The three replies to one play stay together, because they are not independent; Appendix B explains why.
 
 - **The large models are clearly under the critical value.** Their ranges run from 0.02 to at most 0.30 points, in both systems.
 - **Two small models are under it on our plays, but not clearly.** In system C, Qwen 2.5 7B gave up 0.95 points (range 0.17 to 2.07) and Ministral 8B 0.91 (range 0.15 to 2.03). Both ranges include 1.0.
@@ -157,17 +157,73 @@ The win probability given up rose from 1.72 to 1.97 points per reply. Matched pl
 
 Anyone may download a model with open weights and run it on their own computer. The two large models run only on their makers' services. Ministral 8B's files hold 8.92 billion parameters, but 0.4 billion of them encode images, which our text prompts never use.
 
-## Appendix B: how the tests work
+## Appendix B: how we report uncertainty
 
-Each comparison sets two sets of decisions side by side on the same plays: one model in two systems, or one model against a baseline. It works in three steps.
+Every result in this report rests on 50 plays and a few replies to each. A different set of plays, or another run of the same models, would give somewhat different numbers. This appendix explains how we measure that uncertainty and how to read it.
 
-1. On each play, average the win probability given up over the model's three replies, in each of the two systems.
-2. Subtract one play's average from the other, which gives one difference per play. For example, a model that gives up 0.8 points on play c01 in system B and 0 in system C has a difference of −0.8.
-3. Test whether the 50 differences lean one way more than luck would explain.
+Two words recur. A call is one request to a model; its reply is what the model sends back. A reply is valid when it names one offered action in the required format, and only valid replies enter the averages.
 
-- **The p-value** comes from a sign-flip test. With no real difference, each play's difference would be as likely negative as positive. The test flips the signs at random 20,000 times. The p-value is the share of flipped sets whose mean is at least as far from zero as ours.
-- **The 95% ranges** come from drawing the plays with replacement 10,000 times and keeping the middle 95% of the results.
-- **The Holm adjustment** sorts a set of p-values. It multiplies the smallest by the number of tests, the next by one fewer, and so on.
+### B.1 Why we count each play, not each reply, as one piece of evidence
+
+Each model answered every play three times, so it has 150 replies in each system. The three replies to one play are not three separate pieces of evidence. They answer the same situation, so they usually agree. Counting them as independent would be like asking one person the same question three times and calling it a survey of three people.
+
+So we first average each play's valid replies into one number per play. The 50 per-play numbers are the evidence. When we redraw at random to measure uncertainty, we redraw whole plays, keeping all the replies to a play together. Counting the 150 replies as independent would make every range too narrow.
+
+### B.2 The 95% range of an average
+
+A model's average is its win probability given up, over its valid replies on the 50 plays. To see how much that average depends on which plays we drew, we follow three steps.
+
+1. Draw 50 plays at random from our 50, with replacement, so some plays appear twice and some not at all.
+2. Average the model's valid replies on the drawn plays; a play drawn twice counts twice.
+3. Repeat 10,000 times, and keep the middle 95% of the averages as the 95% range.
+
+Statisticians call this a bootstrap. For example, Qwen 2.5 7B gave up 0.95 points in system C, with a 95% range of 0.17 to 2.07. The range includes the critical value of 1.0, so 50 plays cannot show whether this model is reliable.
+
+### B.3 Comparing two sets of decisions
+
+A comparison sets two sets of decisions side by side on the same plays: one model in two systems, or one model against a baseline. Pairing by play removes a large source of noise, because some plays are hard for every system and some are easy.
+
+1. On each play, average the model's valid replies in each of the two systems.
+2. Subtract one play's average from the other, which gives one difference per play.
+3. Average the 50 differences.
+
+Take Qwen 2.5 7B in system C against system B. It gave up less in C on 19 plays, more on 7, and the same on 24. The average difference is −1.35 points; a minus sign means it gave up less in C.
+
+**The 95% range of a difference** comes from the same bootstrap as in B.2, applied to the 50 differences. For Qwen it runs from −2.28 to −0.56. It excludes zero, so the direction of the change is clear on these plays.
+
+**The p-value** asks how often luck alone would give a difference this large. If system C made no difference, each play's difference would be as likely positive as negative. A sign-flip test uses that idea.
+
+Here is an invented example with three plays, whose differences are −1.0, −0.6 and +0.4. Their sum is −1.2. Flipping the signs in every possible way gives eight sums: 2.0, 1.2, 0.8, 0, 0, −0.8, −1.2 and −2.0. Four of the eight lie at least 1.2 from zero, so the p-value is 4 in 8, or 0.5. Three plays are far too few to rule out luck.
+
+With 50 plays there are too many sign patterns to list, so the test draws 20,000 of them at random. The p-value is the share at least as far from zero as the real result. For Qwen it is 0.0016.
+
+We chose this test over the more common t-test for one reason. The t-test assumes that the differences roughly follow a bell-shaped curve. Ours do not: for Qwen, 24 of the 50 are exactly zero, and a few are large. The sign-flip test makes no such assumption.
+
+### B.4 Allowing for many comparisons: the Holm adjustment
+
+Each p-value guards against luck in one comparison. But we made many. The main set compares 7 models in 3 pairs of systems, 21 comparisons in all. At a cutoff of 0.05, about one in twenty comparisons would pass by luck alone, so 21 comparisons could produce a false pass.
+
+The Holm adjustment allows for this. It sorts the 21 p-values from smallest to largest. It multiplies the smallest by 21, the next by 20, and so on; an adjusted value never falls below the one before it. In the main set, Ministral 8B's change from system B to D has the smallest p-value. Qwen's 0.0016 is second, so it becomes 0.0016 × 20 = 0.032, still under 0.05. Command R7B's 0.004 is third and becomes 0.081, so it no longer passes.
+
+We adjust each set of tests on its own. Phase 1 fixed four sets of 21 before seeing any score. They compare systems with each other, and each system with a random pick, on all 50 plays and on the 25 clear plays alone. Phase 2 added 21 comparisons with always trying for a first down, fixed before we computed them. We chose the 10 tests of the large models after a first look at their scores, so their adjusted p-values are less firm.
+
+### B.5 How to read the results
+
+| What the report shows | What it means |
+|---|---|
+| A model's 95% range lies wholly under the critical value of 1.0 | The model is reliable, even allowing for which plays we drew |
+| The range includes 1.0 | Fifty plays cannot tell whether the model is reliable |
+| The 95% range of a difference excludes zero | The direction of the change is clear on these plays, before allowing for many comparisons |
+| An adjusted p-value under 0.05 | The difference is beyond luck, even allowing for many comparisons |
+| A p-value under 0.05 that rises above 0.05 after adjustment | The difference could be one of the passes that luck produces among many comparisons |
+
+### B.6 What the uncertainty leaves out
+
+The ranges and p-values cover two sources of variation: which plays we drew, and how a model's replies vary from run to run. They leave out the error of nfl4th itself, the model we score every decision against. On close plays that error can exceed the difference between the two best actions (the first item under Limits). They also leave out other prompt wordings and other seasons.
+
+### B.7 Settings
+
+Each range uses 10,000 redraws, and each p-value 20,000 sign patterns. The random draws start from a fixed number, 20261110, called a seed, so every rerun gives the same numbers. With 20,000 patterns, the smallest possible p-value is 1 in 20,001, about 0.00005; the report prints any value under 0.001 as "under 0.001". The test and the adjustment are in `score_trial.py`, and the ranges of averages in `ranges/play_ranges.py`.
 
 ## Appendix C: where the files are
 

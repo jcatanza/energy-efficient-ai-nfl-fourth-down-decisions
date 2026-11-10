@@ -13,6 +13,7 @@ The page needs no internet connection and loads nothing from outside the file.
 
 import argparse
 import csv
+import html
 import json
 from pathlib import Path
 
@@ -24,6 +25,12 @@ ACTION_TEXT = {
     "field_goal": "Attempt a field goal",
     "punt": "Punt",
     "unclear": "Unclear",
+}
+# Button names: the actions and "unclear" for the reason sheets, right and wrong for the facts sheet.
+NAMES = {
+    **ACTION_TEXT,
+    "right": "The program is right",
+    "wrong": "The program is wrong",
 }
 
 PAGE = r"""<!doctype html>
@@ -56,6 +63,10 @@ PAGE = r"""<!doctype html>
   .reason { background:var(--panel); border:1px solid var(--line); border-radius:10px;
             padding:20px 22px; font-size:19px; line-height:1.6; white-space:pre-wrap; min-height:140px; }
   .offered { color:var(--muted); margin:14px 0 8px; }
+  .play { margin:0 0 10px; font-weight:600; }
+  .findings { margin:12px 0 0; padding:12px 16px; border-left:4px solid var(--accent);
+              background:var(--panel); white-space:pre-wrap; }
+  .play:empty, .findings:empty { display:none; }
   .choices { display:flex; flex-wrap:wrap; gap:10px; }
   .choices button { font:inherit; padding:10px 16px; border-radius:8px; border:1px solid var(--line);
                     background:var(--panel); color:var(--ink); cursor:pointer; }
@@ -74,13 +85,12 @@ PAGE = r"""<!doctype html>
 <div class="wrap">
   <nav id="nav"></nav>
   <main>
-    <h1>Which action does this reason argue for?</h1>
-    <p class="help">Label each reason by the action it concludes for, even when its numbers are
-      wrong or favor another action. Choose "Unclear" when it argues for no action, or equally
-      for two. Keys 1 to 4 pick a label; the arrow keys move between reasons. Your labels are
-      kept in this browser; press "Download labels" when you finish.</p>
+    <h1>__HEADING__</h1>
+    <p class="help">__HELP__</p>
     <div class="count" id="count"></div>
+    <div class="play" id="play"></div>
     <div class="reason" id="reason"></div>
+    <div class="findings" id="findings"></div>
     <div class="offered" id="offered"></div>
     <div class="choices" id="choices"></div>
     <div class="move">
@@ -103,7 +113,9 @@ const h = location.hash.slice(1);
 if (h) { const i = ROWS.findIndex(r => r.label_id === h); if (i >= 0) cur = i; }
 
 function save() { try { localStorage.setItem(STORE, JSON.stringify(labels)); } catch (e) {} }
-function optionsOf(r) { return [...r.offered_actions.split(" / "), "unclear"]; }
+function optionsOf(r) {
+  return r.options ? r.options.split(" / ") : [...r.offered_actions.split(" / "), "unclear"];
+}
 
 function drawNav() {
   const nav = document.getElementById("nav");
@@ -125,9 +137,13 @@ function draw() {
   const done = ROWS.filter(x => labels[x.label_id]).length;
   document.getElementById("count").textContent =
     r.label_id + " of " + ROWS.length + "  ·  " + done + " labeled";
+  document.getElementById("play").textContent = r.play ? "The play: " + r.play : "";
   document.getElementById("reason").textContent = r.reason;
-  document.getElementById("offered").textContent =
-    "Offered actions: " + r.offered_actions.split(" / ").map(a => NAMES[a]).join(", ");
+  document.getElementById("findings").textContent =
+    r.findings ? "What the program found:\n" + r.findings : "";
+  document.getElementById("offered").textContent = r.offered_actions
+    ? "Offered actions: " + r.offered_actions.split(" / ").map(a => NAMES[a]).join(", ")
+    : "";
   const box = document.getElementById("choices");
   box.innerHTML = "";
   optionsOf(r).forEach((opt, k) => {
@@ -146,9 +162,9 @@ function pick(opt) { labels[ROWS[cur].label_id] = opt; save(); draw(); }
 
 function csvCell(s) { s = String(s); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 function download() {
-  const head = ["label_id", "offered_actions", "reason", "your_label"];
+  const head = Object.keys(ROWS[0]);
   const lines = [head.join(",")].concat(ROWS.map(r =>
-    [r.label_id, r.offered_actions, r.reason, labels[r.label_id] || ""].map(csvCell).join(",")));
+    head.map(k => k === "your_label" ? (labels[r.label_id] || "") : r[k]).map(csvCell).join(",")));
   // The byte-order mark tells Excel the file is UTF-8, so a save there keeps the reasons intact.
   const blob = new Blob(["\ufeff" + lines.join("\r\n") + "\r\n"], {type: "text/csv"});
   const a = document.createElement("a");
@@ -178,12 +194,19 @@ draw();
 
 
 def read_rows(path=SHEET):
+    """The sheet's rows. A row offers either actions (offered_actions, plus "unclear") or its own
+    options (options); every key must have a button name in NAMES."""
     with Path(path).open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
+    if rows and "your_label" not in rows[0]:
+        raise ValueError(
+            "the sheet has no your_label column, so the page could not save labels"
+        )
     for r in rows:
-        for a in r["offered_actions"].split(" / "):
-            if a not in ACTION_TEXT:
-                raise ValueError(f"{r['label_id']}: unknown action {a!r}")
+        keys = (r.get("options") or r.get("offered_actions") or "").split(" / ")
+        for a in keys:
+            if a not in NAMES:
+                raise ValueError(f"{r['label_id']}: unknown option {a!r}")
     return rows
 
 
@@ -209,14 +232,27 @@ def download_name(sheet_path):
     return f"nfl_argues_for_choice_labels{suffix}_filled.csv"
 
 
+HEADING = "Which action does this reason argue for?"
+HELP = (
+    "Label each reason by the action it concludes for, even when its numbers are wrong or favor "
+    'another action. Choose "Unclear" when it argues for no action, or equally for two. Keys 1 to '
+    "4 pick a label; the arrow keys move between reasons. Your labels are kept in this browser; "
+    'press "Download labels" when you finish.'
+)
+
+
 def build_page(
     rows,
     store="thea-argues-for-choice-labels-v1",
     file_name="nfl_argues_for_choice_labels_filled.csv",
+    heading=HEADING,
+    help_text=HELP,
 ):
     return (
-        PAGE.replace("__ROWS__", _script_json(rows))
-        .replace("__NAMES__", _script_json(ACTION_TEXT))
+        PAGE.replace("__HEADING__", html.escape(heading))
+        .replace("__HELP__", html.escape(help_text))
+        .replace("__ROWS__", _script_json(rows))
+        .replace("__NAMES__", _script_json(NAMES))
         .replace("__STORE__", _script_json(store))
         .replace("__FILE__", _script_json(file_name))
     )

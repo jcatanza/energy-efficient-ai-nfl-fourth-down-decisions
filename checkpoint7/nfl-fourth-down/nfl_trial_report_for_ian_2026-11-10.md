@@ -82,6 +82,10 @@ Each average in Tables 1 and 2 depends on which 50 plays we drew. To measure how
 - **The two large models are clearly under it.** In both conditions, their ranges run from 0.02 to at most 0.30 points.
 - **With the game situation only, no small model's range lies wholly under 1.0.** Gemma 3 4B comes closest, at 0.63 to 2.43.
 
+![Figure 1](figures/fig1_size.png)
+
+Figure 1 shows each small model's average with its 95% range, in each condition, in order of size. Larger models do not reliably give up less: Gemma 3 4B with the game situation only gives up less than any of the four larger models.
+
 ### What the actions' win probabilities show
 
 This condition shows each offered action's probability of winning, so the largest number marks the best action. A good score here proves little, as it only requires the model to choose the action with the highest win probability. With the actions' win probabilities, Ministral 8B gives up only 0.20 points (adjusted p-value 0.001 against the game situation only). Llama 3.1 8B gives up more: 2.09 points with the actions' win probabilities, against 1.58 with the game situation only. We report this condition as a check on whether a model can read numbers, not as a test of judgment.
@@ -129,6 +133,10 @@ System A is Ian's reference system: nfl4th alone, picking the action with the hi
 4. **Both give up less than the coaches,** who gave up 0.28 points on 46 plays. The gap is 0.12 to 0.20 points, which luck could explain (adjusted p-values 0.58 to 1).
 5. **On the 25 clear plays,** they give up 0.00 to 0.08 points; nearly all their loss comes on close plays.
 
+![Figure 3](figures/fig3_kind.png)
+
+Figure 3 splits the game-situation-only results into close and clear plays. On close plays, every model gives up under 1 point, and so does always trying for a first down (0.45). On clear plays, the small models give up 2.3 to 5.4 points and the large models almost nothing. So the clear plays, where one action is far better, separate the models.
+
 The run cost $3.08: $0.0075 per call for Claude and $0.0028 for GPT. A call took 11 to 12 seconds, against under $0.00003 per small-model call. We chose the 10 tests in this section after a first look at the scores, so the p-values here are less firm than those above.
 
 ### Cost and time per decision
@@ -146,6 +154,10 @@ Per 1,000 decisions, GPT-5.6 Sol costs $2.81 and Claude Opus 5.5 costs $7.46, ag
 Systems A, C and D also need nfl4th's numbers before each decision, so its time belongs to them. nfl4th runs on our computer, a laptop with an Intel Core i7-12700H, so it charges no fee. After loading, one call on our 50 plays took 1.8 seconds. One call on all 1,883 fourth downs of the season took 6.9 seconds.
 
 So a call has a fixed part of about 1.7 seconds, and each play adds about 0.003 seconds. The first call of a session took 2 to 3 seconds longer, because nfl4th downloads the game schedule from the internet. A small model's decision with nfl4th's numbers therefore takes about 2 to 5 seconds, most of it in nfl4th.
+
+![Figure 2](figures/fig2_cost.png)
+
+Figure 2 sets each model's win probability given up, with the game situation only, against its cost per 1,000 decisions. The cost axis is logarithmic: each step is ten times the one before. The large models cost 70 to 750 times as much per decision and sit far below the critical value.
 
 ### The models
 
@@ -184,7 +196,7 @@ All seven small models have open weights, so a team could run them on its own co
 
 Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. The large-model replies are in `results/trial_large.jsonl`, scored by `large/score_large.py` into `results/large_scores.md`. The comparison with always trying is `baseline/always_try.py`, and its table is in `results/always_try_scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
 
-The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), the inference test in `nli/` and the count of repeated reasons in `reasons/`. Cost and time are computed by `costs/cost_time.py`, and nfl4th's time by `costs/time_nfl4th.py`. The model facts are in `models/model_facts.json`. The ranges are computed by `ranges/play_ranges.py`. Each folder's README says how to rerun it.
+The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), the inference test in `nli/` and the count of repeated reasons in `reasons/`. Cost and time are computed by `costs/cost_time.py`, and nfl4th's time by `costs/time_nfl4th.py`. The model facts are in `models/model_facts.json`. The ranges are computed by `ranges/play_ranges.py`. The figures are drawn by `figures/make_figures.py`. Each folder's README says how to rerun it.
 
 ## Appendix: does a model's reason support its decision?
 

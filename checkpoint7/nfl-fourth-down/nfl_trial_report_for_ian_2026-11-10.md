@@ -133,9 +133,9 @@ System A is Ian's reference system: nfl4th alone, picking the action with the hi
 4. **Both give up less than the coaches,** who gave up 0.28 points on 46 plays. The gap is 0.12 to 0.20 points, which luck could explain (adjusted p-values 0.58 to 1).
 5. **On the 25 clear plays,** they give up 0.00 to 0.08 points; nearly all their loss comes on close plays.
 
-![Figure 3](figures/fig3_kind.png)
+![Figure 2](figures/fig3_kind.png)
 
-Figure 3 splits the game-situation-only results into close and clear plays. On close plays, every model gives up under 1 point, and so does always trying for a first down (0.45). On clear plays, the small models give up 2.3 to 5.4 points and the large models almost nothing. So the clear plays, where one action is far better, separate the models.
+Figure 2 splits the game-situation-only results into close and clear plays. On close plays, every model gives up under 1 point, and so does always trying for a first down (0.45). On clear plays, the small models give up 2.3 to 5.4 points and the large models almost nothing. So the clear plays, where one action is far better, separate the models.
 
 The run cost $3.08: $0.0075 per call for Claude and $0.0028 for GPT. A call took 11 to 12 seconds, against under $0.00003 per small-model call. We chose the 10 tests in this section after a first look at the scores, so the p-values here are less firm than those above.
 
@@ -155,9 +155,9 @@ Systems A, C and D also need nfl4th's numbers before each decision, so its time 
 
 So a call has a fixed part of about 1.7 seconds, and each play adds about 0.003 seconds. The first call of a session took 2 to 3 seconds longer, because nfl4th downloads the game schedule from the internet. A small model's decision with nfl4th's numbers therefore takes about 2 to 5 seconds, most of it in nfl4th.
 
-![Figure 2](figures/fig2_cost.png)
+![Figure 3](figures/fig2_cost.png)
 
-Figure 2 sets each model's win probability given up, with the game situation only, against its cost per 1,000 decisions. The cost axis is logarithmic: each step is ten times the one before. The large models cost 70 to 750 times as much per decision and sit far below the critical value.
+Figure 3 sets each model's win probability given up, with the game situation only, against its cost per 1,000 decisions. The cost axis is logarithmic: each step is ten times the one before. The large models cost 70 to 750 times as much per decision and sit far below the critical value.
 
 ### The models
 

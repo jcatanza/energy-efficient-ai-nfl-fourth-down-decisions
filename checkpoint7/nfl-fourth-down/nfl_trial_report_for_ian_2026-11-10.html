@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Does knowing the success probabilities of a field goal attempt
+and a first down attempt improve a model&#39;s fourth-down
+decisions?</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {
+--bg: #ffffff;
+--fg: #1f2328;
+--muted: #59636e;
+--rule: #d1d9e0;
+--band: #f6f8fa;
+--code-bg: #eff1f3;
+--link: #0969da;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #0d1117;
+--fg: #e6edf3;
+--muted: #9198a1;
+--rule: #3d444d;
+--band: #151b23;
+--code-bg: #262c36;
+--link: #4493f8;
+}
+}
+html { background: var(--bg); }
+body {
+max-width: 60rem;
+margin: 0 auto;
+padding: 2rem 16px 4rem;
+background: var(--bg);
+color: var(--fg);
+font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 2rem 0 0.75rem; }
+h1 { font-size: 1.9rem; margin-top: 0; }
+h2 { font-size: 1.4rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; }
+p, ul, ol { margin: 0 0 1rem; }
+a { color: var(--link); }
+code {
+font: 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace;
+background: var(--code-bg);
+padding: 0.1em 0.35em;
+border-radius: 4px;
+}
+pre { background: var(--code-bg); padding: 0.75rem 1rem; overflow-x: auto; border-radius: 6px; }
+pre code { background: none; padding: 0; }
+table {
+display: block;
+max-width: 100%;
+overflow-x: auto;
+border-collapse: collapse;
+margin: 0 0 1.25rem;
+font-size: 0.92rem;
+}
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.65rem; vertical-align: top; }
+th { background: var(--band); text-align: left; }
+tbody tr:nth-child(even) { background: var(--band); }
+blockquote { margin: 0 0 1rem; padding: 0 1rem; border-left: 4px solid var(--rule); color: var(--muted); }
+@media print {
+body { max-width: none; padding: 0; }
+h2 { break-after: avoid; }
+table { display: table; }
+}
+</style>
+</head>
+<body>
+<h1 id="does-knowing-the-success-probabilities-of-a-field-goal-attempt-and-a-first-down-attempt-improve-a-models-fourth-down-decisions">Does
+knowing the success probabilities of a field goal attempt and a first
+down attempt improve a model&#39;s fourth-down decisions?</h1>
+<p>Joseph Catanzarite, with Claude Sonnet as research partner. Draft of
+10 November 2026, for Ian&#39;s review on Friday 13 November. It adds a
+comparison with always trying for a first down and an appendix on
+whether each model&#39;s written reason supports its decision.</p>
+<p>Using NFL fourth downs for this study was Lu Zhu&#39;s idea. Lu wrote the
+oil-work cases and answer key, and this study follows that design.</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p><strong>What we did:</strong> After the oil-well cases, we turned to
+NFL fourth-down plays. Does adding the success probabilities or the win
+probabilities associated with each action let a smaller model decide
+more reliably on the best action?</p>
+<p><strong>How we did it:</strong> Seven small models (1.2 to 8.8
+billion parameters) chose actions on 50 plays from 2026, three times per
+condition. The first condition gives the game situation only. The second
+adds the field goal and first down success probabilities. The third adds
+each offered action&#39;s associated win probability instead. We scored each
+choice by the win probability it gives up. That is the best action&#39;s
+chance of winning minus the chosen action&#39;s, as nfl4th, a football
+model, estimates them.</p>
+<p><strong>Main results:</strong> With the actions&#39; success
+probabilities added, six of the seven models gave up less win
+probability on average. Giving up less means that, on average, the
+model&#39;s choices are more consistent with the best action. Across the
+seven models, the average share of choices that named the best action
+rose from 49% to 62%.</p>
+<p>A fixed rule sets the bar higher than chance. Always trying for a
+first down gives up 2.17 points, because that action is best on 23 of
+the 50 plays. With the game situation only, the seven models average
+2.16, no better than the rule. With the actions&#39; success probabilities,
+five models give up less than the rule. After the Holm adjustment, none
+does so by more than luck would explain.</p>
+<p>A model counts as reliable if, on average, it gives up less win
+probability than a critical value, here arbitrarily set to one
+percentage point. With the game situation only, no model was reliable,
+i.e. gave up less than the critical value of one percentage point of win
+probability. With the actions&#39; success probabilities added, Qwen 2.5 7B
+and Ministral 8B were reliable. Only Qwen 2.5 7B gave up so much less
+that luck alone would rarely explain it.</p>
+<h2 id="what-we-ran">What we ran</h2>
+<ol type="1">
+<li><strong>Plays:</strong> We chose 50 plays. 25 are close: the two
+best actions differ in win probability by less than 2 percentage points.
+25 are clear: they differ by 5 or more.</li>
+<li><strong>Actions:</strong> 25 of the 50 plays offer two actions (try
+for first down, attempt field goal). The other 25 add the punt.</li>
+<li><strong>Models:</strong> We used the seven small models from the oil
+work. They range from 1.2 to 8.8 billion parameters (the model&#39;s learned
+weights).</li>
+<li><strong>Conditions:</strong> Each play runs in three conditions. The
+table below names them and says what each prompt holds.</li>
+<li><strong>Calls:</strong> 50 plays × 3 conditions × 7 models × 3 seeds
+make 3,150 calls at temperature 0.7. A seed fixes a model&#39;s random
+choices, so three seeds give three answers per play. Together the calls
+cost under $0.10.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>What the prompt holds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Game situation only</td>
+<td>The quarter, time left, down and distance, field position and
+score.</td>
+</tr>
+<tr class="even">
+<td>Game situation plus actions&#39; success probabilities</td>
+<td>The game situation, plus the probability of making the first down
+and the probability that the field goal is good.</td>
+</tr>
+<tr class="odd">
+<td>Game situation plus actions&#39; win probabilities</td>
+<td>The game situation, plus the probability of winning after each
+offered action (try for a first down, attempt a field goal and, when
+offered, punt), as nfl4th estimates it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="results">Results</h2>
+<p>Each model chose one action on each play: try for a first down,
+attempt a field goal, or punt. We scored each choice against a reference
+model, nfl4th, an open-source model that estimates the chance of winning
+after each action. A model&#39;s score is the win probability its choice
+gives up: the best action&#39;s chance of winning minus the chosen action&#39;s.
+Example: if the best action gives a 47.2% chance of winning and the
+model&#39;s choice gives 45.1%, the choice gives up 2.1 percentage points.
+Less is better.</p>
+<p>Table 1 gives the win probability each model gave up, on average over
+its valid replies, in percentage points, on all 50 plays. A valid reply
+names one of the play&#39;s actions in the required format; Limits, item 3,
+gives the counts.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Size (billions)</th>
+<th>Game situation only</th>
+<th>Game situation plus actions&#39; success probabilities</th>
+<th>Game situation plus actions&#39; win probabilities</th>
+<th>Invalid replies (of 450)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Llama 3.2 1B</td>
+<td>1.24</td>
+<td>2.93</td>
+<td>2.25</td>
+<td>2.82</td>
+<td>76</td>
+</tr>
+<tr class="even">
+<td>Llama 3.2 3B</td>
+<td>3.21</td>
+<td>2.61</td>
+<td>2.33</td>
+<td>1.85</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Gemma 3 4B</td>
+<td>4.3</td>
+<td>1.40</td>
+<td>1.89</td>
+<td>0.93</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Qwen 2.5 7B</td>
+<td>7.6</td>
+<td>2.30</td>
+<td>0.95</td>
+<td>1.25</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Command R7B</td>
+<td>8.0</td>
+<td>2.30</td>
+<td>1.78</td>
+<td>2.04</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Llama 3.1 8B</td>
+<td>8.0</td>
+<td>1.58</td>
+<td>1.15</td>
+<td>2.09</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Ministral 8B</td>
+<td>8.8</td>
+<td>2.03</td>
+<td>0.91</td>
+<td>0.20</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>Average of the seven</strong></td>
+<td></td>
+<td><strong>2.16</strong></td>
+<td><strong>1.61</strong></td>
+<td><strong>1.60</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Fixed rules give a scale. They never read a prompt: each one always
+picks the same action or picks at random, so its result is the same in
+every condition. These figures therefore apply to every column of Table
+1.</p>
+<p>On the same 50 plays, a random pick gives up 3.63 percentage points,
+and always trying for a first down gives up 2.17. Always attempting a
+field goal gives up 5.63, and always punting, on the 25 plays that offer
+a punt, gives up 4.34. The coaches&#39; actual play, from the real games,
+gives up 0.28 points: they took the reference model&#39;s best action on 39
+of 46 plays.</p>
+<h3 id="do-the-actions-success-probabilities-help-at-a-given-size">Do
+the actions&#39; success probabilities help at a given size?</h3>
+<p>With them, six of seven models give up less. Gemma 3 4B is the
+exception: it gives up 1.89 points with the actions&#39; success
+probabilities, against 1.40 with the game situation only.</p>
+<p>To tell a real improvement from luck, we compare a model&#39;s two
+conditions play by play. Command R7B shows the idea. With the actions&#39;
+success probabilities, it gave up less on 9 plays, more on none, and the
+same on 41. If they made no difference, each change would be as likely
+to go up as down, like a coin toss. Nine tosses all landing the same way
+happen about 4 times in 1,000, so the p-value is 0.004.</p>
+<p>Our test also weighs the size of each change. We made 21 such
+comparisons: 7 models, each with 3 pairs of conditions. With that many,
+a few small p-values appear by luck alone. So the Holm adjustment raises
+each p-value to allow for the number of comparisons. We call an
+improvement clearly beyond chance when its adjusted p-value is under
+0.05, the usual cutoff. Command R7B&#39;s rises to 0.081, so it does not
+count; Qwen 2.5 7B&#39;s rises from 0.002 to 0.032, so it does.</p>
+<p>Each line below gives a 95% interval: the range of average changes
+the data support. An interval that includes zero cannot rule out no
+change. Each change is the figure with the actions&#39; success
+probabilities minus the figure with the game situation only. So a
+negative change means the model gave up less.</p>
+<ul>
+<li>Qwen 2.5 7B gave up 0.95 points with the actions&#39; success
+probabilities and 2.30 with the game situation only. The change is −1.35
+(95% interval −2.28 to −0.56). Its adjusted p-value, 0.032, is the only
+one of the seven under 0.05. On the 25 clear plays alone, the two
+figures are 1.51 and 4.15.</li>
+<li>Command R7B changed by −0.52 (−1.04 to −0.13). The adjusted p-value
+is 0.081.</li>
+<li>Ministral 8B changed by −1.12 (−2.07 to −0.08). The adjusted p-value
+is 0.43.</li>
+<li>Gemma 3 4B changed by +0.50 (−0.38 to 1.49). The adjusted p-value is
+1.</li>
+</ul>
+<h3 id="does-it-lower-the-size-needed">Does it lower the size
+needed?</h3>
+<p>The project&#39;s second question asks for the smallest model that gives
+up less than the critical value, on average. Among our seven models, the
+actions&#39; success probabilities lower that size. With the game situation
+only, no model gives up less than 1.0 percentage point. With the
+actions&#39; success probabilities, Qwen 2.5 7B (7.6 billion parameters,
+0.95) and Ministral 8B (8.8 billion, 0.91) do.</p>
+<p>Size alone predicts little. With the game situation only, Gemma 3 4B
+gives up less than Qwen 2.5 7B (1.40 against 2.30). Llama 3.1 8B (1.15)
+and Command R7B (1.78) stay above the critical value even with the
+actions&#39; success probabilities. Our largest model has 8.8 billion
+parameters. So with the game situation only, a reliable model must be
+larger than that, and we cannot say how much larger.</p>
+<h3 id="what-the-actions-win-probabilities-show">What the actions&#39; win
+probabilities show</h3>
+<p>This condition shows each offered action&#39;s probability of winning, so
+the largest number marks the best action. A good score here proves
+little, as it only requires the model to choose the action with the
+highest win probability. With the actions&#39; win probabilities, Ministral
+8B gives up only 0.20 points (adjusted p-value 0.001 against the game
+situation only). Llama 3.1 8B gives up more: 2.09 points with the
+actions&#39; win probabilities, against 1.58 with the game situation only.
+We report this condition as a check on whether a model can read numbers,
+not as a test of judgment.</p>
+<h3 id="against-chance">Against chance</h3>
+<p>We also compared each model with a random pick among the offered
+actions. On each play, a random pick gives up some win probability on
+average. On play c01, trying for a first down gives a 56.1% chance of
+winning, and attempting a field goal gives 56.9%. So a random pick gives
+up 0.42 points on average.</p>
+<p>We compared what each model gave up with that figure, play by play,
+using the same test as above. Before the adjustment, 19 of the 21
+model-and-condition results beat a random pick. Llama 3.2 1B does not,
+with the game situation only or with the actions&#39; win probabilities.
+After the adjustment, 18 do, because Llama 3.2 3B with the game
+situation only drops out.</p>
+<p>The coaches&#39; actual plays beat a random pick by far more. They gave
+up 0.28 points on average, against 3.57 for a random pick on the same 46
+plays (p-value under 0.001).</p>
+<h3 id="against-always-trying-for-a-first-down">Against always trying
+for a first down</h3>
+<p>A random pick is a low bar. Trying for a first down is the best
+action on 23 of the 50 plays, a field goal on 12 and a punt on 15. So a
+rule that always tries gives up only 2.17 points. That is about the 2.16
+the seven models average with the game situation only.</p>
+<p>The models lean the same way. With the game situation only, 83% of
+valid replies try for a first down; Command R7B tries in 96%. With the
+actions&#39; success probabilities, the share falls to 63%. With the
+actions&#39; win probabilities, it returns to 83%.</p>
+<p>We compared each model and condition with the rule, play by play,
+with the same test as above. The Holm adjustment runs over these 21
+comparisons. We fixed the rule and the test before we saw the
+results.</p>
+<ul>
+<li><strong>Game situation only:</strong> No model beats the rule after
+the adjustment. Before it, Gemma 3 4B (1.40 points, p-value 0.042) and
+Llama 3.1 8B (1.58, p-value 0.034) do.</li>
+<li><strong>Game situation plus actions&#39; success probabilities:</strong>
+Five models give up less than 2.17, but none passes after the
+adjustment. Qwen 2.5 7B gives up 0.95 (p-value 0.025, adjusted 0.42).
+Ministral 8B gives up 0.91 (p-value 0.017, adjusted 0.31).</li>
+<li><strong>Game situation plus actions&#39; win probabilities:</strong> Two
+models pass. Ministral 8B gives up 0.20 (adjusted p-value 0.001), and
+Qwen 2.5 7B gives up 1.25 (adjusted p-value 0.049).</li>
+</ul>
+<p>So Qwen 2.5 7B&#39;s gain from the actions&#39; success probabilities is
+beyond chance against its own game-situation-only replies. Fifty plays
+cannot yet show that it beats a model that always tries.</p>
+<h2 id="limits">Limits</h2>
+<ol type="1">
+<li><strong>Sample size:</strong> For Qwen 2.5 7B, the actions&#39; success
+probabilities cut the win probability given up by more than luck would
+explain. It passes even after the Holm adjustment, which allows for
+running 21 comparisons at once. Two more models, Command R7B and
+Ministral 8B, have p-values under 0.05 before the adjustment, but not
+after it. Fifty plays leave the rest uncertain: 12 of the 21 comparisons
+between conditions have a 95% interval that includes zero.</li>
+<li><strong>Meaning of the scores:</strong> They measure agreement with
+the reference model. We do not know that model&#39;s own error.</li>
+<li><strong>Invalid replies:</strong> 82 of 3,150 replies were invalid
+(2.6%). Llama 3.2 1B wrote 75 action names that no case offered, mostly
+&quot;run for first down&quot;. It also wrote 1 reply that was not valid JSON (the
+code format the prompt requires). Llama 3.1 8B wrote 6 replies that were
+not valid JSON. The scope treats an invalid reply as its own outcome, so
+our averages skip it. If each counts as the worst offered action, Llama
+3.2 1B gives up 4.49 points instead of 2.93 with the game situation
+only.</li>
+<li><strong>The reference model did not reproduce itself:</strong> Our
+local run of nfl4th differs from the published estimates. On field goals
+the gap averages 0.24 percentage points and reaches 4.0. The best action
+differs on 56 of 1,847 plays. We therefore kept a play only if both
+sources agree on three things. They are the offered actions, the best
+action, and close or clear. That leaves 921 of the 1,004 close and clear
+plays to draw cases from. The scope planned to draw from all 1,004.</li>
+<li><strong>Settings:</strong> Temperature 0.7, seeds 1 to 3 and 1,500
+output tokens come from the oil run of the same models. The scope does
+not state them.</li>
+<li><strong>Many tests:</strong> We ran 84 tests in four sets of 21. The
+sets hold the two kinds of test above, on all 50 plays and on the 25
+clear plays alone. The Holm adjustment works within each set, and we
+fixed the sets before we saw the scores. Suppose only the seven tests of
+the actions&#39; success probabilities against the game situation only
+formed a set. Then Command R7B&#39;s improvement would also pass (adjusted
+p-value 0.025, against Qwen 2.5 7B&#39;s 0.011).</li>
+</ol>
+<h2 id="decisions-for-the-group">Decisions for the group</h2>
+<ol type="1">
+<li><strong>The critical value:</strong> How much win probability may a
+reliable model give up, on average? We set 1.0 percentage point
+arbitrarily. At 1.5, Gemma 3 4B gives up less than the critical value
+with the game situation only. The smallest reliable model would then
+have 4.3 billion parameters with the game situation only. With the
+actions&#39; success probabilities, it would have 7.6 billion. So the
+actions&#39; success probabilities would no longer lower the size
+needed.</li>
+<li><strong>Larger models:</strong> Should we add models between 9 and
+30 billion parameters? They would show the smallest model that gives up
+less than the critical value with the game situation only. Today we know
+only that it is larger than 8.8 billion.</li>
+<li><strong>More plays:</strong> Should we run more plays? 921 plays
+qualify, so there is room for more. Running 200 would cost under $0.50
+and would make most 95% intervals about half as wide.</li>
+</ol>
+<h2 id="where-the-files-are">Where the files are</h2>
+<p>Everything is in the team repository, in
+<code>checkpoint7/nfl-fourth-down/</code> on the
+<code>checkpoint7</code> branch. The 50 cases are in
+<code>cases/</code>, and the raw replies are in
+<code>results/trial.jsonl</code>. The scorer is
+<code>score_trial.py</code>, and Table 1 and every test result above are
+in <code>results/scores.md</code>. The comparison with always trying is
+<code>baseline/always_try.py</code>, and its table is in
+<code>results/always_try_scores.md</code>. Pull requests #47 to #52
+built this folder under <code>checkpoint6</code>. It now sits under
+<code>checkpoint7</code>, where the project continues.</p>
+<p>The appendix&#39;s work is in the same folder. The judge is in
+<code>judge/</code> (pull request #57), the facts check in
+<code>facts/</code> (pull requests #58 and #59), the reason-first rerun
+in <code>reason_first/</code> (pull request #58), and the inference test
+in <code>nli/</code>. Each folder&#39;s README says how to rerun it.</p>
+<h2 id="appendix-does-a-models-reason-support-its-decision">Appendix:
+does a model&#39;s reason support its decision?</h2>
+<p>Every reply gives an action and a short reason, of about 52 words.
+The scores above judge only the action. This appendix asks three
+questions about the reason. Does it argue for the chosen action? Are the
+facts it states about the play true? And does asking for the reason
+before the action change the decision? It also tests a cheaper way to
+answer the first question.</p>
+<h3 id="a1-does-the-reason-argue-for-the-chosen-action">A.1 Does the
+reason argue for the chosen action?</h3>
+<p>A second model, the judge, read each reason and named the action it
+argues for, or &quot;unclear&quot;. The judge is gpt-oss-120b, an open-weight
+model from a family the trial did not test. It saw only the reason and
+the offered actions. So it could neither simply agree with the model&#39;s
+choice nor substitute its own view of the play. A program could not do
+this job, because two in three reasons name more than one action.</p>
+<p>Joseph Catanzarite labeled two sheets of 50 reasons by hand. The
+question was: does the reason argue for the model&#39;s choice? The judge&#39;s
+numbers count only if it agrees with him on at least 45 of 50 reasons
+per sheet. The limit of 45 is set arbitrarily.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Sheet</th>
+<th>Which 50 reasons it holds</th>
+<th>Judge agrees on the yes/no question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>By a fixed rule, from all reasons</td>
+<td>50 of 50</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>29 the judge flagged, 21 it did not</td>
+<td>45 of 50</td>
+</tr>
+</tbody>
+</table>
+<p>The judge passes on both sheets. It reads every reason twice and
+gives the same verdict on 3,061 of 3,068.</p>
+<p><strong>Result:</strong> 3,039 of 3,068 reasons (99%) argue for the
+action the model chose. A reason almost always supports its own
+decision.</p>
+<p>That share says nothing about whether the reason&#39;s numbers support
+the decision. In the condition with the actions&#39; win probabilities, a
+program looked up each percentage a reason cites among the numbers the
+prompt printed. 118 reasons cite figures that the program can compare.
+In 40 of them, the figures favor a different action than the one chosen.
+Command R7B accounts for 20 of the 40. Those 40 replies give up 3.39
+percentage points on average, against 0.24 for the 78 whose figures
+favor their choice.</p>
+<h3 id="a2-are-the-facts-a-reason-states-about-the-play-true">A.2 Are
+the facts a reason states about the play true?</h3>
+<p>Each prompt gave five facts: the quarter, time left, down and
+distance, field position and score. A program finds statements of those
+five kinds in each reason and compares them with the prompt. It makes no
+model call. For example, on a play where the team trails by 7, &quot;since
+we&#39;re down 14 points&quot; is a wrong fact.</p>
+<p>The program counts only statements that give a value, such as &quot;own
+24-yard line&quot;, &quot;down by 7&quot; or &quot;tied&quot;. It skips statements about a later
+moment, such as &quot;a field goal gives us a 3-point lead&quot;, because those
+are predictions.</p>
+<p>Joseph Catanzarite checked the program against hand labels twice,
+with the same limit of 45 of 50:</p>
+<ol type="1">
+<li>On sheet 1, Joseph Catanzarite judged it right on 41 of 50, so it
+failed. His labels exposed three faults, and we fixed them. For example,
+&quot;their own 37-yard line&quot; means the team&#39;s own side when the team is the
+subject.</li>
+<li>Sheet 2 held 50 new reasons. He judged the fixed program right on 45
+of 50 (95% range 79% to 96%), so it passed. All five misses were reasons
+where the program found no fact. So the program misses some statements,
+and the shares below are, if anything, too low.</li>
+</ol>
+<p><strong>Result:</strong> 116 of the 1,891 replies that state a fact
+state at least one wrong fact (6%). The smallest model stands apart:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Size (billions of parameters)</th>
+<th>Replies stating a fact</th>
+<th>With a wrong fact</th>
+<th>Share</th>
+<th>95% range</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Llama 3.2 1B</td>
+<td>1.24</td>
+<td>233</td>
+<td>66</td>
+<td>28%</td>
+<td>23% to 34%</td>
+</tr>
+<tr class="even">
+<td>Llama 3.2 3B</td>
+<td>3.21</td>
+<td>297</td>
+<td>17</td>
+<td>6%</td>
+<td>4% to 9%</td>
+</tr>
+<tr class="odd">
+<td>Gemma 3 4B</td>
+<td>4.3</td>
+<td>425</td>
+<td>10</td>
+<td>2%</td>
+<td>1% to 4%</td>
+</tr>
+<tr class="even">
+<td>Qwen 2.5 7B</td>
+<td>7.6</td>
+<td>144</td>
+<td>3</td>
+<td>2%</td>
+<td>1% to 6%</td>
+</tr>
+<tr class="odd">
+<td>Command R7B</td>
+<td>8.0</td>
+<td>128</td>
+<td>3</td>
+<td>2%</td>
+<td>1% to 7%</td>
+</tr>
+<tr class="even">
+<td>Llama 3.1 8B</td>
+<td>8.0</td>
+<td>302</td>
+<td>4</td>
+<td>1%</td>
+<td>1% to 3%</td>
+</tr>
+<tr class="odd">
+<td>Ministral 8B</td>
+<td>8.8</td>
+<td>362</td>
+<td>13</td>
+<td>4%</td>
+<td>2% to 6%</td>
+</tr>
+</tbody>
+</table>
+<p>Replies with a wrong fact also decide worse. They give up 2.57
+percentage points on average, against 1.58 for replies whose facts are
+all right.</p>
+<p>The program cannot check three kinds of statement. One is an implied
+fact: &quot;a touchdown could tie the game&quot; when the team trails by 10.
+Another is a description without a value, such as &quot;a short field&quot;. The
+third is a wrong prediction, since the program skips predictions.</p>
+<h3 id="a3-does-asking-for-the-reason-first-change-the-decision">A.3
+Does asking for the reason first change the decision?</h3>
+<p>The prompt asked for the action first and the reason second. So each
+model wrote its reason after making its choice, and the reason could
+only justify it. We reran all 3,150 calls with the two fields swapped
+and nothing else changed. Every model wrote its reason first in every
+valid reply.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Action first</th>
+<th>Reason first</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Valid replies, of 3,150</td>
+<td>3,068</td>
+<td>2,998</td>
+</tr>
+<tr class="even">
+<td>Win probability given up, percentage points per reply</td>
+<td>1.72</td>
+<td>1.97</td>
+</tr>
+<tr class="odd">
+<td>Reasons that do not argue for the choice</td>
+<td>29 (0.9%)</td>
+<td>59 (2.0%)</td>
+</tr>
+<tr class="even">
+<td>Fact-stating replies with a wrong fact</td>
+<td>116 (6%)</td>
+<td>87 (4%)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong> writing the reason first did not improve the
+decisions. Win probability given up rose by 0.24 percentage points (95%
+range 0.14 to 0.35).</p>
+<p>The change is clear for the models that rarely change their minds on
+their own. At temperature 0.7, two seeds of the same model on the same
+prompt pick different actions some of the time. For Gemma 3 4B, Qwen 2.5
+7B and Llama 3.1 8B this happens on only 3% to 8% of pairs.</p>
+<p>With the reason first, these three models changed 15% to 27% of their
+decisions, and all three gave up more win probability. Llama 3.2 1B
+often broke the reply format when the action came last, and only 301 of
+its 450 replies were valid.</p>
+<h3 id="a4-can-a-small-inference-model-replace-the-judge">A.4 Can a
+small inference model replace the judge?</h3>
+<p>The judge, gpt-oss-120b, is a large model reached over the internet.
+We tested whether a small model on our own machine could do its job.</p>
+<p>A natural-language inference model reads two texts and gives the
+probability that the first implies the second. We used DeBERTa-v3-base,
+an open-weight model with 184 million parameters. For each reason, it
+scored the sentence &quot;The best choice is to <action>&quot; once for each
+offered action. Its verdict is the action with the highest probability,
+or &quot;unclear&quot; when none is above 0.5. We fixed these rules before seeing
+any result.</p>
+<p>The check is the judge&#39;s. The model must agree with the hand labels
+on whether the reason argues for the model&#39;s choice, on at least 45 of
+50 per sheet. The last column scores a rule that always answers &quot;try for
+a first down&quot;. Most reasons argue for that action, so the rule shows how
+much agreement comes for free.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Sheet</th>
+<th>Inference model agrees</th>
+<th>Judge agrees</th>
+<th>&quot;Always try&quot; agrees</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>37 of 50</td>
+<td>50 of 50</td>
+<td>42 of 50</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>40 of 50</td>
+<td>45 of 50</td>
+<td>28 of 50</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong> the inference model fails both sheets. On
+sheet 1 it agrees less often than the &quot;always try&quot; rule. It calls 611 of
+3,068 reasons &quot;unclear&quot;, because many reasons weigh two actions before
+concluding. It cannot replace the judge.</p>
+<h3 id="a5-what-the-appendix-means-for-the-study">A.5 What the appendix
+means for the study</h3>
+<ol type="1">
+<li>A reason almost always argues for its own choice. So a reason is
+weak evidence that the choice is good.</li>
+<li>The smallest model states wrong facts about the play several times
+as often as the others. That is a size effect the decision scores alone
+do not show.</li>
+<li>Putting the reason first is not a cheap way to improve small models&#39;
+decisions.</li>
+<li>A small inference model cannot check the reasons; the larger judge
+is needed.</li>
+</ol>
+</body>
+</html>

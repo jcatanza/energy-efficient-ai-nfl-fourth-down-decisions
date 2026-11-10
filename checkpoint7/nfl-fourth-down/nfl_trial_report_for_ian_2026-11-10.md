@@ -120,6 +120,18 @@ All 600 replies were valid. Table 2 gives the win probability each model gave up
 
 The run cost $3.08: $0.0075 per call for Claude and $0.0028 for GPT. A call took 11 to 12 seconds, against under $0.00003 per small-model call. We chose the 10 tests in this section after a first look at the scores, so the p-values here are less firm than those above.
 
+### Cost and time per decision
+
+Each call records its tokens and elapsed time. We priced the tokens at the rate of the host each model ran on, as OpenRouter listed it on 10 November. For the two large models, OpenRouter also reports the billed cost, and the computed and billed totals agree to the tenth of a cent.
+
+| Model | Cost per 1,000 decisions (US dollars) | Median seconds per call | 90th-percentile seconds per call | Given up, game situation only |
+|---|---|---|---|---|
+| Seven small models | 0.01 to 0.04 | 0.5 to 2.9 | 1.1 to 3.6 | 1.40 to 2.93 |
+| GPT-5.6 Sol | 2.81 | 4.0 | 35.3 | 0.17 |
+| Claude Opus 5.5 | 7.46 | 5.1 | 36.5 | 0.10 |
+
+Per 1,000 decisions, GPT-5.6 Sol costs $2.81 and Claude Opus 5.5 costs $7.46, against 1 to 4 cents for a small model. In exchange, a large model gives up at most one eighth as much win probability as the best small model. Even so, 1,000 decisions by Claude Opus 5.5 cost under $8. A large model usually answers in 4 to 5 seconds, but one call in ten takes over 35.
+
 ## Limits
 
 1. **Sample size:** For Qwen 2.5 7B, the actions' success probabilities cut the win probability given up by more than luck would explain. It passes even after the Holm adjustment, which allows for running 21 comparisons at once. Two more models, Command R7B and Ministral 8B, have p-values under 0.05 before the adjustment, but not after it. Fifty plays leave the rest uncertain: 12 of the 21 comparisons between conditions have a 95% interval that includes zero.
@@ -139,7 +151,7 @@ The run cost $3.08: $0.0075 per call for Claude and $0.0028 for GPT. A call took
 
 Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. The large-model replies are in `results/trial_large.jsonl`, scored by `large/score_large.py` into `results/large_scores.md`. The comparison with always trying is `baseline/always_try.py`, and its table is in `results/always_try_scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
 
-The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), the inference test in `nli/` and the count of repeated reasons in `reasons/`. Each folder's README says how to rerun it.
+The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), the inference test in `nli/` and the count of repeated reasons in `reasons/`. Cost and time are computed by `costs/cost_time.py`. Each folder's README says how to rerun it.
 
 ## Appendix: does a model's reason support its decision?
 

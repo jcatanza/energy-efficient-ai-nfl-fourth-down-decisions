@@ -446,6 +446,52 @@ points; nearly all their loss comes on close plays.</li>
 A call took 11 to 12 seconds, against under $0.00003 per small-model
 call. We chose the 10 tests in this section after a first look at the
 scores, so the p-values here are less firm than those above.</p>
+<h3 id="cost-and-time-per-decision">Cost and time per decision</h3>
+<p>Each call records its tokens and elapsed time. We priced the tokens
+at the rate of the host each model ran on, as OpenRouter listed it on 10
+November. For the two large models, OpenRouter also reports the billed
+cost, and the computed and billed totals agree to the tenth of a
+cent.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Cost per 1,000 decisions (US dollars)</th>
+<th>Median seconds per call</th>
+<th>90th-percentile seconds per call</th>
+<th>Given up, game situation only</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Seven small models</td>
+<td>0.01 to 0.04</td>
+<td>0.5 to 2.9</td>
+<td>1.1 to 3.6</td>
+<td>1.40 to 2.93</td>
+</tr>
+<tr class="even">
+<td>GPT-5.6 Sol</td>
+<td>2.81</td>
+<td>4.0</td>
+<td>35.3</td>
+<td>0.17</td>
+</tr>
+<tr class="odd">
+<td>Claude Opus 5.5</td>
+<td>7.46</td>
+<td>5.1</td>
+<td>36.5</td>
+<td>0.10</td>
+</tr>
+</tbody>
+</table>
+<p>Per 1,000 decisions, GPT-5.6 Sol costs $2.81 and Claude Opus 5.5
+costs $7.46, against 1 to 4 cents for a small model. In exchange, a
+large model gives up at most one eighth as much win probability as the
+best small model. Even so, 1,000 decisions by Claude Opus 5.5 cost under
+$8. A large model usually answers in 4 to 5 seconds, but one call in ten
+takes over 35.</p>
 <h2 id="limits">Limits</h2>
 <ol type="1">
 <li><strong>Sample size:</strong> For Qwen 2.5 7B, the actions&#39; success
@@ -522,7 +568,9 @@ built this folder under <code>checkpoint6</code>. It now sits under
 <code>facts/</code> (pull requests #58 and #59), the reason-first rerun
 in <code>reason_first/</code> (pull request #58), the inference test in
 <code>nli/</code> and the count of repeated reasons in
-<code>reasons/</code>. Each folder&#39;s README says how to rerun it.</p>
+<code>reasons/</code>. Cost and time are computed by
+<code>costs/cost_time.py</code>. Each folder&#39;s README says how to rerun
+it.</p>
 <h2 id="appendix-does-a-models-reason-support-its-decision">Appendix:
 does a model&#39;s reason support its decision?</h2>
 <p>Every reply gives an action and a short reason, of about 52 words.

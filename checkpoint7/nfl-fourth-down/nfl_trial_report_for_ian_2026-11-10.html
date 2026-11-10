@@ -132,7 +132,9 @@ percentage point. With the game situation only, no model was reliable,
 i.e. gave up less than the critical value of one percentage point of win
 probability. With the actions&#39; success probabilities added, Qwen 2.5 7B
 and Ministral 8B were reliable. Only Qwen 2.5 7B gave up so much less
-that luck alone would rarely explain it.</p>
+that luck alone would rarely explain it. Fifty plays cannot settle
+whether the two are reliable, though: the 95% range of each average
+includes the critical value.</p>
 <h2 id="what-we-ran">What we ran</h2>
 <ol type="1">
 <li><strong>Plays:</strong> We chose 50 plays. 25 are close: the two
@@ -327,6 +329,24 @@ and Command R7B (1.78) stay above the critical value even with the
 actions&#39; success probabilities. Our largest model has 8.8 billion
 parameters. So with the game situation only, a reliable model must be
 larger than that, and we cannot say how much larger.</p>
+<h3 id="how-sure-the-averages-are">How sure the averages are</h3>
+<p>Each average in Tables 1 and 2 depends on which 50 plays we drew. To
+measure how much, we drew 50 plays at random from our 50, with
+replacement, and averaged a model&#39;s replies on them. We repeated this
+10,000 times and kept the middle 95% of the averages as the range. The
+three runs of a play stay together, because they are not
+independent.</p>
+<ul>
+<li><strong>The two small models under the critical value are not
+clearly under it.</strong> With the actions&#39; success probabilities, Qwen
+2.5 7B gave up 0.95 points (95% range 0.17 to 2.07). Ministral 8B gave
+up 0.91 (0.15 to 2.03). Both ranges include 1.0.</li>
+<li><strong>The two large models are clearly under it.</strong> In both
+conditions, their ranges run from 0.02 to at most 0.30 points.</li>
+<li><strong>With the game situation only, no small model&#39;s range lies
+wholly under 1.0.</strong> Gemma 3 4B comes closest, at 0.63 to
+2.43.</li>
+</ul>
 <h3 id="what-the-actions-win-probabilities-show">What the actions&#39; win
 probabilities show</h3>
 <p>This condition shows each offered action&#39;s probability of winning, so
@@ -682,7 +702,8 @@ in <code>reason_first/</code> (pull request #58), the inference test in
 <code>reasons/</code>. Cost and time are computed by
 <code>costs/cost_time.py</code>, and nfl4th&#39;s time by
 <code>costs/time_nfl4th.py</code>. The model facts are in
-<code>models/model_facts.json</code>. Each folder&#39;s README says how to
+<code>models/model_facts.json</code>. The ranges are computed by
+<code>ranges/play_ranges.py</code>. Each folder&#39;s README says how to
 rerun it.</p>
 <h2 id="appendix-does-a-models-reason-support-its-decision">Appendix:
 does a model&#39;s reason support its decision?</h2>

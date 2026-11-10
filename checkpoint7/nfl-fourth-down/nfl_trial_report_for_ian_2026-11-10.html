@@ -90,9 +90,9 @@ table { display: table; }
 knowing the success probabilities of a field goal attempt and a first
 down attempt improve a model&#39;s fourth-down decisions?</h1>
 <p>Joseph Catanzarite, with Claude Sonnet as research partner. Draft of
-10 November 2026, for Ian&#39;s review on Friday 13 November. It adds an
-appendix on whether each model&#39;s written reason supports its
-decision.</p>
+10 November 2026, for Ian&#39;s review on Friday 13 November. It adds a
+comparison with always trying for a first down and an appendix on
+whether each model&#39;s written reason supports its decision.</p>
 <p>Using NFL fourth downs for this study was Lu Zhu&#39;s idea. Lu wrote the
 oil-work cases and answer key, and this study follows that design.</p>
 <h2 id="executive-summary">Executive summary</h2>
@@ -114,6 +114,12 @@ probability on average. Giving up less means that, on average, the
 model&#39;s choices are more consistent with the best action. Across the
 seven models, the average share of choices that named the best action
 rose from 49% to 62%.</p>
+<p>A fixed rule sets the bar higher than chance. Always trying for a
+first down gives up 2.17 points, because that action is best on 23 of
+the 50 plays. With the game situation only, the seven models average
+2.16, no better than the rule. With the actions&#39; success probabilities,
+five models give up less than the rule. After the Holm adjustment, none
+does so by more than luck would explain.</p>
 <p>A model counts as reliable if, on average, it gives up less win
 probability than a critical value, here arbitrarily set to one
 percentage point. With the game situation only, no model was reliable,
@@ -341,6 +347,35 @@ situation only drops out.</p>
 <p>The coaches&#39; actual plays beat a random pick by far more. They gave
 up 0.28 points on average, against 3.57 for a random pick on the same 46
 plays (p-value under 0.001).</p>
+<h3 id="against-always-trying-for-a-first-down">Against always trying
+for a first down</h3>
+<p>A random pick is a low bar. Trying for a first down is the best
+action on 23 of the 50 plays, a field goal on 12 and a punt on 15. So a
+rule that always tries gives up only 2.17 points. That is about the 2.16
+the seven models average with the game situation only.</p>
+<p>The models lean the same way. With the game situation only, 83% of
+valid replies try for a first down; Command R7B tries in 96%. With the
+actions&#39; success probabilities, the share falls to 63%. With the
+actions&#39; win probabilities, it returns to 83%.</p>
+<p>We compared each model and condition with the rule, play by play,
+with the same test as above. The Holm adjustment runs over these 21
+comparisons. We fixed the rule and the test before we saw the
+results.</p>
+<ul>
+<li><strong>Game situation only:</strong> No model beats the rule after
+the adjustment. Before it, Gemma 3 4B (1.40 points, p-value 0.042) and
+Llama 3.1 8B (1.58, p-value 0.034) do.</li>
+<li><strong>Game situation plus actions&#39; success probabilities:</strong>
+Five models give up less than 2.17, but none passes after the
+adjustment. Qwen 2.5 7B gives up 0.95 (p-value 0.025, adjusted 0.42).
+Ministral 8B gives up 0.91 (p-value 0.017, adjusted 0.31).</li>
+<li><strong>Game situation plus actions&#39; win probabilities:</strong> Two
+models pass. Ministral 8B gives up 0.20 (adjusted p-value 0.001), and
+Qwen 2.5 7B gives up 1.25 (adjusted p-value 0.049).</li>
+</ul>
+<p>So Qwen 2.5 7B&#39;s gain from the actions&#39; success probabilities is
+beyond chance against its own game-situation-only replies. Fifty plays
+cannot yet show that it beats a model that always tries.</p>
 <h2 id="limits">Limits</h2>
 <ol type="1">
 <li><strong>Sample size:</strong> For Qwen 2.5 7B, the actions&#39; success
@@ -403,8 +438,10 @@ and would make most 95% intervals about half as wide.</li>
 <code>cases/</code>, and the raw replies are in
 <code>results/trial.jsonl</code>. The scorer is
 <code>score_trial.py</code>, and Table 1 and every test result above are
-in <code>results/scores.md</code>. Pull requests #47 to #52 built this
-folder under <code>checkpoint6</code>. It now sits under
+in <code>results/scores.md</code>. The comparison with always trying is
+<code>baseline/always_try.py</code>, and its table is in
+<code>results/always_try_scores.md</code>. Pull requests #47 to #52
+built this folder under <code>checkpoint6</code>. It now sits under
 <code>checkpoint7</code>, where the project continues.</p>
 <p>The appendix&#39;s work is in the same folder. The judge is in
 <code>judge/</code> (pull request #57), the facts check in

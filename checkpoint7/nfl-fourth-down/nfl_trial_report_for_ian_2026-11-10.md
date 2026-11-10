@@ -1,6 +1,6 @@
 # Does knowing the success probabilities of a field goal attempt and a first down attempt improve a model's fourth-down decisions?
 
-Joseph Catanzarite, with Claude Sonnet as research partner. Draft of 10 November 2026, for Ian's review on Friday 13 November. It adds an appendix on whether each model's written reason supports its decision.
+Joseph Catanzarite, with Claude Sonnet as research partner. Draft of 10 November 2026, for Ian's review on Friday 13 November. It adds a comparison with always trying for a first down and an appendix on whether each model's written reason supports its decision.
 
 Using NFL fourth downs for this study was Lu Zhu's idea. Lu wrote the oil-work cases and answer key, and this study follows that design.
 
@@ -11,6 +11,8 @@ Using NFL fourth downs for this study was Lu Zhu's idea. Lu wrote the oil-work c
 **How we did it:** Seven small models (1.2 to 8.8 billion parameters) chose actions on 50 plays from 2026, three times per condition. The first condition gives the game situation only. The second adds the field goal and first down success probabilities. The third adds each offered action's associated win probability instead. We scored each choice by the win probability it gives up. That is the best action's chance of winning minus the chosen action's, as nfl4th, a football model, estimates them.
 
 **Main results:** With the actions' success probabilities added, six of the seven models gave up less win probability on average. Giving up less means that, on average, the model's choices are more consistent with the best action. Across the seven models, the average share of choices that named the best action rose from 49% to 62%.
+
+A fixed rule sets the bar higher than chance. Always trying for a first down gives up 2.17 points, because that action is best on 23 of the 50 plays. With the game situation only, the seven models average 2.16, no better than the rule. With the actions' success probabilities, five models give up less than the rule. After the Holm adjustment, none does so by more than luck would explain.
 
 A model counts as reliable if, on average, it gives up less win probability than a critical value, here arbitrarily set to one percentage point. With the game situation only, no model was reliable, i.e. gave up less than the critical value of one percentage point of win probability. With the actions' success probabilities added, Qwen 2.5 7B and Ministral 8B were reliable. Only Qwen 2.5 7B gave up so much less that luck alone would rarely explain it.
 
@@ -82,6 +84,20 @@ We compared what each model gave up with that figure, play by play, using the sa
 
 The coaches' actual plays beat a random pick by far more. They gave up 0.28 points on average, against 3.57 for a random pick on the same 46 plays (p-value under 0.001).
 
+### Against always trying for a first down
+
+A random pick is a low bar. Trying for a first down is the best action on 23 of the 50 plays, a field goal on 12 and a punt on 15. So a rule that always tries gives up only 2.17 points. That is about the 2.16 the seven models average with the game situation only.
+
+The models lean the same way. With the game situation only, 83% of valid replies try for a first down; Command R7B tries in 96%. With the actions' success probabilities, the share falls to 63%. With the actions' win probabilities, it returns to 83%.
+
+We compared each model and condition with the rule, play by play, with the same test as above. The Holm adjustment runs over these 21 comparisons. We fixed the rule and the test before we saw the results.
+
+- **Game situation only:** No model beats the rule after the adjustment. Before it, Gemma 3 4B (1.40 points, p-value 0.042) and Llama 3.1 8B (1.58, p-value 0.034) do.
+- **Game situation plus actions' success probabilities:** Five models give up less than 2.17, but none passes after the adjustment. Qwen 2.5 7B gives up 0.95 (p-value 0.025, adjusted 0.42). Ministral 8B gives up 0.91 (p-value 0.017, adjusted 0.31).
+- **Game situation plus actions' win probabilities:** Two models pass. Ministral 8B gives up 0.20 (adjusted p-value 0.001), and Qwen 2.5 7B gives up 1.25 (adjusted p-value 0.049).
+
+So Qwen 2.5 7B's gain from the actions' success probabilities is beyond chance against its own game-situation-only replies. Fifty plays cannot yet show that it beats a model that always tries.
+
 ## Limits
 
 1. **Sample size:** For Qwen 2.5 7B, the actions' success probabilities cut the win probability given up by more than luck would explain. It passes even after the Holm adjustment, which allows for running 21 comparisons at once. Two more models, Command R7B and Ministral 8B, have p-values under 0.05 before the adjustment, but not after it. Fifty plays leave the rest uncertain: 12 of the 21 comparisons between conditions have a 95% interval that includes zero.
@@ -99,7 +115,7 @@ The coaches' actual plays beat a random pick by far more. They gave up 0.28 poin
 
 ## Where the files are
 
-Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
+Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. The comparison with always trying is `baseline/always_try.py`, and its table is in `results/always_try_scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
 
 The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), and the inference test in `nli/`. Each folder's README says how to rerun it.
 

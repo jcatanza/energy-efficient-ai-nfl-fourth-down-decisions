@@ -57,7 +57,7 @@ TEMPERATURE = 0.7
 MAX_TOKENS = 1500
 SEEDS = (1, 2, 3)
 CONDITIONS = ("none", "components", "full")
-REQUEST_TIMEOUT_S = 120
+REQUEST_TIMEOUT_S = 300
 RETRY_DELAYS_S = (2, 4, 8, 16, 32, 64)
 MAX_RETRY_AFTER_S = 60
 DEFAULT_WORKERS = 8
@@ -73,6 +73,17 @@ MODELS = (
     ("mistralai/ministral-8b-2512", ("mistral",)),
     ("cohere/command-r7b-12-2024", ("cohere",)),
 )
+
+# Ian's systems E and F: one large proprietary model from each company, each on its own
+# company's host. Neither accepts a temperature, so none is sent and each runs at its default.
+# Both reason before they answer and are billed for it, so the output limit is raised from
+# 1,500 to keep a reply from being cut off. A seed is sent; a host that ignores it ignores it.
+LARGE_MODELS = (
+    ("anthropic/claude-opus-5.5", ("anthropic",)),
+    ("openai/gpt-5.6-sol", ("openai",)),
+)
+LARGE_MAX_TOKENS = 16000
+ALL_MODELS = MODELS + LARGE_MODELS
 
 # HTTP statuses that stop the whole run: the key is wrong or the credits are gone.
 FATAL_STATUSES = (401, 402)
@@ -199,7 +210,7 @@ def build_payload(job):
 
     There is no system message, no reasoning field and no JSON mode.
     """
-    return {
+    payload = {
         "model": job["model_id"],
         "messages": [{"role": "user", "content": job["prompt"]}],
         "temperature": TEMPERATURE,
@@ -207,6 +218,10 @@ def build_payload(job):
         "seed": job["seed"],
         "provider": {"order": job["provider_pin"], "allow_fallbacks": False},
     }
+    if job["model_id"] in {m for m, _ in LARGE_MODELS}:
+        del payload["temperature"]
+        payload["max_tokens"] = LARGE_MAX_TOKENS
+    return payload
 
 
 def post_once(payload, api_key):
@@ -278,7 +293,7 @@ def run_job(job, post, code_version=None, sleep=time.sleep):
         "seed": job["seed"],
         "prompt_sha256": hashlib.sha256(job["prompt"].encode()).hexdigest(),
         "decoding_params": {
-            k: payload[k] for k in ("temperature", "max_tokens", "seed", "provider")
+            k: payload.get(k) for k in ("temperature", "max_tokens", "seed", "provider")
         },
         "code_version": code_version,
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -310,6 +325,10 @@ def run_job(job, post, code_version=None, sleep=time.sleep):
         resolved_model=body.get("model"),
         input_tokens=usage.get("prompt_tokens"),
         output_tokens=usage.get("completion_tokens"),
+        reasoning_tokens=(usage.get("completion_tokens_details") or {}).get(
+            "reasoning_tokens"
+        ),
+        cost_usd=usage.get("cost"),
         elapsed_s=round(time.monotonic() - started, 2),
     )
     return rec
@@ -411,10 +430,10 @@ def main():
         cases = [c for c in cases if c["case_id"] in args.case_ids]
     models = MODELS
     if args.models:
-        unknown = set(args.models) - {m for m, _ in MODELS}
+        unknown = set(args.models) - {m for m, _ in ALL_MODELS}
         if unknown:
             ap.error(f"unknown model IDs: {sorted(unknown)}")
-        models = tuple(m for m in MODELS if m[0] in args.models)
+        models = tuple(m for m in ALL_MODELS if m[0] in args.models)
     seeds = tuple(dict.fromkeys(args.seeds)) if args.seeds else SEEDS
     jobs = plan(cases, models, args.conditions or CONDITIONS, seeds)
 

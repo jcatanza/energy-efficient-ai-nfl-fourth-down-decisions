@@ -148,6 +148,25 @@ class Payload(unittest.TestCase):
         for absent in ("reasoning", "response_format", "tools"):
             self.assertNotIn(absent, p)
 
+    def test_large_model_sends_no_temperature_and_a_higher_limit(self):
+        job = {
+            **JOB,
+            "model_id": "anthropic/claude-opus-5.5",
+            "provider_pin": ["anthropic"],
+        }
+        p = rt.build_payload(job)
+        self.assertNotIn("temperature", p)
+        self.assertEqual(p["max_tokens"], rt.LARGE_MAX_TOKENS)
+        self.assertEqual(
+            p["provider"], {"order": ["anthropic"], "allow_fallbacks": False}
+        )
+        self.assertEqual(rt.build_payload(JOB)["max_tokens"], rt.MAX_TOKENS)
+
+    def test_large_models_are_not_in_the_small_model_run(self):
+        large = {m for m, _ in rt.LARGE_MODELS}
+        self.assertFalse(large & {m for m, _ in rt.MODELS})
+        self.assertEqual(len(rt.ALL_MODELS), len(rt.MODELS) + len(rt.LARGE_MODELS))
+
 
 class RunJob(unittest.TestCase):
     def no_sleep(self, seconds):

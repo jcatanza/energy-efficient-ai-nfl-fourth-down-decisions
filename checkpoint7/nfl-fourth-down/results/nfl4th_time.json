@@ -1,0 +1,32 @@
+{
+  "machine": {
+    "system": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "logical_cores": 20,
+    "processor": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "memory_gb": 11.7
+  },
+  "runs": {
+    "study": {
+      "plays": 50,
+      "load_seconds": 1.12,
+      "call_seconds": [
+        3.905,
+        1.745,
+        1.768
+      ],
+      "r_version": "R version 4.3.3 (2024-02-29)",
+      "nfl4th_version": "1.0.7"
+    },
+    "season": {
+      "plays": 1883,
+      "load_seconds": 0.804,
+      "call_seconds": [
+        9.443,
+        6.096,
+        7.733
+      ],
+      "r_version": "R version 4.3.3 (2024-02-29)",
+      "nfl4th_version": "1.0.7"
+    }
+  }
+}

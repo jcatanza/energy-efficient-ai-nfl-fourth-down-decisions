@@ -16,6 +16,16 @@ The program changed after labeling, and its findings now differ on 7 rows (F06, 
 | only right facts | 26 | 20 |
 | no fact | 9 | 7 |
 
+## Check against the hand labels, sheet 2
+
+Sheet 2 tests the program as fixed after sheet 1 was labeled, on 50 replies whose reasons sheet 1 does not hold. Its page counts only statements that give a value. The labeler judged the program right on 45 of 50 replies (range 79% to 96%). It passes the check, which needs at least 45.
+
+| The program finds | Replies | Labeler says the program is right |
+|---|---|---|
+| a wrong fact | 20 | 20 |
+| only right facts | 20 | 20 |
+| no fact | 10 | 5 |
+
 ## What the program cannot check
 
 - **Implied facts.** "Converting now could lead to a touchdown and potentially tie the game", when the team trails by 10 (row F18): a touchdown gives 7 points, so the reason implies a wrong score without stating one.

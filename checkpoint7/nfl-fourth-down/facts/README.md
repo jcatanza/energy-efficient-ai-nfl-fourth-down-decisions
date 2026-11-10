@@ -58,6 +58,11 @@ salt and leaving out every reason sheet 1 holds. Its page counts only statements
 value, as defined above. `python facts/score_facts.py --write-sheet-2` draws it, and
 `--page-2 PATH.html` builds its page. The report checks sheet 2 once it is labeled.
 
+On sheet 2, labeled on 10 November 2026, he judged the program right on 45 of 50 (95% range 79%
+to 96%), so it passes. It was right on all 20 replies where it found a wrong fact and all 20
+where it found only right facts. All five misses are among the 10 where it found no fact, so the
+program undercounts facts more than it misreads them.
+
 To label a sheet:
 
 1. Build the page: `python facts/score_facts.py --page facts_labels.html`.

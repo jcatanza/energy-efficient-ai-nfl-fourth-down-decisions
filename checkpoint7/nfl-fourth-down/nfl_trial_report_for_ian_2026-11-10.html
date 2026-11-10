@@ -520,8 +520,9 @@ built this folder under <code>checkpoint6</code>. It now sits under
 <p>The appendix&#39;s work is in the same folder. The judge is in
 <code>judge/</code> (pull request #57), the facts check in
 <code>facts/</code> (pull requests #58 and #59), the reason-first rerun
-in <code>reason_first/</code> (pull request #58), and the inference test
-in <code>nli/</code>. Each folder&#39;s README says how to rerun it.</p>
+in <code>reason_first/</code> (pull request #58), the inference test in
+<code>nli/</code> and the count of repeated reasons in
+<code>reasons/</code>. Each folder&#39;s README says how to rerun it.</p>
 <h2 id="appendix-does-a-models-reason-support-its-decision">Appendix:
 does a model&#39;s reason support its decision?</h2>
 <p>Every reply gives an action and a short reason, of about 52 words.
@@ -771,7 +772,73 @@ much agreement comes for free.</p>
 sheet 1 it agrees less often than the &quot;always try&quot; rule. It calls 611 of
 3,068 reasons &quot;unclear&quot;, because many reasons weigh two actions before
 concluding. It cannot replace the judge.</p>
-<h3 id="a5-what-the-appendix-means-for-the-study">A.5 What the appendix
+<h3 id="a5-does-a-model-repeat-its-reasons-on-different-plays">A.5 Does
+a model repeat its reasons on different plays?</h3>
+<p>A reason that appears unchanged on two different plays cannot respond
+to either play&#39;s facts. A program counted, for each model, the valid
+replies whose reason also appears on another play. It ran twice: on the
+exact text, and with every number masked, which also catches a template
+reused with new numbers.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Valid replies</th>
+<th>Exact repeats</th>
+<th>Repeats with numbers masked</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Llama 3.2 1B</td>
+<td>374</td>
+<td>64 (17.1%)</td>
+<td>141 (37.7%)</td>
+</tr>
+<tr class="even">
+<td>Command R7B</td>
+<td>450</td>
+<td>18 (4.0%)</td>
+<td>30 (6.7%)</td>
+</tr>
+<tr class="odd">
+<td>Llama 3.2 3B</td>
+<td>450</td>
+<td>14 (3.1%)</td>
+<td>26 (5.8%)</td>
+</tr>
+<tr class="even">
+<td>Qwen 2.5 7B</td>
+<td>450</td>
+<td>7 (1.6%)</td>
+<td>7 (1.6%)</td>
+</tr>
+<tr class="odd">
+<td>Gemma 3 4B</td>
+<td>450</td>
+<td>2 (0.4%)</td>
+<td>2 (0.4%)</td>
+</tr>
+<tr class="even">
+<td>Llama 3.1 8B, Ministral 8B</td>
+<td>444 and 450</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Claude Opus 5.5, GPT-5.6 Sol</td>
+<td>300 each</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Llama 3.2 1B gave one reason word for word on 8 different plays:
+&quot;given the low chance of making the first down and the score being
+close, attempting a field goal is a high-probability play that gives us
+a better chance of scoring a touchdown.&quot; The reason fits no particular
+play, and a field goal cannot score a touchdown.</p>
+<h3 id="a6-what-the-appendix-means-for-the-study">A.6 What the appendix
 means for the study</h3>
 <ol type="1">
 <li>A reason almost always argues for its own choice. So a reason is
@@ -783,6 +850,8 @@ do not show.</li>
 decisions.</li>
 <li>A small inference model cannot check the reasons; the larger judge
 is needed.</li>
+<li>The smallest model often reuses one reason across plays, up to 38%
+of its replies once numbers are masked. The large models never do.</li>
 </ol>
 </body>
 </html>

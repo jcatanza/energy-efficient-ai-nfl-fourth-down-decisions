@@ -139,7 +139,7 @@ The run cost $3.08: $0.0075 per call for Claude and $0.0028 for GPT. A call took
 
 Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. The large-model replies are in `results/trial_large.jsonl`, scored by `large/score_large.py` into `results/large_scores.md`. The comparison with always trying is `baseline/always_try.py`, and its table is in `results/always_try_scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
 
-The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), and the inference test in `nli/`. Each folder's README says how to rerun it.
+The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), the inference test in `nli/` and the count of repeated reasons in `reasons/`. Each folder's README says how to rerun it.
 
 ## Appendix: does a model's reason support its decision?
 
@@ -221,9 +221,26 @@ The check is the judge's. The model must agree with the hand labels on whether t
 
 **Result:** the inference model fails both sheets. On sheet 1 it agrees less often than the "always try" rule. It calls 611 of 3,068 reasons "unclear", because many reasons weigh two actions before concluding. It cannot replace the judge.
 
-### A.5 What the appendix means for the study
+### A.5 Does a model repeat its reasons on different plays?
+
+A reason that appears unchanged on two different plays cannot respond to either play's facts. A program counted, for each model, the valid replies whose reason also appears on another play. It ran twice: on the exact text, and with every number masked, which also catches a template reused with new numbers.
+
+| Model | Valid replies | Exact repeats | Repeats with numbers masked |
+|---|---|---|---|
+| Llama 3.2 1B | 374 | 64 (17.1%) | 141 (37.7%) |
+| Command R7B | 450 | 18 (4.0%) | 30 (6.7%) |
+| Llama 3.2 3B | 450 | 14 (3.1%) | 26 (5.8%) |
+| Qwen 2.5 7B | 450 | 7 (1.6%) | 7 (1.6%) |
+| Gemma 3 4B | 450 | 2 (0.4%) | 2 (0.4%) |
+| Llama 3.1 8B, Ministral 8B | 444 and 450 | 0 | 0 |
+| Claude Opus 5.5, GPT-5.6 Sol | 300 each | 0 | 0 |
+
+Llama 3.2 1B gave one reason word for word on 8 different plays: "given the low chance of making the first down and the score being close, attempting a field goal is a high-probability play that gives us a better chance of scoring a touchdown." The reason fits no particular play, and a field goal cannot score a touchdown.
+
+### A.6 What the appendix means for the study
 
 1. A reason almost always argues for its own choice. So a reason is weak evidence that the choice is good.
 2. The smallest model states wrong facts about the play several times as often as the others. That is a size effect the decision scores alone do not show.
 3. Putting the reason first is not a cheap way to improve small models' decisions.
 4. A small inference model cannot check the reasons; the larger judge is needed.
+5. The smallest model often reuses one reason across plays, up to 38% of its replies once numbers are masked. The large models never do.

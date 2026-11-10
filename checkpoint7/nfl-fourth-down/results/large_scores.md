@@ -13,6 +13,8 @@ System E is a large model given the game situation only; system F adds the actio
 
 For scale: always trying for a first down gives up 2.17 points on the 50 plays, and the coaches' real choices give up 0.28 on the 46 plays where the coach took an offered action.
 
+System A, nfl4th with the rule "pick the highest win probability", gives up 0.00 points by construction: it is the reference the scores are measured against. Its action is to try for a first down on 46% of the plays.
+
 ## Cost and time
 
 | Model | Calls | Cost in all (US dollars) | Cost per call | Output tokens per call | Seconds per call |

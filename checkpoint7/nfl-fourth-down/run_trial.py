@@ -83,7 +83,23 @@ LARGE_MODELS = (
     ("openai/gpt-5.6-sol", ("openai",)),
 )
 LARGE_MAX_TOKENS = 16000
-ALL_MODELS = MODELS + LARGE_MODELS
+
+# Phase 3: small open-weight reasoning models. They accept a temperature, so they keep the
+# small models' 0.7; reasoning is switched on explicitly and the output limit is raised so the
+# working is not cut off. Each pin is a 16-bit (bf16) host that honours the seed where one exists;
+# Nemotron is served only at fp8. The "#reasoning-off" entry is a control: the same Qwen model
+# with reasoning switched off. API_MODEL maps such a label to the model OpenRouter knows.
+REASONING_MODELS = (
+    ("qwen/qwen3.5-9b", ("deepinfra/bf16", "parasail/bf16")),
+    ("ibm-granite/granite-4.2-8b", ("coreweave/bf16", "deepinfra/bf16")),
+    ("google/gemma-4-26b-a4b-it", ("coreweave/bf16", "parasail/bf16")),
+    ("openai/gpt-oss-20b", ("deepinfra/bf16",)),
+    ("nvidia/nemotron-3-nano-30b-a3b", ("nebius/fp8",)),
+    ("qwen/qwen3.5-9b#reasoning-off", ("deepinfra/bf16", "parasail/bf16")),
+)
+REASONING_OFF = {"qwen/qwen3.5-9b#reasoning-off"}
+API_MODEL = {"qwen/qwen3.5-9b#reasoning-off": "qwen/qwen3.5-9b"}
+ALL_MODELS = MODELS + LARGE_MODELS + REASONING_MODELS
 
 # HTTP statuses that stop the whole run: the key is wrong or the credits are gone.
 FATAL_STATUSES = (401, 402)
@@ -208,7 +224,7 @@ def check_reply(raw, actions):
 def build_payload(job):
     """What is sent: the prompt as the only message, plain sampling settings and the provider pin.
 
-    There is no system message, no reasoning field and no JSON mode.
+    There is no system message and no JSON mode. Only the reasoning models get a reasoning field.
     """
     payload = {
         "model": job["model_id"],
@@ -221,6 +237,10 @@ def build_payload(job):
     if job["model_id"] in {m for m, _ in LARGE_MODELS}:
         del payload["temperature"]
         payload["max_tokens"] = LARGE_MAX_TOKENS
+    if job["model_id"] in {m for m, _ in REASONING_MODELS}:
+        payload["model"] = API_MODEL.get(job["model_id"], job["model_id"])
+        payload["max_tokens"] = LARGE_MAX_TOKENS
+        payload["reasoning"] = {"enabled": job["model_id"] not in REASONING_OFF}
     return payload
 
 
@@ -293,7 +313,8 @@ def run_job(job, post, code_version=None, sleep=time.sleep):
         "seed": job["seed"],
         "prompt_sha256": hashlib.sha256(job["prompt"].encode()).hexdigest(),
         "decoding_params": {
-            k: payload.get(k) for k in ("temperature", "max_tokens", "seed", "provider")
+            k: payload.get(k)
+            for k in ("temperature", "max_tokens", "seed", "provider", "reasoning")
         },
         "code_version": code_version,
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -310,7 +331,8 @@ def run_job(job, post, code_version=None, sleep=time.sleep):
         )
         return rec
     choice = (body.get("choices") or [{}])[0]
-    raw = (choice.get("message") or {}).get("content")
+    message = choice.get("message") or {}
+    raw = message.get("content")
     outcome, action, rationale = check_reply(raw, job["actions"])
     usage = body.get("usage") or {}
     rec.update(
@@ -329,6 +351,7 @@ def run_job(job, post, code_version=None, sleep=time.sleep):
             "reasoning_tokens"
         ),
         cost_usd=usage.get("cost"),
+        reasoning_text=message.get("reasoning"),
         elapsed_s=round(time.monotonic() - started, 2),
     )
     return rec

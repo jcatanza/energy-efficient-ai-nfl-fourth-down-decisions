@@ -162,10 +162,34 @@ class Payload(unittest.TestCase):
         )
         self.assertEqual(rt.build_payload(JOB)["max_tokens"], rt.MAX_TOKENS)
 
+    def test_reasoning_model_keeps_temperature_and_turns_reasoning_on(self):
+        job = {**JOB, "model_id": "qwen/qwen3.5-9b", "provider_pin": ["deepinfra/bf16"]}
+        p = rt.build_payload(job)
+        self.assertEqual(p["temperature"], 0.7)
+        self.assertEqual(p["max_tokens"], rt.LARGE_MAX_TOKENS)
+        self.assertEqual(p["reasoning"], {"enabled": True})
+        self.assertEqual(p["model"], "qwen/qwen3.5-9b")
+
+    def test_reasoning_off_control_sends_the_real_model_name(self):
+        job = {
+            **JOB,
+            "model_id": "qwen/qwen3.5-9b#reasoning-off",
+            "provider_pin": ["deepinfra/bf16"],
+        }
+        p = rt.build_payload(job)
+        self.assertEqual(p["model"], "qwen/qwen3.5-9b")
+        self.assertEqual(p["reasoning"], {"enabled": False})
+
+    def test_small_models_send_no_reasoning_field(self):
+        self.assertNotIn("reasoning", rt.build_payload(JOB))
+
     def test_large_models_are_not_in_the_small_model_run(self):
         large = {m for m, _ in rt.LARGE_MODELS}
         self.assertFalse(large & {m for m, _ in rt.MODELS})
-        self.assertEqual(len(rt.ALL_MODELS), len(rt.MODELS) + len(rt.LARGE_MODELS))
+        self.assertEqual(
+            len(rt.ALL_MODELS),
+            len(rt.MODELS) + len(rt.LARGE_MODELS) + len(rt.REASONING_MODELS),
+        )
 
 
 class RunJob(unittest.TestCase):

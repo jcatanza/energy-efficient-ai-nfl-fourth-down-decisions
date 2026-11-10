@@ -36,7 +36,7 @@ class CostTimeTests(unittest.TestCase):
         prices = ct.load_prices()
         import run_trial as rt
 
-        self.assertEqual(set(prices), {m for m, _ in rt.ALL_MODELS})
+        self.assertEqual(set(prices), {m for m, _ in rt.MODELS + rt.LARGE_MODELS})
 
     def test_summary_keeps_the_billed_total(self):
         recs = [

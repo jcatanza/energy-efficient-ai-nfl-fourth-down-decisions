@@ -171,7 +171,7 @@ def fig_size(rows, key, plt):
     _reference_lines(ax, key)
     ax.legend(frameon=False, fontsize=7.5, loc="upper right", ncol=2)
     ax.set_title(
-        "Figure 1. The seven small models, by size, with 95% ranges",
+        "Seven small non-reasoning models, by size, with 95% ranges",
         fontsize=10,
         color=INK,
         loc="left",
@@ -205,7 +205,7 @@ def fig_cost(rows, key, plt):
             )
     small = [m for m in NAMES if m not in LARGE and (m, "none") in rng]
     ax.annotate(
-        "Seven small models\n(Figure 1 names each)",
+        "Seven small\nnon-reasoning models",
         (max(cost[m] for m in small), 3.0),
         xytext=(14, 0),
         textcoords="offset points",
@@ -223,7 +223,7 @@ def fig_cost(rows, key, plt):
     _reference_lines(ax, key)
     ax.legend(frameon=False, fontsize=7.5, loc="upper right")
     ax.set_title(
-        "Figure 2. Game situation only: win probability given up against cost",
+        "Game situation only: win probability given up against cost, with 95% ranges",
         fontsize=10,
         color=INK,
         loc="left",
@@ -260,7 +260,7 @@ def fig_kind(rows, key, plt):
         _reference_lines(ax, key, kind)
         ax.legend(frameon=False, fontsize=7, loc="upper right")
     fig.suptitle(
-        "Figure 3. Game situation only, on close and on clear plays",
+        "Game situation only, on close and on clear plays, with 95% ranges",
         fontsize=10,
         color=INK,
         x=0.01,

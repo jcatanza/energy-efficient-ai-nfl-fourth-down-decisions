@@ -53,6 +53,11 @@ fixes came from the labels, so the same 50 rows cannot test them. `score_facts.p
 sheet row with its reply by the play and the reason text, and the report lists the rows whose
 findings changed after labeling.
 
+`facts_sheet_2.csv` tests the fixed program on 50 new replies, drawn the same way with another
+salt and leaving out every reason sheet 1 holds. Its page counts only statements that give a
+value, as defined above. `python facts/score_facts.py --write-sheet-2` draws it, and
+`--page-2 PATH.html` builds its page. The report checks sheet 2 once it is labeled.
+
 To label a sheet:
 
 1. Build the page: `python facts/score_facts.py --page facts_labels.html`.

@@ -44,6 +44,8 @@ from score_judge import MODEL_NAMES  # noqa: E402
 OUT_MD = STUDY / "results" / "facts_scores.md"
 OUT_CSV = STUDY / "results" / "facts_replies.csv"
 SHEET = HERE / "facts_sheet.csv"
+# Sheet 2 tests the program as fixed after sheet 1 was labeled, on replies sheet 1 does not hold.
+SHEET2 = HERE / "facts_sheet_2.csv"
 PASS_MARK = 45  # of 50; set arbitrarily
 # Labels the labeler corrected after reviewing the scored sheet (Joseph Catanzarite, 10 November
 # 2026): F19 was marked "wrong" by mistake; the program's two findings on it are correct. Each ID
@@ -98,17 +100,23 @@ def stratum(row):
     return "wrong" if row["n_wrong"] else "right"
 
 
-def draw_sheet(rows):
-    """The labeling sample: fixed-rule draws from each stratum, then shuffled by hash."""
+def draw_sheet(rows, salt="facts", exclude=()):
+    """The labeling sample: fixed-rule draws from each stratum, then shuffled by hash. Replies
+    whose (play, reason) is in exclude are left out, so a second sheet repeats no reason."""
     picked = []
+    rows = [
+        r
+        for r in rows
+        if (play_text(r["prompt"]), r["rationale"].strip()) not in exclude
+    ]
     for name, k in STRATA:
         pool = [r for r in rows if stratum(r) == name]
         if len(pool) < k:
             raise ValueError(f"only {len(pool)} replies in stratum {name!r}, need {k}")
         picked += sorted(
-            pool, key=lambda r: jr.key_hash(jr.reply_key(r), "facts-" + name)
+            pool, key=lambda r: jr.key_hash(jr.reply_key(r), f"{salt}-{name}")
         )[:k]
-    return sorted(picked, key=lambda r: jr.key_hash(jr.reply_key(r), "facts-order"))
+    return sorted(picked, key=lambda r: jr.key_hash(jr.reply_key(r), f"{salt}-order"))
 
 
 def play_text(prompt):
@@ -186,7 +194,7 @@ def read_sheet(path=SHEET):
     return {r["label_id"]: r for r in rows}
 
 
-def label_check(rows, sheet):
+def label_check(rows, sheet, corrected=None):
     """Per sheet row: the hand label, the stratum the current program gives the reply, and
     whether the program's findings changed after the row was labeled.
 
@@ -196,7 +204,7 @@ def label_check(rows, sheet):
     index = {}
     for r in rows:
         index.setdefault((play_text(r["prompt"]), r["rationale"].strip()), r)
-    for lid, start in CORRECTED.items():
+    for lid, start in (CORRECTED if corrected is None else corrected).items():
         if not sheet[lid]["reason"].startswith(start):
             raise ValueError(
                 f"{lid}: CORRECTED names a reply this sheet does not hold there"
@@ -230,16 +238,37 @@ PAGE_HELP = (
 )
 
 
+PAGE_HELP_2 = (
+    "The bold line gives the play's true facts, as the prompt gave them to the model. The box "
+    "below the reason lists the statements about the current play that the program found, and "
+    "whether each matches the play. The program looks only for statements that give a value: a "
+    "number (\u201cown 24-yard line\u201d, \u201cdown by 7\u201d, \u201c4th and 9\u201d, "
+    "\u201c6:13\u201d, \u201c3rd quarter\u201d) or a named value (\u201ctied\u201d, "
+    "\u201cmidfield\u201d). A statement can be true or false. Statements about a later moment "
+    "(\u201ca field goal would give us the lead\u201d) and descriptions without a value "
+    '(\u201ca short field\u201d) do not count. Choose "The program is right" when every '
+    'finding is correct and it missed no statement that counts. Otherwise choose "The program '
+    'is wrong". Keys 1 and 2 pick a label; the arrow keys move between reasons. Press '
+    '"Download labels" when you finish.'
+)
+
+
 def build_page(sheet=SHEET):
     import make_label_page as mlp
 
-    return mlp.build_page(
-        mlp.read_rows(sheet),
-        "thea-facts-check-labels-v1",
-        "nfl_facts_check_labels_filled.csv",
-        PAGE_HEADING,
-        PAGE_HELP,
-    )
+    if Path(sheet).resolve() == SHEET2.resolve():
+        store, name, help_text = (
+            "thea-facts-check-labels-2",
+            "nfl_facts_check_labels_2_filled.csv",
+            PAGE_HELP_2,
+        )
+    else:
+        store, name, help_text = (
+            "thea-facts-check-labels-v1",
+            "nfl_facts_check_labels_filled.csv",
+            PAGE_HELP,
+        )
+    return mlp.build_page(mlp.read_rows(sheet), store, name, PAGE_HEADING, help_text)
 
 
 # ---------------------------------------------------------------- the report
@@ -256,7 +285,7 @@ def rng(k, n):
     return "-" if w is None else f"{100 * w[0]:.0f}% to {100 * w[1]:.0f}%"
 
 
-def report(rows, check):
+def report(rows, check, check2=None):
     lines = []
     w = lines.append
     w("# Facts check: are the facts a reason states about the play true?")
@@ -268,9 +297,14 @@ def report(rows, check):
         "phrases. No model call. Ranges are 95% Wilson intervals over replies."
     )
     w("")
-    w("## Check against the hand labels")
+    w("## Check against the hand labels, sheet 1")
     w("")
-    if check is None:
+    if check == "other trial":
+        w(
+            "The hand labels were drawn from the main trial (`results/trial.jsonl`), so they "
+            "are checked in `facts_scores.md`, not here. The program is the same."
+        )
+    elif check is None:
         w(
             "The labeling sheet is not filled in yet, so the numbers below do not count yet."
         )
@@ -306,6 +340,32 @@ def report(rows, check):
         }
         for name, _ in STRATA:
             sub = [c for c in check if c["stratum"] == name]
+            w(
+                f"| {names[name]} | {len(sub)} | {sum(c['hand'] == 'right' for c in sub)} |"
+            )
+    if check2 is not None:
+        w("")
+        w("## Check against the hand labels, sheet 2")
+        w("")
+        right = sum(c["hand"] == "right" for c in check2)
+        verdict = "passes" if right >= PASS_MARK else "fails"
+        w(
+            "Sheet 2 tests the program as fixed after sheet 1 was labeled, on 50 replies whose "
+            "reasons sheet 1 does not hold. Its page counts only statements that give a value. "
+            f"The labeler judged the program right on {right} of {len(check2)} replies (range "
+            f"{rng(right, len(check2))}). It {verdict} the check, which needs at least "
+            f"{PASS_MARK}."
+        )
+        w("")
+        w("| The program finds | Replies | Labeler says the program is right |")
+        w("|---|---|---|")
+        names = {
+            "wrong": "a wrong fact",
+            "right": "only right facts",
+            "none": "no fact",
+        }
+        for name, _ in STRATA:
+            sub = [c for c in check2 if c["stratum"] == name]
             w(
                 f"| {names[name]} | {len(sub)} | {sum(c['hand'] == 'right' for c in sub)} |"
             )
@@ -438,6 +498,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--trial", default=str(jr.TRIAL))
     ap.add_argument(
+        "--cases", default=str(rt.CASES_JSON), help="the cases file the trial used"
+    )
+    ap.add_argument(
+        "--tag",
+        help="score another trial: write facts_scores_TAG.md and facts_replies_TAG.csv; the "
+        "hand labels, drawn from the main trial, are not checked",
+    )
+    ap.add_argument(
         "--write-sheet",
         action="store_true",
         help="write facts/facts_sheet.csv and stop",
@@ -445,34 +513,59 @@ def main():
     ap.add_argument(
         "--page", help="write the labeling page for facts/facts_sheet.csv and stop"
     )
+    ap.add_argument(
+        "--write-sheet-2",
+        action="store_true",
+        help="write facts/facts_sheet_2.csv, leaving out sheet 1's reasons, and stop",
+    )
+    ap.add_argument(
+        "--page-2", help="write the labeling page for facts/facts_sheet_2.csv and stop"
+    )
     args = ap.parse_args()
-    if args.page:
-        out = Path(args.page)
-        if out.exists():
-            raise SystemExit(
-                f"{out} exists; pick another name so a page in use is not replaced"
-            )
-        out.write_text(build_page(), encoding="utf-8")
-        print(f"wrote {out}")
-        return
+    for page, sheet in ((args.page, SHEET), (args.page_2, SHEET2)):
+        if page:
+            out = Path(page)
+            if out.exists():
+                raise SystemExit(
+                    f"{out} exists; pick another name so a page in use is not replaced"
+                )
+            out.write_text(build_page(sheet), encoding="utf-8")
+            print(f"wrote {out}")
+            return
     replies = jr.valid_replies(args.trial)
     prompts = {
         (c["case_id"], cond): c["prompts"][cond]
-        for c in rt.load_cases()
+        for c in rt.load_cases(args.cases)
         for cond in st.CONDITIONS
     }
     rows = fact_rows(replies, prompts, st.load_key())
     if args.write_sheet:
         print(f"wrote 50 rows to {write_sheet(draw_sheet(rows))}")
         return
-    check = None
-    if SHEET.exists():
-        sheet = read_sheet()
-        if sheet is not None:
-            check = label_check(rows, sheet)
-    OUT_MD.write_text(report(rows, check), encoding="utf-8")
-    write_csv(rows)
-    print(f"wrote {OUT_MD} and {OUT_CSV}")
+    if args.write_sheet_2:
+        with SHEET.open(encoding="utf-8-sig", newline="") as f:
+            seen = {(r["play"], r["reason"].strip()) for r in csv.DictReader(f)}
+        sample = draw_sheet(rows, salt="facts2", exclude=seen)
+        print(f"wrote 50 rows to {write_sheet(sample, SHEET2)}")
+        return
+    check = check2 = None
+    if args.tag:
+        out_md = OUT_MD.with_name(f"facts_scores_{args.tag}.md")
+        out_csv = OUT_CSV.with_name(f"facts_replies_{args.tag}.csv")
+        check = "other trial"
+    else:
+        out_md, out_csv = OUT_MD, OUT_CSV
+        if SHEET.exists():
+            sheet = read_sheet()
+            if sheet is not None:
+                check = label_check(rows, sheet)
+        if SHEET2.exists():
+            sheet2 = read_sheet(SHEET2)
+            if sheet2 is not None:
+                check2 = label_check(rows, sheet2, corrected={})
+    out_md.write_text(report(rows, check, check2), encoding="utf-8")
+    write_csv(rows, out_csv)
+    print(f"wrote {out_md} and {out_csv}")
 
 
 if __name__ == "__main__":

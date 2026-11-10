@@ -1,0 +1,12 @@
+# Every package the offline tests in this folder use. Without nbformat or markdown, 9 tests
+# skip themselves instead of failing. Install, then run from the repo root:
+#     pip install -r tests/requirements.txt
+#     python -m unittest discover -s tests
+markdown
+nbformat
+numpy
+openai
+pandas
+pyarrow
+pyreadr
+requests

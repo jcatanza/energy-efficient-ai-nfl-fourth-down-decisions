@@ -2,7 +2,7 @@
 
 A program finds statements of five kinds of fact (score, field position, down and distance, quarter, time left) in each valid reply's reason and compares them with the facts the prompt gave that model. It skips facts inside future, conditional or target phrases. No model call. Ranges are 95% Wilson intervals over replies.
 
-## Check against the hand labels
+## Check against the hand labels, sheet 1
 
 The labeler judged the program right on 41 of 50 replies (range 69% to 90%), as the labeling page showed its findings. It fails the check, which needs at least 45 (set arbitrarily).
 

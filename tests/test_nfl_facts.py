@@ -194,6 +194,20 @@ class ScoreFactsTests(unittest.TestCase):
         self.assertEqual(sorted(sf.stratum(r) for r in a).count("wrong"), 20)
         self.assertEqual(sorted(sf.stratum(r) for r in a).count("none"), 10)
 
+    def test_draw_sheet_leaves_out_excluded_reasons_and_uses_its_salt(self):
+        rows = []
+        for i in range(40):
+            rows.append(row(case=f"w{i}", reason=f"Down {i + 10} points."))
+            rows.append(row(case=f"r{i}", n_wrong=0, reason=f"Trail by {i}."))
+            rows.append(row(case=f"n{i}", n_facts=0, n_wrong=0, reason=f"Punt {i}."))
+        first = sf.draw_sheet(rows)
+        seen = {(sf.play_text(r["prompt"]), r["rationale"].strip()) for r in first}
+        second = sf.draw_sheet(rows, salt="facts2", exclude=seen)
+        self.assertFalse(
+            seen & {(sf.play_text(r["prompt"]), r["rationale"].strip()) for r in second}
+        )
+        self.assertEqual(len(second), 50)
+
     def test_draw_sheet_stops_when_a_group_is_short(self):
         with self.assertRaises(ValueError):
             sf.draw_sheet([row()])
@@ -287,6 +301,22 @@ class ScoreFactsTests(unittest.TestCase):
         self.assertIn("nfl_facts_check_labels_filled.csv", page)
         self.assertIn("Is the program right about the facts", page)
         self.assertIn("The program is wrong", page)
+
+    def test_sheet_2_page_has_its_own_storage_file_name_and_rule(self):
+        rows = [row(case=f"c{i:02d}") for i in range(50)]
+        path = self._sheet(rows, [""] * 50)
+        with mock.patch.object(sf, "SHEET2", path):
+            page = sf.build_page(path)
+        self.assertIn("thea-facts-check-labels-2", page)
+        self.assertIn("nfl_facts_check_labels_2_filled.csv", page)
+        self.assertIn("statements that give a value", page)
+
+    def test_report_shows_sheet_2_when_labeled(self):
+        check2 = [{"label_id": f"F{i:02d}", "stratum": "none", "hand": "right", "changed": False}
+                  for i in range(1, 51)]  # fmt: skip
+        text = sf.report([row()], None, check2)
+        self.assertIn("## Check against the hand labels, sheet 2", text)
+        self.assertIn("right on 50 of 50", text)
 
     def test_a_sheet_without_a_label_column_is_refused(self):
         import make_label_page as mlp

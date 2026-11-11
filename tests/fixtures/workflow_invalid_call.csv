@@ -1,0 +1,2 @@
+model_id,case_id,condition,seed,outcome,chosen,best,deficit_pp,worst_pp
+test/model,c01,none,1,invalid_json,,punt,,4.2

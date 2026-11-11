@@ -1,0 +1,418 @@
+{
+  "spec_version": "0.1-draft",
+  "spec_status": "proposed_pending_team_approval",
+  "invalid_reply_policy": "worst_offered_action",
+  "summaries": [
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 1.7775506666666667,
+      "best_action_share_strict": 0.5666666666666667,
+      "mean_repeat_agreement": 0.9666666666666667,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": false,
+      "model_id": "cohere/command-r7b-12-2024",
+      "condition": "components",
+      "model_size_billions": 8.0,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 2.039714,
+      "best_action_share_strict": 0.48,
+      "mean_repeat_agreement": 0.98,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": false,
+      "model_id": "cohere/command-r7b-12-2024",
+      "condition": "full",
+      "model_size_billions": 8.0,
+      "numeric_use_gate": false
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 2.296008666666667,
+      "best_action_share_strict": 0.46,
+      "mean_repeat_agreement": 0.98,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": false,
+      "below_primary_critical_value": false,
+      "model_id": "cohere/command-r7b-12-2024",
+      "condition": "none",
+      "model_size_billions": 8.0,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 1.8920519999999998,
+      "best_action_share_strict": 0.56,
+      "mean_repeat_agreement": 0.9866666666666667,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": false,
+      "model_id": "google/gemma-3-4b-it",
+      "condition": "components",
+      "model_size_billions": 4.3,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 0.9258959999999999,
+      "best_action_share_strict": 0.62,
+      "mean_repeat_agreement": 0.9866666666666667,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": true,
+      "model_id": "google/gemma-3-4b-it",
+      "condition": "full",
+      "model_size_billions": 4.3,
+      "numeric_use_gate": true
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 1.3958426666666666,
+      "best_action_share_strict": 0.5733333333333334,
+      "mean_repeat_agreement": 0.9866666666666667,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": false,
+      "model_id": "google/gemma-3-4b-it",
+      "condition": "none",
+      "model_size_billions": 4.3,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 148,
+      "valid_rate": 0.9866666666666667,
+      "mean_deficit_pp_strict": 1.1798520000000001,
+      "best_action_share_strict": 0.7133333333333334,
+      "mean_repeat_agreement": 0.9333333333333332,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": false,
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "condition": "components",
+      "model_size_billions": 8.0,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 148,
+      "valid_rate": 0.9866666666666667,
+      "mean_deficit_pp_strict": 2.1369533333333335,
+      "best_action_share_strict": 0.47333333333333333,
+      "mean_repeat_agreement": 0.9733333333333333,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": false,
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "condition": "full",
+      "model_size_billions": 8.0,
+      "numeric_use_gate": false
+    },
+    {
+      "attempts": 150,
+      "valid": 148,
+      "valid_rate": 0.9866666666666667,
+      "mean_deficit_pp_strict": 1.7422226666666665,
+      "best_action_share_strict": 0.54,
+      "mean_repeat_agreement": 0.94,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": false,
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "condition": "none",
+      "model_size_billions": 8.0,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 122,
+      "valid_rate": 0.8133333333333334,
+      "mean_deficit_pp_strict": 3.800309333333333,
+      "best_action_share_strict": 0.41333333333333333,
+      "mean_repeat_agreement": 0.62,
+      "response_reliability_gate": false,
+      "beats_fixed_baseline": false,
+      "below_primary_critical_value": false,
+      "model_id": "meta-llama/llama-3.2-1b-instruct",
+      "condition": "components",
+      "model_size_billions": 1.24,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 143,
+      "valid_rate": 0.9533333333333334,
+      "mean_deficit_pp_strict": 3.277152,
+      "best_action_share_strict": 0.4066666666666667,
+      "mean_repeat_agreement": 0.6933333333333332,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": false,
+      "below_primary_critical_value": false,
+      "model_id": "meta-llama/llama-3.2-1b-instruct",
+      "condition": "full",
+      "model_size_billions": 1.24,
+      "numeric_use_gate": false
+    },
+    {
+      "attempts": 150,
+      "valid": 109,
+      "valid_rate": 0.7266666666666667,
+      "mean_deficit_pp_strict": 4.4868966666666665,
+      "best_action_share_strict": 0.32666666666666666,
+      "mean_repeat_agreement": 0.3933333333333333,
+      "response_reliability_gate": false,
+      "beats_fixed_baseline": false,
+      "below_primary_critical_value": false,
+      "model_id": "meta-llama/llama-3.2-1b-instruct",
+      "condition": "none",
+      "model_size_billions": 1.24,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 2.3343966666666667,
+      "best_action_share_strict": 0.5133333333333333,
+      "mean_repeat_agreement": 0.82,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": false,
+      "below_primary_critical_value": false,
+      "model_id": "meta-llama/llama-3.2-3b-instruct",
+      "condition": "components",
+      "model_size_billions": 3.21,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 1.84643,
+      "best_action_share_strict": 0.49333333333333335,
+      "mean_repeat_agreement": 0.9666666666666667,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": false,
+      "model_id": "meta-llama/llama-3.2-3b-instruct",
+      "condition": "full",
+      "model_size_billions": 3.21,
+      "numeric_use_gate": false
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 2.6106326666666666,
+      "best_action_share_strict": 0.42,
+      "mean_repeat_agreement": 0.9266666666666667,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": false,
+      "below_primary_critical_value": false,
+      "model_id": "meta-llama/llama-3.2-3b-instruct",
+      "condition": "none",
+      "model_size_billions": 3.21,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 0.9111926666666667,
+      "best_action_share_strict": 0.7333333333333333,
+      "mean_repeat_agreement": 0.9866666666666667,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": true,
+      "model_id": "mistralai/ministral-8b-2512",
+      "condition": "components",
+      "model_size_billions": 8.8,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 0.19587333333333334,
+      "best_action_share_strict": 0.8266666666666667,
+      "mean_repeat_agreement": 0.94,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": true,
+      "model_id": "mistralai/ministral-8b-2512",
+      "condition": "full",
+      "model_size_billions": 8.8,
+      "numeric_use_gate": true
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 2.0328206666666664,
+      "best_action_share_strict": 0.4866666666666667,
+      "mean_repeat_agreement": 0.9733333333333333,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": false,
+      "model_id": "mistralai/ministral-8b-2512",
+      "condition": "none",
+      "model_size_billions": 8.8,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 0.9456893333333333,
+      "best_action_share_strict": 0.7666666666666667,
+      "mean_repeat_agreement": 0.98,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": true,
+      "model_id": "qwen/qwen-2.5-7b-instruct",
+      "condition": "components",
+      "model_size_billions": 7.6,
+      "numeric_use_gate": null
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 1.246898,
+      "best_action_share_strict": 0.6333333333333333,
+      "mean_repeat_agreement": 0.98,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": true,
+      "below_primary_critical_value": false,
+      "model_id": "qwen/qwen-2.5-7b-instruct",
+      "condition": "full",
+      "model_size_billions": 7.6,
+      "numeric_use_gate": false
+    },
+    {
+      "attempts": 150,
+      "valid": 150,
+      "valid_rate": 1.0,
+      "mean_deficit_pp_strict": 2.2986793333333333,
+      "best_action_share_strict": 0.5,
+      "mean_repeat_agreement": 0.9866666666666667,
+      "response_reliability_gate": true,
+      "beats_fixed_baseline": false,
+      "below_primary_critical_value": false,
+      "model_id": "qwen/qwen-2.5-7b-instruct",
+      "condition": "none",
+      "model_size_billions": 7.6,
+      "numeric_use_gate": null
+    }
+  ],
+  "threshold_sensitivity": [
+    {
+      "condition": "none",
+      "critical_value_pp": 0.5,
+      "smallest_passing_model": null,
+      "smallest_passing_size_billions": null
+    },
+    {
+      "condition": "none",
+      "critical_value_pp": 1.0,
+      "smallest_passing_model": null,
+      "smallest_passing_size_billions": null
+    },
+    {
+      "condition": "none",
+      "critical_value_pp": 1.5,
+      "smallest_passing_model": "google/gemma-3-4b-it",
+      "smallest_passing_size_billions": 4.3
+    },
+    {
+      "condition": "none",
+      "critical_value_pp": 2.0,
+      "smallest_passing_model": "google/gemma-3-4b-it",
+      "smallest_passing_size_billions": 4.3
+    },
+    {
+      "condition": "components",
+      "critical_value_pp": 0.5,
+      "smallest_passing_model": null,
+      "smallest_passing_size_billions": null
+    },
+    {
+      "condition": "components",
+      "critical_value_pp": 1.0,
+      "smallest_passing_model": "qwen/qwen-2.5-7b-instruct",
+      "smallest_passing_size_billions": 7.6
+    },
+    {
+      "condition": "components",
+      "critical_value_pp": 1.5,
+      "smallest_passing_model": "qwen/qwen-2.5-7b-instruct",
+      "smallest_passing_size_billions": 7.6
+    },
+    {
+      "condition": "components",
+      "critical_value_pp": 2.0,
+      "smallest_passing_model": "google/gemma-3-4b-it",
+      "smallest_passing_size_billions": 4.3
+    },
+    {
+      "condition": "full",
+      "critical_value_pp": 0.5,
+      "smallest_passing_model": "mistralai/ministral-8b-2512",
+      "smallest_passing_size_billions": 8.8
+    },
+    {
+      "condition": "full",
+      "critical_value_pp": 1.0,
+      "smallest_passing_model": "google/gemma-3-4b-it",
+      "smallest_passing_size_billions": 4.3
+    },
+    {
+      "condition": "full",
+      "critical_value_pp": 1.5,
+      "smallest_passing_model": "google/gemma-3-4b-it",
+      "smallest_passing_size_billions": 4.3
+    },
+    {
+      "condition": "full",
+      "critical_value_pp": 2.0,
+      "smallest_passing_model": "meta-llama/llama-3.2-3b-instruct",
+      "smallest_passing_size_billions": 3.21
+    }
+  ],
+  "manual_gates": [
+    {
+      "gate": "evidence_fidelity",
+      "status": "not_evaluated",
+      "reason": "labels not supplied"
+    },
+    {
+      "gate": "missing_information_recall",
+      "status": "not_evaluated",
+      "reason": "labels not supplied"
+    },
+    {
+      "gate": "rationale_supports_selected_action",
+      "status": "not_evaluated",
+      "reason": "labels not supplied"
+    },
+    {
+      "gate": "reference_answer_validation",
+      "status": "not_evaluated",
+      "reason": "labels not supplied"
+    }
+  ]
+}

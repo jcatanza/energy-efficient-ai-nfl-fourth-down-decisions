@@ -1,0 +1,37 @@
+{
+  "spec_version": "0.1-draft",
+  "status": "proposed_pending_team_approval",
+  "invalid_reply_policy": "worst_offered_action",
+  "minimum_schema_valid_rate": 0.95,
+  "primary_critical_value_pp": 1.0,
+  "critical_value_sensitivity_pp": [0.5, 1.0, 1.5, 2.0],
+  "meaningful_fixed_baseline": {
+    "name": "always_try_for_first_down",
+    "mean_deficit_pp": 2.17
+  },
+  "numeric_use_check": {
+    "condition": "full",
+    "maximum_mean_deficit_pp": 1.0,
+    "note": "Proposed diagnostic threshold; team approval required before confirmatory use."
+  },
+  "conditions": {
+    "none": "Game situation only",
+    "components": "Game situation plus actions' success probabilities",
+    "full": "Game situation plus actions' win probabilities"
+  },
+  "model_size_billions": {
+    "meta-llama/llama-3.2-1b-instruct": 1.24,
+    "meta-llama/llama-3.2-3b-instruct": 3.21,
+    "google/gemma-3-4b-it": 4.3,
+    "qwen/qwen-2.5-7b-instruct": 7.6,
+    "cohere/command-r7b-12-2024": 8.0,
+    "meta-llama/llama-3.1-8b-instruct": 8.0,
+    "mistralai/ministral-8b-2512": 8.8
+  },
+  "manual_gates": [
+    "evidence_fidelity",
+    "missing_information_recall",
+    "rationale_supports_selected_action",
+    "reference_answer_validation"
+  ]
+}

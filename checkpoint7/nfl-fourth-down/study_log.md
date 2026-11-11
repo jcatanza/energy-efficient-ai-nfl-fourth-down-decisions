@@ -1,6 +1,8 @@
 # NFL fourth-down study: findings, decisions and open items
 
-This log covers the study of fourth-down decisions in National Football League (NFL) games. It records what the study found, what was decided and why, and what is still open. Later reports draw on it. Each entry names the files that hold its evidence. Paths are relative to `checkpoint7/nfl-fourth-down/`, and the newest entries come first. An entry's numbers are a snapshot of its date. Scripts write the files it names, so those files hold the current values.
+This log covers the study of fourth-down decisions in National Football League (NFL) games. It records what the study found, what was decided and why, and what is still open. Later reports draw on it.
+
+Each entry names the files that hold its evidence. Paths are relative to `checkpoint7/nfl-fourth-down/`, and the newest entries come first. An entry's numbers are a snapshot of its date. Scripts write the files it names, so those files hold the current values.
 
 ## Terms
 
@@ -19,6 +21,33 @@ This log covers the study of fourth-down decisions in National Football League (
 | F | A large model | As in C |
 
 ## 11 November 2026
+
+### 12. No model knows a 2026 game's score
+
+The evidence is in `results/date_test.md` and `results/date_test.jsonl`, which `dates/date_test.py` writes.
+
+Each model was asked the final score of 5 games from week 1 of the 2026 season. To check that the question works, each was also asked 4 control games. These were 3 games from week 1 of 2025 and the Super Bowl of February 2026. Qwen 2.5 7B was left out, because OpenRouter no longer serves it.
+
+- **No model named both scores of any 2026 game.**
+- **The question can detect knowledge.** Claude Opus 5.5 named 3 of the 4 control scores exactly, and GPT-5.6 Sol 2 of 4. Neither knew the February 2026 Super Bowl.
+- **The small models gave no score for any game,** the 2025 ones included. Most answered null for both scores. Another 17 replies declined outside the requested form: 13 in prose, often saying the game had not yet happened, and 4 as a bare null. So for them the test shows only that they do not recall recent games, not why.
+- The 126 calls cost $0.05.
+
+### 11. Run-to-run agreement, and a model that follows its seed
+
+The figures are in the "Each model" table of `results/scores_200.md`. They count the pairs of runs on one play, both valid, that chose the same action.
+
+- Most models agree with themselves on 74% to 100% of such pairs. Exceptions: Llama 3.2 3B in C (59%) and gpt-oss-20b in B (67%).
+- **Llama 3.2 1B follows its random seed, not the play.** Its runs agree on 12% of pairs in B, 49% in C and 39% in D. In run 1 it tries for a first down on all 597 of its valid replies, across the three systems. In run 2 most of its replies are invalid. In run 3 it mostly kicks or punts. Its figures therefore measure that habit, not judgment. Every report that shows Llama 3.2 1B should say so.
+
+### 10. Ian's required measurements, filled in
+
+Ian's directive lists required measurements for every system. Three were missing for some models, and two figures needed redrawing:
+
+1. **Size, active parameters, quantization and licence** now cover all 14 models (`results/model_facts.md`, written by `models/model_facts.py` from `models/model_facts.json`). Three reasoning models are mixtures of experts, which use only part of their weights for each token. Gemma 4 26B A4B uses 3.8 of its 25.8 billion parameters. The model gpt-oss-20b uses 3.6 of 20.9 billion, and Nemotron 3 Nano 3.5 of 31.6 billion. All five reasoning models have open weights.
+2. **Input, output and total tokens per decision** are in the cost table of `results/scores_200.md`. Each model's own tokenizer counts them.
+3. **Run-to-run agreement** is in the "Each model" table (entry 11).
+4. **Figures 4 and 5,** quality against size and quality against cost, are in `figures/`, drawn by `figures/make_figures_200.py`. Each marks the critical value and the gradient-boosted trees. Figure 5 leaves out Qwen 2.5 7B, whose Colab run had no bill.
 
 ### 1. Every system scored on the 200 plays
 

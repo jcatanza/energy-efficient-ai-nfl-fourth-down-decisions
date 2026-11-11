@@ -38,6 +38,7 @@ import json
 import statistics
 import sys
 from collections import defaultdict
+from itertools import combinations
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -170,8 +171,18 @@ def model_scores(rows, games):
         "worst": st.mean(worst),
         "best": sum(r["match"] for r in ok) / len(ok),
         "tries": sum(r["chosen"] == TRY for r in ok) / len(ok),
+        "runs_same": run_agreement(ok),
         **by_kind,
     }
+
+
+def run_agreement(ok):
+    """(pairs of runs on one play that chose the same action, pairs), over valid replies."""
+    by_play = defaultdict(list)
+    for r in ok:
+        by_play[r["case_id"]].append(r["chosen"])
+    pairs = [(a, b) for chosen in by_play.values() for a, b in combinations(chosen, 2)]
+    return sum(a == b for a, b in pairs), len(pairs)
 
 
 def per_play_means(rows):
@@ -223,6 +234,7 @@ def usage(recs):
         priced = [r["cost_usd"] for r in rs if r.get("cost_usd") is not None]
         secs = [r["elapsed_s"] for r in rs if r.get("elapsed_s") is not None]
         toks = [r["output_tokens"] for r in rs if r.get("output_tokens") is not None]
+        ins = [r["input_tokens"] for r in rs if r.get("input_tokens") is not None]
         out[m] = {
             "colab": all(on_colab(r) for r in rs),
             "dollars": 1000 * sum(priced) / len(priced) if priced else None,
@@ -230,6 +242,7 @@ def usage(recs):
             "calls": len(rs),
             "secs": statistics.median(secs) if secs else None,
             "tokens": st.mean(toks) if toks else None,
+            "input": st.mean(ins) if ins else None,
         }
     return out
 
@@ -258,6 +271,11 @@ def f2(x):
 
 def rng(t):
     return f"{f2(t[0])} ({f2(t[1])} to {f2(t[2])})"
+
+
+def share(pair):
+    same, n = pair
+    return f"{100 * same / n:.0f}%" if n else "-"
 
 
 def reliable(t):
@@ -313,8 +331,8 @@ def model_lines(tables):
         "Given up is the mean over valid replies, with its 95% range. Reliable means the whole "
         f"range lies under the critical value of {st.CRITICAL_VALUE_PP:.1f}.",
         "",
-        "| Model | System | Valid replies | Given up (95% range) | Reliable | Invalid counted as worst | Best action chosen | Tries for a first down | Close / clear plays |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "| Model | System | Valid replies | Given up (95% range) | Reliable | Invalid counted as worst | Best action chosen | Tries for a first down | Close / clear plays | Same decision in two runs |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for group in ("small", "reasoning", "large"):
         for m in LISTED[group]:
@@ -325,7 +343,7 @@ def model_lines(tables):
                 lines.append(
                     f"| {NAMES[m]} | {system} | {s['valid']:,} of {s['calls']:,} | {rng(s['given'])} "
                     f"| {reliable(s['given'])} | {f2(s['worst'])} | {st.pc(s['best'])} | {st.pc(s['tries'])} "
-                    f"| {f2(s['close'])} / {f2(s['clear'])} |"
+                    f"| {f2(s['close'])} / {f2(s['clear'])} | {share(s['runs_same'])} |"
                 )
     lines.append("")
     return lines
@@ -383,18 +401,23 @@ def usage_lines(recs_by_group):
         "Cost is the billed OpenRouter cost per 1,000 calls, averaged over the calls that carry a "
         "cost; the first trial, copied for the 50 study plays, did not record costs. The Colab run "
         "has no bill. Time is the median wall-clock seconds per call, which includes waiting on "
-        "the host; Qwen 2.5 7B's time is on a Colab A100. Output tokens include any reasoning tokens.",
+        "the host; Qwen 2.5 7B's time is on a Colab A100. Output tokens include any reasoning tokens; "
+        "each model's own tokenizer counts them, so counts differ between models for the same prompt.",
         "",
-        "| Model | Cost per 1,000 calls | Median seconds per call | Mean output tokens per call |",
+        "| Model | Cost per 1,000 calls | Median seconds per call | Mean tokens per call: input, output, total |",
         "|---|---|---|---|",
     ]
     for group in ("small", "reasoning", "large"):
         u = usage(recs_by_group[group])
         for m in sorted(u, key=lambda m: list(NAMES).index(m)):
-            secs, toks = u[m]["secs"], u[m]["tokens"]
+            secs, toks, ins = u[m]["secs"], u[m]["tokens"], u[m]["input"]
+            tokens = (
+                "-"
+                if toks is None or ins is None
+                else f"{ins:,.0f}, {toks:,.0f}, {ins + toks:,.0f}"
+            )
             lines.append(
-                f"| {NAMES[m]} | {money(u[m])} | {'-' if secs is None else f'{secs:.1f}'} "
-                f"| {'-' if toks is None else f'{toks:,.0f}'} |"
+                f"| {NAMES[m]} | {money(u[m])} | {'-' if secs is None else f'{secs:.1f}'} | {tokens} |"
             )
     lines.append("")
     return lines

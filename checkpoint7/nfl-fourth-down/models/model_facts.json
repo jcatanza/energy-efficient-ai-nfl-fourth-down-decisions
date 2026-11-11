@@ -1,60 +1,104 @@
 {
-  "source": "Hugging Face model API (https://huggingface.co/api/models/<weights>), fields cardData.license and safetensors.total, read on 10 November 2026. The weights page for each OpenRouter model is the hugging_face_id OpenRouter lists; Command R7B has none there, so its Cohere page was used.",
-  "note": "Parameters are the total the weights files hold. Ministral 8B's files hold 8.92 billion; Mistral's model page gives 8.4 billion for the language model and 0.4 billion for the image encoder, 8.8 in all, the figure Table 1 uses. Our prompts are text only, so the image encoder plays no part. Anthropic and OpenAI publish neither the size nor the weights of their models.",
+  "source": "Hugging Face model API (https://huggingface.co/api/models/<weights>), fields cardData.license and safetensors.total, read on 10 November 2026. The weights page for each OpenRouter model is the hugging_face_id OpenRouter lists; Command R7B has none there, so its Cohere page was used. The five reasoning models were read the same way on 11 November 2026. Their active parameters, the share of the weights used for each token in a mixture-of-experts model, come from each weights page's model card (Gemma 4 26B A4B 3.8 billion, gpt-oss-20b 3.6 billion, Nemotron 3 Nano 3.5 billion); null means a dense model, which uses all its weights for every token.",
+  "note": "Parameters are the total the weights files hold. Ministral 8B's files hold 8.92 billion; Mistral's model page gives 8.4 billion for the language model and 0.4 billion for the image encoder, 8.8 in all, the figure Table 1 uses. Our prompts are text only, so the image encoder plays no part. Anthropic and OpenAI publish neither the size nor the weights of their models. Qwen3.5-9B's files, like Ministral 8B's, include an image encoder; the size given is the files' total. The Qwen3.5-9B control with reasoning switched off uses the same weights.",
   "models": {
     "meta-llama/llama-3.2-1b-instruct": {
       "weights": "meta-llama/Llama-3.2-1B-Instruct",
       "parameters": 1235814400,
       "licence": "Llama 3.2 Community License",
-      "open_weights": true
+      "open_weights": true,
+      "active_parameters": null
     },
     "meta-llama/llama-3.2-3b-instruct": {
       "weights": "meta-llama/Llama-3.2-3B-Instruct",
       "parameters": 3212749824,
       "licence": "Llama 3.2 Community License",
-      "open_weights": true
+      "open_weights": true,
+      "active_parameters": null
     },
     "google/gemma-3-4b-it": {
       "weights": "google/gemma-3-4b-it",
       "parameters": 4300079472,
       "licence": "Gemma Terms of Use",
-      "open_weights": true
+      "open_weights": true,
+      "active_parameters": null
     },
     "qwen/qwen-2.5-7b-instruct": {
       "weights": "Qwen/Qwen2.5-7B-Instruct",
       "parameters": 7615616512,
       "licence": "Apache 2.0",
-      "open_weights": true
+      "open_weights": true,
+      "active_parameters": null
     },
     "cohere/command-r7b-12-2024": {
       "weights": "CohereLabs/c4ai-command-r7b-12-2024",
       "parameters": 8028033024,
       "licence": "CC BY-NC 4.0 (no commercial use)",
-      "open_weights": true
+      "open_weights": true,
+      "active_parameters": null
     },
     "meta-llama/llama-3.1-8b-instruct": {
       "weights": "meta-llama/Llama-3.1-8B-Instruct",
       "parameters": 8030261248,
       "licence": "Llama 3.1 Community License",
-      "open_weights": true
+      "open_weights": true,
+      "active_parameters": null
     },
     "mistralai/ministral-8b-2512": {
       "weights": "mistralai/Ministral-3-8B-Instruct-2512",
       "parameters": 8918026240,
       "licence": "Apache 2.0",
-      "open_weights": true
+      "open_weights": true,
+      "active_parameters": null
     },
     "anthropic/claude-opus-5.5": {
       "weights": null,
       "parameters": null,
       "licence": "Proprietary; used through Anthropic's service",
-      "open_weights": false
+      "open_weights": false,
+      "active_parameters": null
     },
     "openai/gpt-5.6-sol": {
       "weights": null,
       "parameters": null,
       "licence": "Proprietary; used through OpenAI's service",
-      "open_weights": false
+      "open_weights": false,
+      "active_parameters": null
+    },
+    "qwen/qwen3.5-9b": {
+      "weights": "Qwen/Qwen3.5-9B",
+      "parameters": 9653104368,
+      "active_parameters": null,
+      "licence": "Apache 2.0",
+      "open_weights": true
+    },
+    "ibm-granite/granite-4.2-8b": {
+      "weights": "ibm-granite/granite-4.2-8b",
+      "parameters": 8791592960,
+      "active_parameters": null,
+      "licence": "Apache 2.0",
+      "open_weights": true
+    },
+    "google/gemma-4-26b-a4b-it": {
+      "weights": "google/gemma-4-26B-A4B-it",
+      "parameters": 25805936206,
+      "active_parameters": 3800000000,
+      "licence": "Apache 2.0",
+      "open_weights": true
+    },
+    "openai/gpt-oss-20b": {
+      "weights": "openai/gpt-oss-20b",
+      "parameters": 20914757184,
+      "active_parameters": 3600000000,
+      "licence": "Apache 2.0",
+      "open_weights": true
+    },
+    "nvidia/nemotron-3-nano-30b-a3b": {
+      "weights": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+      "parameters": 31577937344,
+      "active_parameters": 3500000000,
+      "licence": "NVIDIA Nemotron Open Model License",
+      "open_weights": true
     }
   }
 }

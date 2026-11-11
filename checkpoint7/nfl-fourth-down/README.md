@@ -15,5 +15,12 @@ This folder holds the scope for National Football League (NFL) fourth-down decis
 | `run_trial.py`, `score_trial.py`, `results/` | The trial runner, the scorer, and the raw and scored results. |
 | `football_prompt_draft_2026-11-07.txt` | The prompt the models will see in each of the three conditions. |
 | `scripts/` | The scripts behind the scope's numbers, with their own README. |
+| `study_log.md` | Findings, decisions and open items, newest first. Start here when writing a report. |
+| `cases_200/` | The 200 plays: the 50 cases unchanged, plus 150 more, built by `cases/build_cases.py`. |
+| `scores_200/` | The scorer for every system on the 200 plays. It writes `results/scores_200.md`. |
+| `ml_baseline/` | The trained-model baseline, with its own README. |
+| `colab/` | The Colab notebook for Qwen 2.5 7B, its generator, and the comparison of the two servers. |
+| `judge/` | The judge of whether a reason argues for its choice, with its own README. |
+| `baseline/`, `costs/`, `facts/`, `figures/`, `large/`, `models/`, `nli/`, `ranges/`, `reason_first/`, `reasons/` | The analyses behind the Phase 2 report. Each script's opening comment says what it does. |
 
 To rebuild the HTML after an edit, run `./make_report_html.sh scope_nfl_fourth_down_2026-11-07-rev38.md scope_nfl_fourth_down_2026-11-07-rev38.html` from this folder. The script needs pandoc. On 8 November 2026, with pandoc 3.1.3, the build reproduced the posted rev35 HTML byte for byte.

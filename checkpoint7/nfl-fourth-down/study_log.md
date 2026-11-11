@@ -1,0 +1,165 @@
+# NFL fourth-down study: findings, decisions and open items
+
+This log covers the study of fourth-down decisions in National Football League (NFL) games. It records what the study found, what was decided and why, and what is still open. Later reports draw on it. Each entry names the files that hold its evidence. Paths are relative to `checkpoint7/nfl-fourth-down/`, and the newest entries come first. An entry's numbers are a snapshot of its date. Scripts write the files it names, so those files hold the current values.
+
+## Terms
+
+- **Win probability given up:** the best action's chance of winning minus the chosen action's, in percentage points. 0 means the model chose nfl4th's best action.
+- **Critical value:** 1.0 percentage point. A model is reliable when its whole 95% range lies under it.
+- **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
+- **Systems A to F:** the six systems of the scope directive that Ian, the project supervisor, sent on 9 November 2026.
+
+| System | Who decides | What the prompt holds besides the game situation |
+|---|---|---|
+| A | nfl4th alone | No prompt; it takes its own best action |
+| B | A small model | Nothing |
+| C | A small model | The chance of making the first down and the chance the field goal is good |
+| D | A small model | nfl4th's win probability after each action |
+| E | A large model | Nothing |
+| F | A large model | As in C |
+
+## 11 November 2026
+
+### 1. Every system scored on the 200 plays
+
+The evidence is in `results/scores_200.md` and `results/scored_calls_200.csv`, which `scores_200/score_200.py` writes.
+
+The 200 plays in `cases_200/` hold the 50 study plays unchanged as c01 to c50, plus 150 new ones. Half are close and half clear, and they come from 93 games. Every model answered each play three times in each of its systems.
+
+| System | Who decides | Win probability given up per play (lowest and highest model) |
+|---|---|---|
+| A | nfl4th alone | 0.00 |
+| B | Seven small non-reasoning models | 2.32 (1.57 to 2.60) |
+| C | Seven small non-reasoning models | 1.52 (0.58 to 2.46) |
+| D | Seven small non-reasoning models | 1.77 (0.23 to 2.67) |
+| B | Five small reasoning models | 1.26 (0.33 to 2.08) |
+| C | Five small reasoning models | 0.87 (0.23 to 1.36) |
+| D | Five small reasoning models | 0.00 (0.00 to 0.00) |
+| E | Claude Opus 5.5, GPT-5.6 Sol | 0.16, 0.28 |
+| F | Claude Opus 5.5, GPT-5.6 Sol | 0.21, 0.27 |
+| None | Gradient-boosted trees (entry 2) | 0.09 with B's inputs, 0.08 with C's |
+| None | The coaches' real choices, on 186 plays | 0.38 |
+
+Findings:
+
+1. **B against C is the directive's primary comparison.** The two success chances help 8 of the 13 small models. For those 8, the 95% range of the change excludes zero. They raise it for Nemotron 3 Nano (0.37 points). For the other 4 the range includes zero, and so it does for both large models in F against E.
+2. **Few small non-reasoning models are reliable.** Only Ministral 8B is, in C (0.58) and in D (0.23).
+3. **Reasoning models do better.** In D, four of the five always pick nfl4th's best action. Qwen3.5-9B misses on 2 of 600 replies. Gemma 4 26B A4B is reliable even in B (0.33) and in C (0.23).
+4. **Reasoning helps Qwen3.5-9B mainly without numbers.** Switched on, it gives up 0.99 in B, against 1.67 with reasoning off. In C the two are equal (0.73 and 0.74).
+5. **The large models are reliable but do worse than on the 50 plays.** On the 50 plays they gave up 0.10 to 0.17.
+6. **The cost per 1,000 calls rises with the kind of model.** It is $0.01 to $0.04 for the small non-reasoning models and $0.10 to $0.80 for the reasoning models. GPT-5.6 Sol costs $2.98, and Claude Opus 5.5 costs $7.76.
+
+**Check:** on c01 to c50, these files reproduce every number of the Phase 2 report's Table 1. Qwen 2.5 7B's replies on the 200 plays come from the Colab run (entry 3).
+
+### 2. A trained model as a baseline
+
+The evidence is in `ml_baseline/` and `results/ml_baseline_scores.md`.
+
+Joseph Catanzarite designed it, and logistic regression and gradient-boosted trees were trained. Each takes system B's five inputs, or C's seven, and no win probability. A training play's label is nfl4th's best action. Each play is weighted by its gap: the win probability given up by the second-best action. Training uses the 3,355 fourth downs of 2025 that are not nearly decided, from 285 games. Five-fold cross-validation chose the settings and kept each game in one fold.
+
+- **Result:** the trees give up 0.09 with B's inputs and 0.08 with C's. That is less than either large model on the same 200 plays. Logistic regression gives up 0.42 and 0.34.
+- **Size and speed:** the trees hold 4,500 to 15,000 learned numbers. They decide the 200 plays in under 40 milliseconds on a laptop processor.
+- **Caveat:** the trees learned from nfl4th's own answers, and the score measures agreement with nfl4th. That gives them an advantage the language models lack. State this wherever the result appears.
+- **Floor:** nfl4th uses five inputs that no model sees. The scope's Appendix B found that hiding them costs at most 0.08 points per play on average. The trees reach that floor.
+- **For the hypotheses:** this tests H3 directly. For H1 it gives a point of comparison, not a test, because H1 compares language models. It shows that the decision itself needs no language model. A language model would have to earn its place another way, for example by explaining the decision.
+- **The weights help the trees.** Without them, the trees give up 0.12 with B's inputs and 0.17 with C's.
+- **Unequal action counts need no correction.** Joseph Catanzarite asked whether a method such as SMOTE should balance the training set. SMOTE adds invented plays of the rarer action, each blended from two real plays. The recommendation was no, for three reasons:
+  1. The counts are only mildly unequal. Of the 3,355 training plays, the best action is to try for a first down on 1,351. It is to punt on 1,217 and to kick on 787.
+  2. The mistakes do not fall on the rarest action ("Counts for the study log" in `results/scores_200.md`). On the 200 plays, the trees with C's inputs miss 4 of the 53 field-goal plays. They miss 2 of the 62 punt plays and 15 of the 85 plays where trying is best. They already choose the field goal on 62 plays, where nfl4th chooses it on 53.
+  3. An invented play has no nfl4th win probability. So it has no true label and no gap to weight it by. A blend of plays at a team's own 40 and the opponent's 35 can easily carry the wrong label.
+
+### 3. Qwen 2.5 7B moved to Colab
+
+The evidence is in `colab/`, `results/trial_200_qwen_colab.jsonl` and `results/qwen_servers.md`.
+
+OpenRouter stopped serving Qwen 2.5 7B on 10 November 2026, after 1,259 of its 1,800 calls. The other 541 got HTTP 404. The Colab notebook ran all 1,800 calls on vLLM, an open-source server for language models, with the published weights. It ran on an A100, though the plan named an L4. It used commit d6583b6 and the same prompts, temperature (0.7) and seeds. All 1,800 replies were valid, at 0.7 seconds per call.
+
+On the 1,259 calls both servers answered, the decision is the same on 92%. Two runs on Colab agree just as often (92%), and two runs on OpenRouter agree on 96%. Colab's replies give up 0.13 points more (95% range 0.03 to 0.26), mostly in C (0.28). Reports must say that the server changed.
+
+### 4. A smaller judge
+
+The evidence is in `judge/weaker_judge.py` and `results/weaker_judge_scores.md`.
+
+gpt-oss-20b read the 100 hand-labeled reasons with the large judge's prompt and settings. It agrees with the hand labels on 50 of 50 on sheet 1 and 45 of 50 on sheet 2, the same as gpt-oss-120b. The two judges give the same yes-or-no answer on 94 of the 100. The 200 calls cost $0.004.
+
+Sheet 2 was drawn from the reasons gpt-oss-120b flagged, so this check rarely meets a reason that only gpt-oss-20b misreads. **Open:** before gpt-oss-20b replaces gpt-oss-120b, hand-label a sheet of the reasons it alone flags.
+
+### 5. How spread is shown
+
+Joseph Catanzarite asked whether the group cells of the tables should show bootstrapped 95% ranges, not the lowest and highest model. The recommendation was to keep the lowest and highest model. The two answer different questions:
+
+- The lowest and highest model show how far apart the models are. That spread is what a group cell needs to show.
+- A model's 95% range shows how far its own average could move with a different draw of plays. The reports give that range for each model.
+- A bootstrap over the seven chosen models would treat them as a random sample of all small models. Seven values also give an unreliable range.
+
+**Changed:** ranges now redraw whole games. Of the 200 plays, 167 share a game with another play. Ian's directive asks the study to account for runs that are not independent, and it cites Brill, Yurko and Wyner (2026) on dependence among plays. The Phase 2 report's ranges redrew single plays, so they may be too narrow.
+
+### 6. System D's lean toward trying for a first down
+
+In system D, the prompt shows the win probability after each action, so the best action is the one with the largest number. The small non-reasoning models still choose to try for a first down when another action has the larger number.
+
+| What is counted (seven small non-reasoning models, system D) | 50 study plays | 200 plays |
+|---|---|---|
+| Valid replies | 1,041 | 4,158 |
+| Replies that miss nfl4th's best action | 451 | 1,844 |
+| Of those, replies that try for a first down | 416 | 1,705 |
+
+The counts come from the section "Counts for the study log" in `results/scores_200.md`. Trying for a first down is nfl4th's best action on 85 of the 200 plays. It is also listed first on all 200 plays, so the lean may be toward whichever action comes first. **Open:** the position test reorders the actions and tells the two causes apart. The reasoning models show no lean in D: 2,995 of their 2,997 valid replies pick nfl4th's best action.
+
+### 7. Weight-space programming: future work
+
+A blog post of 2 November 2026 by four MIT CSAIL researchers (Takehi, Teoh, Zhang and Khattab) describes it. A large model reads a smaller model's weights and edits them directly to meet a plain-language goal, with no gradient training. Source: https://rikiyat.github.io/blog/weight-space-programming/
+
+- **Headline:** GPT-6 Astra edited 131,072 weights of Qwen3.5-0.8B, about 0.016% of them. The model's score on the MATH-500 problems rose from 7.9% to 48.1%. Astra had a budget of 50 runs of the model on practice problems.
+- **Limit:** it failed on Gemma 3 270M. The authors conclude it "could remove an obstacle that hid an ability, but it could not add an ability the model lacked."
+- **Editor:** only GPT-6 Astra was tested as the editor. The authors call it "a general-purpose frontier model, used as it is". They released their setup, which ran the editor through a coding tool with a Python sandbox and no graphics processor. Nobody tested Claude as the editor.
+- **Status:** it is a blog post from one team, with no paper. No experiment edited a judge or a classifier.
+- **Decision:** mention it as future work in the paper, not before 26 November. Entry 6 is the closest fit in this study, if the lean hides an ability the models have.
+
+### 8. Training dates and contamination
+
+Ian asks the study to confirm each model's training dates. He notes that a date alone does not prove a model never saw the data. The 2026 season opened on 9 September 2026.
+
+| Model | Date | Source |
+|---|---|---|
+| GPT-5.6 Sol | training cutoff 16 February 2026 | OpenRouter |
+| Claude Opus 5.5 | training cutoff June 2026; listed 22 September 2026 | Anthropic; OpenRouter |
+| Qwen3.5-9B | listed 10 March 2026 | OpenRouter |
+| Gemma 4 26B A4B | listed 3 April 2026 | OpenRouter |
+| Granite 4.2 8B | listed 31 August 2026 | OpenRouter |
+| gpt-oss-20b | listed 5 August 2025 | OpenRouter |
+| Nemotron 3 Nano 30B A3B | listed 14 December 2025 | OpenRouter |
+
+**Open:** a direct test asks each model for a 2026 game's final score. Nobody ran it by 11 November, and it would cost under $0.10.
+
+### 9. What the runs cost, and what is planned
+
+The 200-play files record these billed costs: $0.20 for the small non-reasoning models, $2.89 for the reasoning models and $12.88 for the two large models. The first figure leaves out Qwen 2.5 7B's OpenRouter calls, and the last includes the large models' first 50 plays (`results/scores_200.md`). The large judge's run on the 50 plays came to about $0.55 at the November 2026 list price. The smaller judge's check cost $0.004.
+
+| Planned run | Estimate |
+|---|---|
+| Judge the rationales of all 200-play replies, twice, with gpt-oss-120b | about $5 |
+| Position test for system D, six small models on OpenRouter | about $0.10 |
+| Direct training-date test | under $0.10 |
+| Reasoning models on all 1,847 plays of 2026 | about $24 |
+| Large models on all 1,847 plays | about $121; not recommended, because their ranges already lie far under 1.0 |
+
+## Open items, 11 November 2026
+
+1. Judge the rationales of the 200-play replies.
+2. Run the position test for system D.
+3. Run the direct training-date test.
+4. Check the smaller judge on the reasons it alone flags.
+5. Run one reasoning model on Colab for Ian's hardware figures.
+6. Open pull requests for the stacked branches, in order: `jcat/nfl-200-plays`, `jcat/nfl-ml-baseline`, `jcat/nfl-qwen-colab`, `jcat/nfl-200-scores`.
+7. Choose a conference venue, which Ian asks for.
+8. Receive Lu Zhu's second labels for sheet 2 (`judge/labels_sheet_2_second.csv`).
+
+## Where earlier decisions are recorded
+
+| Topic | File |
+|---|---|
+| Scope, terms and run settings | `scope_nfl_fourth_down_2026-11-07-rev38.md` |
+| The 50-play results and the Phase 2 analysis | `nfl_phase2_report_2026-11-10.md` |
+| The judge, its rulings and the hand labels | `judge/README.md` |
+| The trained-model method | `ml_baseline/README.md` and the opening comment of `ml_baseline/ml_baseline.py` |

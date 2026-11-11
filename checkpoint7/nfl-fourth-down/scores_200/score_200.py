@@ -1,0 +1,622 @@
+"""Score every system on the 200 plays: the numbers for the next report.
+
+Reads the answer key (cases_200/key.json) and the 200-play results in results/, and writes
+results/scores_200.md and results/scored_calls_200.csv. It makes no call over the network.
+
+The models fall into three groups:
+
+    small       the seven small non-reasoning models, systems B, C and D. Qwen 2.5 7B's replies
+                come from the Colab run, because OpenRouter answered only 1,259 of its 1,800
+                calls; colab/compare_servers.py compares the two servers.
+    reasoning   five small reasoning models, and Qwen3.5-9B with its reasoning switched off as a
+                control, systems B, C and D.
+    large       Claude Opus 5.5 and GPT-5.6 Sol, systems E and F.
+
+Rules that need no language model are scored beside them: system A (nfl4th's own best action),
+the strategies that ignore the situation, the coaches' real choices, and the trained models of
+ml_baseline/.
+
+A model's figure is the mean win probability given up over its valid replies, in percentage
+points, as in the earlier reports. A second figure counts each invalid reply as the worst
+offered action. A group's figure is the average of its models' figures, with the lowest and
+highest model beside it.
+
+Each 95% range redraws whole games 10,000 times, because the 200 plays come from 93 games and
+plays from one game are alike. A difference between two systems of one model is paired by play:
+each play gives the mean of its valid replies in one system minus the mean in the other, and
+the range redraws games over those per-play differences. The ranges do not allow for making
+many comparisons.
+
+A check recomputes Table 1 of the Phase 2 report from these files, on the 50 study plays
+(c01 to c50), with Qwen 2.5 7B's OpenRouter replies as that report used them.
+
+    python scores_200/score_200.py
+"""
+
+import csv
+import json
+import statistics
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+STUDY = HERE.parent
+sys.path.insert(0, str(STUDY))
+sys.path.insert(0, str(STUDY / "ml_baseline"))
+
+import score_trial as st  # noqa: E402
+from ml_baseline import game_range  # noqa: E402
+
+RESULTS = STUDY / "results"
+KEY_200 = STUDY / "cases_200" / "key.json"
+OUT_MD = RESULTS / "scores_200.md"
+OUT_CSV = RESULTS / "scored_calls_200.csv"
+ML_CHOICES = RESULTS / "ml_baseline_choices.csv"
+QWEN = "qwen/qwen-2.5-7b-instruct"
+STUDY_PLAYS = 50
+TRY = "try_for_first_down"
+
+SMALL = {
+    "meta-llama/llama-3.2-1b-instruct": "Llama 3.2 1B",
+    "meta-llama/llama-3.2-3b-instruct": "Llama 3.2 3B",
+    "google/gemma-3-4b-it": "Gemma 3 4B",
+    QWEN: "Qwen 2.5 7B",
+    "cohere/command-r7b-12-2024": "Command R7B",
+    "meta-llama/llama-3.1-8b-instruct": "Llama 3.1 8B",
+    "mistralai/ministral-8b-2512": "Ministral 8B",
+}
+REASONING = {
+    "qwen/qwen3.5-9b": "Qwen3.5-9B, reasoning on",
+    "ibm-granite/granite-4.2-8b": "Granite 4.2 8B",
+    "openai/gpt-oss-20b": "gpt-oss-20b",
+    "google/gemma-4-26b-a4b-it": "Gemma 4 26B A4B",
+    "nvidia/nemotron-3-nano-30b-a3b": "Nemotron 3 Nano 30B A3B",
+}
+CONTROL = {"qwen/qwen3.5-9b#reasoning-off": "Qwen3.5-9B, reasoning off (control)"}
+LARGE = {
+    "anthropic/claude-opus-5.5": "Claude Opus 5.5",
+    "openai/gpt-5.6-sol": "GPT-5.6 Sol",
+}
+NAMES = {**SMALL, **REASONING, **CONTROL, **LARGE}
+# The models each table lists for a group, in order; the control sits with the reasoning models.
+LISTED = {
+    "small": list(SMALL),
+    "reasoning": [*REASONING, *CONTROL],
+    "large": list(LARGE),
+}
+# Which file holds each group's replies. Qwen 2.5 7B is taken from the Colab file only.
+SOURCES = {
+    "small": [
+        ("trial_200.jsonl", lambda m: m in SMALL and m != QWEN),
+        ("trial_200_qwen_colab.jsonl", lambda m: m == QWEN),
+    ],
+    "reasoning": [
+        ("trial_reasoning_200_qwen.jsonl", lambda m: m in REASONING),
+        ("trial_reasoning_200_rest.jsonl", lambda m: m in REASONING or m in CONTROL),
+    ],
+    "large": [("trial_large_200.jsonl", lambda m: m in LARGE)],
+}
+SYSTEM = {
+    "small": {"none": "B", "components": "C", "full": "D"},
+    "reasoning": {"none": "B", "components": "C", "full": "D"},
+    "large": {"none": "E", "components": "F"},
+}
+GROUP_NAMES = {
+    "small": "Seven small non-reasoning models",
+    "reasoning": "Five small reasoning models",
+    "large": "Claude Opus 5.5, GPT-5.6 Sol",
+}
+INPUTS = {
+    "none": "Nothing",
+    "components": "The probability of making the first down and of making the field goal",
+    "full": "nfl4th's win probability after each action",
+}
+# The Phase 2 report's Table 1 on the 50 study plays, the target of the check.
+PHASE2 = {
+    ("small", "none"): (2.16, 1.40, 2.93),
+    ("small", "components"): (1.61, 0.91, 2.33),
+    ("small", "full"): (1.60, 0.20, 2.82),
+    ("large", "none"): (0.10, 0.17),
+    ("large", "components"): (0.12, 0.16),
+}
+
+
+# ---------------------------------------------------------------- loading
+
+
+def load_group(group, results=RESULTS):
+    """The latest record of every call of the group's models, from the group's files."""
+    recs = []
+    for name, keep in SOURCES[group]:
+        recs += [r for r in st.load_latest(results / name) if keep(r["model_id"])]
+    seen = defaultdict(int)
+    for r in recs:
+        seen[(r["model_id"], r["case_id"], r["condition"], r["seed"])] += 1
+    if any(n > 1 for n in seen.values()):
+        raise ValueError(f"{group}: a call appears in two files")
+    return recs
+
+
+def games_of(path=KEY_200):
+    return {
+        k["case_id"]: k["game_id"]
+        for k in json.loads(Path(path).read_text(encoding="utf-8"))["cases"]
+    }
+
+
+def is_study_play(case_id):
+    return int(case_id[1:]) <= STUDY_PLAYS
+
+
+# ---------------------------------------------------------------- scores
+
+
+def model_scores(rows, games):
+    """The figures for one model in one system, from its scored rows."""
+    ok = [r for r in rows if r["outcome"] == "ok"]
+    if not ok:
+        return None
+    given = game_range([r["deficit_pp"] for r in ok], [games[r["case_id"]] for r in ok])
+    worst = [r["deficit_pp"] if r["outcome"] == "ok" else r["worst_pp"] for r in rows]
+    by_kind = {
+        kind: st.mean([r["deficit_pp"] for r in ok if r["kind"] == kind])
+        for kind in ("close", "clear")
+    }
+    return {
+        "valid": len(ok),
+        "calls": len(rows),
+        "given": given,
+        "worst": st.mean(worst),
+        "best": sum(r["match"] for r in ok) / len(ok),
+        "tries": sum(r["chosen"] == TRY for r in ok) / len(ok),
+        **by_kind,
+    }
+
+
+def per_play_means(rows):
+    acc = defaultdict(list)
+    for r in rows:
+        if r["outcome"] == "ok":
+            acc[r["case_id"]].append(r["deficit_pp"])
+    return {c: st.mean(v) for c, v in acc.items()}
+
+
+def paired_difference(rows_a, rows_b, games):
+    """Mean over plays of (play mean in a) minus (play mean in b), with a game-redraw range."""
+    a, b = per_play_means(rows_a), per_play_means(rows_b)
+    plays = sorted(set(a) & set(b))
+    diffs = [a[c] - b[c] for c in plays]
+    return len(plays), game_range(diffs, [games[c] for c in plays])
+
+
+def split(rows):
+    """model -> condition -> rows."""
+    out = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        out[r["model_id"]][r["condition"]].append(r)
+    return out
+
+
+def group_figure(table, models, condition):
+    """(average of the model figures, lowest, highest) for one system of one group."""
+    vals = [table[m][condition]["given"][0] for m in models if table[m].get(condition)]
+    return st.mean(vals), min(vals), max(vals)
+
+
+def on_colab(r):
+    return "localhost" in str(r.get("server") or "")
+
+
+def usage(recs):
+    """model -> its cost, time and tokens per call.
+
+    The cost per 1,000 calls averages the calls that carry a billed cost. The calls on the 50
+    study plays were copied from the first trial, which did not record costs, so they are left
+    out; the count of priced calls says how many remain.
+    """
+    acc = defaultdict(list)
+    for r in recs:
+        acc[r["model_id"]].append(r)
+    out = {}
+    for m, rs in acc.items():
+        priced = [r["cost_usd"] for r in rs if r.get("cost_usd") is not None]
+        secs = [r["elapsed_s"] for r in rs if r.get("elapsed_s") is not None]
+        toks = [r["output_tokens"] for r in rs if r.get("output_tokens") is not None]
+        out[m] = {
+            "colab": all(on_colab(r) for r in rs),
+            "dollars": 1000 * sum(priced) / len(priced) if priced else None,
+            "priced": len(priced),
+            "calls": len(rs),
+            "secs": statistics.median(secs) if secs else None,
+            "tokens": st.mean(toks) if toks else None,
+        }
+    return out
+
+
+def ml_rows(games, path=ML_CHOICES):
+    """(inputs system, model kind) -> the per-play rows of the trained models."""
+    out = defaultdict(list)
+    with open(path, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            out[(r["system"], r["model"])].append(r)
+    return {
+        k: game_range(
+            [float(r["deficit_pp"]) for r in v], [games[r["case_id"]] for r in v]
+        )
+        for k, v in out.items()
+    }
+
+
+# ---------------------------------------------------------------- text
+
+
+def f2(x):
+    text = st.f2(x)
+    return text[1:] if text == "-0.00" else text
+
+
+def rng(t):
+    return f"{f2(t[0])} ({f2(t[1])} to {f2(t[2])})"
+
+
+def reliable(t):
+    return "yes" if t[2] < st.CRITICAL_VALUE_PP else "no"
+
+
+def excludes_zero(t):
+    return "yes" if t[1] > 0 or t[2] < 0 else "no"
+
+
+def money(u):
+    if u["colab"]:
+        return "no bill (Colab A100)"
+    if u["dollars"] is None:
+        return "not recorded"
+    return f"${u['dollars']:.2f} ({u['priced']:,} of {u['calls']:,} calls priced)"
+
+
+def summary_lines(tables, key, ml):
+    lines = [
+        "## Every system on the 200 plays",
+        "",
+        "| System | Who decides | What the prompt holds besides the game situation | Win probability given up per play, with the lowest and highest model in parentheses |",
+        "|---|---|---|---|",
+        "| A | nfl4th alone | No prompt; it takes the action with its own highest win probability | 0.00 |",
+    ]
+    for group in ("small", "reasoning"):
+        models = list(SMALL if group == "small" else REASONING)
+        for cond, system in SYSTEM[group].items():
+            avg, lo, hi = group_figure(tables[group], models, cond)
+            lines.append(
+                f"| {system} | {GROUP_NAMES[group]} | {INPUTS[cond]} | {f2(avg)} ({f2(lo)} to {f2(hi)}) |"
+            )
+    for cond, system in SYSTEM["large"].items():
+        figs = ", ".join(f2(tables["large"][m][cond]["given"][0]) for m in LARGE)
+        lines.append(f"| {system} | {GROUP_NAMES['large']} | {INPUTS[cond]} | {figs} |")
+    trees_b, trees_c = ml[("B", "trees")], ml[("C", "trees")]
+    lines += [
+        f"| Trained model | Gradient-boosted trees, no language model | The inputs of B, or of C | {f2(trees_b[0])} (B inputs), {f2(trees_c[0])} (C inputs) |",
+        "",
+        "For B, C and D the figure is the average of the group's models; for E and F it is each "
+        "large model's own figure. The reasoning group leaves out the Qwen3.5-9B control with its "
+        "reasoning switched off; its rows are in the next table.",
+        "",
+    ]
+    return lines
+
+
+def model_lines(tables):
+    lines = [
+        "## Each model",
+        "",
+        "Given up is the mean over valid replies, with its 95% range. Reliable means the whole "
+        f"range lies under the critical value of {st.CRITICAL_VALUE_PP:.1f}.",
+        "",
+        "| Model | System | Valid replies | Given up (95% range) | Reliable | Invalid counted as worst | Best action chosen | Tries for a first down | Close / clear plays |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for group in ("small", "reasoning", "large"):
+        for m in LISTED[group]:
+            for cond, system in SYSTEM[group].items():
+                s = tables[group][m].get(cond)
+                if s is None:
+                    continue
+                lines.append(
+                    f"| {NAMES[m]} | {system} | {s['valid']:,} of {s['calls']:,} | {rng(s['given'])} "
+                    f"| {reliable(s['given'])} | {f2(s['worst'])} | {st.pc(s['best'])} | {st.pc(s['tries'])} "
+                    f"| {f2(s['close'])} / {f2(s['clear'])} |"
+                )
+    lines.append("")
+    return lines
+
+
+def difference_lines(split_rows, games):
+    lines = [
+        "## What the extra numbers change, model by model",
+        "",
+        "Each difference is paired by play and is in percentage points per play; a negative value "
+        "means the model gives up less with the extra numbers.",
+        "",
+        "| Model | C minus B (95% range) | Excludes zero | D minus B (95% range) | Excludes zero | Plays compared (C, D) |",
+        "|---|---|---|---|---|---|",
+    ]
+    for group in ("small", "reasoning"):
+        for m in LISTED[group]:
+            by = split_rows[group][m]
+            n_c, dc = paired_difference(by["components"], by["none"], games)
+            n_d, dd = paired_difference(by["full"], by["none"], games)
+            lines.append(
+                f"| {NAMES[m]} | {rng(dc)} | {excludes_zero(dc)} | {rng(dd)} | {excludes_zero(dd)} | {n_c}, {n_d} |"
+            )
+    by = split_rows["large"]
+    for m in LARGE:
+        n_f, df = paired_difference(by[m]["components"], by[m]["none"], games)
+        lines.append(
+            f"| {NAMES[m]} (F minus E) | {rng(df)} | {excludes_zero(df)} | - | - | {n_f}, - |"
+        )
+    lines.append("")
+    return lines
+
+
+def rule_lines(key, ml):
+    lines = [
+        "## Rules that need no language model",
+        "",
+        "| Rule | Given up per play | Plays |",
+        "|---|---|---|",
+    ]
+    for name, fn in st.fixed_strategies(key).items():
+        val, n = fn(None)
+        lines.append(f"| {name} | {f2(val)} | {n} |")
+    for (system, kind), t in sorted(ml.items()):
+        label = "Gradient-boosted trees" if kind == "trees" else "Logistic regression"
+        lines.append(f"| {label}, {system} inputs (ml_baseline) | {rng(t)} | 200 |")
+    lines.append("")
+    return lines
+
+
+def usage_lines(recs_by_group):
+    lines = [
+        "## Cost and time per call",
+        "",
+        "Cost is the billed OpenRouter cost per 1,000 calls, averaged over the calls that carry a "
+        "cost; the first trial, copied for the 50 study plays, did not record costs. The Colab run "
+        "has no bill. Time is the median wall-clock seconds per call, which includes waiting on "
+        "the host; Qwen 2.5 7B's time is on a Colab A100. Output tokens include any reasoning tokens.",
+        "",
+        "| Model | Cost per 1,000 calls | Median seconds per call | Mean output tokens per call |",
+        "|---|---|---|---|",
+    ]
+    for group in ("small", "reasoning", "large"):
+        u = usage(recs_by_group[group])
+        for m in sorted(u, key=lambda m: list(NAMES).index(m)):
+            secs, toks = u[m]["secs"], u[m]["tokens"]
+            lines.append(
+                f"| {NAMES[m]} | {money(u[m])} | {'-' if secs is None else f'{secs:.1f}'} "
+                f"| {'-' if toks is None else f'{toks:,.0f}'} |"
+            )
+    lines.append("")
+    return lines
+
+
+def check_phase2(results=RESULTS, key=None):
+    """Table 1 of the Phase 2 report, recomputed on the 50 study plays from the 200-play files."""
+    key = key or st.load_key(KEY_200)
+    recs = [
+        r
+        for r in st.load_latest(results / "trial_200.jsonl")
+        if r["model_id"] in SMALL and is_study_play(r["case_id"])
+    ]
+    rows = split(st.score_calls(recs, key))
+    out = {}
+    for cond in ("none", "components", "full"):
+        vals = [
+            st.mean([r["deficit_pp"] for r in rows[m][cond] if r["outcome"] == "ok"])
+            for m in SMALL
+        ]
+        out[("small", cond)] = tuple(
+            round(v, 2) for v in (st.mean(vals), min(vals), max(vals))
+        )
+    large = [
+        r
+        for r in st.load_latest(results / "trial_large_200.jsonl")
+        if is_study_play(r["case_id"])
+    ]
+    lrows = split(st.score_calls(large, key))
+    for cond in ("none", "components"):
+        out[("large", cond)] = tuple(
+            round(
+                st.mean(
+                    [r["deficit_pp"] for r in lrows[m][cond] if r["outcome"] == "ok"]
+                ),
+                2,
+            )
+            for m in LARGE
+        )
+    return out
+
+
+def check_lines(found):
+    ok = found == PHASE2
+    lines = [
+        "## Check against the Phase 2 report",
+        "",
+        "Table 1 of the Phase 2 report, recomputed from these files on the 50 study plays (c01 to "
+        "c50), with Qwen 2.5 7B's OpenRouter replies as that report used them:",
+        "",
+        "| Row | Phase 2 report | Recomputed |",
+        "|---|---|---|",
+    ]
+    for k, v in PHASE2.items():
+        lines.append(
+            f"| {k[0]}, {k[1]} | {', '.join(f2(x) for x in v)} | {', '.join(f2(x) for x in found[k])} |"
+        )
+    lines += ["", f"All rows match: {'yes' if ok else 'NO'}.", ""]
+    return lines
+
+
+def lean_counts(rows):
+    """(valid replies, replies that miss the best action, misses that try for a first down)."""
+    ok = [r for r in rows if r["outcome"] == "ok"]
+    miss = [r for r in ok if not r["match"]]
+    return len(ok), len(miss), sum(r["chosen"] == TRY for r in miss)
+
+
+def log_lines(rows_by_group, recs_by_group, key, games, results=RESULTS):
+    """Counts that the study log cites and that no other table shows."""
+    small_d = [r for r in rows_by_group["small"] if r["condition"] == "full"]
+    # The 50-play figure uses Qwen 2.5 7B's OpenRouter replies, as the Phase 2 report did.
+    first = [
+        r
+        for r in st.load_latest(results / "trial_200.jsonl")
+        if r["model_id"] in SMALL
+        and r["condition"] == "full"
+        and is_study_play(r["case_id"])
+    ]
+    fifty = lean_counts(st.score_calls(first, key))
+    two_hundred = lean_counts(small_d)
+    reason_d = [
+        r
+        for r in rows_by_group["reasoning"]
+        if r["condition"] == "full" and r["model_id"] in REASONING
+    ]
+    r_ok = [r for r in reason_d if r["outcome"] == "ok"]
+    per_game = defaultdict(int)
+    for g in games.values():
+        per_game[g] += 1
+    best_try = sum(k["best"] == TRY for k in key.values())
+    lines = [
+        "## Counts for the study log",
+        "",
+        "System D's lean toward trying for a first down, for the seven small non-reasoning models:",
+        "",
+        "| What is counted | 50 study plays | 200 plays |",
+        "|---|---|---|",
+        f"| Valid replies | {fifty[0]:,} | {two_hundred[0]:,} |",
+        f"| Replies that miss nfl4th's best action | {fifty[1]:,} | {two_hundred[1]:,} |",
+        f"| Of those, replies that try for a first down | {fifty[2]:,} | {two_hundred[2]:,} |",
+        "",
+        f"- nfl4th's best action is to try for a first down on {best_try} of the {len(key)} plays.",
+        f"- The five reasoning models pick nfl4th's best action on {sum(r['match'] for r in r_ok):,} "
+        f"of their {len(r_ok):,} valid replies in D.",
+        f"- {sum(n for n in per_game.values() if n > 1)} of the {len(games)} plays share a game "
+        f"with another play; the plays come from {len(per_game)} games.",
+        "",
+        "The trained models' misses on the 200 plays, by nfl4th's best action:",
+        "",
+        "| Model | Inputs | Missed, try for a first down best | Missed, field goal best | Missed, punt best | Field goal chosen |",
+        "|---|---|---|---|---|---|",
+    ]
+    with open(ML_CHOICES, encoding="utf-8") as fh:
+        ml = list(csv.DictReader(fh))
+    for kind, label in (
+        ("trees", "Gradient-boosted trees"),
+        ("logistic", "Logistic regression"),
+    ):
+        for system in ("B", "C"):
+            rs = [r for r in ml if r["model"] == kind and r["system"] == system]
+
+            def missed(action, rs=rs):
+                best = [r for r in rs if r["best"] == action]
+                return f"{sum(r['match'] == 'False' for r in best)} of {len(best)}"
+
+            fg = sum(r["chosen"] == "field_goal" for r in rs)
+            fg_best = sum(r["best"] == "field_goal" for r in rs)
+            lines.append(
+                f"| {label} | {system} | {missed(TRY)} | {missed('field_goal')} | {missed('punt')} "
+                f"| {fg} (nfl4th: {fg_best}) |"
+            )
+    lines += [
+        "",
+        "Billed cost recorded in each group's files, over the calls that carry a cost:",
+        "",
+        "| Group | Billed cost |",
+        "|---|---|",
+    ]
+    for group, recs in recs_by_group.items():
+        total = sum(r.get("cost_usd") or 0 for r in recs)
+        lines.append(f"| {GROUP_NAMES[group]} | ${total:.2f} |")
+    lines.append("")
+    return lines
+
+
+# ---------------------------------------------------------------- the run
+
+
+def main():
+    key = st.load_key(KEY_200)
+    games = games_of()
+    recs_by_group = {g: load_group(g) for g in SOURCES}
+    rows_by_group = {g: st.score_calls(r, key) for g, r in recs_by_group.items()}
+    split_rows = {g: split(rows) for g, rows in rows_by_group.items()}
+    tables = {
+        g: {
+            m: {c: model_scores(rs, games) for c, rs in conds.items()}
+            for m, conds in by.items()
+        }
+        for g, by in split_rows.items()
+    }
+    ml = ml_rows(games)
+    found = check_phase2(key=key)
+    lines = [
+        "# Scores on the 200 plays",
+        "",
+        "Written by `scores_200/score_200.py`; the method is in that script's opening comment. "
+        "Win probability given up is in percentage points per play; 0 means nfl4th's best action. "
+        f"Each 95% range redraws whole games ({len(set(games.values()))} games hold the 200 plays).",
+        "",
+        *summary_lines(tables, key, ml),
+        *model_lines(tables),
+        *difference_lines(split_rows, games),
+        *rule_lines(key, ml),
+        *usage_lines(recs_by_group),
+        *log_lines(rows_by_group, recs_by_group, key, games),
+        *check_lines(found),
+    ]
+    OUT_MD.write_text("\n".join(lines), encoding="utf-8")
+    with open(OUT_CSV, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(
+            [
+                "group",
+                "system",
+                "model_id",
+                "case_id",
+                "condition",
+                "seed",
+                "kind",
+                "outcome",
+                "chosen",
+                "best",
+                "deficit_pp",
+                "worst_pp",
+                "match",
+            ]
+        )
+        for g, rows in rows_by_group.items():
+            for r in rows:
+                w.writerow(
+                    [
+                        g,
+                        SYSTEM[g][r["condition"]],
+                        r["model_id"],
+                        r["case_id"],
+                        r["condition"],
+                        r["seed"],
+                        r["kind"],
+                        r["outcome"],
+                        r["chosen"],
+                        r["best"],
+                        r["deficit_pp"],
+                        r["worst_pp"],
+                        r["match"],
+                    ]
+                )
+    print(f"wrote {OUT_MD} and {OUT_CSV}")
+    if found != PHASE2:
+        sys.exit("the check against the Phase 2 report failed; see the last section")
+
+
+if __name__ == "__main__":
+    main()

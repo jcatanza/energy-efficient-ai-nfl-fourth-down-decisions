@@ -76,8 +76,10 @@ def point(ax, x, r, color, marker):
 
 
 def legend(ax, conds, kinds, **where):
-    """A legend that names colors and shapes apart: colored bars for the systems, gray markers
-    for the kinds of model, then the two reference lines drawn on the axes."""
+    """A legend that names colors and shapes apart: colored bars for the systems, then each
+    kind of model as its shape in both system colors side by side, then the two reference
+    lines drawn on the axes."""
+    from matplotlib.legend_handler import HandlerTuple
     from matplotlib.lines import Line2D
 
     handles, labels = ax.get_legend_handles_labels()
@@ -86,12 +88,29 @@ def legend(ax, conds, kinds, **where):
         labels.append(text)
     for g in kinds:
         handles.append(
-            Line2D(
-                [], [], marker=MARKER[g], linestyle="none", color=mf.MUTED, markersize=6
+            tuple(
+                Line2D(
+                    [],
+                    [],
+                    marker=MARKER[g],
+                    linestyle="none",
+                    color=COLOR[cond],
+                    markersize=6,
+                    markeredgecolor=mf.SURFACE,
+                    markeredgewidth=1.5,
+                )
+                for cond, _ in conds
             )
         )
         labels.append(KIND[g])
-    ax.legend(handles, labels, frameon=False, fontsize=7.5, **where)
+    ax.legend(
+        handles,
+        labels,
+        frameon=False,
+        fontsize=7.5,
+        handler_map={tuple: HandlerTuple(ndivide=None, pad=0.4)},
+        **where,
+    )
 
 
 def tables():

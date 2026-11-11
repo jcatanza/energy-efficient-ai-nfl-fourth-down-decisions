@@ -22,6 +22,19 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 11 November 2026
 
+### 15. Systems B and C with the actions reversed: the success probabilities' gain mostly goes
+
+The evidence is in `results/position_scores_bc.md`, which `position/score_position.py` writes from `results/trial_200_position_bc.jsonl`. The reversed prompts are in `position/cases_reordered.json`, written by `position/make_reordered.py`, which now also reverses system C's two success probabilities, so the field goal's chance comes first. The system B and D prompts in that file are unchanged, and the system D results of entry 13 reproduce exactly.
+
+The six small non-reasoning models that OpenRouter still serves answered systems B and C again with the actions in reverse order: 7,200 calls, $0.18 billed. The rule fixed before the results was that the order matters in a system when the six models' paired difference, reversed minus usual, has a 95% range that excludes zero.
+
+- **By that rule, the order matters in B and not in C.** In B, reversing lowered the win probability given up by 0.43 points (95% range 0.17 to 0.72). In C the change was 0.10 points (-0.19 to 0.38). In C, though, the models moved in opposite directions: Llama 3.2 3B gave up 0.73 less, while Command R7B, Llama 3.1 8B and Ministral 8B gave up 0.54 to 0.79 more.
+- **The success probabilities' gain mostly goes in reverse order.** This comparison and the next were read after the results were seen. Across the six models, C minus B is -0.68 points (-0.96 to -0.41) in the usual order and -0.15 (-0.37 to 0.07) in reverse order. Ministral 8B's gain falls from 1.96 points to 0.04, and the gains of Llama 3.1 8B (0.99) and Command R7B (0.66) fall to none. Gemma 3 4B is the exception: it gains 0.61 points in reverse order and none in the usual order.
+- **Ministral 8B is not reliable in C in reverse order.** It gives up 1.13 (0.78 to 1.49), against 0.58 (0.32 to 0.92) in the usual order. No small non-reasoning model is reliable in B or C in reverse order.
+- **The misses follow the action for some models and the position for others, and the split differs by system.** In B, Llama 3.1 8B (85% of its misses) and Llama 3.2 1B (79%) mostly pick the action listed first; the other four mostly still try for a first down, as in D. In C, Ministral 8B (96%), Llama 3.1 8B (95%), Llama 3.2 1B (78%) and Gemma 3 4B (66%) mostly pick the action listed first, Llama 3.2 3B splits (52% try for a first down, 43% pick the first-listed action), and only Command R7B (100%) still tries for a first down.
+- **For the reports and the paper:** the Phase 3 report says the success probabilities help the small non-reasoning models and make Ministral 8B reliable. Both hold only in the order the prompts used. The reasoning models and the large models did not take this test. Gemma 4 26B A4B, on which Finding A rests, would cost about $0.39 to test in B and C, and all five reasoning models and the control about $2.29, from their billed costs on the usual order.
+- With six models and two systems, some per-model ranges will exclude zero by chance (the report's Limit 6).
+
 ### 14. Checks of the rationales: two paused, one done on 50 plays, one dropped
 
 Each check asks whether a model's rationale supports its decision. All four were proposed early on 10 November, before the team turned to Ian's scope directive of 9 November. The decisions are Joseph Catanzarite's, of 10 November 2026.
@@ -205,7 +218,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Choose a conference venue, which Ian asks for.
 6. Receive Lu Zhu's second labels for sheet 2 (`judge/labels_sheet_2_second.csv`).
-7. Rerun systems B and C with the actions in random order (entry 13), for about $0.20.
+7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Still open: the same test for the reasoning models, about $0.39 for Gemma 4 26B A4B alone and $2.29 for all six reasoning runs.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Extend the repeated-rationale count to the 200-play replies (entry 14).
 10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.

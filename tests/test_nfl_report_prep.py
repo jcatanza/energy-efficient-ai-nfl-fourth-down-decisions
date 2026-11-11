@@ -7,6 +7,7 @@ Run from the repo root:
     python -m unittest discover -s tests -v
 """
 
+import hashlib
 import json
 import sys
 import unittest
@@ -54,6 +55,51 @@ class TestReorder(unittest.TestCase):
     def test_a_block_missing_an_action_stops(self):
         with self.assertRaises(ValueError):
             mr.reorder_prompt("- field_goal: x\n", [TRY, FG], [FG, TRY])
+
+    def test_system_c_success_probabilities_follow_the_new_order(self):
+        for c in self.cases[:5]:
+            old = c["prompts"]["components"]
+            new = mr.reorder_prompt(old, c["actions"], list(reversed(c["actions"])))
+            self.assertLess(
+                new.index("- Chance the field goal is good: "),
+                new.index("- Chance of making the first down: "),
+            )
+            self.assertTrue(mr.same_lines_but_reply(old, new))
+
+    def test_committed_file_flips_c_and_keeps_the_d_test_prompts(self):
+        new = json.loads(mr.OUT.read_text())["cases"]
+        for c in new:
+            p = c["prompts"]["components"]
+            self.assertLess(
+                p.index("- Chance the field goal is good: "),
+                p.index("- Chance of making the first down: "),
+            )
+        recorded = {
+            (r["case_id"], r["prompt_sha256"])
+            for r in map(
+                json.loads,
+                (STUDY / "results" / "trial_200_position.jsonl")
+                .read_text()
+                .splitlines(),
+            )
+        }
+        now = {
+            (c["case_id"], hashlib.sha256(c["prompts"]["full"].encode()).hexdigest())
+            for c in new
+        }
+        self.assertEqual(now, recorded)
+
+    def test_a_success_probability_given_twice_stops(self):
+        lines = [
+            "- Chance of making the first down: 31%",
+            "- Chance of making the first down: 40%",
+        ]
+        with self.assertRaises(ValueError):
+            mr.reorder_estimates(lines, [FG, TRY])
+
+    def test_prompts_without_success_probabilities_are_untouched(self):
+        lines = ["Actions:", "- field_goal: attempt a field goal."]
+        self.assertEqual(mr.reorder_estimates(lines, [FG, TRY]), lines)
 
 
 class TestDateTest(unittest.TestCase):
@@ -220,6 +266,14 @@ class TestScorePosition(unittest.TestCase):
         recs = sp.st.load_latest(sp.REORDERED)
         self.assertEqual(len(recs), 3600)
         self.assertEqual({r["model_id"] for r in recs}, set(sp.MODELS))
+
+    def test_saved_b_and_c_run_has_every_call(self):
+        if not sp.REORDERED_BC.exists():
+            self.skipTest("the systems B and C run has not been saved yet")
+        recs = sp.st.load_latest(sp.REORDERED_BC)
+        self.assertEqual(len(recs), 7200)
+        self.assertEqual({r["model_id"] for r in recs}, set(sp.MODELS))
+        self.assertEqual({r["condition"] for r in recs}, set(sp.SYSTEMS_BC))
 
 
 if __name__ == "__main__":

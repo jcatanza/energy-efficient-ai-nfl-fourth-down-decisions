@@ -1,4 +1,4 @@
-"""Write the 200 cases with the actions in reverse order, for the position test of system D.
+"""Write the 200 cases with the actions in reverse order, for the position tests of systems B to D.
 
 In every prompt of cases_200/, trying for a first down is listed first. In system D the small
 non-reasoning models miss nfl4th's best action on 1,844 of 4,158 valid replies, and 1,705 of
@@ -10,8 +10,12 @@ so trying for a first down comes last:
     three actions   punt, field_goal, try_for_first_down
 
 It reverses all three places a prompt lists the actions: the list of actions, the win
-probabilities (system D) and the reply format. Nothing else changes. A check confirms that
-each new prompt holds exactly the lines of the old one, apart from the reply-format line.
+probabilities (system D) and the reply format. In system C it also puts the two success
+probabilities, which name an event rather than an action, in the new order of their actions,
+so the field goal's chance comes before the first down's. Nothing else changes. A check
+confirms that each new prompt holds exactly the lines of the old one, apart from the
+reply-format line. The system B and D prompts are the same as before this step was added, so
+the system D test of 11 November 2026 still runs on this file's prompts.
 
     python position/make_reordered.py      # writes position/cases_reordered.json
 """
@@ -30,8 +34,40 @@ SOURCE = STUDY / "cases_200" / "cases.json"
 OUT = HERE / "cases_reordered.json"
 
 
+ESTIMATES = {
+    "try_for_first_down": "- Chance of making the first down: ",
+    "field_goal": "- Chance the field goal is good: ",
+}
+
+
 def reply_part(actions):
     return " | ".join(f'"{a}"' for a in actions)
+
+
+def reorder_estimates(lines, new_order):
+    """The lines with system C's block of success probabilities in the new order of their actions."""
+    lines = list(lines)
+    idx = [
+        i
+        for i, line in enumerate(lines)
+        if any(line.startswith(p) for p in ESTIMATES.values())
+    ]
+    if not idx:
+        return lines
+    if idx != list(range(idx[0], idx[0] + len(idx))):
+        raise ValueError("the success probabilities are not one block")
+    by_action = {
+        a: lines[i] for a, p in ESTIMATES.items() for i in idx if lines[i].startswith(p)
+    }
+    if len(by_action) != len(idx):
+        raise ValueError("a success probability appears more than once")
+    order = [a for a in new_order if a in by_action]
+    if len(order) != len(by_action):
+        raise ValueError(
+            "a success probability names an action the play does not offer"
+        )
+    lines[idx[0] : idx[-1] + 1] = [by_action[a] for a in order]
+    return lines
 
 
 def reorder_prompt(prompt, actions, new_order):
@@ -61,7 +97,7 @@ def reorder_prompt(prompt, actions, new_order):
             i = j
         else:
             i += 1
-    text = "\n".join(lines)
+    text = "\n".join(reorder_estimates(lines, new_order))
     old, new = reply_part(actions), reply_part(new_order)
     if text.count(old) != 1:
         raise ValueError("the reply format does not list the actions exactly once")

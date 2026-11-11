@@ -12,7 +12,15 @@ prompts mostly pick the action now listed first: the punt on a three-action play
 goal on a two-action play. If the lean follows the action, they still mostly try for a first
 down.
 
-    python position/score_position.py     # writes results/position_scores.md
+The same six models then answered systems B and C with the actions reversed
+(results/trial_200_position_bc.jsonl, from the same case file). In system C the two success
+probabilities are reversed too, so the field goal's chance comes first. The reading rule was
+again fixed before the results were seen: the order matters in a system when the paired
+difference for all six models, reversed minus usual, has a 95% range that excludes zero. The
+misses are read as in system D.
+
+    python position/score_position.py     # writes results/position_scores.md, and
+                                          # results/position_scores_bc.md once B and C have run
 """
 
 import json
@@ -29,9 +37,12 @@ import score_trial as st  # noqa: E402
 
 ORIGINAL = STUDY / "results" / "trial_200.jsonl"
 REORDERED = STUDY / "results" / "trial_200_position.jsonl"
+REORDERED_BC = STUDY / "results" / "trial_200_position_bc.jsonl"
 CASES = HERE / "cases_reordered.json"
 OUT_MD = STUDY / "results" / "position_scores.md"
+OUT_MD_BC = STUDY / "results" / "position_scores_bc.md"
 MODELS = [m for m in sc.SMALL if m != sc.QWEN]
+SYSTEMS_BC = {"none": "B", "components": "C"}
 
 
 def first_listed(path):
@@ -42,11 +53,11 @@ def first_listed(path):
     }
 
 
-def rows_of(path, key):
+def rows_of(path, key, condition="full"):
     recs = [
         r
         for r in st.load_latest(path)
-        if r["model_id"] in MODELS and r["condition"] == "full"
+        if r["model_id"] in MODELS and r["condition"] == condition
     ]
     return st.score_calls(recs, key)
 
@@ -103,6 +114,104 @@ def report(orig, reord, games, first_o, first_r):
     return "\n".join(lines)
 
 
+def report_bc(orig, reord, games, first_o, first_r):
+    """orig and reord map each of B's and C's conditions to their scored rows."""
+    lines = [
+        "# Position test: systems B and C with the actions in reverse order",
+        "",
+        "Written by `position/score_position.py`; the method and the reading rule are in that "
+        "script's opening comment. Given up is in percentage points per valid reply. In "
+        "system C the two success probabilities are reversed with the actions.",
+    ]
+    for cond, system in SYSTEMS_BC.items():
+        lines += [
+            "",
+            f"## System {system}",
+            "",
+            "| Model | Order | Valid replies | Misses | Misses that try for a first down | Misses that pick the first-listed action | Given up |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for m in [*MODELS, None]:
+            for label, rows, first in (
+                ("usual", orig[cond], first_o),
+                ("reversed", reord[cond], first_r),
+            ):
+                rs = [r for r in rows if m is None or r["model_id"] == m]
+                s = summary(rs, first)
+                name = "All six" if m is None else sc.NAMES[m]
+                lines.append(
+                    f"| {name} | {label} | {s['valid']:,} of {s['calls']:,} | {s['miss']:,} "
+                    f"| {pct(s['miss_try'], s['miss'])} | {pct(s['miss_first'], s['miss'])} | {sc.f2(s['given'])} |"
+                )
+    lines += [
+        "",
+        "## Reversed minus usual",
+        "",
+        "Each cell is the mean over plays of the play's mean in reversed order minus its mean in "
+        "the usual order, in percentage points, with a 95% range redrawing games. A negative "
+        "value means the model gives up less with trying for a first down listed last.",
+        "",
+        "| Model | System B | System C |",
+        "|---|---|---|",
+    ]
+    for m in [*MODELS, None]:
+        cells = []
+        for cond in SYSTEMS_BC:
+            a = [r for r in reord[cond] if m is None or r["model_id"] == m]
+            b = [r for r in orig[cond] if m is None or r["model_id"] == m]
+            n, diff = sc.paired_difference(a, b, games)
+            cells.append(f"{sc.rng(diff)} over {n} plays")
+        name = "All six" if m is None else sc.NAMES[m]
+        lines.append(f"| {name} | {cells[0]} | {cells[1]} |")
+    lines += [
+        "",
+        "The two tables below were added after the results were seen, to read each model's "
+        "pattern. The reading rule fixed in advance is the one for the table above.",
+        "",
+        "## Each model in each order",
+        "",
+        "Each cell is the win probability given up per valid reply, with its 95% range "
+        f"redrawing games. A bold cell is reliable: its whole range lies under the critical "
+        f"value of {st.CRITICAL_VALUE_PP:.1f}.",
+        "",
+        "| Model | B, usual | B, reversed | C, usual | C, reversed |",
+        "|---|---|---|---|---|",
+    ]
+    for m in MODELS:
+        cells = []
+        for cond in SYSTEMS_BC:
+            for rows in (orig[cond], reord[cond]):
+                ok = [r for r in rows if r["model_id"] == m and r["outcome"] == "ok"]
+                t = sc.game_range(
+                    [r["deficit_pp"] for r in ok], [games[r["case_id"]] for r in ok]
+                )
+                cell = sc.rng(t)
+                cells.append(f"**{cell}**" if t[2] < st.CRITICAL_VALUE_PP else cell)
+        lines.append(f"| {sc.NAMES[m]} | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "## C minus B in each order",
+        "",
+        "Each cell is the mean over plays of the play's mean in C minus its mean in B, both in "
+        "the same order, with a 95% range redrawing games. A negative value means the success "
+        "probabilities lower the win probability given up.",
+        "",
+        "| Model | Usual order | Reversed order |",
+        "|---|---|---|",
+    ]
+    for m in [*MODELS, None]:
+        cells = []
+        for src in (orig, reord):
+            c = [r for r in src["components"] if m is None or r["model_id"] == m]
+            b = [r for r in src["none"] if m is None or r["model_id"] == m]
+            n, diff = sc.paired_difference(c, b, games)
+            cells.append(f"{sc.rng(diff)} over {n} plays")
+        name = "All six" if m is None else sc.NAMES[m]
+        lines.append(f"| {name} | {cells[0]} | {cells[1]} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
 def main():
     key = st.load_key(sc.KEY_200)
     games = sc.games_of()
@@ -111,6 +220,13 @@ def main():
     first_r = first_listed(CASES)
     OUT_MD.write_text(report(orig, reord, games, first_o, first_r), encoding="utf-8")
     print(f"wrote {OUT_MD}")
+    if REORDERED_BC.exists():
+        orig_bc = {c: rows_of(ORIGINAL, key, c) for c in SYSTEMS_BC}
+        reord_bc = {c: rows_of(REORDERED_BC, key, c) for c in SYSTEMS_BC}
+        OUT_MD_BC.write_text(
+            report_bc(orig_bc, reord_bc, games, first_o, first_r), encoding="utf-8"
+        )
+        print(f"wrote {OUT_MD_BC}")
 
 
 if __name__ == "__main__":

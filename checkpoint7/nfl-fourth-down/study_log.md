@@ -22,6 +22,18 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 11 November 2026
 
+### 16. Llama 3.2 1B leaves the group averages
+
+Joseph Catanzarite decided on 11 November 2026 to leave Llama 3.2 1B out of the group averages, because its choices follow its random seed rather than the play (entry 11). Its own figures stay in every per-model table. `results/scores_200.md` and both position-test files now give the group rows without it beside the rows with it, which the Phase 3 report quotes.
+
+| Average of the small non-reasoning models, win probability given up per valid reply | With Llama 3.2 1B (seven models) | Without it (six models) |
+|---|---|---|
+| System B | 2.32 | 2.28 |
+| System C | 1.52 | 1.38 |
+| System D | 1.77 | 1.62 |
+
+Leaving it out changes no conclusion of entries 13 and 15. In the position tests, reversed minus usual becomes -0.40 (95% range -0.68 to -0.14) in B, against -0.43 with it; +0.20 (-0.08 to +0.47) in C, against +0.10; and -0.26 (-0.47 to -0.06) in D, against -0.35. C minus B becomes -0.76 (-1.11 to -0.42) in the usual order and -0.15 (-0.41 to +0.10) in reverse order.
+
 ### 15. Systems B and C with the actions reversed: the success probabilities' gain mostly goes
 
 The evidence is in `results/position_scores_bc.md`, which `position/score_position.py` writes from `results/trial_200_position_bc.jsonl`. The reversed prompts are in `position/cases_reordered.json`, written by `position/make_reordered.py`, which now also reverses system C's two success probabilities, so the field goal's chance comes first. The system B and D prompts in that file are unchanged, and the system D results of entry 13 reproduce exactly.

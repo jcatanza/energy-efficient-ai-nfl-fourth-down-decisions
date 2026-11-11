@@ -108,6 +108,11 @@ GROUP_NAMES = {
     "reasoning": "Five small reasoning models",
     "large": "Claude Opus 5.5, GPT-5.6 Sol",
 }
+# Llama 3.2 1B's choices follow its random seed rather than the play (study log entry 11), so
+# from 11 November 2026 the group figures for the paper leave it out. The rows with it stay,
+# because the Phase 3 report quotes them.
+LLAMA_1B = "meta-llama/llama-3.2-1b-instruct"
+WITHOUT_1B = "Six small non-reasoning models, without Llama 3.2 1B"
 INPUTS = {
     "none": "Nothing",
     "components": "The probability of making the first down and of making the field goal",
@@ -309,6 +314,14 @@ def summary_lines(tables, key, ml):
             lines.append(
                 f"| {system} | {GROUP_NAMES[group]} | {INPUTS[cond]} | {f2(avg)} ({f2(lo)} to {f2(hi)}) |"
             )
+        if group == "small":
+            for cond, system in SYSTEM[group].items():
+                avg, lo, hi = group_figure(
+                    tables[group], [m for m in models if m != LLAMA_1B], cond
+                )
+                lines.append(
+                    f"| {system} | {WITHOUT_1B} | {INPUTS[cond]} | {f2(avg)} ({f2(lo)} to {f2(hi)}) |"
+                )
     for cond, system in SYSTEM["large"].items():
         figs = ", ".join(f2(tables["large"][m][cond]["given"][0]) for m in LARGE)
         lines.append(f"| {system} | {GROUP_NAMES['large']} | {INPUTS[cond]} | {figs} |")
@@ -318,7 +331,9 @@ def summary_lines(tables, key, ml):
         "",
         "For B, C and D the figure is the average of the group's models; for E and F it is each "
         "large model's own figure. The reasoning group leaves out the Qwen3.5-9B control with its "
-        "reasoning switched off; its rows are in the next table.",
+        "reasoning switched off; its rows are in the next table. The rows without Llama 3.2 1B "
+        "leave it out of the average, because its choices follow its random seed rather than the "
+        "play; from 11 November 2026 the paper uses them.",
         "",
     ]
     return lines

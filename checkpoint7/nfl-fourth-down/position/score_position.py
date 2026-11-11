@@ -43,6 +43,26 @@ OUT_MD = STUDY / "results" / "position_scores.md"
 OUT_MD_BC = STUDY / "results" / "position_scores_bc.md"
 MODELS = [m for m in sc.SMALL if m != sc.QWEN]
 SYSTEMS_BC = {"none": "B", "components": "C"}
+# From 11 November 2026 the pooled rows also appear without Llama 3.2 1B, whose choices
+# follow its random seed rather than the play (study log entry 11).
+FIVE = [m for m in MODELS if m != sc.LLAMA_1B]
+
+
+def in_group(r, m):
+    """m is a model ID, None for all six models, or "five" for all but Llama 3.2 1B."""
+    if m is None:
+        return r["model_id"] in MODELS
+    if m == "five":
+        return r["model_id"] in FIVE
+    return r["model_id"] == m
+
+
+def group_name(m):
+    if m is None:
+        return "All six"
+    if m == "five":
+        return "Five, without Llama 3.2 1B"
+    return sc.NAMES[m]
 
 
 def first_listed(path):
@@ -89,14 +109,14 @@ def report(orig, reord, games, first_o, first_r):
         "| Model | Order | Valid replies | Misses | Misses that try for a first down | Misses that pick the first-listed action | Given up |",
         "|---|---|---|---|---|---|---|",
     ]
-    for m in [*MODELS, None]:
+    for m in [*MODELS, None, "five"]:
         for label, rows, first in (
             ("usual", orig, first_o),
             ("reversed", reord, first_r),
         ):
-            rs = [r for r in rows if m is None or r["model_id"] == m]
+            rs = [r for r in rows if in_group(r, m)]
             s = summary(rs, first)
-            name = "All six" if m is None else sc.NAMES[m]
+            name = group_name(m)
             lines.append(
                 f"| {name} | {label} | {s['valid']:,} of {s['calls']:,} | {s['miss']:,} "
                 f"| {pct(s['miss_try'], s['miss'])} | {pct(s['miss_first'], s['miss'])} | {sc.f2(s['given'])} |"
@@ -109,6 +129,16 @@ def report(orig, reord, games, first_o, first_r):
         "",
         f"Reversed minus usual, all six models, paired by play over {n} plays: "
         f"{sc.rng(diff)} percentage points (95% range redrawing games).",
+        "",
+    ]
+    n5, diff5 = sc.paired_difference(
+        [r for r in reord if in_group(r, "five")],
+        [r for r in orig if in_group(r, "five")],
+        games,
+    )
+    lines += [
+        f"The same without Llama 3.2 1B, five models over {n5} plays: "
+        f"{sc.rng(diff5)} percentage points.",
         "",
     ]
     return "\n".join(lines)
@@ -131,14 +161,14 @@ def report_bc(orig, reord, games, first_o, first_r):
             "| Model | Order | Valid replies | Misses | Misses that try for a first down | Misses that pick the first-listed action | Given up |",
             "|---|---|---|---|---|---|---|",
         ]
-        for m in [*MODELS, None]:
+        for m in [*MODELS, None, "five"]:
             for label, rows, first in (
                 ("usual", orig[cond], first_o),
                 ("reversed", reord[cond], first_r),
             ):
-                rs = [r for r in rows if m is None or r["model_id"] == m]
+                rs = [r for r in rows if in_group(r, m)]
                 s = summary(rs, first)
-                name = "All six" if m is None else sc.NAMES[m]
+                name = group_name(m)
                 lines.append(
                     f"| {name} | {label} | {s['valid']:,} of {s['calls']:,} | {s['miss']:,} "
                     f"| {pct(s['miss_try'], s['miss'])} | {pct(s['miss_first'], s['miss'])} | {sc.f2(s['given'])} |"
@@ -154,14 +184,14 @@ def report_bc(orig, reord, games, first_o, first_r):
         "| Model | System B | System C |",
         "|---|---|---|",
     ]
-    for m in [*MODELS, None]:
+    for m in [*MODELS, None, "five"]:
         cells = []
         for cond in SYSTEMS_BC:
-            a = [r for r in reord[cond] if m is None or r["model_id"] == m]
-            b = [r for r in orig[cond] if m is None or r["model_id"] == m]
+            a = [r for r in reord[cond] if in_group(r, m)]
+            b = [r for r in orig[cond] if in_group(r, m)]
             n, diff = sc.paired_difference(a, b, games)
             cells.append(f"{sc.rng(diff)} over {n} plays")
-        name = "All six" if m is None else sc.NAMES[m]
+        name = group_name(m)
         lines.append(f"| {name} | {cells[0]} | {cells[1]} |")
     lines += [
         "",
@@ -199,14 +229,14 @@ def report_bc(orig, reord, games, first_o, first_r):
         "| Model | Usual order | Reversed order |",
         "|---|---|---|",
     ]
-    for m in [*MODELS, None]:
+    for m in [*MODELS, None, "five"]:
         cells = []
         for src in (orig, reord):
-            c = [r for r in src["components"] if m is None or r["model_id"] == m]
-            b = [r for r in src["none"] if m is None or r["model_id"] == m]
+            c = [r for r in src["components"] if in_group(r, m)]
+            b = [r for r in src["none"] if in_group(r, m)]
             n, diff = sc.paired_difference(c, b, games)
             cells.append(f"{sc.rng(diff)} over {n} plays")
-        name = "All six" if m is None else sc.NAMES[m]
+        name = group_name(m)
         lines.append(f"| {name} | {cells[0]} | {cells[1]} |")
     lines.append("")
     return "\n".join(lines)

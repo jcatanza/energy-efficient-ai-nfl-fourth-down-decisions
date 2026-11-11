@@ -10,6 +10,9 @@ Written by `scores_200/score_200.py`; the method is in that script's opening com
 | B | Seven small non-reasoning models | Nothing | 2.32 (1.57 to 2.60) |
 | C | Seven small non-reasoning models | The probability of making the first down and of making the field goal | 1.52 (0.58 to 2.46) |
 | D | Seven small non-reasoning models | nfl4th's win probability after each action | 1.77 (0.23 to 2.67) |
+| B | Six small non-reasoning models, without Llama 3.2 1B | Nothing | 2.28 (1.57 to 2.60) |
+| C | Six small non-reasoning models, without Llama 3.2 1B | The probability of making the first down and of making the field goal | 1.38 (0.58 to 2.46) |
+| D | Six small non-reasoning models, without Llama 3.2 1B | nfl4th's win probability after each action | 1.62 (0.23 to 2.53) |
 | B | Five small reasoning models | Nothing | 1.26 (0.33 to 2.08) |
 | C | Five small reasoning models | The probability of making the first down and of making the field goal | 0.87 (0.23 to 1.36) |
 | D | Five small reasoning models | nfl4th's win probability after each action | 0.00 (0.00 to 0.00) |
@@ -17,7 +20,7 @@ Written by `scores_200/score_200.py`; the method is in that script's opening com
 | F | Claude Opus 5.5, GPT-5.6 Sol | The probability of making the first down and of making the field goal | 0.21, 0.27 |
 | Trained model | Gradient-boosted trees, no language model | The inputs of B, or of C | 0.09 (B inputs), 0.08 (C inputs) |
 
-For B, C and D the figure is the average of the group's models; for E and F it is each large model's own figure. The reasoning group leaves out the Qwen3.5-9B control with its reasoning switched off; its rows are in the next table.
+For B, C and D the figure is the average of the group's models; for E and F it is each large model's own figure. The reasoning group leaves out the Qwen3.5-9B control with its reasoning switched off; its rows are in the next table. The rows without Llama 3.2 1B leave it out of the average, because its choices follow its random seed rather than the play; from 11 November 2026 the paper uses them.
 
 ## Each model
 

@@ -20,6 +20,8 @@ Written by `position/score_position.py`; the method and the reading rule are in 
 | Ministral 8B | reversed | 600 of 600 | 207 | 161 of 207 (78%) | 45 of 207 (22%) | 1.16 |
 | All six | usual | 3,422 of 3,600 | 1,768 | 1,517 of 1,768 (86%) | 1,517 of 1,768 (86%) | 2.26 |
 | All six | reversed | 3,482 of 3,600 | 1,552 | 976 of 1,552 (63%) | 536 of 1,552 (35%) | 1.84 |
+| Five, without Llama 3.2 1B | usual | 2,992 of 3,000 | 1,538 | 1,403 of 1,538 (91%) | 1,403 of 1,538 (91%) | 2.21 |
+| Five, without Llama 3.2 1B | reversed | 2,991 of 3,000 | 1,329 | 930 of 1,329 (70%) | 359 of 1,329 (27%) | 1.81 |
 
 ## System C
 
@@ -39,6 +41,8 @@ Written by `position/score_position.py`; the method and the reading rule are in 
 | Ministral 8B | reversed | 600 of 600 | 192 | 0 of 192 (0%) | 184 of 192 (96%) | 1.13 |
 | All six | usual | 3,478 of 3,600 | 1,358 | 976 of 1,358 (72%) | 976 of 1,358 (72%) | 1.58 |
 | All six | reversed | 3,478 of 3,600 | 1,478 | 599 of 1,478 (41%) | 843 of 1,478 (57%) | 1.69 |
+| Five, without Llama 3.2 1B | usual | 2,990 of 3,000 | 1,105 | 778 of 1,105 (70%) | 778 of 1,105 (70%) | 1.45 |
+| Five, without Llama 3.2 1B | reversed | 2,984 of 3,000 | 1,252 | 550 of 1,252 (44%) | 666 of 1,252 (53%) | 1.66 |
 
 ## Reversed minus usual
 
@@ -53,6 +57,7 @@ Each cell is the mean over plays of the play's mean in reversed order minus its 
 | Llama 3.1 8B | -0.24 (-0.88 to 0.40) over 200 plays | 0.79 (0.31 to 1.28) over 200 plays |
 | Ministral 8B | -1.38 (-1.92 to -0.87) over 200 plays | 0.54 (0.13 to 0.93) over 200 plays |
 | All six | -0.43 (-0.72 to -0.17) over 200 plays | 0.10 (-0.19 to 0.38) over 200 plays |
+| Five, without Llama 3.2 1B | -0.40 (-0.68 to -0.14) over 200 plays | 0.20 (-0.08 to 0.47) over 200 plays |
 
 The two tables below were added after the results were seen, to read each model's pattern. The reading rule fixed in advance is the one for the table above.
 
@@ -82,3 +87,4 @@ Each cell is the mean over plays of the play's mean in C minus its mean in B, bo
 | Llama 3.1 8B | -0.99 (-1.43 to -0.55) over 200 plays | 0.03 (-0.25 to 0.35) over 200 plays |
 | Ministral 8B | -1.96 (-2.60 to -1.34) over 200 plays | -0.04 (-0.56 to 0.49) over 200 plays |
 | All six | -0.68 (-0.96 to -0.41) over 200 plays | -0.15 (-0.37 to 0.07) over 200 plays |
+| Five, without Llama 3.2 1B | -0.76 (-1.11 to -0.42) over 200 plays | -0.15 (-0.41 to 0.10) over 200 plays |

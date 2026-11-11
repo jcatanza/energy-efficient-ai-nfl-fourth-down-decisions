@@ -231,8 +231,8 @@ def choose_offered(probs, offered):
     return max(offered, key=lambda a: (probs.get(a, 0.0), -ACTIONS.index(a)))
 
 
-def game_range(values, games, n_boot=N_BOOT, seed=SEED):
-    """Mean of values, and the middle 95% of the means when whole games are redrawn.
+def game_means(values, games, n_boot=N_BOOT, seed=SEED):
+    """Mean of values, and the n_boot means when whole games are redrawn.
 
     Each redraw takes as many games as there are, at random with replacement, and averages
     every play of the drawn games (a game drawn twice counts twice).
@@ -248,8 +248,26 @@ def game_range(values, games, n_boot=N_BOOT, seed=SEED):
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(names), size=(n_boot, len(names)))
     means = sums[idx].sum(axis=1) / counts[idx].sum(axis=1)
+    return float(sums.sum() / counts.sum()), means
+
+
+def game_range(values, games, n_boot=N_BOOT, seed=SEED):
+    """Mean of values, and the middle 95% of the means when whole games are redrawn."""
+    import numpy as np
+
+    mean, means = game_means(values, games, n_boot, seed)
     lo, hi = np.percentile(means, [2.5, 97.5])
-    return float(sums.sum() / counts.sum()), float(lo), float(hi)
+    return mean, float(lo), float(hi)
+
+
+def game_p(values, games, n_boot=N_BOOT, seed=SEED):
+    """Two-sided p-value that the mean is zero, from the same game redraws as game_range.
+
+    It is twice the smaller share of redrawn means on either side of zero, at most 1. With
+    10,000 redraws the smallest value it can give above zero is 0.0002.
+    """
+    _, means = game_means(values, games, n_boot, seed)
+    return float(min(1.0, 2 * min((means <= 0).mean(), (means >= 0).mean())))
 
 
 def matrices(plays, inputs):

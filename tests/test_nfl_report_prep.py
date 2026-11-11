@@ -267,6 +267,23 @@ class TestScorePosition(unittest.TestCase):
         self.assertEqual(len(recs), 3600)
         self.assertEqual({r["model_id"] for r in recs}, set(sp.MODELS))
 
+    def test_holm_keeps_order_and_never_falls(self):
+        self.assertEqual(sp.holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+
+    def test_p_is_one_when_every_difference_is_zero(self):
+        self.assertEqual(sp.game_p([0.0, 0.0, 0.0], ["g1", "g2", "g3"]), 1.0)
+
+    def test_p_is_small_when_every_difference_is_positive(self):
+        p = sp.game_p([1.0, 2.0, 1.5, 0.5], ["g1", "g2", "g3", "g4"])
+        self.assertLess(p, 0.001)
+
+    def test_saved_usual_order_rerun_has_every_call(self):
+        if not sp.RERUN_BC.exists():
+            self.skipTest("the same-day rerun has not been saved yet")
+        recs = sp.st.load_latest(sp.RERUN_BC)
+        self.assertEqual(len(recs), 7200)
+        self.assertEqual({r["condition"] for r in recs}, set(sp.SYSTEMS_BC))
+
     def test_saved_b_and_c_run_has_every_call(self):
         if not sp.REORDERED_BC.exists():
             self.skipTest("the systems B and C run has not been saved yet")

@@ -22,6 +22,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 11 November 2026
 
+### 17. The date check: the usual order reproduces, so the order effect stands
+
+The evidence is in `results/position_date_check.md`, which `position/score_position.py` writes from `results/trial_200_usual_rerun_bc.jsonl`. The six models answered systems B and C again in the usual order on 11 November, the day of the reversed run: 7,200 calls, $0.17 billed. The earlier usual-order runs were made on 8 to 10 November.
+
+- **The usual order reproduces.** Today's usual order minus the earlier one is -0.02 points (95% range -0.07 to 0.03) in B and -0.01 (-0.04 to 0.02) in C, for the six models. On the same play, system and seed, each model made the same choice on 92% to 99% of its replies.
+- **Run on the same day, the order still matters in B and not on average in C.** Reversed minus today's usual order is -0.41 (-0.71 to -0.14), p = 0.002, in B and +0.11 (-0.17 to 0.38), p = 0.46, in C. So the change of entry 15 comes from the order, not from the date.
+- **The success probabilities' gain reproduces in the usual order and mostly goes in reverse.** C minus B is -0.68 in the earlier usual order, -0.67 today and -0.15 (-0.37 to 0.07) in reverse order.
+- The p-values here and in `results/position_scores_bc.md` come from the same 10,000 game redraws as the 95% ranges (`game_p` in `ml_baseline/ml_baseline.py`). Llama 3.2 1B's B figure moved most between the dates, by -0.28 points; it is out of the group averages (entry 16).
+
 ### 16. Llama 3.2 1B leaves the group averages
 
 Joseph Catanzarite decided on 11 November 2026 to leave Llama 3.2 1B out of the group averages, because its choices follow its random seed rather than the play (entry 11). Its own figures stay in every per-model table. `results/scores_200.md` and both position-test files now give the group rows without it beside the rows with it, which the Phase 3 report quotes.

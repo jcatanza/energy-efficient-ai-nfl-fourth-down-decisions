@@ -31,9 +31,11 @@ HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
 sys.path.insert(0, str(STUDY))
 sys.path.insert(0, str(STUDY / "scores_200"))
+sys.path.insert(0, str(STUDY / "ml_baseline"))
 
 import score_200 as sc  # noqa: E402
 import score_trial as st  # noqa: E402
+from ml_baseline import game_p  # noqa: E402
 
 ORIGINAL = STUDY / "results" / "trial_200.jsonl"
 REORDERED = STUDY / "results" / "trial_200_position.jsonl"
@@ -41,6 +43,8 @@ REORDERED_BC = STUDY / "results" / "trial_200_position_bc.jsonl"
 CASES = HERE / "cases_reordered.json"
 OUT_MD = STUDY / "results" / "position_scores.md"
 OUT_MD_BC = STUDY / "results" / "position_scores_bc.md"
+RERUN_BC = STUDY / "results" / "trial_200_usual_rerun_bc.jsonl"
+OUT_MD_DATE = STUDY / "results" / "position_date_check.md"
 MODELS = [m for m in sc.SMALL if m != sc.QWEN]
 SYSTEMS_BC = {"none": "B", "components": "C"}
 # From 11 November 2026 the pooled rows also appear without Llama 3.2 1B, whose choices
@@ -93,6 +97,28 @@ def summary(rows, first):
         "miss_first": sum(r["chosen"] == first[r["case_id"]] for r in miss),
         "given": st.mean([r["deficit_pp"] for r in ok]),
     }
+
+
+def paired_test(rows_a, rows_b, games):
+    """(plays, (mean, low, high), p) for the play means in a minus those in b."""
+    a, b = sc.per_play_means(rows_a), sc.per_play_means(rows_b)
+    plays = sorted(set(a) & set(b))
+    diffs, ids = [a[c] - b[c] for c in plays], [games[c] for c in plays]
+    return len(plays), sc.game_range(diffs, ids), game_p(diffs, ids)
+
+
+def holm(ps):
+    """Holm-adjusted p-values, in the order given."""
+    order = sorted(range(len(ps)), key=lambda i: ps[i])
+    adj, running = [0.0] * len(ps), 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (len(ps) - rank) * ps[i]))
+        adj[i] = running
+    return adj
+
+
+def p_text(p):
+    return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
 
 
 def pct(a, b):
@@ -178,21 +204,31 @@ def report_bc(orig, reord, games, first_o, first_r):
         "## Reversed minus usual",
         "",
         "Each cell is the mean over plays of the play's mean in reversed order minus its mean in "
-        "the usual order, in percentage points, with a 95% range redrawing games. A negative "
-        "value means the model gives up less with trying for a first down listed last.",
+        "the usual order, in percentage points, with a 95% range redrawing games, and the "
+        "two-sided p-value from the same redraws. A negative value means the model gives up less "
+        "with trying for a first down listed last. For a single model, the Holm adjustment "
+        "allows for the 12 model tests; the pooled rows are the tests fixed in advance.",
         "",
         "| Model | System B | System C |",
         "|---|---|---|",
     ]
+    tests = {}
     for m in [*MODELS, None, "five"]:
-        cells = []
         for cond in SYSTEMS_BC:
             a = [r for r in reord[cond] if in_group(r, m)]
             b = [r for r in orig[cond] if in_group(r, m)]
-            n, diff = sc.paired_difference(a, b, games)
-            cells.append(f"{sc.rng(diff)} over {n} plays")
-        name = group_name(m)
-        lines.append(f"| {name} | {cells[0]} | {cells[1]} |")
+            tests[(m, cond)] = paired_test(a, b, games)
+    keys = [(m, c) for m in MODELS for c in SYSTEMS_BC]
+    adjusted = dict(zip(keys, holm([tests[k][2] for k in keys])))
+    for m in [*MODELS, None, "five"]:
+        cells = []
+        for cond in SYSTEMS_BC:
+            n, diff, p = tests[(m, cond)]
+            cell = f"{sc.rng(diff)} over {n} plays, {p_text(p)}"
+            if (m, cond) in adjusted:
+                cell += f", Holm-adjusted {p_text(adjusted[(m, cond)])}"
+            cells.append(cell)
+        lines.append(f"| {group_name(m)} | {cells[0]} | {cells[1]} |")
     lines += [
         "",
         "The two tables below were added after the results were seen, to read each model's "
@@ -242,6 +278,83 @@ def report_bc(orig, reord, games, first_o, first_r):
     return "\n".join(lines)
 
 
+def report_date(old, new, rev, games):
+    """old, new and rev map B's and C's conditions to the earlier usual, today's usual and the
+    reversed rows."""
+    lines = [
+        "# Date check: the usual order of systems B and C run again",
+        "",
+        "Written by `position/score_position.py`. The six models answered systems B and C again "
+        "in the usual order on 11 November 2026 (`results/trial_200_usual_rerun_bc.jsonl`), the "
+        "day of the reversed run, with the same prompts, settings and seeds as the earlier runs "
+        "of 8 to 10 November. If the earlier usual-order results reproduce, the change seen with "
+        "the actions reversed comes from the order, not from the date. Each cell is a mean over "
+        "plays of a paired difference in percentage points, with a 95% range redrawing games and "
+        "a two-sided p-value from the same redraws.",
+    ]
+    sections = [
+        ("Today's usual order minus the earlier usual order", new, old),
+        ("Reversed minus today's usual order, both run on 11 November", rev, new),
+    ]
+    for title, a_src, b_src in sections:
+        lines += [
+            "",
+            f"## {title}",
+            "",
+            "| Model | System B | System C |",
+            "|---|---|---|",
+        ]
+        for m in [*MODELS, None, "five"]:
+            cells = []
+            for cond in SYSTEMS_BC:
+                a = [r for r in a_src[cond] if in_group(r, m)]
+                b = [r for r in b_src[cond] if in_group(r, m)]
+                n, diff, p = paired_test(a, b, games)
+                cells.append(f"{sc.rng(diff)}, {p_text(p)}")
+            lines.append(f"| {group_name(m)} | {cells[0]} | {cells[1]} |")
+    lines += [
+        "",
+        "## C minus B in each run",
+        "",
+        "| Model | Earlier usual order | Today's usual order | Reversed order |",
+        "|---|---|---|---|",
+    ]
+    for m in [*MODELS, None, "five"]:
+        cells = []
+        for src in (old, new, rev):
+            c = [r for r in src["components"] if in_group(r, m)]
+            b = [r for r in src["none"] if in_group(r, m)]
+            n, diff, p = paired_test(c, b, games)
+            cells.append(f"{sc.rng(diff)}, {p_text(p)}")
+        lines.append(f"| {group_name(m)} | " + " | ".join(cells) + " |")
+    lines += [
+        "",
+        "## The same choice on the same play, system and seed",
+        "",
+        "| Model | Valid replies in both runs | Same choice |",
+        "|---|---|---|",
+    ]
+    for m in MODELS:
+        earlier = {
+            (r["condition"], r["case_id"], r["seed"]): r["chosen"]
+            for cond in SYSTEMS_BC
+            for r in old[cond]
+            if r["model_id"] == m and r["outcome"] == "ok"
+        }
+        pairs = [
+            (earlier[k], r["chosen"])
+            for cond in SYSTEMS_BC
+            for r in new[cond]
+            if r["model_id"] == m
+            and r["outcome"] == "ok"
+            and (k := (r["condition"], r["case_id"], r["seed"])) in earlier
+        ]
+        same = sum(x == y for x, y in pairs)
+        lines.append(f"| {sc.NAMES[m]} | {len(pairs):,} | {pct(same, len(pairs))} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
 def main():
     key = st.load_key(sc.KEY_200)
     games = sc.games_of()
@@ -257,6 +370,12 @@ def main():
             report_bc(orig_bc, reord_bc, games, first_o, first_r), encoding="utf-8"
         )
         print(f"wrote {OUT_MD_BC}")
+        if RERUN_BC.exists():
+            new_bc = {c: rows_of(RERUN_BC, key, c) for c in SYSTEMS_BC}
+            OUT_MD_DATE.write_text(
+                report_date(orig_bc, new_bc, reord_bc, games), encoding="utf-8"
+            )
+            print(f"wrote {OUT_MD_DATE}")
 
 
 if __name__ == "__main__":

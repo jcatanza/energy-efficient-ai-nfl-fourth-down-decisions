@@ -46,18 +46,18 @@ Written by `position/score_position.py`; the method and the reading rule are in 
 
 ## Reversed minus usual
 
-Each cell is the mean over plays of the play's mean in reversed order minus its mean in the usual order, in percentage points, with a 95% range redrawing games. A negative value means the model gives up less with trying for a first down listed last.
+Each cell is the mean over plays of the play's mean in reversed order minus its mean in the usual order, in percentage points, with a 95% range redrawing games, and the two-sided p-value from the same redraws. A negative value means the model gives up less with trying for a first down listed last. For a single model, the Holm adjustment allows for the 12 model tests; the pooled rows are the tests fixed in advance.
 
 | Model | System B | System C |
 |---|---|---|
-| Llama 3.2 1B | -0.65 (-1.15 to -0.19) over 200 plays | -0.45 (-1.16 to 0.30) over 200 plays |
-| Llama 3.2 3B | -0.67 (-1.05 to -0.30) over 200 plays | -0.73 (-1.23 to -0.25) over 200 plays |
-| Gemma 3 4B | 0.31 (0.02 to 0.62) over 200 plays | -0.24 (-0.62 to 0.13) over 200 plays |
-| Command R7B | -0.02 (-0.15 to 0.09) over 200 plays | 0.64 (0.35 to 0.98) over 200 plays |
-| Llama 3.1 8B | -0.24 (-0.88 to 0.40) over 200 plays | 0.79 (0.31 to 1.28) over 200 plays |
-| Ministral 8B | -1.38 (-1.92 to -0.87) over 200 plays | 0.54 (0.13 to 0.93) over 200 plays |
-| All six | -0.43 (-0.72 to -0.17) over 200 plays | 0.10 (-0.19 to 0.38) over 200 plays |
-| Five, without Llama 3.2 1B | -0.40 (-0.68 to -0.14) over 200 plays | 0.20 (-0.08 to 0.47) over 200 plays |
+| Llama 3.2 1B | -0.65 (-1.15 to -0.19) over 200 plays, p = 0.008, Holm-adjusted p = 0.053 | -0.45 (-1.16 to 0.30) over 200 plays, p = 0.216, Holm-adjusted p = 0.784 |
+| Llama 3.2 3B | -0.67 (-1.05 to -0.30) over 200 plays, p < 0.001, Holm-adjusted p = 0.006 | -0.73 (-1.23 to -0.25) over 200 plays, p = 0.002, Holm-adjusted p = 0.018 |
+| Gemma 3 4B | 0.31 (0.02 to 0.62) over 200 plays, p = 0.037, Holm-adjusted p = 0.187 | -0.24 (-0.62 to 0.13) over 200 plays, p = 0.196, Holm-adjusted p = 0.784 |
+| Command R7B | -0.02 (-0.15 to 0.09) over 200 plays, p = 0.843, Holm-adjusted p = 0.934 | 0.64 (0.35 to 0.98) over 200 plays, p < 0.001, Holm-adjusted p < 0.001 |
+| Llama 3.1 8B | -0.24 (-0.88 to 0.40) over 200 plays, p = 0.467, Holm-adjusted p = 0.934 | 0.79 (0.31 to 1.28) over 200 plays, p < 0.001, Holm-adjusted p = 0.006 |
+| Ministral 8B | -1.38 (-1.92 to -0.87) over 200 plays, p < 0.001, Holm-adjusted p < 0.001 | 0.54 (0.13 to 0.93) over 200 plays, p = 0.009, Holm-adjusted p = 0.056 |
+| All six | -0.43 (-0.72 to -0.17) over 200 plays, p = 0.001 | 0.10 (-0.19 to 0.38) over 200 plays, p = 0.517 |
+| Five, without Llama 3.2 1B | -0.40 (-0.68 to -0.14) over 200 plays, p = 0.002 | 0.20 (-0.08 to 0.47) over 200 plays, p = 0.165 |
 
 The two tables below were added after the results were seen, to read each model's pattern. The reading rule fixed in advance is the one for the table above.
 

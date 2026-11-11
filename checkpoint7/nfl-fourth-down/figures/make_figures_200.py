@@ -47,7 +47,7 @@ SHORT = {  # two-line names that fit under one tick
 }
 LABEL = {
     "none": "No numbers (B, or E for a large model)",
-    "components": "Plus the success probabilities for 1st down and field goal attempts (C, or F)",
+    "components": "Plus the success probabilities for 1st down\nand field goal attempts (C, or F)",
 }
 # Color shows the system; the marker's shape shows the kind of model.
 MARKER = {"small": "o", "reasoning": "s", "large": "D"}
@@ -75,7 +75,7 @@ def point(ax, x, r, color, marker):
     )
 
 
-def legend(ax, conds, kinds, **where):
+def legend(ax, conds, kinds, box=False, **where):
     """A legend that names colors and shapes apart: colored bars for the systems, then each
     kind of model as its shape in both system colors side by side, then the two reference
     lines drawn on the axes."""
@@ -103,12 +103,22 @@ def legend(ax, conds, kinds, **where):
             )
         )
         labels.append(KIND[g])
+    framed = (
+        {
+            "frameon": True,
+            "facecolor": mf.SURFACE,
+            "edgecolor": mf.GRID,
+            "framealpha": 1,
+        }
+        if box
+        else {"frameon": False}
+    )
     ax.legend(
         handles,
         labels,
-        frameon=False,
         fontsize=7.5,
         handler_map={tuple: HandlerTuple(ndivide=None, pad=0.4)},
+        **framed,
         **where,
     )
 
@@ -211,8 +221,8 @@ def fig_size(tab, plt):
         ax,
         [(c, LABEL[c].split(" (")[0]) for c in ("none", "components")],
         ("small", "reasoning"),
-        loc="upper right",
-        bbox_to_anchor=(1, 0.93),
+        box=True,
+        loc="lower left",
     )
     ax.set_title(
         "Figure 4. The 200 plays: small models by size, without and with the success probabilities "
@@ -291,16 +301,14 @@ def fig_cost(tab, usage, plt):
         ax,
         [(c, LABEL[c]) for c in ("none", "components")],
         ("small", "reasoning", "large"),
-        loc="lower left",
-        bbox_to_anchor=(0, 1.02),
-        ncol=3,
+        box=True,
+        loc="upper right",
     )
     ax.set_title(
         "Figure 5. The 200 plays: win probability given up, with the models in order of cost",
         fontsize=10,
         color=mf.INK,
         loc="left",
-        pad=70,
     )
     fig.text(
         0.01,

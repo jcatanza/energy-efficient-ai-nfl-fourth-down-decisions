@@ -378,15 +378,20 @@ def attach_state(sel, pbp_parquet):
 # ---------------------------------------------------------------- Components numbers from R
 
 
-def refresh_components(nfl_data, out_csv):
-    """Run nfl4th on every 2026 fourth down and freeze the result in out_csv.
+def refresh_components(nfl_data, out_csv, parquet=None):
+    """Run nfl4th on every fourth down of one play-by-play file and freeze the result in out_csv.
 
-    Needs R 4.3.3 with nfl4th 1.0.7 in ~/R/library and an internet connection: the package
-    reads the schedule (roof, spread, total) from the nflverse site while it runs.
+    The file is the 2026 season unless `parquet` names another; ml_baseline/ml_baseline.py
+    passes the 2025 file. Needs R 4.3.3 with nfl4th 1.0.7 in ~/R/library and an internet
+    connection: the package reads the schedule (roof, spread, total) from the nflverse site
+    while it runs.
     """
     import pandas as pd
 
-    parquet = Path(nfl_data) / "nfl4th" / "pbp_all" / f"play_by_play_{SEASON}.parquet"
+    if parquet is None:
+        parquet = (
+            Path(nfl_data) / "nfl4th" / "pbp_all" / f"play_by_play_{SEASON}.parquet"
+        )
     fourth = pd.read_parquet(parquet).query("down == 4")
     with tempfile.TemporaryDirectory(prefix="nfl_cases_") as work:
         src, out, meta = (

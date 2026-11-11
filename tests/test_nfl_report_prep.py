@@ -324,6 +324,7 @@ class TestNoData(unittest.TestCase):
         self.assertEqual(sc.rng((nan, nan, nan)), "no valid replies")
         self.assertEqual(sp.p_text(nan), "no p-value")
         self.assertEqual(sc.rng((1.234, 0.5, 2.0)), "1.23 (0.50 to 2.00)")
+        self.assertEqual(sc.rng((-0.004, -0.5, 0.5)), "0.00 (-0.50 to 0.50)")
         self.assertEqual(sp.p_text(0.0004), "p < 0.001")
 
     def test_holm_leaves_out_a_test_with_no_data(self):

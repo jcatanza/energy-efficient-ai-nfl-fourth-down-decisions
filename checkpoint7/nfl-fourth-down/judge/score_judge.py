@@ -227,10 +227,6 @@ def draw_sample_2(replies, rows, n=jr.SHEET_SIZE):
 # ---------------------------------------------------------------- the report
 
 
-def pc(x):
-    return "-" if x is None else f"{100 * x:.0f}%"
-
-
 def yes_no_agreement(check):
     """Reasons where the hand label and the judge agree on one question only: does the reason
     argue for the model's choice? "argues for another" and "unclear" both count as no. A failed
@@ -375,11 +371,11 @@ def report(rows, check, check2=None):
         n, s = shares([r for r in rows if r["condition"] == c])
         w(
             f"| {st.CONDITION_NAMES[c]} | {n} | "
-            + " | ".join(pc(s[x]) for x in SHOWN)
+            + " | ".join(st.pc(s[x]) for x in SHOWN)
             + " |"
         )
     n, s = shares(rows)
-    w(f"| All three | {n} | " + " | ".join(pc(s[x]) for x in SHOWN) + " |")
+    w(f"| All three | {n} | " + " | ".join(st.pc(s[x]) for x in SHOWN) + " |")
     w("")
     w("## Results by model and condition")
     w("")
@@ -395,7 +391,7 @@ def report(rows, check, check2=None):
             if n:
                 w(
                     f"| {name} | {st.CONDITION_NAMES[c]} | {n} | "
-                    + " | ".join(pc(s[x]) for x in SHOWN)
+                    + " | ".join(st.pc(s[x]) for x in SHOWN)
                     + " |"
                 )
     w("")

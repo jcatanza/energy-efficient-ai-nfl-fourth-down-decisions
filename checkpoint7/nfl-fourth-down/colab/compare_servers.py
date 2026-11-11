@@ -17,8 +17,6 @@ game are alike.
     python colab/compare_servers.py        # writes results/qwen_servers.md
 """
 
-import json
-import math
 import sys
 from itertools import combinations
 from pathlib import Path
@@ -27,12 +25,13 @@ HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
 sys.path.insert(0, str(STUDY))
 sys.path.insert(0, str(STUDY / "ml_baseline"))
+sys.path.insert(0, str(STUDY / "scores_200"))
 
+import score_200 as sc  # noqa: E402
 import score_trial as st  # noqa: E402
 from ml_baseline import game_range  # noqa: E402
 
 MODEL = "qwen/qwen-2.5-7b-instruct"
-KEY_200 = STUDY / "cases_200" / "key.json"
 COLAB = STUDY / "results" / "trial_200_qwen_colab.jsonl"
 OPENROUTER = STUDY / "results" / "trial_200.jsonl"
 OUT_MD = STUDY / "results" / "qwen_servers.md"
@@ -44,12 +43,6 @@ def scored(path, key):
     recs = [r for r in st.load_latest(path) if r["model_id"] == MODEL]
     return {
         (r["case_id"], r["condition"], r["seed"]): r for r in st.score_calls(recs, key)
-    }
-
-
-def games_of(path=KEY_200):
-    return {
-        k["case_id"]: k["game_id"] for k in json.loads(Path(path).read_text())["cases"]
     }
 
 
@@ -83,23 +76,6 @@ def frac(pair):
     return f"{n_same:,} of {n:,} ({100 * n_same / n:.0f}%)" if n else "-"
 
 
-def f2(x):
-    """Two decimals, without a minus sign on a value that rounds to zero."""
-    text = st.f2(x)
-    return text[1:] if text == "-0.00" else text
-
-
-def rng(t):
-    """A mean with its 95% range, or "no valid replies" when the mean is NaN (no data)."""
-    if math.isnan(t[0]):
-        return "no valid replies"
-    return f"{f2(t[0])} ({f2(t[1])} to {f2(t[2])})"
-
-
-def excludes_zero(t):
-    return "yes" if t[1] > 0 or t[2] < 0 else "no"
-
-
 def report(colab, router, games):
     vc, vr = valid(colab), valid(router)
     both = sorted(set(vc) & set(vr))
@@ -120,7 +96,7 @@ def report(colab, router, games):
         n_all = sum(k[1] == cond for k in colab)
         best = sum(r["match"] for r in rows) / len(rows)
         lines.append(
-            f"| {system} | {len(rows):,} of {n_all:,} | {rng(mean_range(rows, games))} | {st.pc(best)} |"
+            f"| {system} | {len(rows):,} of {n_all:,} | {sc.rng(mean_range(rows, games))} | {st.pc(best)} |"
         )
     lines += [
         "",
@@ -146,7 +122,7 @@ def report(colab, router, games):
         )
         lines.append(
             f"| {system} | {len(calls):,} | {frac(cross)} | {frac(within_c)} | {frac(within_r)} "
-            f"| {st.f2(gc[0])} | {st.f2(gr[0])} | {rng(diff)} | {excludes_zero(diff)} |"
+            f"| {st.f2(gc[0])} | {st.f2(gr[0])} | {sc.rng(diff)} | {sc.excludes_zero(diff)} |"
         )
     lines += [
         "",
@@ -159,9 +135,9 @@ def report(colab, router, games):
 
 
 def main():
-    key = st.load_key(KEY_200)
+    key = st.load_key(sc.KEY_200)
     colab, router = scored(COLAB, key), scored(OPENROUTER, key)
-    OUT_MD.write_text(report(colab, router, games_of()), encoding="utf-8")
+    OUT_MD.write_text(report(colab, router, sc.games_of()), encoding="utf-8")
     print(f"wrote {OUT_MD}")
 
 

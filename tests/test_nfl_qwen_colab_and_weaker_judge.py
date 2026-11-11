@@ -37,10 +37,11 @@ class TestCompareServers(unittest.TestCase):
         rows = {("c01", "none", 1): {"chosen": "punt"}}
         self.assertEqual(list(cs.run_pairs(list(rows), rows)), [])
 
-    def test_range_text_says_no_valid_replies_for_no_data(self):
-        nan = float("nan")
-        self.assertEqual(cs.rng((nan, nan, nan)), "no valid replies")
-        self.assertEqual(cs.rng((-0.004, -0.5, 0.5)), "0.00 (-0.50 to 0.50)")
+    def test_uses_the_shared_table_helpers_not_copies(self):
+        for name in ("f2", "rng", "excludes_zero", "games_of"):
+            self.assertFalse(
+                hasattr(cs, name), f"compare_servers has its own copy of {name}"
+            )
 
     def test_colab_file_matches_the_200_play_prompts(self):
         cases = {

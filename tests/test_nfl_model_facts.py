@@ -25,7 +25,9 @@ class ModelFactsTests(unittest.TestCase):
         self.facts = json.loads(mf.FACTS.read_text(encoding="utf-8"))["models"]
 
     def test_every_run_model_has_facts(self):
-        self.assertEqual(set(self.facts), {m for m, _ in rt.MODELS + rt.LARGE_MODELS})
+        # The reasoning-off control shares Qwen3.5-9B's weights, so it has no entry of its own.
+        run = {m for m, _ in rt.ALL_MODELS if m not in rt.REASONING_OFF}
+        self.assertEqual(set(self.facts), run)
 
     def test_quantization_from_host_tag(self):
         self.assertEqual(mf.quantization("deepinfra/fp8"), "fp8")

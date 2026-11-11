@@ -1,6 +1,8 @@
 # NFL fourth-down study: findings, decisions and open items
 
-This log covers the study of fourth-down decisions in National Football League (NFL) games. It records what the study found, what was decided and why, and what is still open. Later reports draw on it. Each entry names the files that hold its evidence. Paths are relative to `checkpoint7/nfl-fourth-down/`, and the newest entries come first. An entry's numbers are a snapshot of its date. Scripts write the files it names, so those files hold the current values.
+This log covers the study of fourth-down decisions in National Football League (NFL) games. It records what the study found, what was decided and why, and what is still open. Later reports draw on it.
+
+Each entry names the files that hold its evidence. Paths are relative to `checkpoint7/nfl-fourth-down/`, and the newest entries come first. An entry's numbers are a snapshot of its date. Scripts write the files it names, so those files hold the current values.
 
 ## Terms
 
@@ -19,6 +21,48 @@ This log covers the study of fourth-down decisions in National Football League (
 | F | A large model | As in C |
 
 ## 11 November 2026
+
+### 13. The position test: both causes are real, and they differ by model
+
+The evidence is in `results/position_scores.md`, which `position/score_position.py` writes. The reversed prompts are in `position/cases_reordered.json`, written by `position/make_reordered.py`.
+
+The six small non-reasoning models that OpenRouter still serves answered system D again, with the actions in reverse order. Trying for a first down was now listed last. The rule for reading the result was fixed before it arrived. If the misses now picked whichever action came first, the lean followed the position. If they still tried for a first down, it followed the action.
+
+| What the misses do with trying for a first down listed last | Models, with their misses that do it |
+|---|---|
+| Still try for a first down: the lean follows the action | Command R7B (344 of 344), Ministral 8B (35 of 37), Llama 3.2 3B (156 of 193), Gemma 3 4B (155 of 234) |
+| Pick the action now listed first: the lean follows the position | Llama 3.1 8B (206 of 225), Llama 3.2 1B (184 of 241); Llama 3.2 1B follows its seed (entry 11), so its count may reflect that habit rather than a lean |
+
+- **The order changes the score.** Across the six models, the win probability given up fell from 1.79 to 1.45 points. Paired by play, the change is 0.35 points, with a 95% range of 0.13 to 0.59. It fell for four models, rose for Gemma 3 4B (1.09 to 1.41), and barely moved for Command R7B (2.53 to 2.56).
+- **For the reports:** every prompt in the study lists the actions in one fixed order. So the small non-reasoning models' figures in all three systems may depend partly on that order. The reasoning models show no lean in D, so the order matters less for them.
+- Qwen 2.5 7B is not in the test, because OpenRouter no longer serves it. The 3,600 calls cost $0.09.
+
+### 12. No model knows a 2026 game's score
+
+The evidence is in `results/date_test.md` and `results/date_test.jsonl`, which `dates/date_test.py` writes.
+
+Each model was asked the final score of 5 games from week 1 of the 2026 season. To check that the question works, each was also asked 4 control games. These were 3 games from week 1 of 2025 and the Super Bowl of February 2026. Qwen 2.5 7B was left out, because OpenRouter no longer serves it.
+
+- **No model named both scores of any 2026 game.**
+- **The question can detect knowledge.** Claude Opus 5.5 named 3 of the 4 control scores exactly, and GPT-5.6 Sol 2 of 4. Neither knew the February 2026 Super Bowl.
+- **The small models gave no score for any game,** the 2025 ones included. Most answered null for both scores. Another 17 replies declined outside the requested form: 13 in prose, often saying the game had not yet happened, and 4 as a bare null. So for them the test shows only that they do not recall recent games, not why.
+- The 126 calls cost $0.05.
+
+### 11. Run-to-run agreement, and a model that follows its seed
+
+The figures are in the "Each model" table of `results/scores_200.md`. They count the pairs of runs on one play, both valid, that chose the same action.
+
+- Most models agree with themselves on 74% to 100% of such pairs. Exceptions: Llama 3.2 3B in C (59%) and gpt-oss-20b in B (67%).
+- **Llama 3.2 1B follows its random seed, not the play.** Its runs agree on 12% of pairs in B, 49% in C and 39% in D. In run 1 it tries for a first down on all 597 of its valid replies, across the three systems. In run 2 most of its replies are invalid. In run 3 it mostly kicks or punts. Its figures therefore measure that habit, not judgment. Every report that shows Llama 3.2 1B should say so.
+
+### 10. Ian's required measurements, filled in
+
+Ian's directive lists required measurements for every system. Three were missing for some models, and two figures needed redrawing:
+
+1. **Size, active parameters, quantization and licence** now cover all 14 models (`results/model_facts.md`, written by `models/model_facts.py` from `models/model_facts.json`). Three reasoning models are mixtures of experts, which use only part of their weights for each token. Gemma 4 26B A4B uses 3.8 of its 25.8 billion parameters. The model gpt-oss-20b uses 3.6 of 20.9 billion, and Nemotron 3 Nano 3.5 of 31.6 billion. All five reasoning models have open weights.
+2. **Input, output and total tokens per decision** are in the cost table of `results/scores_200.md`. Each model's own tokenizer counts them.
+3. **Run-to-run agreement** is in the "Each model" table (entry 11).
+4. **Figures 4 and 5,** quality against size and quality against cost, are in `figures/`, drawn by `figures/make_figures_200.py`. Each marks the critical value and the gradient-boosted trees. Figure 5 leaves out Qwen 2.5 7B, whose Colab run had no bill.
 
 ### 1. Every system scored on the 200 plays
 
@@ -104,7 +148,7 @@ In system D, the prompt shows the win probability after each action, so the best
 | Replies that miss nfl4th's best action | 451 | 1,844 |
 | Of those, replies that try for a first down | 416 | 1,705 |
 
-The counts come from the section "Counts for the study log" in `results/scores_200.md`. Trying for a first down is nfl4th's best action on 85 of the 200 plays. It is also listed first on all 200 plays, so the lean may be toward whichever action comes first. **Open:** the position test reorders the actions and tells the two causes apart. The reasoning models show no lean in D: 2,995 of their 2,997 valid replies pick nfl4th's best action.
+The counts come from the section "Counts for the study log" in `results/scores_200.md`. Trying for a first down is nfl4th's best action on 85 of the 200 plays. It is also listed first on all 200 plays, so the lean may be toward whichever action comes first. Entry 13 gives the position test, which reorders the actions to tell the two causes apart. The reasoning models show no lean in D: 2,995 of their 2,997 valid replies pick nfl4th's best action.
 
 ### 7. Weight-space programming: future work
 
@@ -130,7 +174,7 @@ Ian asks the study to confirm each model's training dates. He notes that a date 
 | gpt-oss-20b | listed 5 August 2025 | OpenRouter |
 | Nemotron 3 Nano 30B A3B | listed 14 December 2025 | OpenRouter |
 
-**Open:** a direct test asks each model for a 2026 game's final score. Nobody ran it by 11 November, and it would cost under $0.10.
+Entry 12 gives the direct test, which asked each model for a 2026 game's final score.
 
 ### 9. What the runs cost, and what is planned
 
@@ -147,13 +191,11 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 ## Open items, 11 November 2026
 
 1. Judge the rationales of the 200-play replies.
-2. Run the position test for system D.
-3. Run the direct training-date test.
-4. Check the smaller judge on the reasons it alone flags.
-5. Run one reasoning model on Colab for Ian's hardware figures.
-6. Open pull requests for the stacked branches, in order: `jcat/nfl-200-plays`, `jcat/nfl-ml-baseline`, `jcat/nfl-qwen-colab`, `jcat/nfl-200-scores`.
-7. Choose a conference venue, which Ian asks for.
-8. Receive Lu Zhu's second labels for sheet 2 (`judge/labels_sheet_2_second.csv`).
+2. Check the smaller judge on the reasons it alone flags.
+3. Run one reasoning model on Colab for Ian's hardware figures.
+4. Open pull requests for the stacked branches, in order: `jcat/nfl-200-plays`, `jcat/nfl-ml-baseline`, `jcat/nfl-qwen-colab`, `jcat/nfl-200-scores`, `jcat/nfl-report-prep`.
+5. Choose a conference venue, which Ian asks for.
+6. Receive Lu Zhu's second labels for sheet 2 (`judge/labels_sheet_2_second.csv`).
 
 ## Where earlier decisions are recorded
 

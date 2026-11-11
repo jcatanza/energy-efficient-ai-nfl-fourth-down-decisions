@@ -6,31 +6,31 @@ Using National Football League (NFL) fourth downs for this study was Lu Zhu's id
 
 ## Executive Summary
 
-This report, for Ian, the project supervisor, extends the Phase 2 evaluation from 50 to 200 fourth-down plays of the 2026 NFL season. It adds five small reasoning models and a trained model that uses no language model. It answers Ian's three questions for the paper due on 26 November.
+This report extends the Phase 2 evaluation from 50 to 200 fourth-down plays of the 2026 NFL season. It adds five small reasoning models and a trained machine learning model that uses no language model. It answers Ian's three questions for the paper due on 26 November.
 
-The success probabilities for 1st down and field goal attempts help most small models: 8 of 13 give up less win probability with them. One small reasoning model, Gemma 4 26B A4B, decides about as well as Claude Opus 5.5 and GPT-5.6 Sol. It costs about a twentieth as much as Claude Opus 5.5. The small non-reasoning models remain unreliable without numbers. A trained model with no language model matches the large models, but it learned from nfl4th's own answers.
+The success probabilities for 1st down and field goal attempts help most small models: 8 of 13 give up less win probability with them. One small reasoning model, Gemma 4 26B A4B, decides about as well as Claude Opus 5.5 and GPT-5.6 Sol. It costs about a twentieth as much as Claude Opus 5.5. The small non-reasoning models remain unreliable without numbers. A trained machine learning model with no language model matches the large models, but it learned from nfl4th's own answers.
 
 So Ian's Finding A is supported for one reasoning model, and Finding C is supported on cost. Finding B is not established, because model size does not order the results.
 
-Two limits matter most. Every score measures agreement with nfl4th, not the truth. And the order in which the prompt lists the actions changes some small models' choices.
+Two limits matter most. Every score measures agreement with nfl4th, not the truth. And when the prompt shows each action's chance of winning, listing the actions in the opposite order changes some small models' choices.
 
 ## The questions and the findings
 
 **What we asked:** Ian's direction of 9 November asks three questions, for a paper due on 26 November. Can a small language model decide as well as a large one (H1)? Does splitting the decision into calculations plus a language model help (H2, the primary question)? And does a modular system cost less (H3)?
 
-Phase 2 left two gaps: 50 plays were too few, and no small model was clearly reliable. So we added 150 plays, five small reasoning models, and a trained model that uses no language model at all.
+Phase 2 left two gaps: 50 plays were too few, and no small model was clearly reliable. So we added 150 plays, five small reasoning models, and a trained machine learning model that uses no language model at all.
 
-**How we scored a decision:** A choice's win probability given up is the best action's chance of winning minus the chosen action's. Both chances come from nfl4th, an open-source football model. On play c01, nfl4th gives a 56.9% chance of winning after a field goal attempt and 56.1% after trying for a first down. So trying for a first down gives up 0.8 percentage points.
+**How we scored a decision:** A choice's win probability given up is the best action's chance of winning minus the chosen action's. Both chances come from nfl4th, an open-source football model. On play c01, nfl4th gives a 56.9% chance of winning after a field goal attempt and 56.1% after trying for a first down. So a choice to try for a first down has a win probability given up of 0.8 percentage points. A choice to attempt the field goal has 0.
 
-A model is reliable when its whole 95% range lies under 1.0 point. We set this critical value in phase 1, and Appendix B explains the range.
+A model's win probability given up is the average over its valid replies: those in the asked form that name one of the play's actions and give a rationale. For short, we say the model gives up that many points; each point is one percentage point of win probability. A model is reliable when its whole 95% range lies under 1.0 point. We set this critical value in phase 1, and Appendix B explains the range.
 
 **What we found:**
 
 1. **The small reasoning models decide best among the small models.** A reasoning model works through the problem in writing before it answers. Gemma 4 26B A4B gives up 0.33 points with the game situation only and 0.23 with the success probabilities. Both figures are reliable and close to the large models' 0.16 to 0.28.
 2. **The success probabilities help most small models.** With them, 8 of the 13 small models give up less, and only 1 gives up more. For Qwen3.5-9B, the probabilities without reasoning (0.74) match reasoning (0.73) at about a twentieth of the cost.
 3. **The small non-reasoning models are still unreliable without numbers.** On average they give up 2.32 points. Only Ministral 8B becomes reliable, and only when the prompt gives it numbers.
-4. **A trained model with no language model matches the large models.** Gradient-boosted trees give up 0.08 to 0.09 points. But they learned from nfl4th's own answers, so their score is partly circular.
-5. **The order in which the prompt lists the actions matters.** Reversing it lowered six small non-reasoning models' win probability given up in system D from 1.79 to 1.45.
+4. **A trained machine learning model with no language model matches the large models.** Gradient-boosted trees give up 0.08 to 0.09 points. But they learned from nfl4th's own answers, so their score is partly circular.
+5. **When the prompt shows each action's chance of winning, the order of the actions matters.** Every system D prompt listed trying for a first down first. It did so in the list of actions, in their chances of winning and in the reply's choices. Reversing that order in all three places lowered six small non-reasoning models' win probability given up from 1.79 to 1.45 points.
 6. **The large models remain reliable but did worse than on 50 plays.** They give up 0.16 to 0.28 points, against 0.10 to 0.17.
 
 Ian named three findings that would support the project's proposal. This table gives their status.
@@ -47,20 +47,20 @@ Ian named three findings that would support the project's proposal. This table g
 2. **We added five small reasoning models,** plus Qwen3.5-9B with its reasoning switched off as a control. Three of the five are mixtures of experts. They hold 21 to 32 billion parameters but use only 3.5 to 3.8 billion for each token.
 3. **We trained two models that use no language model:** logistic regression and gradient-boosted trees. They learned from 3,355 plays of 2025.
 4. **Qwen 2.5 7B moved to Colab.** OpenRouter stopped serving it after 1,259 of its 1,800 calls. We reran all 1,800 calls on a graphics processor in Google Colab, with the same prompts and settings.
-5. **The 95% ranges now redraw whole games, not single plays.** Of the 200 plays, 167 share a game with another play, and plays from one game are alike. Ian's direction cites Brill, Yurko and Wyner on this dependence.[^2]
+5. **The 95% ranges now keep each game's plays together.** For each range we draw 10,000 random sets from our plays and keep the middle 95% of their averages. Phase 2 drew single plays; we now draw whole games, so each drawn game brings all its plays. Of the 200 plays, 167 share a game with another play, and plays from one game are alike. So drawing single plays may make the ranges too narrow, and a model could look reliable when it is not. Ian's direction cites Brill, Yurko and Wyner on this dependence.[^2]
 6. **We ran two checks.** One asks whether any model knows the 2026 games. The other asks whether the order of the actions in the prompt matters.
 
-Every model answered every play three times in each of its systems. A small model ran systems B, C and D; a large model ran E and F.
+Every language model answered every play three times in each of its systems. A small model ran systems B, C and D; a large model ran E and F.
 
-| System | Who decides | Win probability given up per play, with the lowest and highest model in parentheses |
+| System | Who decides | Win probability given up per valid reply, with the lowest and highest model in parentheses |
 |---|---|---|
 | A | nfl4th alone, taking its own best action | 0.00 |
 | B | Seven small non-reasoning models, game situation only | 2.32 (1.57 to 2.60) |
 | C | The same, plus the success probabilities for 1st down and field goal attempts | 1.52 (0.58 to 2.46) |
-| D | The same, plus nfl4th's win probability after each action | 1.77 (0.23 to 2.67) |
+| D | The same models, with the game situation and nfl4th's win probability after each action | 1.77 (0.23 to 2.67) |
 | B | Five small reasoning models, game situation only | 1.26 (0.33 to 2.08) |
 | C | The same, plus the success probabilities | 0.87 (0.23 to 1.36) |
-| D | The same, plus nfl4th's win probabilities | 0.00 (0.00 to 0.00) |
+| D | The same models, with the game situation and nfl4th's win probability after each action | 0.00 (0.00 to 0.00) |
 | E | Claude Opus 5.5, GPT-5.6 Sol, game situation only | 0.16, 0.28 |
 | F | The same, plus the success probabilities | 0.21, 0.27 |
 | none | Gradient-boosted trees, with B's inputs or C's | 0.09, 0.08 |
@@ -100,6 +100,10 @@ Trying for a first down is listed first in every prompt. To tell a lean toward t
 
 Both causes are real, and they differ by model. Llama 3.2 1B follows its random seed rather than the play, so its row may reflect that habit (Limits, item 4).
 
+An untested method, weight-space programming, might remove the lean toward trying for a first down.[^3] In it, a large model reads a smaller model's weights, the numbers inside it, and edits a few of them without any training. In the main test, GPT-6 Astra's edits raised Qwen3.5-0.8B's score on 500 math problems from 7.9% to 48.1%. Astra's edits to the smaller Gemma 3 270M failed. The authors conclude: "Editing weights could remove an obstacle that hid an ability, but it could not add an ability the model lacked."
+
+The four models with this lean are Command R7B, Ministral 8B, Llama 3.2 3B and Gemma 3 4B. Most of their misses in system D try for a first down, even when the prompt lists it last. If these models can tell which action has the largest chance of winning, the lean hides that ability, and an edit might remove it. If they cannot, an edit would not help.
+
 ![Figure 4](figures/fig4_size_200.png)
 
 **Figure 4** shows each small model's win probability given up, without and with the success probabilities. Each dot or square is a model's average, and each vertical bar is its 95% range. Within each group, the models are in order of size. The larger non-reasoning models are not reliably better than the smaller ones.
@@ -138,7 +142,7 @@ We did not measure energy. The language models ran on hosts whose hardware we do
 
 **Figure 5** shows the same win probabilities with the models in order of cost. Under each name are the costs per 1,000 decisions without and with the success probabilities. The slots show the order of the costs, not their distances, which run from under 1 cent to about 8 dollars.
 
-## The trained model
+## The trained machine learning model
 
 Joseph Catanzarite designed a baseline with no language model. It learned from the 3,355 fourth downs of 2025 that are not nearly decided. Its inputs are those of B or C, and the answer it learned is nfl4th's best action. Each training play counts in proportion to what a mistake on it would cost.
 
@@ -170,7 +174,7 @@ So, for this structured decision as we measure it, a language model adds no deci
 | E, Claude Opus 5.5 and GPT-5.6 Sol | 0.10 and 0.17 | 0.16 and 0.28 |
 | F, the same | 0.12 and 0.16 | 0.21 and 0.27 |
 
-Recomputed from the 200-play files, the 50 study plays reproduce every Phase 2 figure above exactly. The 150 new plays are somewhat harder for the large models. Phase 2's main conclusions hold: the large models are reliable, and the small non-reasoning models are not without numbers. One Phase 2 hope did not hold. Qwen 2.5 7B in C gave up 0.95 on 50 plays, with a range that straddled 1.0. On 200 plays, run on Colab, it gives up 1.00 (0.65 to 1.40), so it is not reliable.
+Recomputed from the 200-play files, the 50 study plays reproduce every Phase 2 figure above exactly. The 150 new plays are somewhat harder for the large models. Phase 2's main conclusions hold: the large models are reliable, and the small non-reasoning models are not reliable without numbers. One Phase 2 hope did not hold. Qwen 2.5 7B in C gave up 0.95 on 50 plays, with a range that straddled 1.0. On 200 plays, run on Colab, it gives up 1.00 (0.65 to 1.40), so it is not reliable.
 
 The ranges are narrower. Qwen 2.5 7B's range in C was 0.17 to 2.07 on 50 plays and is 0.65 to 1.40 on 200. The two large models' ranges ran from 0.02 to at most 0.30 on 50 plays, in both E and F. On 200 plays they run from 0.09 to at most 0.41.
 
@@ -190,7 +194,7 @@ The ranges are narrower. Qwen 2.5 7B's range in C was 0.17 to 2.07 on 50 plays a
 
 Each cell gives the win probability given up per valid reply, with its 95% range. A bold cell is reliable. Sizes are in billions of parameters; for a mixture of experts, the active parameters follow in parentheses.
 
-| Model | Size | Game situation only (B or E) | Plus success probabilities (C or F) | Plus win probabilities (D) | Same choice in two runs, B / C / D |
+| Model | Size | Game situation only (B or E) | Plus success probabilities (C or F) | Game situation plus win probabilities (D) | Same choice in two runs, B / C / D |
 |---|---|---|---|---|---|
 | Llama 3.2 1B | 1.24 | 2.59 (2.13 to 3.14) | 2.36 (1.93 to 2.81) | 2.67 (2.20 to 3.20) | 12% / 49% / 39% |
 | Llama 3.2 3B | 3.21 | 2.58 (2.05 to 3.13) | 2.46 (1.92 to 3.05) | 2.15 (1.70 to 2.63) | 83% / 59% / 92% |
@@ -220,7 +224,7 @@ Draw 93 games at random from the 93, with replacement. Average the valid replies
 
 For each play, take the mean of a model's valid replies in one system minus its mean in the other. Average over the plays, and get the range by redrawing games as above.
 
-### The trained models
+### The trained machine learning models
 
 The inputs are B's five: quarter, seconds left in the quarter, yards to go, field position and score difference. C adds its two success probabilities, rounded to whole percents as the prompts show them. For the 2025 plays, nfl4th computed them the same way as for 2026. Five-fold cross-validation on 2025 chose the settings. It held out a fifth of the games at a time and kept the settings that gave up the least. A rerun reproduces the scores exactly.
 
@@ -236,7 +240,7 @@ The Phase 2 judge, gpt-oss-120b, decides whether a rationale argues for its mode
 
 ### The training-date test
 
-We asked 14 models for the final scores of five week-1 games of 2026 and four control games. Three controls came from week 1 of 2025, and one was the Super Bowl of February 2026. Claude Opus 5.5 named 3 control scores exactly and GPT-5.6 Sol 2. No model named any 2026 score.
+We asked 14 language models for the final scores of five week-1 games of 2026 and four control games. Three controls came from week 1 of 2025, and one was the Super Bowl of February 2026. Claude Opus 5.5 named 3 control scores exactly and GPT-5.6 Sol 2. No model named any 2026 score.
 
 ## Appendix D: where the files are
 
@@ -245,3 +249,5 @@ Everything is in the team repository, in `checkpoint7/nfl-fourth-down/`. The sco
 [^1]: Ryan S. Brill, Ronald Yurko and Abraham J. Wyner, "Analytics, have some humility: a statistical view of fourth-down decision making", arXiv:2311.03490, version 6, 2025.
 
 [^2]: Ryan S. Brill, Ronald Yurko and Abraham J. Wyner, "Exploring the difficulty of estimating win probability: a simulation study", Journal of Quantitative Analysis in Sports 22(1), 2026, pages 105 to 115, as cited in Ian's direction of 9 November. We did not read this paper; Ian cites it on dependence among plays.
+
+[^3]: Rikiya Takehi, Jayden Teoh, Alex Zhang and Omar Khattab, MIT CSAIL, "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights", blog post, 2 November 2026, https://rikiyat.github.io/blog/weight-space-programming/. The authors call these "very early results", and no paper accompanies them. GPT-6 Astra was the only editor they tried. The main edit changed 131,072 of the model's 0.8 billion weights, or 0.016%. The 48.1% needed 50 rounds in which the model answered up to 512 practice problems; after 25 rounds the score was 14.1%. We did not test the method in this study.

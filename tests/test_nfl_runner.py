@@ -322,7 +322,7 @@ class Resume(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "sub" / "r.jsonl"
             orig = rt.post_once
-            rt.post_once = lambda payload, key: body(reply())
+            rt.post_once = lambda payload, key, url: body(reply())
             try:
                 seen = rt.run(jobs, path, "KEY-NOT-USED", workers=3)
             finally:
@@ -331,6 +331,38 @@ class Resume(unittest.TestCase):
             self.assertEqual(len(lines), 4)
             self.assertEqual(seen["ok"] + seen["bad_action"], 4)
             self.assertNotIn("KEY-NOT-USED", path.read_text())
+            self.assertEqual(
+                {json.loads(x)["server"] for x in lines}, {rt.OPENROUTER_URL}
+            )
+
+    def test_run_sends_to_the_named_server_and_records_it(self):
+        jobs = rt.plan(rt.load_cases()[:1], rt.MODELS[:1], ("none",), (1,))
+        local = "http://localhost:8000/v1/chat/completions"
+        urls = []
+
+        def fake(payload, key, url):
+            urls.append(url)
+            return body(reply())
+
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "r.jsonl"
+            orig = rt.post_once
+            rt.post_once = fake
+            try:
+                rt.run(jobs, path, "NOT-USED", workers=1, url=local)
+            finally:
+                rt.post_once = orig
+            self.assertEqual(urls, [local])
+            rec = json.loads(path.read_text())
+            self.assertEqual(rec["server"], local)
+            self.assertIsNone(rec["decoding_params"]["provider"])
+
+    def test_local_server_gets_no_provider_pin(self):
+        sent = []
+        rt.run_job(JOB, lambda p: sent.append(p) or body(reply()), server="http://x/v1")
+        rt.run_job(JOB, lambda p: sent.append(p) or body(reply()))
+        self.assertNotIn("provider", sent[0])
+        self.assertIn("provider", sent[1])
 
 
 if __name__ == "__main__":

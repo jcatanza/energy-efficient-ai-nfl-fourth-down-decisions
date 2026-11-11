@@ -244,8 +244,11 @@ def build_payload(job):
     return payload
 
 
-def post_once(payload, api_key):
-    """One HTTP attempt. Raises RetryableError for transient failures, PermanentError otherwise."""
+def post_once(payload, api_key, url=OPENROUTER_URL):
+    """One HTTP attempt to url (OpenRouter unless --server names another).
+
+    Raises RetryableError for transient failures, PermanentError otherwise.
+    """
     import requests
 
     headers = {
@@ -254,7 +257,7 @@ def post_once(payload, api_key):
     }
     try:
         resp = requests.post(
-            OPENROUTER_URL, headers=headers, json=payload, timeout=REQUEST_TIMEOUT_S
+            url, headers=headers, json=payload, timeout=REQUEST_TIMEOUT_S
         )
     except (requests.Timeout, requests.ConnectionError) as e:
         raise RetryableError(type(e).__name__)
@@ -302,9 +305,16 @@ def call_with_retry(post, payload, sleep=time.sleep):
             raise
 
 
-def run_job(job, post, code_version=None, sleep=time.sleep):
-    """Send one call and return its record. Never raises for a failed call."""
+def run_job(job, post, code_version=None, sleep=time.sleep, server=OPENROUTER_URL):
+    """Send one call and return its record. Never raises for a failed call.
+
+    A server other than OpenRouter gets no provider pin, which only OpenRouter reads.
+    Records written before 10 November 2026 have no "server" field; all of them came
+    from OpenRouter, so read the field with rec.get("server", OPENROUTER_URL).
+    """
     payload = build_payload(job)
+    if server != OPENROUTER_URL:
+        del payload["provider"]
     started = time.monotonic()
     rec = {
         "case_id": job["case_id"],
@@ -317,6 +327,7 @@ def run_job(job, post, code_version=None, sleep=time.sleep):
             for k in ("temperature", "max_tokens", "seed", "provider", "reasoning")
         },
         "code_version": code_version,
+        "server": server,
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
     try:
@@ -386,22 +397,26 @@ def code_version():
         return None
 
 
-def run(jobs, output, api_key, workers=DEFAULT_WORKERS):
-    """Send the jobs on several threads and append each record to output as it arrives."""
+def run(jobs, output, api_key, workers=DEFAULT_WORKERS, url=OPENROUTER_URL):
+    """Send the jobs on several threads and append each record to output as it arrives.
+
+    Each record notes the server it came from, so replies from OpenRouter and from a
+    Colab copy of a model are never mixed up.
+    """
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     lock, stop = threading.Lock(), threading.Event()
     version = code_version()
 
     def post(payload):
-        return post_once(payload, api_key)
+        return post_once(payload, api_key, url)
 
     seen = Counter()
 
     def work(job):
         if stop.is_set():
             return None
-        rec = run_job(job, post, version)
+        rec = run_job(job, post, version, server=url)
         with lock:
             with output.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -443,6 +458,12 @@ def main():
     ap.add_argument(
         "--dry-run", action="store_true", help="count the calls and send nothing"
     )
+    ap.add_argument(
+        "--server",
+        default=OPENROUTER_URL,
+        help="the chat-completions address to call; for a local vLLM copy of a model,"
+        " such as http://localhost:8000/v1/chat/completions (no key needed)",
+    )
     args = ap.parse_args()
 
     cases = load_cases(args.cases)
@@ -475,7 +496,11 @@ def main():
     print(f"{len(jobs)} calls to send; per model: {dict(per_model)}")
     if args.dry_run or not jobs:
         return
-    seen = run(jobs, out, load_key(args.key_file), args.workers)
+    if args.server == OPENROUTER_URL:
+        key = load_key(args.key_file)
+    else:
+        key = "NOT-USED"  # a local vLLM server asks for no key
+    seen = run(jobs, out, key, args.workers, url=args.server)
     print(f"finished: {dict(seen)}")
 
 

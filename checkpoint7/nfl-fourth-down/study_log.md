@@ -202,7 +202,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 1. Judge the rationales of the 200-play replies.
 2. Check the smaller judge on the reasons it alone flags.
 3. Run one reasoning model on Colab for Ian's hardware figures.
-4. Open pull requests for the stacked branches, in order: `jcat/nfl-200-plays`, `jcat/nfl-ml-baseline`, `jcat/nfl-qwen-colab`, `jcat/nfl-200-scores`, `jcat/nfl-report-prep`.
+4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Choose a conference venue, which Ian asks for.
 6. Receive Lu Zhu's second labels for sheet 2 (`judge/labels_sheet_2_second.csv`).
 7. Rerun systems B and C with the actions in random order (entry 13), for about $0.20.

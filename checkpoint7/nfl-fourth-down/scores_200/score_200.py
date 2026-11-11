@@ -298,7 +298,7 @@ def summary_lines(tables, key, ml):
     lines = [
         "## Every system on the 200 plays",
         "",
-        "| System | Who decides | What the prompt holds besides the game situation | Win probability given up per play, with the lowest and highest model in parentheses |",
+        "| System | Who decides | What the prompt holds besides the game situation | Win probability given up per valid reply, with the lowest and highest model in parentheses |",
         "|---|---|---|---|",
         "| A | nfl4th alone | No prompt; it takes the action with its own highest win probability | 0.00 |",
     ]
@@ -586,7 +586,8 @@ def main():
         "# Scores on the 200 plays",
         "",
         "Written by `scores_200/score_200.py`; the method is in that script's opening comment. "
-        "Win probability given up is in percentage points per play; 0 means nfl4th's best action. "
+        "Win probability given up is in percentage points; a model's figure is the mean over its "
+        "valid replies, and 0 means nfl4th's best action. "
         f"Each 95% range redraws whole games ({len(set(games.values()))} games hold the 200 plays).",
         "",
         *summary_lines(tables, key, ml),

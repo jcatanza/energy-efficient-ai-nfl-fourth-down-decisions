@@ -231,14 +231,22 @@ def choose_offered(probs, offered):
     return max(offered, key=lambda a: (probs.get(a, 0.0), -ACTIONS.index(a)))
 
 
-def game_range(values, games, n_boot=N_BOOT, seed=SEED):
-    """Mean of values, and the middle 95% of the means when whole games are redrawn.
+def game_means(values, games, n_boot=N_BOOT, seed=SEED):
+    """Mean of values, and the n_boot means when whole games are redrawn.
 
     Each redraw takes as many games as there are, at random with replacement, and averages
-    every play of the drawn games (a game drawn twice counts twice).
+    every play of the drawn games (a game drawn twice counts twice). With no values, the mean
+    is NaN and there are no redrawn means, so a table can say there is no data instead of
+    printing a number.
     """
     import numpy as np
 
+    if len(values) != len(games):
+        raise ValueError(
+            f"{len(values)} values but {len(games)} game labels; they must pair up"
+        )
+    if not len(values):
+        return float("nan"), np.array([])
     by_game = defaultdict(list)
     for v, g in zip(values, games):
         by_game[g].append(v)
@@ -248,8 +256,44 @@ def game_range(values, games, n_boot=N_BOOT, seed=SEED):
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(names), size=(n_boot, len(names)))
     means = sums[idx].sum(axis=1) / counts[idx].sum(axis=1)
+    return float(sums.sum() / counts.sum()), means
+
+
+def game_range(values, games, n_boot=N_BOOT, seed=SEED):
+    """Mean of values, and the middle 95% of the means when whole games are redrawn."""
+    import numpy as np
+
+    mean, means = game_means(values, games, n_boot, seed)
+    if not means.size:
+        return mean, float("nan"), float("nan")
     lo, hi = np.percentile(means, [2.5, 97.5])
-    return float(sums.sum() / counts.sum()), float(lo), float(hi)
+    return mean, float(lo), float(hi)
+
+
+def game_p(values, games, n_boot=N_BOOT, seed=SEED):
+    """Two-sided p-value that the mean is zero, from the same game redraws as game_range.
+
+    It is twice the smaller share of redrawn means on either side of zero, at most 1. With
+    10,000 redraws the smallest value it can give above zero is 0.0002. With no values it is
+    NaN, so that no data can never read as a significant result.
+    """
+    _, means = game_means(values, games, n_boot, seed)
+    if not means.size:
+        return float("nan")
+    return float(min(1.0, 2 * min((means <= 0).mean(), (means >= 0).mean())))
+
+
+def game_p_at_least(values, games, bound, n_boot=N_BOOT, seed=SEED):
+    """One-sided p-value that the mean is at or above bound, from the same game redraws.
+
+    It is the share of redrawn means at or above bound. The reliable test uses it with the
+    critical value as the bound: a 95% range whose upper end lies under the bound has a value
+    of at most 0.025. With no values it is NaN.
+    """
+    _, means = game_means(values, games, n_boot, seed)
+    if not means.size:
+        return float("nan")
+    return float((means >= bound).mean())
 
 
 def matrices(plays, inputs):

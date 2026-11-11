@@ -5,6 +5,7 @@ Run from the repo root:
     python -m unittest discover -s tests -v
 """
 
+import math
 import sys
 import unittest
 from collections import Counter
@@ -49,6 +50,48 @@ class TestPieces(unittest.TestCase):
         self.assertEqual(sc.excludes_zero((-0.1, -0.2, -0.01)), "yes")
         self.assertEqual(sc.excludes_zero((0.1, -0.2, 0.3)), "no")
         self.assertEqual(sc.f2(-0.001), "0.00")
+
+
+class TestHolm(unittest.TestCase):
+    """The Holm rule: p-values from the game redraws, adjusted within each set."""
+
+    def test_holm_skips_a_missing_p_value(self):
+        adj = sc.st.holm([0.01, None, float("nan"), 0.04])
+        self.assertAlmostEqual(adj[0], 0.02)
+        self.assertTrue(math.isnan(adj[1]) and math.isnan(adj[2]))
+        self.assertAlmostEqual(adj[3], 0.04)
+
+    def test_one_sided_p_counts_redraws_at_or_above_the_bound(self):
+        games = ["g1", "g2", "g3", "g4"]
+        self.assertEqual(sc.game_p_at_least([0.1, 0.2, 0.3, 0.2], games, 1.0), 0.0)
+        self.assertEqual(sc.game_p_at_least([2.0, 3.0, 2.5, 4.0], games, 1.0), 1.0)
+        self.assertTrue(math.isnan(sc.game_p_at_least([], [], 1.0)))
+
+    def test_paired_game_test_matches_paired_difference(self):
+        a = [
+            {"case_id": c, "outcome": "ok", "deficit_pp": v}
+            for c, v in (("p1", 1.0), ("p2", 3.0), ("p3", 2.0))
+        ]
+        b = [
+            {"case_id": c, "outcome": "ok", "deficit_pp": v}
+            for c, v in (("p1", 0.5), ("p2", 1.0), ("p3", 2.5))
+        ]
+        games = {"p1": "g1", "p2": "g2", "p3": "g3"}
+        n, rng_t, p = sc.paired_game_test(a, b, games)
+        self.assertEqual((n, rng_t), sc.paired_difference(a, b, games))
+        self.assertTrue(0.0 <= p <= 1.0)
+
+    def test_beyond_luck_cell(self):
+        self.assertEqual(sc.beyond_luck(0.0004), "yes (p < 0.001)")
+        self.assertEqual(sc.beyond_luck(0.085), "no (p = 0.085)")
+
+    def test_committed_scores_carry_the_holm_columns(self):
+        text = (STUDY / "results" / "scores_200.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "The C-minus-B column holds 15 tests and the D-minus-B column 13.", text
+        )
+        self.assertIn("adjusts it by Holm over all 43 model-and-system cells", text)
+        self.assertNotIn("do not allow for making many comparisons", sc.__doc__)
 
 
 class TestTheFiles(unittest.TestCase):

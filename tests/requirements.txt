@@ -1,5 +1,7 @@
-# Every package the offline tests in this folder use. Without nbformat or markdown, 9 tests
-# skip themselves instead of failing. Install, then run from the repo root:
+# Every package the offline tests in this folder use. Both nbformat and markdown are needed:
+# without them, 14 tests skip themselves instead of failing (7 need nbformat to read the two
+# Colab notebooks, 7 need markdown to check the HTML summary page). Install, then run from the
+# repo root:
 #     pip install -r tests/requirements.txt
 #     python -m unittest discover -s tests
 markdown

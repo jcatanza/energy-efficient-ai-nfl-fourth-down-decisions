@@ -24,8 +24,15 @@ highest model beside it.
 Each 95% range redraws whole games 10,000 times, because the 200 plays come from 93 games and
 plays from one game are alike. A difference between two systems of one model is paired by play:
 each play gives the mean of its valid replies in one system minus the mean in the other, and
-the range redraws games over those per-play differences. The ranges do not allow for making
-many comparisons.
+the range redraws games over those per-play differences.
+
+A result counts only after the Holm adjustment for many comparisons, as in the Phase 2 report.
+Each p-value comes from the same game redraws as the ranges. A difference is beyond luck when
+its two-sided p-value, adjusted within its set, is under 0.05; the C-minus-B set holds the 15
+models (F minus E for the large models), and the D-minus-B set the 13 small and reasoning
+models. A model is reliable after Holm when the share of redraws at or above the critical
+value, adjusted over all model-and-system cells, is under 0.025, the tail the range's upper
+end uses. Phase 2 did not adjust the reliable test; that column is new on 11 November 2026.
 
 A check recomputes Table 1 of the Phase 2 report from these files, on the 50 study plays
 (c01 to c50), with Qwen 2.5 7B's OpenRouter replies as that report used them.
@@ -35,6 +42,7 @@ A check recomputes Table 1 of the Phase 2 report from these files, on the 50 stu
 
 import csv
 import json
+import math
 import statistics
 import sys
 from collections import defaultdict
@@ -47,7 +55,7 @@ sys.path.insert(0, str(STUDY))
 sys.path.insert(0, str(STUDY / "ml_baseline"))
 
 import score_trial as st  # noqa: E402
-from ml_baseline import game_range  # noqa: E402
+from ml_baseline import game_p, game_p_at_least, game_range  # noqa: E402
 
 RESULTS = STUDY / "results"
 KEY_200 = STUDY / "cases_200" / "key.json"
@@ -108,6 +116,13 @@ GROUP_NAMES = {
     "reasoning": "Five small reasoning models",
     "large": "Claude Opus 5.5, GPT-5.6 Sol",
 }
+# Llama 3.2 1B's choices follow its random seed rather than the play (study log entry 11), so
+# from 11 November 2026 the group figures for the paper leave it out. The rows with it stay,
+# because the Phase 3 report quotes them.
+LLAMA_1B = "meta-llama/llama-3.2-1b-instruct"
+DIFF_ALPHA = 0.05  # a Holm-adjusted two-sided p under this is beyond luck
+RELIABLE_ALPHA = 0.025  # the one-sided tail the 95% range's upper end uses
+WITHOUT_1B = "Six small non-reasoning models, without Llama 3.2 1B"
 INPUTS = {
     "none": "Nothing",
     "components": "The probability of making the first down and of making the field goal",
@@ -158,7 +173,8 @@ def model_scores(rows, games):
     ok = [r for r in rows if r["outcome"] == "ok"]
     if not ok:
         return None
-    given = game_range([r["deficit_pp"] for r in ok], [games[r["case_id"]] for r in ok])
+    vals, ids = [r["deficit_pp"] for r in ok], [games[r["case_id"]] for r in ok]
+    given = game_range(vals, ids)
     worst = [r["deficit_pp"] if r["outcome"] == "ok" else r["worst_pp"] for r in rows]
     by_kind = {
         kind: st.mean([r["deficit_pp"] for r in ok if r["kind"] == kind])
@@ -168,6 +184,7 @@ def model_scores(rows, games):
         "valid": len(ok),
         "calls": len(rows),
         "given": given,
+        "p_over": game_p_at_least(vals, ids, st.CRITICAL_VALUE_PP),
         "worst": st.mean(worst),
         "best": sum(r["match"] for r in ok) / len(ok),
         "tries": sum(r["chosen"] == TRY for r in ok) / len(ok),
@@ -193,12 +210,23 @@ def per_play_means(rows):
     return {c: st.mean(v) for c, v in acc.items()}
 
 
-def paired_difference(rows_a, rows_b, games):
-    """Mean over plays of (play mean in a) minus (play mean in b), with a game-redraw range."""
+def paired_diffs(rows_a, rows_b, games):
+    """Per-play (mean in a) minus (mean in b) on the plays both have, with each play's game."""
     a, b = per_play_means(rows_a), per_play_means(rows_b)
     plays = sorted(set(a) & set(b))
-    diffs = [a[c] - b[c] for c in plays]
-    return len(plays), game_range(diffs, [games[c] for c in plays])
+    return [a[c] - b[c] for c in plays], [games[c] for c in plays]
+
+
+def paired_difference(rows_a, rows_b, games):
+    """Mean over plays of (play mean in a) minus (play mean in b), with a game-redraw range."""
+    diffs, ids = paired_diffs(rows_a, rows_b, games)
+    return len(diffs), game_range(diffs, ids)
+
+
+def paired_game_test(rows_a, rows_b, games):
+    """paired_difference plus the two-sided p-value from the same game redraws."""
+    diffs, ids = paired_diffs(rows_a, rows_b, games)
+    return len(diffs), game_range(diffs, ids), game_p(diffs, ids)
 
 
 def split(rows):
@@ -270,7 +298,17 @@ def f2(x):
 
 
 def rng(t):
+    """A mean with its 95% range, or "no valid replies" when the mean is NaN (no data)."""
+    if math.isnan(t[0]):
+        return "no valid replies"
     return f"{f2(t[0])} ({f2(t[1])} to {f2(t[2])})"
+
+
+def p_text(p):
+    """A p-value as the tables print it; "no p-value" when it is NaN (no data)."""
+    if math.isnan(p):
+        return "no p-value"
+    return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
 
 
 def share(pair):
@@ -309,6 +347,14 @@ def summary_lines(tables, key, ml):
             lines.append(
                 f"| {system} | {GROUP_NAMES[group]} | {INPUTS[cond]} | {f2(avg)} ({f2(lo)} to {f2(hi)}) |"
             )
+        if group == "small":
+            for cond, system in SYSTEM[group].items():
+                avg, lo, hi = group_figure(
+                    tables[group], [m for m in models if m != LLAMA_1B], cond
+                )
+                lines.append(
+                    f"| {system} | {WITHOUT_1B} | {INPUTS[cond]} | {f2(avg)} ({f2(lo)} to {f2(hi)}) |"
+                )
     for cond, system in SYSTEM["large"].items():
         figs = ", ".join(f2(tables["large"][m][cond]["given"][0]) for m in LARGE)
         lines.append(f"| {system} | {GROUP_NAMES['large']} | {INPUTS[cond]} | {figs} |")
@@ -318,60 +364,90 @@ def summary_lines(tables, key, ml):
         "",
         "For B, C and D the figure is the average of the group's models; for E and F it is each "
         "large model's own figure. The reasoning group leaves out the Qwen3.5-9B control with its "
-        "reasoning switched off; its rows are in the next table.",
+        "reasoning switched off; its rows are in the next table. The rows without Llama 3.2 1B "
+        "leave it out of the average, because its choices follow its random seed rather than the "
+        "play; from 11 November 2026 the paper uses them.",
         "",
     ]
     return lines
 
 
 def model_lines(tables):
+    cells = [
+        (m, system, tables[group][m][cond])
+        for group in ("small", "reasoning", "large")
+        for m in LISTED[group]
+        for cond, system in SYSTEM[group].items()
+        if tables[group][m].get(cond) is not None
+    ]
+    adjusted = st.holm([s["p_over"] for *_, s in cells])
     lines = [
         "## Each model",
         "",
         "Given up is the mean over valid replies, with its 95% range. Reliable means the whole "
-        f"range lies under the critical value of {st.CRITICAL_VALUE_PP:.1f}.",
+        f"range lies under the critical value of {st.CRITICAL_VALUE_PP:.1f}. Reliable after Holm "
+        "takes the share of game redraws at or above the critical value as a one-sided p-value, "
+        f"adjusts it by Holm over all {len(cells)} model-and-system cells below, and passes a cell "
+        f"whose adjusted value is under {RELIABLE_ALPHA}. Phase 2 did not adjust the reliable test.",
         "",
-        "| Model | System | Valid replies | Given up (95% range) | Reliable | Invalid counted as worst | Best action chosen | Tries for a first down | Close / clear plays | Same decision in two runs |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| Model | System | Valid replies | Given up (95% range) | Reliable | Reliable after Holm (adjusted p) | Invalid counted as worst | Best action chosen | Tries for a first down | Close / clear plays | Same decision in two runs |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
-    for group in ("small", "reasoning", "large"):
-        for m in LISTED[group]:
-            for cond, system in SYSTEM[group].items():
-                s = tables[group][m].get(cond)
-                if s is None:
-                    continue
-                lines.append(
-                    f"| {NAMES[m]} | {system} | {s['valid']:,} of {s['calls']:,} | {rng(s['given'])} "
-                    f"| {reliable(s['given'])} | {f2(s['worst'])} | {st.pc(s['best'])} | {st.pc(s['tries'])} "
-                    f"| {f2(s['close'])} / {f2(s['clear'])} | {share(s['runs_same'])} |"
-                )
+    for (m, system, s), q in zip(cells, adjusted):
+        after = f"{'yes' if q < RELIABLE_ALPHA else 'no'} ({p_text(q)})"
+        lines.append(
+            f"| {NAMES[m]} | {system} | {s['valid']:,} of {s['calls']:,} | {rng(s['given'])} "
+            f"| {reliable(s['given'])} | {after} | {f2(s['worst'])} | {st.pc(s['best'])} "
+            f"| {st.pc(s['tries'])} | {f2(s['close'])} / {f2(s['clear'])} | {share(s['runs_same'])} |"
+        )
     lines.append("")
     return lines
 
 
+def beyond_luck(q):
+    """A Holm-adjusted two-sided p-value as a table cell."""
+    return f"{'yes' if q < DIFF_ALPHA else 'no'} ({p_text(q)})"
+
+
 def difference_lines(split_rows, games):
+    c_tests, d_tests = [], []
+    for group in ("small", "reasoning"):
+        for m in LISTED[group]:
+            by = split_rows[group][m]
+            c_tests.append(
+                (NAMES[m], *paired_game_test(by["components"], by["none"], games))
+            )
+            d_tests.append((NAMES[m], *paired_game_test(by["full"], by["none"], games)))
+    for m in LARGE:
+        by = split_rows["large"][m]
+        name = f"{NAMES[m]} (F minus E)"
+        c_tests.append((name, *paired_game_test(by["components"], by["none"], games)))
+    c_adj = st.holm([p for *_, p in c_tests])
+    d_adj = st.holm([p for *_, p in d_tests])
     lines = [
         "## What the extra numbers change, model by model",
         "",
         "Each difference is paired by play and is in percentage points per play; a negative value "
-        "means the model gives up less with the extra numbers.",
+        "means the model gives up less with the extra numbers. Excludes zero is the check before "
+        "allowing for many comparisons. A difference is beyond luck when its two-sided p-value, "
+        "from the same game redraws as the range and adjusted by Holm within its column, is under "
+        f"{DIFF_ALPHA}. The C-minus-B column holds {len(c_tests)} tests and the D-minus-B column "
+        f"{len(d_tests)}.",
         "",
-        "| Model | C minus B (95% range) | Excludes zero | D minus B (95% range) | Excludes zero | Plays compared (C, D) |",
-        "|---|---|---|---|---|---|",
+        "| Model | C minus B (95% range) | Excludes zero | Beyond luck after Holm (adjusted p) | D minus B (95% range) | Excludes zero | Beyond luck after Holm (adjusted p) | Plays compared (C, D) |",
+        "|---|---|---|---|---|---|---|---|",
     ]
-    for group in ("small", "reasoning"):
-        for m in LISTED[group]:
-            by = split_rows[group][m]
-            n_c, dc = paired_difference(by["components"], by["none"], games)
-            n_d, dd = paired_difference(by["full"], by["none"], games)
-            lines.append(
-                f"| {NAMES[m]} | {rng(dc)} | {excludes_zero(dc)} | {rng(dd)} | {excludes_zero(dd)} | {n_c}, {n_d} |"
+    for i, (name, n_c, dc, _) in enumerate(c_tests):
+        if i < len(d_tests):
+            _, n_d, dd, _ = d_tests[i]
+            d_cells, n_text = (
+                f"{rng(dd)} | {excludes_zero(dd)} | {beyond_luck(d_adj[i])}",
+                f"{n_c}, {n_d}",
             )
-    by = split_rows["large"]
-    for m in LARGE:
-        n_f, df = paired_difference(by[m]["components"], by[m]["none"], games)
+        else:
+            d_cells, n_text = "- | - | -", f"{n_c}, -"
         lines.append(
-            f"| {NAMES[m]} (F minus E) | {rng(df)} | {excludes_zero(df)} | - | - | {n_f}, - |"
+            f"| {name} | {rng(dc)} | {excludes_zero(dc)} | {beyond_luck(c_adj[i])} | {d_cells} | {n_text} |"
         )
     lines.append("")
     return lines

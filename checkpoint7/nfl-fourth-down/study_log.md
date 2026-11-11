@@ -9,6 +9,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Win probability given up:** the best action's chance of winning minus the chosen action's, in percentage points. 0 means the model chose nfl4th's best action.
 - **Critical value:** 1.0 percentage point. A model is reliable when its whole 95% range lies under it.
 - **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
+- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model is reliable after Holm when its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The Phase 2 report set this rule for differences; entry 19 extends it to the reliable test.
 - **Systems A to F:** the six systems of the scope directive that Ian, the project supervisor, sent on 9 November 2026.
 
 | System | Who decides | What the prompt holds besides the game situation |
@@ -21,6 +22,58 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | F | A large model | As in C |
 
 ## 11 November 2026
+
+### 19. The Phase 3 results after the Holm adjustment
+
+The evidence is in `results/scores_200.md`, which `scores_200/score_200.py` writes. Lu Zhu asked on 11 November whether the 95% ranges of the Phase 3 report are Holm adjusted. They are not. The Phase 2 report applied the adjustment to its differences, but the 200-play scorer reported ranges only, and the Phase 3 report listed this as limit 6. The scorer now gives Holm-adjusted p-values beside each range.
+
+- **Two of the nine changes from the success probabilities no longer pass.** The range of C minus B excludes zero for 9 of the 15 models, and 7 pass after the adjustment over those 15. Gemma 4 26B A4B (-0.10 points, adjusted p = 0.085) and Nemotron 3 Nano 30B A3B (+0.37, adjusted p = 0.123) do not.
+- **One of the fourteen reliable results no longer passes.** Of 43 model-and-system cells, 14 have their whole range under the critical value, and 13 pass after the adjustment over all 43. Ministral 8B in system C does not (0.58, range 0.32 to 0.92, adjusted p = 0.297). Phase 2 never adjusted the reliable test, so this part of the rule is new.
+- **The H1 result stands.** Gemma 4 26B A4B in system C stays reliable after the adjustment.
+- **The order test already used the rule.** Entries 15 and 17 give Holm-adjusted p-values for the 12 single-model tests.
+
+### 18. With no data, the game redraws now say so
+
+Joseph asked on 11 November that the game-redraw functions in `ml_baseline/ml_baseline.py` fail gracefully on an empty list of results. Checking them showed a worse fault than a crash.
+
+- **Before the fix, no data could read as a significant result.** With no values, `game_p` returned 0.0, which the tables print as "p < 0.001". `game_range` returned "not a number" (NaN) for the mean and the 95% range, with warnings.
+- **Mismatched lists were cut short without a word.** When the list of values and the list of games had different lengths, the extra values were dropped.
+- **The fix makes the tables say there is no data.** With no values, the mean, the range and the p-value are NaN, and the tables print "no valid replies" and "no p-value". The Holm adjustment leaves out a test with no data. Mismatched lists now stop with an error that gives both lengths.
+- **No result changes.** Every model has valid replies on all 200 plays, so no committed result reached the empty case. All four scripts that use these functions were rerun, and every number in their results files is unchanged. Three table descriptions in the order-test files now name the measure, win probability given up.
+
+### 17. The date check: the usual order reproduces, so the order effect stands
+
+The evidence is in `results/position_date_check.md`, which `position/score_position.py` writes from `results/trial_200_usual_rerun_bc.jsonl`. The six models answered systems B and C again in the usual order on 11 November, the day of the reversed run: 7,200 calls, $0.17 billed. The earlier usual-order runs were made on 8 to 10 November.
+
+- **The usual order reproduces.** Today's usual order minus the earlier one is -0.02 points (95% range -0.07 to 0.03) in B and -0.01 (-0.04 to 0.02) in C, for the six models. On the same play, system and seed, each model made the same choice on 92% to 99% of its replies.
+- **Run on the same day, the order still matters in B and not on average in C.** Reversed minus today's usual order is -0.41 (-0.71 to -0.14), p = 0.002, in B and +0.11 (-0.17 to 0.38), p = 0.46, in C. So the change of entry 15 comes from the order, not from the date.
+- **The success probabilities' gain reproduces in the usual order and mostly goes in reverse.** C minus B is -0.68 in the earlier usual order, -0.67 today and -0.15 (-0.37 to 0.07) in reverse order.
+- The p-values here and in `results/position_scores_bc.md` come from the same 10,000 game redraws as the 95% ranges (`game_p` in `ml_baseline/ml_baseline.py`). Llama 3.2 1B's B figure moved most between the dates, by -0.28 points; it is out of the group averages (entry 16).
+
+### 16. Llama 3.2 1B leaves the group averages
+
+Joseph Catanzarite decided on 11 November 2026 to leave Llama 3.2 1B out of the group averages, because its choices follow its random seed rather than the play (entry 11). Its own figures stay in every per-model table. `results/scores_200.md` and both position-test files now give the group rows without it beside the rows with it, which the Phase 3 report quotes.
+
+| Average of the small non-reasoning models, win probability given up per valid reply | With Llama 3.2 1B (seven models) | Without it (six models) |
+|---|---|---|
+| System B | 2.32 | 2.28 |
+| System C | 1.52 | 1.38 |
+| System D | 1.77 | 1.62 |
+
+Leaving it out changes no conclusion of entries 13 and 15. In the position tests, reversed minus usual becomes -0.40 (95% range -0.68 to -0.14) in B, against -0.43 with it; +0.20 (-0.08 to +0.47) in C, against +0.10; and -0.26 (-0.47 to -0.06) in D, against -0.35. C minus B becomes -0.76 (-1.11 to -0.42) in the usual order and -0.15 (-0.41 to +0.10) in reverse order.
+
+### 15. Systems B and C with the actions reversed: the success probabilities' gain mostly goes
+
+The evidence is in `results/position_scores_bc.md`, which `position/score_position.py` writes from `results/trial_200_position_bc.jsonl`. The reversed prompts are in `position/cases_reordered.json`, written by `position/make_reordered.py`, which now also reverses system C's two success probabilities, so the field goal's chance comes first. The system B and D prompts in that file are unchanged, and the system D results of entry 13 reproduce exactly.
+
+The six small non-reasoning models that OpenRouter still serves answered systems B and C again with the actions in reverse order: 7,200 calls, $0.18 billed. The rule fixed before the results was that the order matters in a system when the six models' paired difference, reversed minus usual, has a 95% range that excludes zero.
+
+- **By that rule, the order matters in B and not in C.** In B, reversing lowered the win probability given up by 0.43 points (95% range 0.17 to 0.72). In C the change was 0.10 points (-0.19 to 0.38). In C, though, the models moved in opposite directions: Llama 3.2 3B gave up 0.73 less, while Command R7B, Llama 3.1 8B and Ministral 8B gave up 0.54 to 0.79 more.
+- **The success probabilities' gain mostly goes in reverse order.** This comparison and the next were read after the results were seen. Across the six models, C minus B is -0.68 points (-0.96 to -0.41) in the usual order and -0.15 (-0.37 to 0.07) in reverse order. Ministral 8B's gain falls from 1.96 points to 0.04, and the gains of Llama 3.1 8B (0.99) and Command R7B (0.66) fall to none. Gemma 3 4B is the exception: it gains 0.61 points in reverse order and none in the usual order.
+- **Ministral 8B is not reliable in C in reverse order.** It gives up 1.13 (0.78 to 1.49), against 0.58 (0.32 to 0.92) in the usual order. No small non-reasoning model is reliable in B or C in reverse order.
+- **The misses follow the action for some models and the position for others, and the split differs by system.** In B, Llama 3.1 8B (85% of its misses) and Llama 3.2 1B (79%) mostly pick the action listed first; the other four mostly still try for a first down, as in D. In C, Ministral 8B (96%), Llama 3.1 8B (95%), Llama 3.2 1B (78%) and Gemma 3 4B (66%) mostly pick the action listed first, Llama 3.2 3B splits (52% try for a first down, 43% pick the first-listed action), and only Command R7B (100%) still tries for a first down.
+- **For the reports and the paper:** the Phase 3 report says the success probabilities help the small non-reasoning models and make Ministral 8B reliable. Both hold only in the order the prompts used. The reasoning models and the large models did not take this test. Gemma 4 26B A4B, on which Finding A rests, would cost about $0.39 to test in B and C, and all five reasoning models and the control about $2.29, from their billed costs on the usual order.
+- With six models and two systems, some per-model ranges will exclude zero by chance (the report's Limit 6).
 
 ### 14. Checks of the rationales: two paused, one done on 50 plays, one dropped
 
@@ -205,7 +258,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Choose a conference venue, which Ian asks for.
 6. Receive Lu Zhu's second labels for sheet 2 (`judge/labels_sheet_2_second.csv`).
-7. Rerun systems B and C with the actions in random order (entry 13), for about $0.20.
+7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Still open: the same test for the reasoning models, about $0.39 for Gemma 4 26B A4B alone and $2.29 for all six reasoning runs.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Extend the repeated-rationale count to the 200-play replies (entry 14).
 10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.

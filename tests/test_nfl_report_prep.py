@@ -7,9 +7,12 @@ Run from the repo root:
     python -m unittest discover -s tests -v
 """
 
+import hashlib
 import json
+import math
 import sys
 import unittest
+import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,6 +57,51 @@ class TestReorder(unittest.TestCase):
     def test_a_block_missing_an_action_stops(self):
         with self.assertRaises(ValueError):
             mr.reorder_prompt("- field_goal: x\n", [TRY, FG], [FG, TRY])
+
+    def test_system_c_success_probabilities_follow_the_new_order(self):
+        for c in self.cases[:5]:
+            old = c["prompts"]["components"]
+            new = mr.reorder_prompt(old, c["actions"], list(reversed(c["actions"])))
+            self.assertLess(
+                new.index("- Chance the field goal is good: "),
+                new.index("- Chance of making the first down: "),
+            )
+            self.assertTrue(mr.same_lines_but_reply(old, new))
+
+    def test_committed_file_flips_c_and_keeps_the_d_test_prompts(self):
+        new = json.loads(mr.OUT.read_text())["cases"]
+        for c in new:
+            p = c["prompts"]["components"]
+            self.assertLess(
+                p.index("- Chance the field goal is good: "),
+                p.index("- Chance of making the first down: "),
+            )
+        recorded = {
+            (r["case_id"], r["prompt_sha256"])
+            for r in map(
+                json.loads,
+                (STUDY / "results" / "trial_200_position.jsonl")
+                .read_text()
+                .splitlines(),
+            )
+        }
+        now = {
+            (c["case_id"], hashlib.sha256(c["prompts"]["full"].encode()).hexdigest())
+            for c in new
+        }
+        self.assertEqual(now, recorded)
+
+    def test_a_success_probability_given_twice_stops(self):
+        lines = [
+            "- Chance of making the first down: 31%",
+            "- Chance of making the first down: 40%",
+        ]
+        with self.assertRaises(ValueError):
+            mr.reorder_estimates(lines, [FG, TRY])
+
+    def test_prompts_without_success_probabilities_are_untouched(self):
+        lines = ["Actions:", "- field_goal: attempt a field goal."]
+        self.assertEqual(mr.reorder_estimates(lines, [FG, TRY]), lines)
 
 
 class TestDateTest(unittest.TestCase):
@@ -220,6 +268,70 @@ class TestScorePosition(unittest.TestCase):
         recs = sp.st.load_latest(sp.REORDERED)
         self.assertEqual(len(recs), 3600)
         self.assertEqual({r["model_id"] for r in recs}, set(sp.MODELS))
+
+    def test_holm_keeps_order_and_never_falls(self):
+        self.assertEqual(sc.st.holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+
+    def test_p_is_one_when_every_difference_is_zero(self):
+        self.assertEqual(sc.game_p([0.0, 0.0, 0.0], ["g1", "g2", "g3"]), 1.0)
+
+    def test_p_is_small_when_every_difference_is_positive(self):
+        p = sc.game_p([1.0, 2.0, 1.5, 0.5], ["g1", "g2", "g3", "g4"])
+        self.assertLess(p, 0.001)
+
+    def test_saved_usual_order_rerun_has_every_call(self):
+        if not sp.RERUN_BC.exists():
+            self.skipTest("the same-day rerun has not been saved yet")
+        recs = sp.st.load_latest(sp.RERUN_BC)
+        self.assertEqual(len(recs), 7200)
+        self.assertEqual({r["condition"] for r in recs}, set(sp.SYSTEMS_BC))
+
+    def test_saved_b_and_c_run_has_every_call(self):
+        if not sp.REORDERED_BC.exists():
+            self.skipTest("the systems B and C run has not been saved yet")
+        recs = sp.st.load_latest(sp.REORDERED_BC)
+        self.assertEqual(len(recs), 7200)
+        self.assertEqual({r["model_id"] for r in recs}, set(sp.MODELS))
+        self.assertEqual({r["condition"] for r in recs}, set(sp.SYSTEMS_BC))
+
+
+class TestNoData(unittest.TestCase):
+    """With no values the game redraws give NaN, never a number, and the tables say so."""
+
+    def test_range_is_nan_without_warnings(self):
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            mean, lo, hi = sc.game_range([], [])
+        self.assertTrue(math.isnan(mean) and math.isnan(lo) and math.isnan(hi))
+
+    def test_p_is_nan_not_zero(self):
+        # Before the fix this was 0.0, which printed as "p < 0.001" on no data.
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            self.assertTrue(math.isnan(sc.game_p([], [])))
+
+    def test_values_and_games_must_pair_up(self):
+        with self.assertRaisesRegex(ValueError, "3 values but 2 game labels"):
+            sc.game_range([1.0, 2.0, 3.0], ["g1", "g2"])
+
+    def test_paired_test_with_no_shared_plays(self):
+        n, (mean, lo, hi), p = sc.paired_game_test([], [], {})
+        self.assertEqual(n, 0)
+        self.assertTrue(all(math.isnan(x) for x in (mean, lo, hi, p)))
+
+    def test_tables_print_words_not_nan(self):
+        nan = float("nan")
+        self.assertEqual(sc.rng((nan, nan, nan)), "no valid replies")
+        self.assertEqual(sc.p_text(nan), "no p-value")
+        self.assertEqual(sc.rng((1.234, 0.5, 2.0)), "1.23 (0.50 to 2.00)")
+        self.assertEqual(sc.rng((-0.004, -0.5, 0.5)), "0.00 (-0.50 to 0.50)")
+        self.assertEqual(sc.p_text(0.0004), "p < 0.001")
+
+    def test_holm_leaves_out_a_test_with_no_data(self):
+        adj = sc.st.holm([0.01, float("nan"), 0.04])
+        self.assertAlmostEqual(adj[0], 0.02)
+        self.assertTrue(math.isnan(adj[1]))
+        self.assertAlmostEqual(adj[2], 0.04)
 
 
 if __name__ == "__main__":

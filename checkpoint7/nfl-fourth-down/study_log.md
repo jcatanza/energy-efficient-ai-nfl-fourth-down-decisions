@@ -22,6 +22,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 11 November 2026
 
+### 14. Checks of the rationales: two paused, one done on 50 plays, one dropped
+
+Each check asks whether a model's rationale supports its decision. All four were proposed early on 10 November, before the team turned to Ian's scope directive of 9 November. The decisions are Joseph Catanzarite's, of 10 November 2026.
+
+- **Structured claims: paused.** The reply form would ask the model to list the claims behind its rationale, each tied to one line of the prompt, as in the oil-well study's claims checks. A claim might read `{"claim": "We trail by 7 points", "uses": "score"}`. A program could then check every claim against the prompt, and a claim tied to no line would count as unsupported. On the 50 plays, the estimate was under $0.10 for the seven small non-reasoning models and about $4 more for the two large models. The risk is that a new reply form changes the decisions, as the reason-first rerun showed, and Llama 3.2 1B may break the format. It waits, with the change-the-situation test, until the work due on 19 November is done.
+- **Change the situation: paused.** The test changes one fact on each play, such as the score, so that nfl4th's best action changes. The models then answer again, and the test asks whether the decision and the rationale change sensibly. Each changed play needs new win probabilities from nfl4th. On 50 plays, the estimate was about a day of work, under $1 for the seven small non-reasoning models and about $4 more for the two large models. It waits on the same terms as structured claims.
+- **Repeated rationales: done on 50 plays.** A rationale that appears word for word on different plays cannot be about any one play. On the 50 plays, 64 of Llama 3.2 1B's 374 valid replies repeat a rationale it gave on another play. Llama 3.1 8B, Ministral 8B and both large models repeat none. The count is in `results/repeated_reasons.md`, written by `reasons/repeated.py`, and in appendix A.5 of the Phase 2 report. Extending it to the 200-play replies and the reasoning models costs nothing and is open.
+- **A similarity measure: dropped.** It would score how close each rationale's wording is to a statement of each action. The natural-language inference model, a small model that decides whether one text implies another, is the stronger method of this kind. It agreed with the hand labels on 37 and 40 of 50, under the pass mark of 45, so the similarity measure would very likely fail too.
+
 ### 13. The position test: both causes are real, and they differ by model
 
 The evidence is in `results/position_scores.md`, which `position/score_position.py` writes. The reversed prompts are in `position/cases_reordered.json`, written by `position/make_reordered.py`.
@@ -154,7 +163,7 @@ The counts come from the section "Counts for the study log" in `results/scores_2
 
 A blog post of 2 November 2026 by four MIT CSAIL researchers (Takehi, Teoh, Zhang and Khattab) describes it. A large model reads a smaller model's weights and edits them directly to meet a plain-language goal, with no gradient training. Source: https://rikiyat.github.io/blog/weight-space-programming/
 
-- **Headline:** GPT-6 Astra edited 131,072 weights of Qwen3.5-0.8B, about 0.016% of them. The model's score on the MATH-500 problems rose from 7.9% to 48.1%. Astra had a budget of 50 runs of the model on practice problems.
+- **Headline:** GPT-6 Astra edited 131,072 weights of Qwen3.5-0.8B, about 0.016% of them. The model's score on the MATH-500 problems rose from 7.9% to 48.1%. Astra had a budget of 50 rounds, in each of which the model answered up to 512 practice problems; after 25 rounds the score was 14.1%.
 - **Limit:** it failed on Gemma 3 270M. The authors conclude it "could remove an obstacle that hid an ability, but it could not add an ability the model lacked."
 - **Editor:** only GPT-6 Astra was tested as the editor. The authors call it "a general-purpose frontier model, used as it is". They released their setup, which ran the editor through a coding tool with a Python sandbox and no graphics processor. Nobody tested Claude as the editor.
 - **Status:** it is a blog post from one team, with no paper. No experiment edited a judge or a classifier.
@@ -196,6 +205,10 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 4. Open pull requests for the stacked branches, in order: `jcat/nfl-200-plays`, `jcat/nfl-ml-baseline`, `jcat/nfl-qwen-colab`, `jcat/nfl-200-scores`, `jcat/nfl-report-prep`.
 5. Choose a conference venue, which Ian asks for.
 6. Receive Lu Zhu's second labels for sheet 2 (`judge/labels_sheet_2_second.csv`).
+7. Rerun systems B and C with the actions in random order (entry 13), for about $0.20.
+8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
+9. Extend the repeated-rationale count to the 200-play replies (entry 14).
+10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.
 
 ## Where earlier decisions are recorded
 

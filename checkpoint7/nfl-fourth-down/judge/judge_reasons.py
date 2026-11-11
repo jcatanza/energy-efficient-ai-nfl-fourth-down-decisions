@@ -202,21 +202,24 @@ def judge_key(rec):
     return (*reply_key(rec), rec["judge_run"])
 
 
-def build_payload(job):
+def build_payload(job, model=JUDGE_MODEL, pin=JUDGE_PIN):
+    """The request for one judge call; weaker_judge.py passes a smaller model and its hosts."""
     return {
-        "model": JUDGE_MODEL,
+        "model": model,
         "messages": [{"role": "user", "content": job["prompt"]}],
         "temperature": TEMPERATURE,
         "max_tokens": MAX_TOKENS,
         "seed": job["judge_run"],
         "reasoning": {"effort": REASONING_EFFORT},
-        "provider": {"order": list(JUDGE_PIN), "allow_fallbacks": False},
+        "provider": {"order": list(pin), "allow_fallbacks": False},
     }
 
 
-def judge_job(job, post, code_version=None, sleep=time.sleep):
+def judge_job(
+    job, post, code_version=None, sleep=time.sleep, model=JUDGE_MODEL, pin=JUDGE_PIN
+):
     """Send one judge call and return its record. Never raises for a failed call."""
-    payload = build_payload(job)
+    payload = build_payload(job, model, pin)
     started = time.monotonic()
     rec = {
         "model_id": job["model_id"],
@@ -224,7 +227,7 @@ def judge_job(job, post, code_version=None, sleep=time.sleep):
         "condition": job["condition"],
         "seed": job["seed"],
         "judge_run": job["judge_run"],
-        "judge_model": JUDGE_MODEL,
+        "judge_model": model,
         "prompt_sha256": hashlib.sha256(job["prompt"].encode()).hexdigest(),
         "code_version": code_version,
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -271,7 +274,9 @@ def latest_judgements(path):
     return latest
 
 
-def run(jobs, output, api_key, workers=rt.DEFAULT_WORKERS):
+def run(
+    jobs, output, api_key, workers=rt.DEFAULT_WORKERS, model=JUDGE_MODEL, pin=JUDGE_PIN
+):
     """Send the jobs on several threads and append each record to output as it arrives."""
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -285,7 +290,7 @@ def run(jobs, output, api_key, workers=rt.DEFAULT_WORKERS):
     def work(job):
         if stop.is_set():
             return None
-        rec = judge_job(job, post, version)
+        rec = judge_job(job, post, version, model=model, pin=pin)
         with lock:
             with output.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")

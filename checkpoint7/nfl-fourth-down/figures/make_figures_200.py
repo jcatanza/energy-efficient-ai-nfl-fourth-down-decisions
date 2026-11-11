@@ -47,8 +47,51 @@ SHORT = {  # two-line names that fit under one tick
 }
 LABEL = {
     "none": "No numbers (B, or E for a large model)",
-    "components": "Plus the two success chances (C, or F)",
+    "components": "Plus the success probabilities for 1st down and field goal attempts (C, or F)",
 }
+# Color shows the system; the marker's shape shows the kind of model.
+MARKER = {"small": "o", "reasoning": "s", "large": "D"}
+KIND = {
+    "small": "Small model, no reasoning",
+    "reasoning": "Small reasoning model",
+    "large": "Large model",
+}
+
+
+def point(ax, x, r, color, marker):
+    """One model's figure and its 95% range, as figures/make_figures.py draws them."""
+    ax.errorbar(
+        x,
+        r["given"],
+        yerr=[[r["given"] - r["given_lo"]], [r["given_hi"] - r["given"]]],
+        fmt=marker,
+        markersize=6,
+        color=color,
+        ecolor=color,
+        elinewidth=1.5,
+        capsize=0,
+        markeredgecolor=mf.SURFACE,
+        markeredgewidth=1.5,
+    )
+
+
+def legend(ax, conds, kinds, **where):
+    """A legend that names colors and shapes apart: colored bars for the systems, gray markers
+    for the kinds of model, then the two reference lines drawn on the axes."""
+    from matplotlib.lines import Line2D
+
+    handles, labels = ax.get_legend_handles_labels()
+    for cond, text in conds:
+        handles.append(Line2D([], [], color=COLOR[cond], linewidth=3))
+        labels.append(text)
+    for g in kinds:
+        handles.append(
+            Line2D(
+                [], [], marker=MARKER[g], linestyle="none", color=mf.MUTED, markersize=6
+            )
+        )
+        labels.append(KIND[g])
+    ax.legend(handles, labels, frameon=False, fontsize=7.5, **where)
 
 
 def tables():
@@ -115,22 +158,14 @@ def fig_size(tab, plt):
             (g, m)
             for m in sorted(models, key=lambda m: FACTS[m.split("#")[0]]["parameters"])
         ]
-    fig, ax = plt.subplots(figsize=(11, 5.6), dpi=150)
+    fig, ax = plt.subplots(figsize=(13, 5.8), dpi=150)
     fig.patch.set_facecolor(mf.SURFACE)
     dodge = {"none": -0.15, "components": 0.15}
     for cond in ("none", "components"):
-        first = True
         for i, (g, m) in enumerate(order):
             s = tab[g][m].get(cond)
             if s:
-                mf._point(
-                    ax,
-                    i + dodge[cond],
-                    as_point(s),
-                    COLOR[cond],
-                    LABEL[cond].split(" (")[0] if first else None,
-                )
-                first = False
+                point(ax, i + dodge[cond], as_point(s), COLOR[cond], MARKER[g])
     split_at = len(groups[0][1]) - 0.5
     ax.axvline(split_at, color=mf.GRID, linewidth=1)
     top = max(
@@ -143,19 +178,26 @@ def fig_size(tab, plt):
     ):
         ax.text(x, top * 1.06, text, ha="center", va="top", fontsize=8.5, color=mf.INK)
     ax.set_xticks(range(len(order)))
-    ax.set_xticklabels([size_label(m) for _, m in order], fontsize=7.5)
+    ax.set_xticklabels([size_label(m) for _, m in order], fontsize=7)
     ax.set_xlim(-0.6, len(order) - 0.4)
     mf._style(ax, "Win probability given up\n(percentage points, less is better)")
     ax.set_xlabel(
-        "Model, in order of size within each group (billions of parameters)",
+        "Model, in order of size within each group: billions of parameters, and for a mixture of experts the billions active, used for each token",
         color=mf.INK,
         fontsize=9.5,
     )
     ax.grid(axis="x", visible=False)
     reference_lines(ax, trees_c)
-    ax.legend(frameon=False, fontsize=7.5, loc="upper right", bbox_to_anchor=(1, 0.93))
+    legend(
+        ax,
+        [(c, LABEL[c].split(" (")[0]) for c in ("none", "components")],
+        ("small", "reasoning"),
+        loc="upper right",
+        bbox_to_anchor=(1, 0.93),
+    )
     ax.set_title(
-        "Figure 4. The 200 plays: small models by size, without and with the two success chances",
+        "Figure 4. The 200 plays: small models by size, without and with the success probabilities "
+        "for 1st down and field goal attempts",
         fontsize=10,
         color=mf.INK,
         loc="left",
@@ -164,63 +206,91 @@ def fig_size(tab, plt):
     return fig
 
 
+# Figure 5 shows both Qwen3.5-9B entries, so its names say which is which.
+COST_NAMES = {
+    **SHORT,
+    "qwen/qwen3.5-9b": "Qwen3.5 9B\nreasoning on",
+    "qwen/qwen3.5-9b#reasoning-off": "Qwen3.5 9B\nreasoning off",
+    "anthropic/claude-opus-5.5": "Claude\nOpus 5.5",
+    "openai/gpt-5.6-sol": "GPT-5.6\nSol",
+}
+
+
+def dollars(x):
+    """Dollars to two significant figures; the backslash keeps matplotlib from reading math."""
+    return f"\\${x:.2g}"
+
+
 def fig_cost(tab, usage, plt):
+    """One slot per billed model, in order of its cost without numbers (B or E).
+
+    The slots show the order of the costs, not their distances; each tick prints the cost
+    per 1,000 decisions without and with the success probabilities.
+    """
     trees_c, _ = trees_given()
-    fig, ax = plt.subplots(figsize=(8.5, 4.8), dpi=150)
+    billed = [
+        (g, m)
+        for g in ("small", "reasoning", "large")
+        for m in sc.LISTED[g]
+        if usage.get((m, "none"))
+        and not usage[(m, "none")]["colab"]
+        and usage[(m, "none")]["dollars"] is not None
+    ]
+    billed.sort(key=lambda gm: usage[(gm[1], "none")]["dollars"])
+    fig, ax = plt.subplots(figsize=(15, 6.0), dpi=150)
     fig.patch.set_facecolor(mf.SURFACE)
-    labelled = {
-        "anthropic/claude-opus-5.5",
-        "openai/gpt-5.6-sol",
-        "qwen/qwen3.5-9b",
-        "mistralai/ministral-8b-2512",
-        "google/gemma-4-26b-a4b-it",
-    }
-    for cond in ("none", "components"):
-        first = True
-        for g in ("small", "reasoning", "large"):
-            for m in sc.LISTED[g]:
-                u, s = usage.get((m, cond)), tab[g][m].get(cond)
-                if s is None or u is None or u["dollars"] is None or u["colab"]:
-                    continue
-                mf._point(
-                    ax,
-                    u["dollars"],
-                    as_point(s),
-                    COLOR[cond],
-                    LABEL[cond] if first else None,
-                )
-                first = False
-                if m in labelled and cond == "none":
-                    ax.annotate(
-                        sc.NAMES[m].replace(", reasoning on", ""),
-                        (u["dollars"], s["given"][0]),
-                        xytext=(7, 4),
-                        textcoords="offset points",
-                        fontsize=7,
-                        color=mf.INK,
-                    )
-    ax.set_xscale("log")
+    dodge = {"none": -0.15, "components": 0.15}
+    for i, (g, m) in enumerate(billed):
+        for cond in ("none", "components"):
+            s = tab[g][m].get(cond)
+            if s:
+                point(ax, i + dodge[cond], as_point(s), COLOR[cond], MARKER[g])
+    ax.set_xticks(range(len(billed)))
+    ax.set_xticklabels(
+        [
+            f"{COST_NAMES[m]}\n{dollars(usage[(m, 'none')]['dollars'])}"
+            f"\n{dollars(usage[(m, 'components')]['dollars'])}"
+            for _, m in billed
+        ],
+        fontsize=7,
+    )
+    ax.set_xlim(-0.6, len(billed) - 0.4)
+    top = max(
+        s["given"][2] for g, m in billed for c, s in tab[g][m].items() if c != "full"
+    )
+    ax.set_ylim(0, top * 1.08)
     mf._style(ax, "Win probability given up\n(percentage points, less is better)")
+    ax.grid(axis="x", visible=False)
     ax.set_xlabel(
-        "Billed cost per 1,000 decisions (US dollars, log scale)",
+        "Model, in order of cost. Under each name, the billed cost per 1,000 decisions in US dollars: "
+        "upper, without numbers; lower, with the success probabilities",
         color=mf.INK,
         fontsize=9.5,
     )
     reference_lines(ax, trees_c)
-    ax.set_ylim(0, None)
-    ax.legend(frameon=False, fontsize=7.5, loc="upper right")
+    legend(
+        ax,
+        [(c, LABEL[c]) for c in ("none", "components")],
+        ("small", "reasoning", "large"),
+        loc="lower left",
+        bbox_to_anchor=(0, 1.02),
+        ncol=3,
+    )
     ax.set_title(
-        "Figure 5. The 200 plays: win probability given up against cost",
+        "Figure 5. The 200 plays: win probability given up, with the models in order of cost",
         fontsize=10,
         color=mf.INK,
         loc="left",
+        pad=70,
     )
     fig.text(
         0.01,
         0.01,
-        "Cost counts the language model's bill only. Systems C and F also need nfl4th's two "
-        "success chances, computed on a laptop with no bill (results/nfl4th_time.md).\n"
-        "Qwen 2.5 7B is left out: its 200-play run was on Colab, with no bill.",
+        "Cost counts the language model's bill only. Systems C and F also need nfl4th's success "
+        "probabilities for 1st down and field goal attempts, computed on a laptop with no bill "
+        "(results/nfl4th_time.md).\n"
+        "Qwen 2.5 7B is left out: its 200-play run was on Colab, with no bill. The slots show the "
+        "order of the costs, not their distances: the costs run from under 1 cent to about 8 dollars.",
         fontsize=6.8,
         color=mf.MUTED,
         ha="left",

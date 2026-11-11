@@ -21,6 +21,7 @@ import date_test as dt  # noqa: E402
 import make_reordered as mr  # noqa: E402
 import model_facts as mfacts  # noqa: E402
 import score_200 as sc  # noqa: E402
+import score_position as sp  # noqa: E402
 
 TRY, FG, PUNT = "try_for_first_down", "field_goal", "punt"
 
@@ -163,6 +164,62 @@ class TestRunAgreement(unittest.TestCase):
             {"case_id": "c02", "chosen": FG},
         ]
         self.assertEqual(sc.run_agreement(ok), (1, 3))
+
+
+class TestScorePosition(unittest.TestCase):
+    def test_first_listed_reads_each_case_file(self):
+        self.assertTrue(
+            all(
+                a == TRY
+                for a in sp.first_listed(STUDY / "cases_200" / "cases.json").values()
+            )
+        )
+        rev = sp.first_listed(sp.CASES)
+        self.assertEqual(set(rev.values()), {PUNT, FG})
+
+    def test_summary_counts_misses_by_action_and_by_place(self):
+        first = {"c01": PUNT, "c02": FG}
+        rows = [
+            {
+                "case_id": "c01",
+                "outcome": "ok",
+                "match": False,
+                "chosen": PUNT,
+                "deficit_pp": 2.0,
+            },
+            {
+                "case_id": "c01",
+                "outcome": "ok",
+                "match": False,
+                "chosen": TRY,
+                "deficit_pp": 1.0,
+            },
+            {
+                "case_id": "c02",
+                "outcome": "ok",
+                "match": True,
+                "chosen": FG,
+                "deficit_pp": 0.0,
+            },
+            {
+                "case_id": "c02",
+                "outcome": "not_json",
+                "match": None,
+                "chosen": None,
+                "deficit_pp": None,
+            },
+        ]
+        s = sp.summary(rows, first)
+        self.assertEqual(
+            (s["valid"], s["calls"], s["miss"], s["miss_try"], s["miss_first"]),
+            (3, 4, 2, 1, 1),
+        )
+        self.assertAlmostEqual(s["given"], 1.0)
+
+    def test_saved_run_has_every_call(self):
+        recs = sp.st.load_latest(sp.REORDERED)
+        self.assertEqual(len(recs), 3600)
+        self.assertEqual({r["model_id"] for r in recs}, set(sp.MODELS))
 
 
 if __name__ == "__main__":

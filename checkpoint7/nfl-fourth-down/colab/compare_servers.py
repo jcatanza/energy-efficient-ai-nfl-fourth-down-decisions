@@ -18,6 +18,7 @@ game are alike.
 """
 
 import json
+import math
 import sys
 from itertools import combinations
 from pathlib import Path
@@ -89,6 +90,9 @@ def f2(x):
 
 
 def rng(t):
+    """A mean with its 95% range, or "no valid replies" when the mean is NaN (no data)."""
+    if math.isnan(t[0]):
+        return "no valid replies"
     return f"{f2(t[0])} ({f2(t[1])} to {f2(t[2])})"
 
 

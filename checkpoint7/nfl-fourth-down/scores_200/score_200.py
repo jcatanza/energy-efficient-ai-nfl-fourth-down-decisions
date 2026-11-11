@@ -35,6 +35,7 @@ A check recomputes Table 1 of the Phase 2 report from these files, on the 50 stu
 
 import csv
 import json
+import math
 import statistics
 import sys
 from collections import defaultdict
@@ -275,6 +276,9 @@ def f2(x):
 
 
 def rng(t):
+    """A mean with its 95% range, or "no valid replies" when the mean is NaN (no data)."""
+    if math.isnan(t[0]):
+        return "no valid replies"
     return f"{f2(t[0])} ({f2(t[1])} to {f2(t[2])})"
 
 

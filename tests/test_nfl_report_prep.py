@@ -9,8 +9,10 @@ Run from the repo root:
 
 import hashlib
 import json
+import math
 import sys
 import unittest
+import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -291,6 +293,44 @@ class TestScorePosition(unittest.TestCase):
         self.assertEqual(len(recs), 7200)
         self.assertEqual({r["model_id"] for r in recs}, set(sp.MODELS))
         self.assertEqual({r["condition"] for r in recs}, set(sp.SYSTEMS_BC))
+
+
+class TestNoData(unittest.TestCase):
+    """With no values the game redraws give NaN, never a number, and the tables say so."""
+
+    def test_range_is_nan_without_warnings(self):
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            mean, lo, hi = sc.game_range([], [])
+        self.assertTrue(math.isnan(mean) and math.isnan(lo) and math.isnan(hi))
+
+    def test_p_is_nan_not_zero(self):
+        # Before the fix this was 0.0, which printed as "p < 0.001" on no data.
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            self.assertTrue(math.isnan(sp.game_p([], [])))
+
+    def test_values_and_games_must_pair_up(self):
+        with self.assertRaisesRegex(ValueError, "3 values but 2 game labels"):
+            sc.game_range([1.0, 2.0, 3.0], ["g1", "g2"])
+
+    def test_paired_test_with_no_shared_plays(self):
+        n, (mean, lo, hi), p = sp.paired_test([], [], {})
+        self.assertEqual(n, 0)
+        self.assertTrue(all(math.isnan(x) for x in (mean, lo, hi, p)))
+
+    def test_tables_print_words_not_nan(self):
+        nan = float("nan")
+        self.assertEqual(sc.rng((nan, nan, nan)), "no valid replies")
+        self.assertEqual(sp.p_text(nan), "no p-value")
+        self.assertEqual(sc.rng((1.234, 0.5, 2.0)), "1.23 (0.50 to 2.00)")
+        self.assertEqual(sp.p_text(0.0004), "p < 0.001")
+
+    def test_holm_leaves_out_a_test_with_no_data(self):
+        adj = sp.holm([0.01, float("nan"), 0.04])
+        self.assertAlmostEqual(adj[0], 0.02)
+        self.assertTrue(math.isnan(adj[1]))
+        self.assertAlmostEqual(adj[2], 0.04)
 
 
 if __name__ == "__main__":

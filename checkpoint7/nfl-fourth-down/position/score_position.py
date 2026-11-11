@@ -24,6 +24,7 @@ misses are read as in system D.
 """
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -108,16 +109,22 @@ def paired_test(rows_a, rows_b, games):
 
 
 def holm(ps):
-    """Holm-adjusted p-values, in the order given."""
-    order = sorted(range(len(ps)), key=lambda i: ps[i])
-    adj, running = [0.0] * len(ps), 0.0
+    """Holm-adjusted p-values, in the order given.
+
+    A NaN p-value (a test with no data) stays NaN and does not count as one of the tests.
+    """
+    real = [i for i, p in enumerate(ps) if not math.isnan(p)]
+    order = sorted(real, key=lambda i: ps[i])
+    adj, running = [float("nan")] * len(ps), 0.0
     for rank, i in enumerate(order):
-        running = max(running, min(1.0, (len(ps) - rank) * ps[i]))
+        running = max(running, min(1.0, (len(real) - rank) * ps[i]))
         adj[i] = running
     return adj
 
 
 def p_text(p):
+    if math.isnan(p):
+        return "no p-value"
     return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
 
 
@@ -203,10 +210,11 @@ def report_bc(orig, reord, games, first_o, first_r):
         "",
         "## Reversed minus usual",
         "",
-        "Each cell is the mean over plays of the play's mean in reversed order minus its mean in "
-        "the usual order, in percentage points, with a 95% range redrawing games, and the "
-        "two-sided p-value from the same redraws. A negative value means the model gives up less "
-        "with trying for a first down listed last. For a single model, the Holm adjustment "
+        "Each cell is a change in win probability given up, in percentage points: the mean over "
+        "plays of the play's mean in reversed order minus its mean in the usual order, with a "
+        "95% range redrawing games, and the two-sided p-value from the same redraws. A negative "
+        "value means the model gives up less with trying for a first down listed last. For a "
+        "single model, the Holm adjustment "
         "allows for the 12 model tests; the pooled rows are the tests fixed in advance.",
         "",
         "| Model | System B | System C |",
@@ -258,9 +266,10 @@ def report_bc(orig, reord, games, first_o, first_r):
         "",
         "## C minus B in each order",
         "",
-        "Each cell is the mean over plays of the play's mean in C minus its mean in B, both in "
-        "the same order, with a 95% range redrawing games. A negative value means the success "
-        "probabilities lower the win probability given up.",
+        "Each cell is a change in win probability given up, in percentage points: the mean over "
+        "plays of the play's mean in C minus its mean in B, both in the same order, with a 95% "
+        "range redrawing games. A negative value means the success probabilities lower the "
+        "win probability given up.",
         "",
         "| Model | Usual order | Reversed order |",
         "|---|---|---|",
@@ -288,9 +297,10 @@ def report_date(old, new, rev, games):
         "in the usual order on 11 November 2026 (`results/trial_200_usual_rerun_bc.jsonl`), the "
         "day of the reversed run, with the same prompts, settings and seeds as the earlier runs "
         "of 8 to 10 November. If the earlier usual-order results reproduce, the change seen with "
-        "the actions reversed comes from the order, not from the date. Each cell is a mean over "
-        "plays of a paired difference in percentage points, with a 95% range redrawing games and "
-        "a two-sided p-value from the same redraws.",
+        "the actions reversed comes from the order, not from the date. Each cell is a change "
+        "in win probability given up, in percentage points: the mean over plays of the play's "
+        "mean in one run minus its mean in the other, with a 95% range redrawing games and a "
+        "two-sided p-value from the same redraws.",
     ]
     sections = [
         ("Today's usual order minus the earlier usual order", new, old),

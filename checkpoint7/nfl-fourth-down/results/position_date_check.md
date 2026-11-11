@@ -1,6 +1,6 @@
 # Date check: the usual order of systems B and C run again
 
-Written by `position/score_position.py`. The six models answered systems B and C again in the usual order on 11 November 2026 (`results/trial_200_usual_rerun_bc.jsonl`), the day of the reversed run, with the same prompts, settings and seeds as the earlier runs of 8 to 10 November. If the earlier usual-order results reproduce, the change seen with the actions reversed comes from the order, not from the date. Each cell is a mean over plays of a paired difference in percentage points, with a 95% range redrawing games and a two-sided p-value from the same redraws.
+Written by `position/score_position.py`. The six models answered systems B and C again in the usual order on 11 November 2026 (`results/trial_200_usual_rerun_bc.jsonl`), the day of the reversed run, with the same prompts, settings and seeds as the earlier runs of 8 to 10 November. If the earlier usual-order results reproduce, the change seen with the actions reversed comes from the order, not from the date. Each cell is a change in win probability given up, in percentage points: the mean over plays of the play's mean in one run minus its mean in the other, with a 95% range redrawing games and a two-sided p-value from the same redraws.
 
 ## Today's usual order minus the earlier usual order
 

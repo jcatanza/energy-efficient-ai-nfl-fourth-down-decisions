@@ -46,7 +46,7 @@ Written by `position/score_position.py`; the method and the reading rule are in 
 
 ## Reversed minus usual
 
-Each cell is the mean over plays of the play's mean in reversed order minus its mean in the usual order, in percentage points, with a 95% range redrawing games, and the two-sided p-value from the same redraws. A negative value means the model gives up less with trying for a first down listed last. For a single model, the Holm adjustment allows for the 12 model tests; the pooled rows are the tests fixed in advance.
+Each cell is a change in win probability given up, in percentage points: the mean over plays of the play's mean in reversed order minus its mean in the usual order, with a 95% range redrawing games, and the two-sided p-value from the same redraws. A negative value means the model gives up less with trying for a first down listed last. For a single model, the Holm adjustment allows for the 12 model tests; the pooled rows are the tests fixed in advance.
 
 | Model | System B | System C |
 |---|---|---|
@@ -76,7 +76,7 @@ Each cell is the win probability given up per valid reply, with its 95% range re
 
 ## C minus B in each order
 
-Each cell is the mean over plays of the play's mean in C minus its mean in B, both in the same order, with a 95% range redrawing games. A negative value means the success probabilities lower the win probability given up.
+Each cell is a change in win probability given up, in percentage points: the mean over plays of the play's mean in C minus its mean in B, both in the same order, with a 95% range redrawing games. A negative value means the success probabilities lower the win probability given up.
 
 | Model | Usual order | Reversed order |
 |---|---|---|

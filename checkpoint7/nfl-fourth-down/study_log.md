@@ -22,6 +22,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 11 November 2026
 
+### 18. With no data, the game redraws now say so
+
+Joseph asked on 11 November that the game-redraw functions in `ml_baseline/ml_baseline.py` fail gracefully on an empty list of results. Checking them showed a worse fault than a crash.
+
+- **Before the fix, no data could read as a significant result.** With no values, `game_p` returned 0.0, which the tables print as "p < 0.001". `game_range` returned "not a number" (NaN) for the mean and the 95% range, with warnings.
+- **Mismatched lists were cut short without a word.** When the list of values and the list of games had different lengths, the extra values were dropped.
+- **The fix makes the tables say there is no data.** With no values, the mean, the range and the p-value are NaN, and the tables print "no valid replies" and "no p-value". The Holm adjustment leaves out a test with no data. Mismatched lists now stop with an error that gives both lengths.
+- **No result changes.** Every model has valid replies on all 200 plays, so no committed result reached the empty case. All four scripts that use these functions were rerun, and every number in their results files is unchanged. Three table descriptions in the order-test files now name the measure, win probability given up.
+
 ### 17. The date check: the usual order reproduces, so the order effect stands
 
 The evidence is in `results/position_date_check.md`, which `position/score_position.py` writes from `results/trial_200_usual_rerun_bc.jsonl`. The six models answered systems B and C again in the usual order on 11 November, the day of the reversed run: 7,200 calls, $0.17 billed. The earlier usual-order runs were made on 8 to 10 November.

@@ -47,6 +47,9 @@ arbitrarily.
 2. **Sheet 2** (`labels_sheet_2.csv`) holds 29 reasons the judge said do not argue for the
    choice and 21 it said do, in shuffled order. `python judge/score_judge.py --write-sheet-2` writes it.
 
+Joseph Catanzarite made the hand labels on both sheets. `hand_labels.json` in the study folder
+records who labeled every hand-labeled set, and a test fails when a labeled file is missing there.
+
 On sheet 2 the judge gave the exact same label on only 36 of 50 reasons; most misses were
 "argues for another" against "unclear". So the report does not split those two. Joseph Catanzarite
 chose the yes/no test after he had seen the sheet 2 labels, on the principle that the headline is a

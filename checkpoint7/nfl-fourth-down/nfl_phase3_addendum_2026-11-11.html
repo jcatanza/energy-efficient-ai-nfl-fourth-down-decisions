@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Addendum to the Phase 3 report: action order and the Holm
+adjustment</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">:root {
+--bg: #ffffff;
+--fg: #1f2328;
+--muted: #59636e;
+--rule: #d1d9e0;
+--band: #f6f8fa;
+--code-bg: #eff1f3;
+--link: #0969da;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #0d1117;
+--fg: #e6edf3;
+--muted: #9198a1;
+--rule: #3d444d;
+--band: #151b23;
+--code-bg: #262c36;
+--link: #4493f8;
+}
+}
+html { background: var(--bg); }
+body {
+max-width: 60rem;
+margin: 0 auto;
+padding: 2rem 16px 4rem;
+background: var(--bg);
+color: var(--fg);
+font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 2rem 0 0.75rem; }
+h1 { font-size: 1.9rem; margin-top: 0; }
+h2 { font-size: 1.4rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; }
+p, ul, ol { margin: 0 0 1rem; }
+a { color: var(--link); }
+code {
+font: 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace;
+background: var(--code-bg);
+padding: 0.1em 0.35em;
+border-radius: 4px;
+}
+pre { background: var(--code-bg); padding: 0.75rem 1rem; overflow-x: auto; border-radius: 6px; }
+pre code { background: none; padding: 0; }
+table {
+display: block;
+max-width: 100%;
+overflow-x: auto;
+border-collapse: collapse;
+margin: 0 0 1.25rem;
+font-size: 0.92rem;
+}
+th, td { border: 1px solid var(--rule); padding: 0.35rem 0.65rem; vertical-align: top; }
+th { background: var(--band); text-align: left; }
+tbody tr:nth-child(even) { background: var(--band); }
+blockquote { margin: 0 0 1rem; padding: 0 1rem; border-left: 4px solid var(--rule); color: var(--muted); }
+@media print {
+body { max-width: none; padding: 0; }
+h2 { break-after: avoid; }
+table { display: table; }
+}
+</style>
+</head>
+<body>
+<h1 id="addendum-to-the-phase-3-report-action-order-and-the-holm-adjustment">Addendum
+to the Phase 3 report: action order and the Holm adjustment</h1>
+<p>Joseph Catanzarite, with Claude Sonnet as research partner. This
+addendum of 11 November 2026 updates the Phase 3 report of the same day,
+for Ian, the project supervisor, and the team.</p>
+<p>Two checks made after the Phase 3 report went out change three of its
+conclusions. The first reran systems B and C with the actions in reverse
+order. The second answered Lu Zhu&#39;s question of 11 November: were the
+report&#39;s 95% ranges adjusted for making many comparisons at once? They
+were not. Both checks bear on H1 and H2, the questions that the paper
+due on 26 November answers. H1 asks whether a small model can match a
+large one; H2 asks whether the calculations help.</p>
+<p>The three changes are these:</p>
+<ol type="1">
+<li><strong>The success probabilities help the small non-reasoning
+models only in the order the prompts used.</strong> With the actions
+reversed, most of their gain goes.</li>
+<li><strong>After the Holm adjustment, the success probabilities change
+the win probability given up for 7 of 15 models, not 9.</strong></li>
+<li><strong>Finding B under H1 changes.</strong> It said the
+calculations lower the model size needed. After the Holm adjustment, no
+small non-reasoning model is reliable, even with the success
+probabilities. Finding A, that a smaller model with the calculations
+matches a large one, stands.</li>
+</ol>
+<h2 id="the-order-of-the-actions">The order of the actions</h2>
+<p>System B gives a model the game situation only. System C adds the
+chance of making the first down and the chance the field goal is good.
+The usual prompts list trying for a first down first.</p>
+<p>We reversed the order in the list of actions and in the reply line&#39;s
+choices. In system C we also reversed the two success probabilities, and
+each number stayed with its own action. The six small non-reasoning
+models that OpenRouter still serves answered all 200 plays again in both
+systems: 7,200 calls, $0.18 billed.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Before the run we fixed one rule. The order matters in a system when
+the six models&#39; paired difference, reversed minus usual, has a 95% range
+that excludes zero. By that rule the order matters in B and not in C
+(Table 1). In C, though, the models moved in opposite directions. Llama
+3.2 3B gave up 0.73 points less, while three models gave up 0.54 to 0.79
+more.</p>
+<p><strong>Table 1.</strong> Each cell is a change in win probability
+given up, in percentage points per play, with its 95% range. A negative
+value means the models give up less.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Six models (the rule fixed in advance)</th>
+<th>Five models, without Llama 3.2 1B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reversed minus usual order, system B</td>
+<td>-0.43 (-0.72 to -0.17)</td>
+<td>-0.40 (-0.68 to -0.14)</td>
+</tr>
+<tr class="even">
+<td>Reversed minus usual order, system C</td>
+<td>+0.10 (-0.19 to +0.38)</td>
+<td>+0.20 (-0.08 to +0.47)</td>
+</tr>
+<tr class="odd">
+<td>C minus B, usual order</td>
+<td>-0.68 (-0.96 to -0.41)</td>
+<td>-0.76 (-1.11 to -0.42)</td>
+</tr>
+<tr class="even">
+<td>C minus B, reversed order</td>
+<td>-0.15 (-0.37 to +0.07)</td>
+<td>-0.15 (-0.41 to +0.10)</td>
+</tr>
+</tbody>
+</table>
+<p>The last two rows carry the main change. In the usual order the
+success probabilities lower the win probability given up by 0.68 points.
+In reverse order they lower it by 0.15 points, and the range includes
+zero. Ministral 8B is not reliable in system C in reverse order. It
+gives up 1.13 points (0.78 to 1.49), against 0.58 (0.32 to 0.92) in the
+usual order.</p>
+<p>The same models then answered B and C again in the usual order, on
+the day of the reversed run. The earlier results reproduced: the new run
+minus the earlier one is -0.02 points in B and -0.01 in C. So the change
+comes from the order, not from the date. This test answers the Phase 3
+report&#39;s limit 3 for these six models. The reasoning models and the
+large models did not take it.</p>
+<h2 id="the-holm-adjustment">The Holm adjustment</h2>
+<p>A 95% range that excludes zero works as a test, and a report that
+runs many tests passes some by luck. The Holm adjustment allows for
+this: it raises each p-value according to the number of tests. The Phase
+2 report used it when it compared one model&#39;s results in two systems.
+The Phase 3 report did not, and its limit 6 said so. The results now
+give a Holm-adjusted p-value beside each range, from the same game
+redraws (Table 2).<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><strong>Table 2.</strong> Some claims no longer pass after the Holm
+adjustment.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Claim in the Phase 3 report</th>
+<th>Passes by the range alone</th>
+<th>Passes after Holm</th>
+<th>No longer passes (adjusted p-value)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H2: the success probabilities change the win probability given up
+(15 models)</td>
+<td>9</td>
+<td>7</td>
+<td>Gemma 4 26B A4B (0.085); Nemotron 3 Nano 30B A3B (0.123)</td>
+</tr>
+<tr class="even">
+<td>Reliable: the whole range lies under the critical value of 1.0 (43
+model-and-system results)</td>
+<td>14</td>
+<td>13</td>
+<td>Ministral 8B in system C (0.297)</td>
+</tr>
+</tbody>
+</table>
+<p>Phase 2 never applied Holm to the reliable check, so that row applies
+a new rule. It matters where the report picks models out of the set.
+Finding B rested on one small non-reasoning model that was reliable with
+the success probabilities, at 8.9 billion parameters. That model is
+Ministral 8B in system C, so after the adjustment none is. Finding A
+stands: Gemma 4 26B A4B with the success probabilities stays reliable,
+with an adjusted p-value under 0.001.</p>
+<h2 id="two-smaller-changes">Two smaller changes</h2>
+<p><strong>Llama 3.2 1B leaves the group averages.</strong> Its choices
+follow its random seed rather than the play. Without it, the small
+non-reasoning models give up 2.28 points per valid reply in system B,
+1.38 in C and 1.62 in D. With it, they give up 2.32, 1.52 and 1.77. Its
+own figures stay in every per-model table, and no conclusion changes.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p><strong>Every hand-labeled set now names its labeler.</strong> Joseph
+Catanzarite made all four sets so far: judge sheets 1 and 2 and facts
+sheets 1 and 2, 50 rows each. A test now fails when someone commits a
+labeled set without naming its labeler. Lu Zhu declined to make the
+second labels for judge sheet 2, so Joseph asked Louis.</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Study log entries 15 and 17;
+<code>results/position_scores_bc.md</code> and
+<code>results/position_date_check.md</code>, written by
+<code>position/score_position.py</code>. We fixed only the rule on
+reversed minus usual before the results, and we read the comparisons of
+C minus B afterwards. Testing Gemma 4 26B A4B, on which finding A rests,
+in reverse order would cost about $0.39.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Study log entry 19; <code>results/scores_200.md</code>,
+written by <code>scores_200/score_200.py</code>. We chose the sets of 15
+and 43 tests after seeing the report&#39;s results. So their adjusted
+p-values are less firm than those of Phase 2, which fixed most of its
+sets in advance.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Study log entries 16 and 20;
+<code>hand_labels.json</code> and
+<code>tests/test_nfl_hand_labels.py</code>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</body>
+</html>

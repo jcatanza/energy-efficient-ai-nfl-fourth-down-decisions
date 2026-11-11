@@ -9,6 +9,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Win probability given up:** the best action's chance of winning minus the chosen action's, in percentage points. 0 means the model chose nfl4th's best action.
 - **Critical value:** 1.0 percentage point. A model is reliable when its whole 95% range lies under it.
 - **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
+- **Hand labels (a standing rule):** every hand-labeled set names who labeled it in `hand_labels.json`. A test fails when a file holds filled hand labels and is missing there.
 - **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model is reliable after Holm when its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The Phase 2 report set this rule for differences; entry 19 extends it to the reliable test.
 - **Systems A to F:** the six systems of the scope directive that Ian, the project supervisor, sent on 9 November 2026.
 
@@ -22,6 +23,12 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | F | A large model | As in C |
 
 ## 11 November 2026
+
+### 20. Every hand-labeled set now names its labeler
+
+Joseph Catanzarite made every hand label so far: judge sheets 1 and 2 and facts sheets 1 and 2, 50 rows each, all committed on 10 November 2026. On 11 November he asked that every hand-labeled set record who labeled it. `hand_labels.json` now lists each set with its labeler, and `tests/test_nfl_hand_labels.py` fails when a labeled file is missing from that list.
+
+- **The second labels for judge sheet 2 have no labeler yet.** Lu Zhu declined on 11 November, because she does not know enough about football. The blank copy, `judge/labels_sheet_2_second.csv`, waits for another person.
 
 ### 19. The Phase 3 results after the Holm adjustment
 

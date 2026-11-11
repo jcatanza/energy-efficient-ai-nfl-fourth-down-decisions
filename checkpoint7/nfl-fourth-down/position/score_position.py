@@ -24,7 +24,6 @@ misses are read as in system D.
 """
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -36,7 +35,6 @@ sys.path.insert(0, str(STUDY / "ml_baseline"))
 
 import score_200 as sc  # noqa: E402
 import score_trial as st  # noqa: E402
-from ml_baseline import game_p  # noqa: E402
 
 ORIGINAL = STUDY / "results" / "trial_200.jsonl"
 REORDERED = STUDY / "results" / "trial_200_position.jsonl"
@@ -98,34 +96,6 @@ def summary(rows, first):
         "miss_first": sum(r["chosen"] == first[r["case_id"]] for r in miss),
         "given": st.mean([r["deficit_pp"] for r in ok]),
     }
-
-
-def paired_test(rows_a, rows_b, games):
-    """(plays, (mean, low, high), p) for the play means in a minus those in b."""
-    a, b = sc.per_play_means(rows_a), sc.per_play_means(rows_b)
-    plays = sorted(set(a) & set(b))
-    diffs, ids = [a[c] - b[c] for c in plays], [games[c] for c in plays]
-    return len(plays), sc.game_range(diffs, ids), game_p(diffs, ids)
-
-
-def holm(ps):
-    """Holm-adjusted p-values, in the order given.
-
-    A NaN p-value (a test with no data) stays NaN and does not count as one of the tests.
-    """
-    real = [i for i, p in enumerate(ps) if not math.isnan(p)]
-    order = sorted(real, key=lambda i: ps[i])
-    adj, running = [float("nan")] * len(ps), 0.0
-    for rank, i in enumerate(order):
-        running = max(running, min(1.0, (len(real) - rank) * ps[i]))
-        adj[i] = running
-    return adj
-
-
-def p_text(p):
-    if math.isnan(p):
-        return "no p-value"
-    return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
 
 
 def pct(a, b):
@@ -225,16 +195,16 @@ def report_bc(orig, reord, games, first_o, first_r):
         for cond in SYSTEMS_BC:
             a = [r for r in reord[cond] if in_group(r, m)]
             b = [r for r in orig[cond] if in_group(r, m)]
-            tests[(m, cond)] = paired_test(a, b, games)
+            tests[(m, cond)] = sc.paired_game_test(a, b, games)
     keys = [(m, c) for m in MODELS for c in SYSTEMS_BC]
-    adjusted = dict(zip(keys, holm([tests[k][2] for k in keys])))
+    adjusted = dict(zip(keys, st.holm([tests[k][2] for k in keys])))
     for m in [*MODELS, None, "five"]:
         cells = []
         for cond in SYSTEMS_BC:
             n, diff, p = tests[(m, cond)]
-            cell = f"{sc.rng(diff)} over {n} plays, {p_text(p)}"
+            cell = f"{sc.rng(diff)} over {n} plays, {sc.p_text(p)}"
             if (m, cond) in adjusted:
-                cell += f", Holm-adjusted {p_text(adjusted[(m, cond)])}"
+                cell += f", Holm-adjusted {sc.p_text(adjusted[(m, cond)])}"
             cells.append(cell)
         lines.append(f"| {group_name(m)} | {cells[0]} | {cells[1]} |")
     lines += [
@@ -319,8 +289,8 @@ def report_date(old, new, rev, games):
             for cond in SYSTEMS_BC:
                 a = [r for r in a_src[cond] if in_group(r, m)]
                 b = [r for r in b_src[cond] if in_group(r, m)]
-                n, diff, p = paired_test(a, b, games)
-                cells.append(f"{sc.rng(diff)}, {p_text(p)}")
+                n, diff, p = sc.paired_game_test(a, b, games)
+                cells.append(f"{sc.rng(diff)}, {sc.p_text(p)}")
             lines.append(f"| {group_name(m)} | {cells[0]} | {cells[1]} |")
     lines += [
         "",
@@ -334,8 +304,8 @@ def report_date(old, new, rev, games):
         for src in (old, new, rev):
             c = [r for r in src["components"] if in_group(r, m)]
             b = [r for r in src["none"] if in_group(r, m)]
-            n, diff, p = paired_test(c, b, games)
-            cells.append(f"{sc.rng(diff)}, {p_text(p)}")
+            n, diff, p = sc.paired_game_test(c, b, games)
+            cells.append(f"{sc.rng(diff)}, {sc.p_text(p)}")
         lines.append(f"| {group_name(m)} | " + " | ".join(cells) + " |")
     lines += [
         "",

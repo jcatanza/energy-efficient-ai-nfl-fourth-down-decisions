@@ -270,13 +270,13 @@ class TestScorePosition(unittest.TestCase):
         self.assertEqual({r["model_id"] for r in recs}, set(sp.MODELS))
 
     def test_holm_keeps_order_and_never_falls(self):
-        self.assertEqual(sp.holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+        self.assertEqual(sc.st.holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
 
     def test_p_is_one_when_every_difference_is_zero(self):
-        self.assertEqual(sp.game_p([0.0, 0.0, 0.0], ["g1", "g2", "g3"]), 1.0)
+        self.assertEqual(sc.game_p([0.0, 0.0, 0.0], ["g1", "g2", "g3"]), 1.0)
 
     def test_p_is_small_when_every_difference_is_positive(self):
-        p = sp.game_p([1.0, 2.0, 1.5, 0.5], ["g1", "g2", "g3", "g4"])
+        p = sc.game_p([1.0, 2.0, 1.5, 0.5], ["g1", "g2", "g3", "g4"])
         self.assertLess(p, 0.001)
 
     def test_saved_usual_order_rerun_has_every_call(self):
@@ -308,27 +308,27 @@ class TestNoData(unittest.TestCase):
         # Before the fix this was 0.0, which printed as "p < 0.001" on no data.
         with warnings.catch_warnings():
             warnings.simplefilter("error")
-            self.assertTrue(math.isnan(sp.game_p([], [])))
+            self.assertTrue(math.isnan(sc.game_p([], [])))
 
     def test_values_and_games_must_pair_up(self):
         with self.assertRaisesRegex(ValueError, "3 values but 2 game labels"):
             sc.game_range([1.0, 2.0, 3.0], ["g1", "g2"])
 
     def test_paired_test_with_no_shared_plays(self):
-        n, (mean, lo, hi), p = sp.paired_test([], [], {})
+        n, (mean, lo, hi), p = sc.paired_game_test([], [], {})
         self.assertEqual(n, 0)
         self.assertTrue(all(math.isnan(x) for x in (mean, lo, hi, p)))
 
     def test_tables_print_words_not_nan(self):
         nan = float("nan")
         self.assertEqual(sc.rng((nan, nan, nan)), "no valid replies")
-        self.assertEqual(sp.p_text(nan), "no p-value")
+        self.assertEqual(sc.p_text(nan), "no p-value")
         self.assertEqual(sc.rng((1.234, 0.5, 2.0)), "1.23 (0.50 to 2.00)")
         self.assertEqual(sc.rng((-0.004, -0.5, 0.5)), "0.00 (-0.50 to 0.50)")
-        self.assertEqual(sp.p_text(0.0004), "p < 0.001")
+        self.assertEqual(sc.p_text(0.0004), "p < 0.001")
 
     def test_holm_leaves_out_a_test_with_no_data(self):
-        adj = sp.holm([0.01, float("nan"), 0.04])
+        adj = sc.st.holm([0.01, float("nan"), 0.04])
         self.assertAlmostEqual(adj[0], 0.02)
         self.assertTrue(math.isnan(adj[1]))
         self.assertAlmostEqual(adj[2], 0.04)

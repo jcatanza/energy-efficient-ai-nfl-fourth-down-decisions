@@ -37,6 +37,7 @@ many tests at once. A bootstrap interval comes from resampling the plays 10,000 
 import argparse
 import csv
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -214,11 +215,15 @@ def paired_test(a, b, seed=TEST_SEED, n_flips=N_FLIPS, n_boot=N_BOOT):
 
 
 def holm(pvalues):
-    """Holm's adjustment: sort the p-values, scale the smallest by m, the next by m-1, and so on."""
-    order = sorted(range(len(pvalues)), key=lambda i: pvalues[i])
-    adjusted, running = [None] * len(pvalues), 0.0
+    """Holm's adjustment: sort the p-values, scale the smallest by m, the next by m-1, and so on.
+
+    A missing p-value (None or NaN: a test with no data) stays NaN and does not count toward m.
+    """
+    real = [i for i, p in enumerate(pvalues) if p is not None and not math.isnan(p)]
+    order = sorted(real, key=lambda i: pvalues[i])
+    adjusted, running = [float("nan")] * len(pvalues), 0.0
     for rank, i in enumerate(order):
-        running = max(running, min(1.0, (len(pvalues) - rank) * pvalues[i]))
+        running = max(running, min(1.0, (len(real) - rank) * pvalues[i]))
         adjusted[i] = running
     return adjusted
 

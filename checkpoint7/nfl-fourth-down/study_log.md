@@ -9,6 +9,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Win probability given up:** the best action's chance of winning minus the chosen action's, in percentage points. 0 means the model chose nfl4th's best action.
 - **Critical value:** 1.0 percentage point. A model is reliable when its whole 95% range lies under it.
 - **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
+- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model is reliable after Holm when its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The Phase 2 report set this rule for differences; entry 19 extends it to the reliable test.
 - **Systems A to F:** the six systems of the scope directive that Ian, the project supervisor, sent on 9 November 2026.
 
 | System | Who decides | What the prompt holds besides the game situation |
@@ -21,6 +22,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | F | A large model | As in C |
 
 ## 11 November 2026
+
+### 19. The Phase 3 results after the Holm adjustment
+
+The evidence is in `results/scores_200.md`, which `scores_200/score_200.py` writes. Lu Zhu asked on 11 November whether the 95% ranges of the Phase 3 report are Holm adjusted. They are not. The Phase 2 report applied the adjustment to its differences, but the 200-play scorer reported ranges only, and the Phase 3 report listed this as limit 6. The scorer now gives Holm-adjusted p-values beside each range.
+
+- **Two of the nine changes from the success probabilities no longer pass.** The range of C minus B excludes zero for 9 of the 15 models, and 7 pass after the adjustment over those 15. Gemma 4 26B A4B (-0.10 points, adjusted p = 0.085) and Nemotron 3 Nano 30B A3B (+0.37, adjusted p = 0.123) do not.
+- **One of the fourteen reliable results no longer passes.** Of 43 model-and-system cells, 14 have their whole range under the critical value, and 13 pass after the adjustment over all 43. Ministral 8B in system C does not (0.58, range 0.32 to 0.92, adjusted p = 0.297). Phase 2 never adjusted the reliable test, so this part of the rule is new.
+- **The H1 result stands.** Gemma 4 26B A4B in system C stays reliable after the adjustment.
+- **The order test already used the rule.** Entries 15 and 17 give Holm-adjusted p-values for the 12 single-model tests.
 
 ### 18. With no data, the game redraws now say so
 

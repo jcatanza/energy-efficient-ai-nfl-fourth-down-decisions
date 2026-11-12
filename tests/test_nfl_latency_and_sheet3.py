@@ -64,6 +64,42 @@ class TestSheet3(unittest.TestCase):
             sample, ws.draw_sample_3(reps, rows_large, rows_weak, labeled, n=4)[0]
         )
 
+    def test_disagreements_name_the_flagging_judge_and_the_side_the_label_takes(self):
+        reps = [reply(f"c{i:02d}") for i in range(1, 8)]
+        ok, other, failed = "argues for choice", "argues for another", "judge failed"
+        large = [ok, ok, other, other, ok, ok, other]
+        weak = [ok, "unclear", ok, ok, other, failed, other]
+        rows_large = [
+            {**row(r, x), "chosen": "field_goal", "run1": None}
+            for r, x in zip(reps, large)
+        ]
+        rows_weak = [
+            {**row(r, x), "chosen": "field_goal", "run1": None}
+            for r, x in zip(reps, weak)
+        ]
+        hand = {
+            jr.reply_key(reps[1]): ("N01", "unclear"),  # says no, as the smaller judge
+            jr.reply_key(reps[2]): (
+                "M01",
+                "field_goal",
+            ),  # says yes, as the smaller judge
+            jr.reply_key(reps[3]): ("M02", "punt"),  # says no, as the larger judge
+        }
+        dis, n_failed = ws.disagreements(rows_large, rows_weak, hand)
+        got = {d["label_id"]: (d["flagged_by"], d["sides_with"]) for d in dis}
+        self.assertEqual(n_failed, 1)  # c06: the smaller judge failed
+        self.assertEqual(len(dis), 4)  # c01 and c07: the judges agree
+        self.assertEqual(got["N01"], (ws.WEAK, ws.WEAK))
+        self.assertEqual(got["M01"], (ws.LARGE, ws.WEAK))
+        self.assertEqual(got["M02"], (ws.LARGE, ws.LARGE))
+        self.assertEqual(got[None], (ws.WEAK, None))  # c05 has no hand label
+
+    def test_retired_models_are_left_out_by_the_runners_own_list(self):
+        self.assertIs(ws.RETIRED, jr.rt.RETIRED)
+        self.assertIn("meta-llama/llama-3.2-1b-instruct", ws.RETIRED)
+        self.assertFalse(ws.in_study({"model_id": "meta-llama/llama-3.2-1b-instruct"}))
+        self.assertTrue(ws.in_study({"model_id": "mistralai/ministral-8b-2512"}))
+
 
 if __name__ == "__main__":
     unittest.main()

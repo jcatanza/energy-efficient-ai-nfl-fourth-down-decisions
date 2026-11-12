@@ -28,6 +28,13 @@
       "labeler": "Joseph Catanzarite",
       "committed_utc": "2026-11-10 10:02",
       "commit": "cf5bc2c"
+    },
+    {
+      "file": "judge/labels_sheet_3.csv",
+      "what": "Judge sheet 3: the action each of 50 rationales argues for (9 that only gpt-oss-20b flags, 41 that both judges pass)",
+      "labeler": "Joseph Catanzarite",
+      "labeled_utc": "2026-11-12 20:41",
+      "commit": "the commit that adds this entry (git log -- judge/labels_sheet_3.csv)"
     }
   ]
 }

@@ -10,6 +10,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Critical value:** 1.0 percentage point. A model is reliable when its whole 95% range lies under it.
 - **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
 - **Hand labels (a standing rule):** every hand-labeled set names who labeled it in `hand_labels.json`. A test fails when a file holds filled hand labels and is missing there.
+- **Retired models (a standing rule):** a model that leaves the study's figures also leaves every new sample, hand-label sheet and judge check. Joseph Catanzarite set this rule on 12 November 2026, after 43 of his 150 hand labels turned out to be Llama 3.2 1B's reasons (entry 30). Sheets already drawn stay as drawn, and their scores leave the model out. `run_trial.py` lists the retired models in `RETIRED`.
 - **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model is reliable after Holm when its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The Phase 2 report set this rule for differences; entry 19 extends it to the reliable test.
 - **Colab runs (a standing rule):** from 12 November 2026, every Colab run records each of these where the runtime allows, and its results file says which it could not record. Joseph set the list, and he added its last three items later the same day.
   - tokens in and out per call
@@ -35,6 +36,16 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | F | A large model | As in C |
 
 ## 12 November 2026
+
+### 30. On the models still in the study, the larger judge is the more accurate
+
+Joseph Catanzarite labeled judge sheet 3 on 12 November (`hand_labels.json`). `judge/weaker_judge_sheet.py --score` writes `results/weaker_judge_sheet_3_scores.md`. Llama 3.2 1B left the study's figures (entries 16 and 27), so the scores leave its reasons out.
+
+- **Llama 3.2 1B's reasons took 43 of the 150 hand labels.** Sheet 3 holds 13 of them, and 8 are among the 9 reasons that only gpt-oss-20b flags. The script that drew sheet 3 took replies from all seven models. Its commit came 11.5 hours after entry 16 took Llama 3.2 1B out of the group averages. Joseph ruled that labeling a cut model's reasons wastes effort, and Terms now holds that rule. He chose not to label replacements, because every unlabeled reason from the models still in the study is one that both judges accept.
+- **On the models still in the study, the hand labels side with gpt-oss-120b on 5 of the 6 disagreements.** Those models gave 2,694 valid 50-play replies. The two judges give different yes/no answers on 6 of them, and all 6 have hand labels. With Llama 3.2 1B's reasons, the 18 disagreements split 9 to 9.
+- **Sheet 3 holds no failure from the models still in the study.** All 37 of its reasons from those models argue for the choice, by the hand labels. gpt-oss-120b agrees on all 37 and gpt-oss-20b on 36.
+- **The two gpt-oss-20b runs differ on 3 reasons of sheet 2.** Both ran at temperature 0. The sheet holds 27 reasons from models still in the study. On them, the run over all replies agrees with the hand labels on 21. The earlier run of entry 4 agrees on 24, as does gpt-oss-120b. On the whole of sheet 2, the earlier run meets the bar of 45 of 50. The run over all replies scores 42 and does not.
+- **The larger judge's mistakes fall mostly on Llama 3.2 1B.** Over the 150 hand labels, gpt-oss-120b makes 11 mistakes. In 7 it says a reason argues for the model's choice, but the hand label says it does not. Six of those 7 are Llama 3.2 1B's. A mistake distorts only the share of the model that wrote the reason. The 50-play report pools all seven models, and there the hand labels move the share in system C from 98.8% to 98.5%.
 
 ### 29. Gemma 4 26B A4B with 4-bit weights stays reliable on Colab
 
@@ -380,7 +391,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 ## Open items, 12 November 2026
 
 1. Done on 12 November: the 200-play rationales are judged (entry 26).
-2. Check the smaller judge on the reasons it alone flags. Sheet 3 (`judge/labels_sheet_3.csv`) waits for Joseph's hand labels (entry 26).
+2. Done on 12 November: sheet 3 is labeled and scored (entry 30). Still open for Joseph: whether gpt-oss-20b may replace gpt-oss-120b, which the evidence of entry 30 does not support, and whether the bar of 45 of 50 stays as written for sheets 1 and 2 as drawn.
 3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. Done on 12 November for Gemma 4 26B A4B with 4-bit weights (entries 28 and 29). The cost still needs the A100 rate reconciled (entry 29).
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Choose a conference venue, which Ian asks for.

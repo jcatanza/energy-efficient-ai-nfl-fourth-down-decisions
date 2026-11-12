@@ -17,7 +17,7 @@ py checkpoint7/nfl-fourth-down/scores_200/score_200.py
 py checkpoint7/evaluation/evaluate_system.py
 ```
 
-The evaluator reads `checkpoint7/nfl-fourth-down/results/scored_calls_200.csv` and the case-to-game mappings in `cases_200/key.json` by default. A model passes a critical value only when the upper end of its whole-game 95% range lies below that value. Use `--calls` and `--key` only for an explicitly identified sensitivity or regression run.
+The evaluator reads `checkpoint7/nfl-fourth-down/results/scored_calls_200.csv` and the case-to-game mappings in `cases_200/key.json` by default. It computes the always-try fixed baseline from that key and reads model sizes from `models/model_facts.json`; neither value is duplicated in the evaluation specification. A model passes a critical value only when the upper end of its whole-game 95% range lies below that value. Use path overrides only for an explicitly identified sensitivity or regression run.
 
 The outputs are `results/system_evaluation.json` and `results/system_evaluation.md` in this folder.
 

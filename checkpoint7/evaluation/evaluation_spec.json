@@ -6,8 +6,7 @@
   "primary_critical_value_pp": 1.0,
   "critical_value_sensitivity_pp": [0.5, 1.0, 1.5, 2.0],
   "meaningful_fixed_baseline": {
-    "name": "always_try_for_first_down",
-    "mean_deficit_pp": 2.17
+    "name": "always_try_for_first_down"
   },
   "numeric_use_check": {
     "condition": "full",
@@ -19,14 +18,9 @@
     "components": "Game situation plus actions' success probabilities",
     "full": "Game situation plus actions' win probabilities"
   },
-  "model_size_billions": {
-    "meta-llama/llama-3.2-1b-instruct": 1.24,
-    "meta-llama/llama-3.2-3b-instruct": 3.21,
-    "google/gemma-3-4b-it": 4.3,
-    "qwen/qwen-2.5-7b-instruct": 7.6,
-    "cohere/command-r7b-12-2024": 8.0,
-    "meta-llama/llama-3.1-8b-instruct": 8.0,
-    "mistralai/ministral-8b-2512": 8.8
+  "repository_sources": {
+    "case_key": "checkpoint7/nfl-fourth-down/cases_200/key.json",
+    "model_facts": "checkpoint7/nfl-fourth-down/models/model_facts.json"
   },
   "manual_gates": [
     "evidence_fidelity",

@@ -2,6 +2,12 @@
   "spec_version": "0.1-draft",
   "spec_status": "proposed_pending_team_approval",
   "invalid_reply_policy": "worst_offered_action",
+  "fixed_baseline": {
+    "name": "always_try_for_first_down",
+    "mean_deficit_pp": 2.5741924999999997,
+    "source": "independent research\\thea\\checkpoint7\\nfl-fourth-down\\cases_200\\key.json"
+  },
+  "model_size_source": "independent research\\thea\\checkpoint7\\nfl-fourth-down\\models\\model_facts.json",
   "summaries": [
     {
       "attempts": 600,
@@ -54,7 +60,7 @@
       "below_primary_critical_value": false,
       "model_id": "cohere/command-r7b-12-2024",
       "condition": "components",
-      "model_size_billions": 8.0,
+      "model_size_billions": 8.028033024,
       "numeric_use_gate": null
     },
     {
@@ -68,11 +74,11 @@
       "best_action_share_strict": 0.43333333333333335,
       "mean_repeat_agreement": 0.9916666666666667,
       "response_reliability_gate": true,
-      "beats_fixed_baseline": false,
+      "beats_fixed_baseline": true,
       "below_primary_critical_value": false,
       "model_id": "cohere/command-r7b-12-2024",
       "condition": "full",
-      "model_size_billions": 8.0,
+      "model_size_billions": 8.028033024,
       "numeric_use_gate": false
     },
     {
@@ -86,11 +92,11 @@
       "best_action_share_strict": 0.43833333333333335,
       "mean_repeat_agreement": 0.985,
       "response_reliability_gate": true,
-      "beats_fixed_baseline": false,
+      "beats_fixed_baseline": true,
       "below_primary_critical_value": false,
       "model_id": "cohere/command-r7b-12-2024",
       "condition": "none",
-      "model_size_billions": 8.0,
+      "model_size_billions": 8.028033024,
       "numeric_use_gate": null
     },
     {
@@ -108,7 +114,7 @@
       "below_primary_critical_value": false,
       "model_id": "google/gemma-3-4b-it",
       "condition": "components",
-      "model_size_billions": 4.3,
+      "model_size_billions": 4.300079472,
       "numeric_use_gate": null
     },
     {
@@ -126,7 +132,7 @@
       "below_primary_critical_value": false,
       "model_id": "google/gemma-3-4b-it",
       "condition": "full",
-      "model_size_billions": 4.3,
+      "model_size_billions": 4.300079472,
       "numeric_use_gate": false
     },
     {
@@ -144,7 +150,7 @@
       "below_primary_critical_value": false,
       "model_id": "google/gemma-3-4b-it",
       "condition": "none",
-      "model_size_billions": 4.3,
+      "model_size_billions": 4.300079472,
       "numeric_use_gate": null
     },
     {
@@ -162,7 +168,7 @@
       "below_primary_critical_value": true,
       "model_id": "google/gemma-4-26b-a4b-it",
       "condition": "components",
-      "model_size_billions": null,
+      "model_size_billions": 25.805936206,
       "numeric_use_gate": null
     },
     {
@@ -180,7 +186,7 @@
       "below_primary_critical_value": true,
       "model_id": "google/gemma-4-26b-a4b-it",
       "condition": "full",
-      "model_size_billions": null,
+      "model_size_billions": 25.805936206,
       "numeric_use_gate": true
     },
     {
@@ -198,7 +204,7 @@
       "below_primary_critical_value": true,
       "model_id": "google/gemma-4-26b-a4b-it",
       "condition": "none",
-      "model_size_billions": null,
+      "model_size_billions": 25.805936206,
       "numeric_use_gate": null
     },
     {
@@ -216,7 +222,7 @@
       "below_primary_critical_value": false,
       "model_id": "ibm-granite/granite-4.2-8b",
       "condition": "components",
-      "model_size_billions": null,
+      "model_size_billions": 8.79159296,
       "numeric_use_gate": null
     },
     {
@@ -234,7 +240,7 @@
       "below_primary_critical_value": true,
       "model_id": "ibm-granite/granite-4.2-8b",
       "condition": "full",
-      "model_size_billions": null,
+      "model_size_billions": 8.79159296,
       "numeric_use_gate": true
     },
     {
@@ -252,7 +258,7 @@
       "below_primary_critical_value": false,
       "model_id": "ibm-granite/granite-4.2-8b",
       "condition": "none",
-      "model_size_billions": null,
+      "model_size_billions": 8.79159296,
       "numeric_use_gate": null
     },
     {
@@ -270,7 +276,7 @@
       "below_primary_critical_value": false,
       "model_id": "meta-llama/llama-3.1-8b-instruct",
       "condition": "components",
-      "model_size_billions": 8.0,
+      "model_size_billions": 8.030261248,
       "numeric_use_gate": null
     },
     {
@@ -284,11 +290,11 @@
       "best_action_share_strict": 0.4816666666666667,
       "mean_repeat_agreement": 0.9383333333333332,
       "response_reliability_gate": true,
-      "beats_fixed_baseline": false,
+      "beats_fixed_baseline": true,
       "below_primary_critical_value": false,
       "model_id": "meta-llama/llama-3.1-8b-instruct",
       "condition": "full",
-      "model_size_billions": 8.0,
+      "model_size_billions": 8.030261248,
       "numeric_use_gate": false
     },
     {
@@ -306,7 +312,7 @@
       "below_primary_critical_value": false,
       "model_id": "meta-llama/llama-3.1-8b-instruct",
       "condition": "none",
-      "model_size_billions": 8.0,
+      "model_size_billions": 8.030261248,
       "numeric_use_gate": null
     },
     {
@@ -324,7 +330,7 @@
       "below_primary_critical_value": false,
       "model_id": "meta-llama/llama-3.2-1b-instruct",
       "condition": "components",
-      "model_size_billions": 1.24,
+      "model_size_billions": 1.2358144,
       "numeric_use_gate": null
     },
     {
@@ -342,7 +348,7 @@
       "below_primary_critical_value": false,
       "model_id": "meta-llama/llama-3.2-1b-instruct",
       "condition": "full",
-      "model_size_billions": 1.24,
+      "model_size_billions": 1.2358144,
       "numeric_use_gate": false
     },
     {
@@ -360,7 +366,7 @@
       "below_primary_critical_value": false,
       "model_id": "meta-llama/llama-3.2-1b-instruct",
       "condition": "none",
-      "model_size_billions": 1.24,
+      "model_size_billions": 1.2358144,
       "numeric_use_gate": null
     },
     {
@@ -374,11 +380,11 @@
       "best_action_share_strict": 0.5183333333333333,
       "mean_repeat_agreement": 0.7816666666666667,
       "response_reliability_gate": true,
-      "beats_fixed_baseline": false,
+      "beats_fixed_baseline": true,
       "below_primary_critical_value": false,
       "model_id": "meta-llama/llama-3.2-3b-instruct",
       "condition": "components",
-      "model_size_billions": 3.21,
+      "model_size_billions": 3.212749824,
       "numeric_use_gate": null
     },
     {
@@ -396,7 +402,7 @@
       "below_primary_critical_value": false,
       "model_id": "meta-llama/llama-3.2-3b-instruct",
       "condition": "full",
-      "model_size_billions": 3.21,
+      "model_size_billions": 3.212749824,
       "numeric_use_gate": false
     },
     {
@@ -414,7 +420,7 @@
       "below_primary_critical_value": false,
       "model_id": "meta-llama/llama-3.2-3b-instruct",
       "condition": "none",
-      "model_size_billions": 3.21,
+      "model_size_billions": 3.212749824,
       "numeric_use_gate": null
     },
     {
@@ -432,7 +438,7 @@
       "below_primary_critical_value": true,
       "model_id": "mistralai/ministral-8b-2512",
       "condition": "components",
-      "model_size_billions": 8.8,
+      "model_size_billions": 8.91802624,
       "numeric_use_gate": null
     },
     {
@@ -450,7 +456,7 @@
       "below_primary_critical_value": true,
       "model_id": "mistralai/ministral-8b-2512",
       "condition": "full",
-      "model_size_billions": 8.8,
+      "model_size_billions": 8.91802624,
       "numeric_use_gate": true
     },
     {
@@ -464,11 +470,11 @@
       "best_action_share_strict": 0.44333333333333336,
       "mean_repeat_agreement": 0.9766666666666667,
       "response_reliability_gate": true,
-      "beats_fixed_baseline": false,
+      "beats_fixed_baseline": true,
       "below_primary_critical_value": false,
       "model_id": "mistralai/ministral-8b-2512",
       "condition": "none",
-      "model_size_billions": 8.8,
+      "model_size_billions": 8.91802624,
       "numeric_use_gate": null
     },
     {
@@ -486,7 +492,7 @@
       "below_primary_critical_value": false,
       "model_id": "nvidia/nemotron-3-nano-30b-a3b",
       "condition": "components",
-      "model_size_billions": null,
+      "model_size_billions": 31.577937344,
       "numeric_use_gate": null
     },
     {
@@ -504,7 +510,7 @@
       "below_primary_critical_value": true,
       "model_id": "nvidia/nemotron-3-nano-30b-a3b",
       "condition": "full",
-      "model_size_billions": null,
+      "model_size_billions": 31.577937344,
       "numeric_use_gate": true
     },
     {
@@ -522,7 +528,7 @@
       "below_primary_critical_value": false,
       "model_id": "nvidia/nemotron-3-nano-30b-a3b",
       "condition": "none",
-      "model_size_billions": null,
+      "model_size_billions": 31.577937344,
       "numeric_use_gate": null
     },
     {
@@ -576,7 +582,7 @@
       "below_primary_critical_value": false,
       "model_id": "openai/gpt-oss-20b",
       "condition": "components",
-      "model_size_billions": null,
+      "model_size_billions": 20.914757184,
       "numeric_use_gate": null
     },
     {
@@ -594,7 +600,7 @@
       "below_primary_critical_value": true,
       "model_id": "openai/gpt-oss-20b",
       "condition": "full",
-      "model_size_billions": null,
+      "model_size_billions": 20.914757184,
       "numeric_use_gate": true
     },
     {
@@ -612,7 +618,7 @@
       "below_primary_critical_value": false,
       "model_id": "openai/gpt-oss-20b",
       "condition": "none",
-      "model_size_billions": null,
+      "model_size_billions": 20.914757184,
       "numeric_use_gate": null
     },
     {
@@ -630,7 +636,7 @@
       "below_primary_critical_value": false,
       "model_id": "qwen/qwen-2.5-7b-instruct",
       "condition": "components",
-      "model_size_billions": 7.6,
+      "model_size_billions": 7.615616512,
       "numeric_use_gate": null
     },
     {
@@ -648,7 +654,7 @@
       "below_primary_critical_value": false,
       "model_id": "qwen/qwen-2.5-7b-instruct",
       "condition": "full",
-      "model_size_billions": 7.6,
+      "model_size_billions": 7.615616512,
       "numeric_use_gate": false
     },
     {
@@ -666,7 +672,7 @@
       "below_primary_critical_value": false,
       "model_id": "qwen/qwen-2.5-7b-instruct",
       "condition": "none",
-      "model_size_billions": 7.6,
+      "model_size_billions": 7.615616512,
       "numeric_use_gate": null
     },
     {
@@ -684,7 +690,7 @@
       "below_primary_critical_value": false,
       "model_id": "qwen/qwen3.5-9b",
       "condition": "components",
-      "model_size_billions": null,
+      "model_size_billions": 9.653104368,
       "numeric_use_gate": null
     },
     {
@@ -702,7 +708,7 @@
       "below_primary_critical_value": true,
       "model_id": "qwen/qwen3.5-9b",
       "condition": "full",
-      "model_size_billions": null,
+      "model_size_billions": 9.653104368,
       "numeric_use_gate": true
     },
     {
@@ -720,7 +726,7 @@
       "below_primary_critical_value": false,
       "model_id": "qwen/qwen3.5-9b",
       "condition": "none",
-      "model_size_billions": null,
+      "model_size_billions": 9.653104368,
       "numeric_use_gate": null
     },
     {
@@ -738,7 +744,7 @@
       "below_primary_critical_value": false,
       "model_id": "qwen/qwen3.5-9b#reasoning-off",
       "condition": "components",
-      "model_size_billions": null,
+      "model_size_billions": 9.653104368,
       "numeric_use_gate": null
     },
     {
@@ -756,7 +762,7 @@
       "below_primary_critical_value": true,
       "model_id": "qwen/qwen3.5-9b#reasoning-off",
       "condition": "full",
-      "model_size_billions": null,
+      "model_size_billions": 9.653104368,
       "numeric_use_gate": true
     },
     {
@@ -774,7 +780,7 @@
       "below_primary_critical_value": false,
       "model_id": "qwen/qwen3.5-9b#reasoning-off",
       "condition": "none",
-      "model_size_billions": null,
+      "model_size_billions": 9.653104368,
       "numeric_use_gate": null
     }
   ],
@@ -788,68 +794,68 @@
     {
       "condition": "none",
       "critical_value_pp": 1.0,
-      "smallest_passing_model": null,
-      "smallest_passing_size_billions": null
+      "smallest_passing_model": "google/gemma-4-26b-a4b-it",
+      "smallest_passing_size_billions": 25.805936206
     },
     {
       "condition": "none",
       "critical_value_pp": 1.5,
-      "smallest_passing_model": null,
-      "smallest_passing_size_billions": null
+      "smallest_passing_model": "qwen/qwen3.5-9b",
+      "smallest_passing_size_billions": 9.653104368
     },
     {
       "condition": "none",
       "critical_value_pp": 2.0,
       "smallest_passing_model": "google/gemma-3-4b-it",
-      "smallest_passing_size_billions": 4.3
+      "smallest_passing_size_billions": 4.300079472
     },
     {
       "condition": "components",
       "critical_value_pp": 0.5,
-      "smallest_passing_model": null,
-      "smallest_passing_size_billions": null
+      "smallest_passing_model": "google/gemma-4-26b-a4b-it",
+      "smallest_passing_size_billions": 25.805936206
     },
     {
       "condition": "components",
       "critical_value_pp": 1.0,
       "smallest_passing_model": "mistralai/ministral-8b-2512",
-      "smallest_passing_size_billions": 8.8
+      "smallest_passing_size_billions": 8.91802624
     },
     {
       "condition": "components",
       "critical_value_pp": 1.5,
       "smallest_passing_model": "qwen/qwen-2.5-7b-instruct",
-      "smallest_passing_size_billions": 7.6
+      "smallest_passing_size_billions": 7.615616512
     },
     {
       "condition": "components",
       "critical_value_pp": 2.0,
       "smallest_passing_model": "google/gemma-3-4b-it",
-      "smallest_passing_size_billions": 4.3
+      "smallest_passing_size_billions": 4.300079472
     },
     {
       "condition": "full",
       "critical_value_pp": 0.5,
-      "smallest_passing_model": "mistralai/ministral-8b-2512",
-      "smallest_passing_size_billions": 8.8
+      "smallest_passing_model": "ibm-granite/granite-4.2-8b",
+      "smallest_passing_size_billions": 8.79159296
     },
     {
       "condition": "full",
       "critical_value_pp": 1.0,
-      "smallest_passing_model": "mistralai/ministral-8b-2512",
-      "smallest_passing_size_billions": 8.8
+      "smallest_passing_model": "ibm-granite/granite-4.2-8b",
+      "smallest_passing_size_billions": 8.79159296
     },
     {
       "condition": "full",
       "critical_value_pp": 1.5,
       "smallest_passing_model": "google/gemma-3-4b-it",
-      "smallest_passing_size_billions": 4.3
+      "smallest_passing_size_billions": 4.300079472
     },
     {
       "condition": "full",
       "critical_value_pp": 2.0,
       "smallest_passing_model": "google/gemma-3-4b-it",
-      "smallest_passing_size_billions": 4.3
+      "smallest_passing_size_billions": 4.300079472
     }
   ],
   "manual_gates": [

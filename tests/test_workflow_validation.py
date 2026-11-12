@@ -62,7 +62,8 @@ class WorkflowEvaluationTests(unittest.TestCase):
 
     def test_invalid_reply_uses_worst_action_and_fails_validity_gate(self):
         result = module.evaluate(
-            self.rows(), self.spec, self.games, self.range_fn
+            self.rows(), self.spec, self.games, self.range_fn,
+            {"qwen/qwen-2.5-7b-instruct": 7.6}, 2.57
         )
         summary = result["summaries"][0]
         self.assertAlmostEqual(summary["mean_deficit_pp_strict"], 0.8 / 3)
@@ -76,7 +77,8 @@ class WorkflowEvaluationTests(unittest.TestCase):
 
     def test_failed_response_gate_excludes_model_from_threshold_table(self):
         result = module.evaluate(
-            self.rows(), self.spec, self.games, self.range_fn
+            self.rows(), self.spec, self.games, self.range_fn,
+            {"qwen/qwen-2.5-7b-instruct": 7.6}, 2.57
         )
         full = [
             row
@@ -101,7 +103,8 @@ class WorkflowEvaluationTests(unittest.TestCase):
             return 0.95, 0.70, 1.20
 
         result = module.evaluate(
-            self.rows(), self.spec, self.games, straddling_range
+            self.rows(), self.spec, self.games, straddling_range,
+            {"qwen/qwen-2.5-7b-instruct": 7.6}, 2.57
         )
         summary = result["summaries"][0]
         self.assertFalse(summary["below_primary_critical_value"])
@@ -111,6 +114,15 @@ class WorkflowEvaluationTests(unittest.TestCase):
             if row["condition"] == "full" and row["critical_value_pp"] == 1.0
         )
         self.assertIsNone(full_at_one["smallest_passing_model"])
+
+    def test_repository_baseline_and_model_sizes_are_loaded(self):
+        self.assertAlmostEqual(module.always_try_baseline(), 2.57, places=2)
+        sizes = module.load_model_sizes()
+        self.assertAlmostEqual(sizes["google/gemma-3-4b-it"], 4.300079472)
+        self.assertEqual(
+            sizes["qwen/qwen3.5-9b#reasoning-off"],
+            sizes["qwen/qwen3.5-9b"],
+        )
 
 
 if __name__ == "__main__":

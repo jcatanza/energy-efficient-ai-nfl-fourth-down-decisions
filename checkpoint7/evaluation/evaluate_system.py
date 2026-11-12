@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_SPEC = HERE / "evaluation_spec.json"
 DEFAULT_CALLS = HERE.parent / "nfl-fourth-down" / "results" / "scored_calls_200.csv"
 DEFAULT_KEY = HERE.parent / "nfl-fourth-down" / "cases_200" / "key.json"
+DEFAULT_MODEL_FACTS = HERE.parent / "nfl-fourth-down" / "models" / "model_facts.json"
 DEFAULT_JSON = HERE / "results" / "system_evaluation.json"
 DEFAULT_MARKDOWN = HERE / "results" / "system_evaluation.md"
 
@@ -63,6 +64,38 @@ def load_games(path=DEFAULT_KEY):
     if not games:
         raise ValueError(f"no case-to-game mappings found in {path}")
     return games
+
+
+def load_model_sizes(path=DEFAULT_MODEL_FACTS):
+    """Return model_id -> total parameters in billions from the repository facts."""
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))["models"]
+    sizes = {
+        model_id: (
+            facts["parameters"] / 1_000_000_000
+            if facts.get("parameters") is not None
+            else None
+        )
+        for model_id, facts in raw.items()
+    }
+    # The reasoning-off control uses the same published weights as its base model.
+    for model_id, size in list(sizes.items()):
+        sizes[f"{model_id}#reasoning-off"] = size
+    return sizes
+
+
+def always_try_baseline(path=DEFAULT_KEY):
+    """Mean deficit of always trying for a first down, computed from the case key."""
+    cases = json.loads(Path(path).read_text(encoding="utf-8"))["cases"]
+    deficits = []
+    for case in cases:
+        probabilities = case["win_probability"]
+        if "try_for_first_down" not in probabilities:
+            continue
+        best = max(probabilities.values())
+        deficits.append((best - probabilities["try_for_first_down"]) * 100)
+    if not deficits:
+        raise ValueError(f"no cases offer try_for_first_down in {path}")
+    return mean(deficits)
 
 
 def _strict_deficit(row):
@@ -120,13 +153,21 @@ def summarize_group(
     }
 
 
-def evaluate(rows, spec, games=None, range_fn=game_range):
+def evaluate(
+    rows,
+    spec,
+    games=None,
+    range_fn=game_range,
+    model_sizes=None,
+    baseline_pp=None,
+):
     games = load_games() if games is None else games
+    model_sizes = load_model_sizes() if model_sizes is None else model_sizes
     grouped = defaultdict(list)
     for row in rows:
         grouped[(row["model_id"], row["condition"])].append(row)
 
-    baseline_pp = spec["meaningful_fixed_baseline"]["mean_deficit_pp"]
+    baseline_pp = always_try_baseline() if baseline_pp is None else baseline_pp
     primary_pp = spec["primary_critical_value_pp"]
     summaries = []
     for (model, condition), group in sorted(grouped.items()):
@@ -142,7 +183,7 @@ def evaluate(rows, spec, games=None, range_fn=game_range):
             {
                 "model_id": model,
                 "condition": condition,
-                "model_size_billions": spec["model_size_billions"].get(model),
+                "model_size_billions": model_sizes.get(model),
             }
         )
         numeric = spec["numeric_use_check"]
@@ -180,6 +221,12 @@ def evaluate(rows, spec, games=None, range_fn=game_range):
         "spec_version": spec["spec_version"],
         "spec_status": spec["status"],
         "invalid_reply_policy": spec["invalid_reply_policy"],
+        "fixed_baseline": {
+            "name": spec["meaningful_fixed_baseline"]["name"],
+            "mean_deficit_pp": baseline_pp,
+            "source": str(DEFAULT_KEY),
+        },
+        "model_size_source": str(DEFAULT_MODEL_FACTS),
         "summaries": summaries,
         "threshold_sensitivity": sensitivity,
         "manual_gates": [
@@ -205,6 +252,7 @@ def render_markdown(result, spec):
         "",
         f"Specification: `{result['spec_version']}` ({result['spec_status']}).",
         f"Invalid replies count as the worst offered action. The minimum schema-valid rate is {spec['minimum_schema_valid_rate']:.0%}.",
+        f"The fixed baseline is computed from the 200-play key: always trying for a first down gives up {result['fixed_baseline']['mean_deficit_pp']:.2f} points.",
         "",
         "This report applies mechanical gates only. A system cannot receive an overall pass until the manual evidence and reference-validation gates are labeled.",
         "",
@@ -268,13 +316,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--calls", default=str(DEFAULT_CALLS))
     parser.add_argument("--key", default=str(DEFAULT_KEY))
+    parser.add_argument("--model-facts", default=str(DEFAULT_MODEL_FACTS))
     parser.add_argument("--spec", default=str(DEFAULT_SPEC))
     parser.add_argument("--json-out", default=str(DEFAULT_JSON))
     parser.add_argument("--markdown-out", default=str(DEFAULT_MARKDOWN))
     args = parser.parse_args()
 
     spec = load_spec(args.spec)
-    result = evaluate(load_calls(args.calls), spec, load_games(args.key))
+    result = evaluate(
+        load_calls(args.calls),
+        spec,
+        load_games(args.key),
+        model_sizes=load_model_sizes(args.model_facts),
+        baseline_pp=always_try_baseline(args.key),
+    )
     json_out = Path(args.json_out)
     markdown_out = Path(args.markdown_out)
     json_out.parent.mkdir(parents=True, exist_ok=True)

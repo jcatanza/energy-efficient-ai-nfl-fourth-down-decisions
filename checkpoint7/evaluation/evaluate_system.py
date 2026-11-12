@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_SPEC = HERE / "evaluation_spec.json"
-DEFAULT_CALLS = HERE.parent / "nfl-fourth-down" / "results" / "scored_calls.csv"
+DEFAULT_CALLS = HERE.parent / "nfl-fourth-down" / "results" / "scored_calls_200.csv"
 DEFAULT_JSON = HERE / "results" / "system_evaluation.json"
 DEFAULT_MARKDOWN = HERE / "results" / "system_evaluation.md"
 

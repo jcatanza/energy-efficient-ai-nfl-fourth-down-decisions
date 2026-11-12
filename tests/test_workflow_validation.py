@@ -80,6 +80,10 @@ class WorkflowEvaluationTests(unittest.TestCase):
         self.assertIsNone(row["deficit_pp"])
         self.assertEqual(row["worst_pp"], 4.2)
 
+    def test_default_input_is_the_200_play_score_file(self):
+        self.assertEqual(module.DEFAULT_CALLS.name, "scored_calls_200.csv")
+        self.assertTrue(module.DEFAULT_CALLS.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

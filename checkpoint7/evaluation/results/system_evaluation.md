@@ -9,27 +9,49 @@ This report applies mechanical gates only. A system cannot receive an overall pa
 
 | Model | Condition | Valid | Strict deficit | Best-action share | Repeat agreement | Response gate | Beats fixed baseline | Numeric-use gate |
 |---|---|---:|---:|---:|---:|---|---|---|
-| llama-3.2-1b-instruct | Game situation plus actions' success probabilities | 122/150 (81.3%) | 3.80 | 41.3% | 62.0% | fail | fail | not applicable |
-| llama-3.2-1b-instruct | Game situation plus actions' win probabilities | 143/150 (95.3%) | 3.28 | 40.7% | 69.3% | pass | fail | fail |
-| llama-3.2-1b-instruct | Game situation only | 109/150 (72.7%) | 4.49 | 32.7% | 39.3% | fail | fail | not applicable |
-| llama-3.2-3b-instruct | Game situation plus actions' success probabilities | 150/150 (100.0%) | 2.33 | 51.3% | 82.0% | pass | fail | not applicable |
-| llama-3.2-3b-instruct | Game situation plus actions' win probabilities | 150/150 (100.0%) | 1.85 | 49.3% | 96.7% | pass | pass | fail |
-| llama-3.2-3b-instruct | Game situation only | 150/150 (100.0%) | 2.61 | 42.0% | 92.7% | pass | fail | not applicable |
-| gemma-3-4b-it | Game situation plus actions' success probabilities | 150/150 (100.0%) | 1.89 | 56.0% | 98.7% | pass | pass | not applicable |
-| gemma-3-4b-it | Game situation plus actions' win probabilities | 150/150 (100.0%) | 0.93 | 62.0% | 98.7% | pass | pass | pass |
-| gemma-3-4b-it | Game situation only | 150/150 (100.0%) | 1.40 | 57.3% | 98.7% | pass | pass | not applicable |
-| qwen-2.5-7b-instruct | Game situation plus actions' success probabilities | 150/150 (100.0%) | 0.95 | 76.7% | 98.0% | pass | pass | not applicable |
-| qwen-2.5-7b-instruct | Game situation plus actions' win probabilities | 150/150 (100.0%) | 1.25 | 63.3% | 98.0% | pass | pass | fail |
-| qwen-2.5-7b-instruct | Game situation only | 150/150 (100.0%) | 2.30 | 50.0% | 98.7% | pass | fail | not applicable |
-| command-r7b-12-2024 | Game situation plus actions' success probabilities | 150/150 (100.0%) | 1.78 | 56.7% | 96.7% | pass | pass | not applicable |
-| command-r7b-12-2024 | Game situation plus actions' win probabilities | 150/150 (100.0%) | 2.04 | 48.0% | 98.0% | pass | pass | fail |
-| command-r7b-12-2024 | Game situation only | 150/150 (100.0%) | 2.30 | 46.0% | 98.0% | pass | fail | not applicable |
-| llama-3.1-8b-instruct | Game situation plus actions' success probabilities | 148/150 (98.7%) | 1.18 | 71.3% | 93.3% | pass | pass | not applicable |
-| llama-3.1-8b-instruct | Game situation plus actions' win probabilities | 148/150 (98.7%) | 2.14 | 47.3% | 97.3% | pass | pass | fail |
-| llama-3.1-8b-instruct | Game situation only | 148/150 (98.7%) | 1.74 | 54.0% | 94.0% | pass | pass | not applicable |
-| ministral-8b-2512 | Game situation plus actions' success probabilities | 150/150 (100.0%) | 0.91 | 73.3% | 98.7% | pass | pass | not applicable |
-| ministral-8b-2512 | Game situation plus actions' win probabilities | 150/150 (100.0%) | 0.20 | 82.7% | 94.0% | pass | pass | pass |
-| ministral-8b-2512 | Game situation only | 150/150 (100.0%) | 2.03 | 48.7% | 97.3% | pass | pass | not applicable |
+| llama-3.2-1b-instruct | Game situation plus actions' success probabilities | 488/600 (81.3%) | 3.59 | 39.2% | 63.3% | fail | fail | not applicable |
+| llama-3.2-1b-instruct | Game situation plus actions' win probabilities | 570/600 (95.0%) | 3.13 | 41.5% | 65.2% | pass | fail | fail |
+| llama-3.2-1b-instruct | Game situation only | 430/600 (71.7%) | 3.95 | 33.3% | 39.0% | fail | fail | not applicable |
+| llama-3.2-3b-instruct | Game situation plus actions' success probabilities | 598/600 (99.7%) | 2.46 | 51.8% | 78.2% | pass | fail | not applicable |
+| llama-3.2-3b-instruct | Game situation plus actions' win probabilities | 600/600 (100.0%) | 2.15 | 48.3% | 96.0% | pass | pass | fail |
+| llama-3.2-3b-instruct | Game situation only | 600/600 (100.0%) | 2.58 | 43.8% | 91.7% | pass | fail | not applicable |
+| gemma-3-4b-it | Game situation plus actions' success probabilities | 600/600 (100.0%) | 1.51 | 59.8% | 99.0% | pass | pass | not applicable |
+| gemma-3-4b-it | Game situation plus actions' win probabilities | 600/600 (100.0%) | 1.09 | 63.2% | 99.2% | pass | pass | fail |
+| gemma-3-4b-it | Game situation only | 600/600 (100.0%) | 1.57 | 57.0% | 99.3% | pass | pass | not applicable |
+| qwen-2.5-7b-instruct | Game situation plus actions' success probabilities | 600/600 (100.0%) | 1.00 | 74.8% | 95.7% | pass | pass | not applicable |
+| qwen-2.5-7b-instruct | Game situation plus actions' win probabilities | 600/600 (100.0%) | 1.64 | 58.2% | 97.0% | pass | pass | fail |
+| qwen-2.5-7b-instruct | Game situation only | 600/600 (100.0%) | 2.60 | 51.2% | 95.5% | pass | fail | not applicable |
+| command-r7b-12-2024 | Game situation plus actions' success probabilities | 600/600 (100.0%) | 1.87 | 53.0% | 97.3% | pass | pass | not applicable |
+| command-r7b-12-2024 | Game situation plus actions' win probabilities | 600/600 (100.0%) | 2.53 | 43.3% | 99.2% | pass | fail | fail |
+| command-r7b-12-2024 | Game situation only | 600/600 (100.0%) | 2.53 | 43.8% | 98.5% | pass | fail | not applicable |
+| llama-3.1-8b-instruct | Game situation plus actions' success probabilities | 592/600 (98.7%) | 0.94 | 73.0% | 91.7% | pass | pass | not applicable |
+| llama-3.1-8b-instruct | Game situation plus actions' win probabilities | 588/600 (98.0%) | 2.19 | 48.2% | 93.8% | pass | fail | fail |
+| llama-3.1-8b-instruct | Game situation only | 592/600 (98.7%) | 1.94 | 53.3% | 92.3% | pass | pass | not applicable |
+| ministral-8b-2512 | Game situation plus actions' success probabilities | 600/600 (100.0%) | 0.58 | 76.5% | 96.2% | pass | pass | not applicable |
+| ministral-8b-2512 | Game situation plus actions' win probabilities | 600/600 (100.0%) | 0.23 | 83.0% | 95.5% | pass | pass | pass |
+| ministral-8b-2512 | Game situation only | 600/600 (100.0%) | 2.54 | 44.3% | 97.7% | pass | fail | not applicable |
+| claude-opus-5.5 | Game situation plus actions' success probabilities | 600/600 (100.0%) | 0.21 | 85.0% | 97.8% | pass | pass | not applicable |
+| claude-opus-5.5 | Game situation only | 600/600 (100.0%) | 0.16 | 86.0% | 98.2% | pass | pass | not applicable |
+| gemma-4-26b-a4b-it | Game situation plus actions' success probabilities | 600/600 (100.0%) | 0.23 | 84.5% | 95.7% | pass | pass | not applicable |
+| gemma-4-26b-a4b-it | Game situation plus actions' win probabilities | 599/600 (99.8%) | 0.02 | 99.8% | 99.8% | pass | pass | pass |
+| gemma-4-26b-a4b-it | Game situation only | 599/600 (99.8%) | 0.33 | 82.0% | 95.0% | pass | pass | not applicable |
+| granite-4.2-8b | Game situation plus actions' success probabilities | 600/600 (100.0%) | 1.01 | 68.8% | 92.2% | pass | pass | not applicable |
+| granite-4.2-8b | Game situation plus actions' win probabilities | 599/600 (99.8%) | 0.02 | 99.8% | 99.8% | pass | pass | pass |
+| granite-4.2-8b | Game situation only | 599/600 (99.8%) | 2.10 | 50.3% | 93.8% | pass | pass | not applicable |
+| nemotron-3-nano-30b-a3b | Game situation plus actions' success probabilities | 598/600 (99.7%) | 1.37 | 61.3% | 88.8% | pass | pass | not applicable |
+| nemotron-3-nano-30b-a3b | Game situation plus actions' win probabilities | 599/600 (99.8%) | 0.02 | 99.8% | 99.8% | pass | pass | pass |
+| nemotron-3-nano-30b-a3b | Game situation only | 600/600 (100.0%) | 0.99 | 65.5% | 91.8% | pass | pass | not applicable |
+| gpt-5.6-sol | Game situation plus actions' success probabilities | 600/600 (100.0%) | 0.27 | 82.0% | 97.0% | pass | pass | not applicable |
+| gpt-5.6-sol | Game situation only | 600/600 (100.0%) | 0.28 | 82.2% | 97.7% | pass | pass | not applicable |
+| gpt-oss-20b | Game situation plus actions' success probabilities | 599/600 (99.8%) | 1.00 | 67.0% | 90.2% | pass | pass | not applicable |
+| gpt-oss-20b | Game situation plus actions' win probabilities | 600/600 (100.0%) | 0.00 | 100.0% | 100.0% | pass | pass | pass |
+| gpt-oss-20b | Game situation only | 599/600 (99.8%) | 1.93 | 62.0% | 82.7% | pass | pass | not applicable |
+| qwen3.5-9b | Game situation plus actions' success probabilities | 599/600 (99.8%) | 0.75 | 72.8% | 91.0% | pass | pass | not applicable |
+| qwen3.5-9b | Game situation plus actions' win probabilities | 600/600 (100.0%) | 0.00 | 99.7% | 99.7% | pass | pass | pass |
+| qwen3.5-9b | Game situation only | 600/600 (100.0%) | 0.99 | 72.5% | 88.2% | pass | pass | not applicable |
+| qwen3.5-9b#reasoning-off | Game situation plus actions' success probabilities | 592/600 (98.7%) | 0.80 | 74.8% | 85.8% | pass | pass | not applicable |
+| qwen3.5-9b#reasoning-off | Game situation plus actions' win probabilities | 583/600 (97.2%) | 0.23 | 95.5% | 95.5% | pass | pass | pass |
+| qwen3.5-9b#reasoning-off | Game situation only | 591/600 (98.5%) | 1.78 | 68.3% | 87.0% | pass | pass | not applicable |
 
 ## Threshold sensitivity
 
@@ -39,16 +61,16 @@ A blank result means no tested model passes both the response-reliability gate a
 |---|---:|---|---:|
 | Game situation only | 0.5 | none | - |
 | Game situation only | 1.0 | none | - |
-| Game situation only | 1.5 | gemma-3-4b-it | 4.3 |
+| Game situation only | 1.5 | none | - |
 | Game situation only | 2.0 | gemma-3-4b-it | 4.3 |
 | Game situation plus actions' success probabilities | 0.5 | none | - |
-| Game situation plus actions' success probabilities | 1.0 | qwen-2.5-7b-instruct | 7.6 |
+| Game situation plus actions' success probabilities | 1.0 | llama-3.1-8b-instruct | 8.0 |
 | Game situation plus actions' success probabilities | 1.5 | qwen-2.5-7b-instruct | 7.6 |
 | Game situation plus actions' success probabilities | 2.0 | gemma-3-4b-it | 4.3 |
 | Game situation plus actions' win probabilities | 0.5 | ministral-8b-2512 | 8.8 |
-| Game situation plus actions' win probabilities | 1.0 | gemma-3-4b-it | 4.3 |
+| Game situation plus actions' win probabilities | 1.0 | ministral-8b-2512 | 8.8 |
 | Game situation plus actions' win probabilities | 1.5 | gemma-3-4b-it | 4.3 |
-| Game situation plus actions' win probabilities | 2.0 | llama-3.2-3b-instruct | 3.21 |
+| Game situation plus actions' win probabilities | 2.0 | gemma-3-4b-it | 4.3 |
 
 ## Manual gates
 

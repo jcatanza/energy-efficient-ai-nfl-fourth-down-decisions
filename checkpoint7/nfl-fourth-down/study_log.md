@@ -24,6 +24,55 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 11 November 2026
 
+These four entries record what the discussions of 11 November settled. We wrote them on 12 November.
+
+### 24. What the team proposed, and what we took up
+
+- **Louis's framework goes into the paper's methods section.** His pull request #78 proposes eight stages, from building a case to a final pass or fail. It also lists nine kinds of reply failure and six conditions a system must meet. It grades each answer key from A to E by how well someone checked it. On 11 November Joseph decided to use the eight stages and the failure kinds in the paper's methods section. Our scorers stay the code behind the numbers.
+- **The framework adds what our measurements lack.** It labels each failed reply by its kind, and it counts a near-tie as agreement. It rescores under both nfl4th sources. Its fifth condition asks the team to fix the set of comparisons before the runs, which covers the gap of entry 19.
+- **His evaluation script is out of date.** It reads the 50-play results and passes a model on its average alone. It also types in the model sizes and the old baseline of 2.17 for always trying. Joseph's reply of 11 November asked him to fix these.
+- **Lu Zhu's proposal of 11 November is split.** System G adds rule-based risk labels to system C; it and the action-specific expected points are hers to build. The tracking of tokens and cost is ours. Every call records its tokens, and every call since the 50-play trial records its billed cost.
+- **Joseph's reply promised Lu two things.** One is latency: the median and the 90th percentile of each call's time, over calls that succeeded on the first attempt. The other is one reasoning model run on Colab.
+- **Lu Zhu declined to make the second labels for judge sheet 2.** She does not know enough about football. On 11 November Joseph asked Louis to be the second human scorer (entry 20).
+
+### 23. Balancing the order of the actions: two orders, or three rotations
+
+A figure balanced for order puts each action in each list position equally often, so the pull of a position cancels out. The 98 two-action plays need only the two orders already run, usual and reversed. The 102 three-action plays need three rotations, in which each action comes first once. The rotations are try, field goal, punt; field goal, punt, try; and punt, try, field goal. The reversed order, punt, field goal, try, is not one of them.
+
+- **The job needs two new orders, in systems B and C.** That makes 102 plays × 2 orders × 6 models × 3 seeds × 2 systems: 7,344 calls, about $0.17. The usual-order rerun made 7,200 calls in 38 minutes, so the run should take about 40. The whole job, with prompts, scoring and review, takes 2 to 2.5 hours. Joseph decides whether to run it.
+- **A random order per prompt is the wrong tool for evaluation.** Joseph proposed a scrambler that shuffles the actions in each prompt. Balancing does the same job without adding random noise, because every play meets every order equally often.
+- **A scrambler could help a deployed system.** It would ask in several orders and take the majority choice. That cancels the pull of a position, at the cost of more calls.
+
+### 22. When the reliable check needs the Holm adjustment, and over which set
+
+When the report reads a 95% range as a verdict, the range works as a test. A range that excludes zero is a test at the 5% level, because a 95% range misses the true value 5% of the time. A range whose upper end lies under the critical value is a test at the 2.5% level. Only the misses above the range count there.
+
+Many tests pass more often by luck. Suppose 10 results each sat exactly at the critical value. Each would pass by luck 2.5% of the time. But at least one of the ten would pass 1 - 0.975^10, or about 22%, of the time.
+
+- **The reliable check needs Holm only for claims that pick models out of the set.** A reader who looks up one model chosen in advance can read its range alone. The Phase 3 report picks from the set twice. Its H1 section lists the reliable models, and finding B rests on the one small non-reasoning model reliable with the success probabilities.
+- **The set of 43 is every model in every system it took.** The 7 small non-reasoning models in B, C and D give 21 results. The 5 reasoning models and the Qwen3.5-9B control in B, C and D give 18. The 2 large models in E and F give 4.
+- **Finding B changes with either set.** Ministral 8B in system C has a one-sided p-value of 0.0099. Over the 43, thirteen smaller p-values come first, so Holm multiplies it by 30, giving 0.297. Over the 7 small non-reasoning models in system C alone, its p-value is the smallest. So Holm multiplies it by 7, giving 0.069. Both values are above 0.025, so it fails.
+- **The set is still Joseph's decision.** We chose both sets after seeing the results, so their adjusted p-values are less firm than those of a set fixed in advance.
+
+### 21. Reversing the order removes the success probabilities' discrimination between plays
+
+This entry splits the runs of entries 15 and 17 by nfl4th's best action. We computed the split in the session of 11 November, and no committed script makes it yet (open item 14).
+
+On the 200 plays, trying for a first down is nfl4th's best action on 85, the punt on 62 and the field goal on 53. Among the 3,355 training plays of 2025, trying is best on 1,351, or 40%. So trying is not almost always right, and it is costly when wrong. Always trying gives up 2.57 points per play. Always taking the first action of the reversed order gives up 1.99.
+
+In this table, "try" is the share of the six models' replies that try for a first down. "Gives up" is the win probability given up per reply.
+
+| System | Plays | Usual order | Reversed order |
+|---|---|---|---|
+| B | 85 where trying is best | try 88%, gives up 0.52 | try 65%, gives up 1.30 |
+| B | 115 where another action is best | try 77%, gives up 3.56 | try 49%, gives up 2.24 |
+| C | 85 where trying is best | try 79%, gives up 0.81 | try 43%, gives up 2.14 |
+| C | 115 where another action is best | try 49%, gives up 2.16 | try 30%, gives up 1.36 |
+
+- **Reversing the order makes the models try for a first down less often.** Command R7B is the exception, because it always tries. The fall hurts on the 85 plays where trying is best and helps on the other 115. In B the gain outweighs the loss, for a net change of -0.43 points. In C the two roughly cancel, for +0.10.
+- **In the usual order, the success probabilities discriminate between plays.** Adding them cuts trying from 88% to 79% where trying is best, but from 77% to 49% where it is not.
+- **In reverse order they do not.** Adding them cuts trying by about the same amount on both kinds of play: from 65% to 43%, and from 49% to 30%. So the gain of entry 15 disappears.
+
 ### 20. Every hand-labeled set now names its labeler
 
 Joseph Catanzarite made every hand label so far: judge sheets 1 and 2 and facts sheets 1 and 2, 50 rows each, all committed on 10 November 2026. On 11 November he asked that every hand-labeled set record who labeled it. `hand_labels.json` now lists each set with its labeler, and `tests/test_nfl_hand_labels.py` fails when a labeled file is missing from that list.
@@ -257,18 +306,23 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 | Reasoning models on all 1,847 plays of 2026 | about $24 |
 | Large models on all 1,847 plays | about $121; not recommended, because their ranges already lie far under 1.0 |
 
-## Open items, 11 November 2026
+## Open items, 12 November 2026
 
 1. Judge the rationales of the 200-play replies.
 2. Check the smaller judge on the reasons it alone flags.
-3. Run one reasoning model on Colab for Ian's hardware figures.
+3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24).
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Choose a conference venue, which Ian asks for.
-6. Receive Lu Zhu's second labels for sheet 2 (`judge/labels_sheet_2_second.csv`).
+6. Get second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`). Lu Zhu declined on 11 November; Joseph asked Louis (entries 20 and 24).
 7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Still open: the same test for the reasoning models, about $0.39 for Gemma 4 26B A4B alone and $2.29 for all six reasoning runs.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Extend the repeated-rationale count to the 200-play replies (entry 14).
 10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.
+11. Decide the set of tests for the reliable check under the Holm adjustment: the 43 results, or a smaller set (entry 22). Joseph decides.
+12. Decide whether to run the two extra orders for figures balanced for order, about $0.17 (entry 23). Joseph decides.
+13. Report latency to Lu Zhu: the median and the 90th percentile of each call's time over calls that succeeded on the first attempt (entry 24).
+14. Put the split by best action of entry 21 into `position/score_position.py` before the paper cites it.
+15. Done on 12 November: the data-leakage safeguards are listed in `ml_baseline/README.md` (pull request #82).
 
 ## Where earlier decisions are recorded
 

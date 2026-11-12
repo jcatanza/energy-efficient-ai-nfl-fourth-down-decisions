@@ -1,0 +1,28 @@
+{
+  "rows": 200,
+  "probability_scale": "0 to 1",
+  "columns": 57,
+  "expected_points": "Pretrained-model probability-weighted next-score EP, original possessing team's perspective; provisional specification v0.1 in EP_SPEC.md.",
+  "validation": {
+    "max_ordinary_current_ep_abs_error": 2.0908191800117493e-07,
+    "published_fg_ep_uses_observed_action_special_handling": true,
+    "ordinary_state_validation_count": 130,
+    "ordinary_state_validation_max_error": 2.0908191800117493e-07
+  },
+  "xgboost_version": "2.1.4",
+  "sources": {
+    "checkpoint7/nfl-fourth-down/cases_200/key.json": "bbccb8bda351bd6d1e60ef862e105e28dbf3573bf7dba962c697b579dec2fd22",
+    "checkpoint7/nfl-fourth-down/cases_200/cases.json": "5d5a8b21bf5386fcf4d9dc7b0b2725426c38d4f2b6eea20ea4d9ec33cb9f0a40",
+    "checkpoint7/nfl-fourth-down/cases/components_2026.csv": "ad011f5fa6eb60dd963421b2c9d8750a189e29147666b0a686b4f507fff12484",
+    "checkpoint8/risk_assessment/source_data/play_by_play_2026.parquet": "8211d9a24b0e162732ccb048b8d416354b54e968a4b6fde1cde87059f4ae67ed",
+    "checkpoint8/risk_assessment/source_data/ep_model.rda": "fa45093d478fdd4534fa48860678ff99d597a67c340821db075c47fdab9102af",
+    "checkpoint8/risk_assessment/source_data/fd_model.rds": "db1c1763e763df41e11e013088d77889ddf57f75025e8529e1f587e0c2c4c31a",
+    "checkpoint8/risk_assessment/source_data/punt_data.rds": "9ef19afb5f8dca144b686a19c05c5f9305a231070278365afaa98074ff4bf05d"
+  },
+  "implementation_sha256": {
+    "build_nfl_cases.py": "ec85bbe0ee30b1d69c853e03fecab0c51ddb4a912dea01e66344e947e92f3952",
+    "ep_prototype.py": "7597534dd8b37e77554cae0ce5a14a959769f06efbfa089cd5d5f01fbf4df2c6",
+    "EP_SPEC.md": "c0e54343a6a4874367e83ad8e97f76c1183ff5ad082ed38b6b10839e26efed10"
+  },
+  "csv_sha256": "9f4376427834ef7b06b95c18b00661edc701fe1e55e8e477a953d63b3cde3861"
+}

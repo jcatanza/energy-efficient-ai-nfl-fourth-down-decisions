@@ -1,0 +1,80 @@
+# NFL fourth-down case data
+
+`nfl_fourth_down_cases.csv` contains one row per selected case (200 total), with
+57 columns in the existing case order. It now includes calculated action EP.
+Rebuild with `python3 checkpoint8/risk_assessment/build_nfl_cases.py` from the repository root,
+using the dependencies in `requirements-ep-prototype.txt` and local frozen
+artifacts in `source_data/`. The builder verifies unique case/play identifiers,
+joins, game states, probability ranges, model parity, agreement with the frozen
+key, and reference best actions before writing. No network or training is needed.
+`nfl_fourth_down_cases.meta.json` records source and output SHA-256 hashes.
+
+## Columns and sources
+
+- `case_id`, `game_id`, `play_id`: project ID and NFL composite play identifier.
+- `season`: derived from game ID. `down`: 4 for every selected case.
+- `quarter`, `quarter_seconds`, `ydstogo`, `yardline_100`, `score_differential`:
+  original project game state from `checkpoint7/nfl-fourth-down/cases_200/key.json`.
+  Field position is yards to the opponent's goal line. Positive score differential
+  means the possessing team leads. Quarter seconds are time remaining.
+- `half_seconds_remaining`, `game_seconds_remaining`: derived regulation clock
+  values, assuming 900-second quarters; these cases are quarters 1–4.
+- `available_actions`: pipe-separated original action options.
+- `go_available`, `fg_available`, `punt_available`: 1 if offered, otherwise 0.
+  Availability follows the experiment's original action set, not a new legality rule.
+- `go_wp`, `fg_wp`, `punt_wp`: published reference win probabilities from the key,
+  preserving its six-decimal precision. Unavailable actions have blank values.
+- `go_wp_recomputed`, `fg_wp_recomputed`, `punt_wp_recomputed`: separately labeled
+  recomputed win probabilities from the key; these are not the evaluation labels.
+- `first_down_prob`, `fg_make_prob`: success probabilities joined on game/play ID
+  from `checkpoint7/nfl-fourth-down/cases/components_2026.csv`, preserving its
+  precision. The builder checks these against the rounded values in the key.
+- `punt_success_prob`: blank. The sources define no comparable punt-success event
+  or probability. `punt_success_prob_status` explains the missing value.
+- `go_ep`, `fg_ep`, `punt_ep`: calculated expected signed value of the next scoring
+  event before the current half ends, from the original possessing team's
+  perspective. `*_ep_status` is `calculated_pretrained_next_score_v0.1` for offered
+  actions and `action_unavailable` otherwise. Going-for-it and FG values are
+  populated on all 200 cases; punt values on the 102 cases that offer punting.
+- `go_ep_if_success`, `go_ep_if_fail`: conditional outcome EP for fourth-down
+  conversion success/failure. `fg_ep_if_make`, `fg_ep_if_miss`: corresponding FG
+  branches. A made field goal terminates at +3. Undefined conditional values are
+  blank; a zero-probability FG make can still have its hypothetical +3 value.
+- `go_raw_model_success_prob`: unreweighted conversion probability for diagnosing
+  model drift. `first_down_prob` remains the original probability used in the
+  probability-weighted action EP calculation.
+- `go_branch_value_sd`, `fg_branch_value_sd`, `punt_branch_value_sd`: weighted
+  dispersion of branch expected values, not full scoring variance.
+- `go_negative_branch_mass`, `fg_negative_branch_mass`, `punt_negative_branch_mass`:
+  probability mass of branches with negative conditional EP. These are not
+  probabilities of losing or opponent scoring, and no risk levels are assigned.
+- `go_ep_runoff11`, `fg_ep_runoff10`, `punt_ep_runoff13`: sensitivity variants with
+  five extra seconds relative to the default elapsed times of 6, 5, and 8 seconds.
+- `current_ep_recomputed`: raw pre-decision EP model prediction.
+- `current_ep_published`, `ep_validation_play_type`, `current_ep_abs_error`,
+  `published_ep_special_case`: validation-only diagnostics from published
+  play-by-play. Actual FG attempts have special handling in published EP and
+  should not be compared to the raw state prediction as a model-parity test.
+- `kind`, `stratum`: original close/clear labels and sampling group.
+- `best_action`: highest published WP among the offered actions.
+- `gap_pp`, `recomputed_gap_pp`: gap between the two best actions in percentage
+  points, using published and recomputed estimates respectively.
+- `coach_action`: historical observed action for reference; not a pre-decision input.
+
+All probabilities use 0–1, not percentages. Blank never means zero.
+Expected points, win probability, and realized EPA must not be interchanged.
+
+This CSV combines inputs and evaluation labels for analysis. When constructing
+prompts, select columns explicitly: reference WPs, best action, gaps, sampling
+labels, coach action, game/play identifiers, and the published EP validation
+diagnostics should not enter System C/G prompts.
+The original checkpoint7 files are unchanged.
+
+## Action-EP development prototype
+
+The source download and inspection are documented in `source_data/README.md`.
+The same calculation has been applied to all 200 cases. The separate five-case
+prototype remains available for review: see [EP_SPEC.md](EP_SPEC.md),
+[ep_prototype_cases.csv](ep_prototype_cases.csv), and `ep_prototype.py`.
+The EP method remains provisional; all calculation assumptions are documented in
+the specification. Reference WPs and best-action answers are unchanged.

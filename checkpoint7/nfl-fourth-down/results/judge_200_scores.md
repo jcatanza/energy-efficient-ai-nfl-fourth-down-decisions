@@ -59,3 +59,15 @@ Written by `judge/judge_200.py`; the method is in its opening comment. The judge
 | Claude Opus 5.5 | F | 600 | 99.8% | 0.2% | 0.0% | 599 of 600 |
 | GPT-5.6 Sol | E | 600 | 99.7% | 0.3% | 0.0% | 599 of 600 |
 | GPT-5.6 Sol | F | 600 | 100.0% | 0.0% | 0.0% | 600 of 600 |
+
+## Wrong choices and best choices
+
+A wrong choice gave up win probability; a best choice gave up none. Each cell counts the replies whose rationale argues for the model's own choice, in run 1, over all the group's systems. The judge reads only the visible rationale, so it does not see a reasoning model's hidden working.
+
+| Group | Wrong choices: rationale argues for the choice | Best choices: rationale argues for the choice |
+|---|---|---|
+| Six small non-reasoning models, without Llama 3.2 1B | 4,580 of 4,610 (99.3%) | 6,139 of 6,160 (99.7%) |
+| Seven small non-reasoning models | 5,330 of 5,414 (98.4%) | 6,793 of 6,844 (99.3%) |
+| Five small reasoning models | 1,871 of 1,874 (99.8%) | 7,115 of 7,116 (100.0%) |
+| Qwen3.5-9B, reasoning off (control) | 330 of 334 (98.8%) | 1,429 of 1,432 (99.8%) |
+| Claude Opus 5.5, GPT-5.6 Sol | 383 of 389 (98.5%) | 2,009 of 2,011 (99.9%) |

@@ -88,7 +88,7 @@ class Plan(unittest.TestCase):
     cases = rt.load_cases()
 
     def test_full_plan_is_3150_distinct_calls(self):
-        jobs = rt.plan(self.cases)
+        jobs = rt.plan(self.cases, rt.MODELS)
         self.assertEqual(len(jobs), 3150)
         self.assertEqual(len({rt.job_key(j) for j in jobs}), 3150)
         self.assertEqual(
@@ -179,6 +179,16 @@ class Payload(unittest.TestCase):
         p = rt.build_payload(job)
         self.assertEqual(p["model"], "qwen/qwen3.5-9b")
         self.assertEqual(p["reasoning"], {"enabled": False})
+
+    def test_retired_model_gets_no_calls_by_default(self):
+        (llama_1b,) = rt.RETIRED
+        self.assertEqual(llama_1b, "meta-llama/llama-3.2-1b-instruct")
+        self.assertIn(llama_1b, {m for m, _ in rt.MODELS})
+        self.assertNotIn(llama_1b, {m for m, _ in rt.ACTIVE_MODELS})
+        self.assertEqual(len(rt.ACTIVE_MODELS), len(rt.MODELS) - 1)
+        jobs = rt.plan(rt.load_cases())
+        self.assertNotIn(llama_1b, {j["model_id"] for j in jobs})
+        self.assertEqual(len(jobs), 450 * len(rt.ACTIVE_MODELS))
 
     def test_small_models_send_no_reasoning_field(self):
         self.assertNotIn("reasoning", rt.build_payload(JOB))

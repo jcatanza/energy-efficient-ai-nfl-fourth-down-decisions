@@ -87,7 +87,8 @@ def paired(a, b, games):
 
 def report_balanced(rows, n_actions, games):
     """rows[order][condition] holds the six models' scored rows."""
-    groups = [*sp.MODELS, None, "five"]
+    # The group without Llama 3.2 1B comes before the group with it (study log entry 16).
+    groups = [*sp.MODELS, "five", None]
     lines = [
         "# Systems B and C balanced for the order of the actions",
         "",

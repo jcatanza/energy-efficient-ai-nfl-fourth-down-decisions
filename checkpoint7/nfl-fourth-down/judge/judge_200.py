@@ -48,8 +48,53 @@ def pct(x):
     return "—" if x is None else f"{100 * x:.1f}%"
 
 
+def choice_groups():
+    """(label, model IDs) for the table split by wrong and best choices. The control stands apart
+    from the reasoning models, and the group without Llama 3.2 1B comes first (study log entry 16).
+    """
+    small = set(sc.LISTED["small"])
+    return (
+        ("Six small non-reasoning models, without Llama 3.2 1B", small - {sc.LLAMA_1B}),
+        (sc.GROUP_NAMES["small"], small),
+        (sc.GROUP_NAMES["reasoning"], set(sc.LISTED["reasoning"]) - set(sc.CONTROL)),
+        *((name, {m}) for m, name in sc.CONTROL.items()),
+        (sc.GROUP_NAMES["large"], set(sc.LISTED["large"])),
+    )
+
+
+def argues_share(rows):
+    """'a of n (x%)': the rows whose run-1 result argues for the model's own choice."""
+    n = len(rows)
+    a = sum(r["result"] == "argues for choice" for r in rows)
+    return f"{a:,} of {n:,} ({pct(a / n if n else None)})"
+
+
+def choice_split(rows):
+    """The table of wrong and best choices: does a rationale argue for a choice that gave up
+    win probability as often as for one that gave up none?"""
+    lines = [
+        "## Wrong choices and best choices",
+        "",
+        "A wrong choice gave up win probability; a best choice gave up none. Each cell counts the "
+        "replies whose rationale argues for the model's own choice, in run 1, over all the "
+        "group's systems. The judge reads only the visible rationale, so it does not see a "
+        "reasoning model's hidden working.",
+        "",
+        "| Group | Wrong choices: rationale argues for the choice | Best choices: rationale argues for the choice |",
+        "|---|---|---|",
+    ]
+    for label, models in choice_groups():
+        rs = [r for r in rows if r["model_id"] in models]
+        wrong = [r for r in rs if r["given_up_pp"] > 0]
+        best = [r for r in rs if r["given_up_pp"] == 0]
+        lines.append(f"| {label} | {argues_share(wrong)} | {argues_share(best)} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
 def report(replies, verdicts, key):
-    """One row per model and system: the shares of run 1's results and the run-to-run agreement."""
+    """One row per model and system: the shares of run 1's results and the run-to-run agreement,
+    then the split by wrong and best choices."""
     rows = sj.judge_rows(replies, verdicts, key)
     lines = [
         "# Does each 200-play rationale argue for the model's choice?",
@@ -82,7 +127,7 @@ def report(replies, verdicts, key):
                     f"| {same:,} of {both:,} |"
                 )
         lines.append("")
-    return "\n".join(lines)
+    return "\n".join(lines) + "\n" + choice_split(rows)
 
 
 def main():

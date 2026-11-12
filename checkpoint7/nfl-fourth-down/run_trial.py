@@ -1,6 +1,8 @@
-"""Run the NFL fourth-down trial: send each case's prompt to the seven small models.
+"""Run the NFL fourth-down trial: send each case's prompt to the small models.
 
-The plan is 50 cases x 3 conditions x 7 models x 3 seeds = 3,150 calls. The script sends
+The first trial's plan was 50 cases x 3 conditions x 7 models x 3 seeds = 3,150 calls. From
+12 November 2026 a run leaves out the retired models (RETIRED below) unless --models names
+them, so the default plan has 6 models and 2,700 calls on the 50 cases. The script sends
 only `prompts[condition]` from cases/cases.json. It never reads key.json, so the answer key
 cannot leak into a prompt.
 
@@ -101,6 +103,13 @@ REASONING_OFF = {"qwen/qwen3.5-9b#reasoning-off"}
 API_MODEL = {"qwen/qwen3.5-9b#reasoning-off": "qwen/qwen3.5-9b"}
 ALL_MODELS = MODELS + LARGE_MODELS + REASONING_MODELS
 
+# Models that get no new calls. Joseph Catanzarite retired Llama 3.2 1B on 12 November 2026
+# (study log entry 27): its choices follow its random seed rather than the play. A retired model
+# stays in MODELS, so its earlier replies are still read and scored. A run sends it calls only
+# when --models names it.
+RETIRED = {"meta-llama/llama-3.2-1b-instruct"}
+ACTIVE_MODELS = tuple(m for m in MODELS if m[0] not in RETIRED)
+
 # HTTP statuses that stop the whole run: the key is wrong or the credits are gone.
 FATAL_STATUSES = (401, 402)
 _ACCOUNT_ID_RE = re.compile(r'("user_id\\*"\s*:\s*\\*")[^"\\]*')
@@ -138,7 +147,7 @@ def load_cases(path=CASES_JSON):
     return cases
 
 
-def plan(cases, models=MODELS, conditions=CONDITIONS, seeds=SEEDS):
+def plan(cases, models=ACTIVE_MODELS, conditions=CONDITIONS, seeds=SEEDS):
     """Every call as a dict. Seed is the outermost loop, so a stopped run holds whole seeds."""
     jobs = []
     for seed in seeds:
@@ -472,7 +481,7 @@ def main():
         if unknown:
             ap.error(f"unknown case IDs: {sorted(unknown)}")
         cases = [c for c in cases if c["case_id"] in args.case_ids]
-    models = MODELS
+    models = ACTIVE_MODELS
     if args.models:
         unknown = set(args.models) - {m for m, _ in ALL_MODELS}
         if unknown:

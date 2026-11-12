@@ -1,0 +1,51 @@
+{
+  "calls": 1800,
+  "valid_replies": 1800,
+  "outcomes": {
+    "ok": 1800
+  },
+  "input_tokens_total": 381777,
+  "output_tokens_total": 1577532,
+  "input_tokens_per_call": 212.09833333333333,
+  "output_tokens_per_call": 876.4066666666666,
+  "latency_first_attempt_calls": 1800,
+  "latency_median_s": 7.63,
+  "latency_p90_s": 21.255000000000003,
+  "inference_time_s": 1231.125379562378,
+  "session_hours": 1.0744653915696674,
+  "compute_units": 17.975806000960535,
+  "cost_usd": 1.7975806000960537,
+  "energy_wh": 92.23598638377587,
+  "idle_power_w": 53.95672413793104,
+  "energy_above_idle_wh": 73.79395277404771,
+  "mean_power_during_run_w": 269.8591586057042,
+  "peak_gpu_memory_mib": 37532.0,
+  "peak_system_memory_mib": 11682.0,
+  "reasoning_tokens_total": 1434040,
+  "reasoning_tokens_per_valid_reply": 796.6888888888889,
+  "cost_usd_per_valid_decision": 0.000998655888942252,
+  "energy_wh_per_valid_decision": 0.05124221465765326,
+  "energy_above_idle_wh_per_valid_decision": 0.04099664043002651,
+  "runtime": {
+    "card": "NVIDIA A100-SXM4-40GB, 40960 MiB, 580.82.07",
+    "vllm": "0.31.0",
+    "weights": "cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit",
+    "revision": "5c5db8a7aeabb70b27923ef56536aa5343ecbb5b",
+    "quantization": "4-bit AWQ (compressed-tensors)",
+    "max_model_len": 20480,
+    "workers": 16,
+    "text_only": true,
+    "repo_commit": "6940d7c4df3e1a313d234e621868aede23f30806",
+    "run_mode": "full"
+  },
+  "ttft_mean_s": 0.04533327553007338,
+  "ttft_median_s": 0.04926918392204628,
+  "ttft_p90_s": 0.05803897685749086,
+  "ttft_source": "vllm:time_to_first_token_seconds",
+  "tokens_per_second_after_first": 80.66011836533242,
+  "per_token_source": "vllm:inter_token_latency_seconds",
+  "not_recorded": [
+    "time to first token per call (the server gives only its distribution)",
+    "performance (scored afterwards, offline)"
+  ]
+}

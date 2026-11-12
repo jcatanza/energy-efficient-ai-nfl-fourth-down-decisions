@@ -300,6 +300,80 @@ class TestGemma4Notebook(unittest.TestCase):
     def test_the_summary_calls_the_metrics_module(self):
         self.assertIn("cm.summarize(", self.cell("8."))
 
+    def test_the_same_commit_builds_the_same_notebook(self):
+        self.assertEqual(
+            nbformat.writes(mg.build(COMMIT)), nbformat.writes(mg.build(COMMIT))
+        )
+
+    def test_the_committed_notebook_matches_the_builder(self):
+        committed = (STUDY / "colab" / "nfl_gemma4_colab.ipynb").read_text(
+            encoding="utf-8"
+        )
+        commit = next(
+            line.split('"')[1]
+            for line in nbformat.reads(committed, as_version=4)
+            .cells[1]
+            .source.splitlines()
+            if line.startswith("REPO_COMMIT")
+        )
+        self.assertEqual(nbformat.writes(mg.build(commit)) + "\n", committed)
+
+    def test_the_summary_stops_the_monitor_after_reading_it(self):
+        summary = self.cell("8.")
+        self.assertLess(
+            summary.index("cm.summarize("),
+            summary.index("open(STOP_FILE"),
+        )
+
+    def test_the_run_refuses_to_start_without_the_monitor(self):
+        run = self.cell("7.")
+        self.assertIn("monitor.poll() is not None", run)
+        self.assertLess(run.index("raise RuntimeError"), run.index("subprocess.Popen"))
+
+
+class TestScoreGemma4Colab(unittest.TestCase):
+    """The scorer of the full run, on the files committed in results/colab_gemma4/."""
+
+    @classmethod
+    def setUpClass(cls):
+        import score_gemma4_colab as sg
+
+        cls.sg = sg
+        cls.info, cls.summary, cls.recs = sg.rebuild()
+
+    def test_the_saved_files_rebuild_the_notebook_summary(self):
+        self.assertEqual(self.summary["valid_replies"], 1800)
+        self.assertAlmostEqual(self.summary["energy_wh"], self.info["energy_wh"])
+
+    def test_a_changed_figure_stops_the_scorer(self):
+        changed = dict(self.summary, energy_wh=self.summary["energy_wh"] + 1)
+        with self.assertRaises(ValueError):
+            self.sg.check_reproduced(self.info, changed)
+
+    def test_a_figure_missing_on_one_side_only_stops_the_scorer(self):
+        self.assertTrue(self.sg.differs(None, 1.0))
+        self.assertFalse(self.sg.differs(None, None))
+        missing = dict(self.summary, ttft_mean_s=None)
+        with self.assertRaises(ValueError):
+            self.sg.check_reproduced(self.info, missing)
+
+    def test_the_rate_in_step_1_is_recovered(self):
+        self.assertAlmostEqual(self.sg.rate_used(self.info), 16.73, places=6)
+        self.assertAlmostEqual(self.sg.cost_per_unit(self.info), 0.10, places=9)
+
+    def test_same_choice_pairs_valid_replies_by_play_and_seed(self):
+        a = [
+            {"case_id": "p1", "seed": 1, "chosen": "punt", "outcome": "ok"},
+            {"case_id": "p1", "seed": 2, "chosen": "punt", "outcome": "ok"},
+            {"case_id": "p2", "seed": 1, "chosen": None, "outcome": "not_json"},
+        ]
+        b = [
+            {"case_id": "p1", "seed": 1, "chosen": "punt", "outcome": "ok"},
+            {"case_id": "p1", "seed": 2, "chosen": "field_goal", "outcome": "ok"},
+            {"case_id": "p2", "seed": 1, "chosen": "punt", "outcome": "ok"},
+        ]
+        self.assertEqual(self.sg.same_choice(a, b), (1, 2))
+
     def test_a_short_commit_is_refused(self):
         with self.assertRaises(SystemExit):
             mg.build("abc1234")

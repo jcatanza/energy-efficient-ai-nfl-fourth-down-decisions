@@ -36,6 +36,17 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 12 November 2026
 
+### 29. Gemma 4 26B A4B with 4-bit weights stays reliable on Colab
+
+Joseph ran the notebook of entry 28 on 12 November, on a Colab A100 with 40 GB. He ran the 30-call pilot, then the 1,800 calls, with the community 4-bit weights. Every call gave a valid reply with thinking text. `colab/score_gemma4_colab.py` writes `results/gemma4_colab_scores.md`, and the run's files are in `results/colab_gemma4/`.
+
+- **The 4-bit model is reliable in all three systems, as the 16-bit model was.** It gives up 0.35 points (0.18 to 0.60) in B, 0.31 (0.20 to 0.44) in C and 0.00 in D. On OpenRouter the 16-bit model gave up 0.33, 0.23 and 0.00. After the Holm adjustment over the three systems, each reliable check has p < 0.001.
+- **The 4-bit weights change no result beyond luck.** Colab minus OpenRouter, paired by play, is +0.01 in B (p = 0.68) and +0.08 in C (p = 0.37). The two choose the same action on 547 of 599 calls in B, 534 of 600 in C and 599 of 599 in D. At temperature 0.7, two runs on one server also differ on some calls.
+- **The small gain from the success probabilities does not repeat.** C minus B is -0.10 on OpenRouter (p = 0.011) and -0.04 on Colab (p = 0.80). Entry 26 found -0.01 with the actions reversed.
+- **The run measured every item of the Colab rule.** The 1,800 calls took 20.5 minutes, 16 at a time, with a median of 7.6 seconds per call. Each reply ran at 81 tokens per second after a first token at 0.045 seconds. The card used 92.2 Wh, or 73.8 Wh above its idle 54.0 W, which is 0.051 Wh per valid decision. The weights take 17.2 GB. The card's peak of 36.7 GiB is vLLM's reservation, not the model's need.
+- **The cost depends on a rate not yet reconciled.** Step 1 held 16.73 compute units per hour, but Joseph read 6.73 in Colab's Resources panel. The session, pilot included, cost $1.80 at the first rate or $0.72 at the second. The calls alone cost $0.57 or $0.23. OpenRouter billed $0.50 for the same 1,800 calls with the 16-bit weights.
+- **The monitor's file reached Drive only after the monitor stopped.** Colab's Drive link uploads a file only after the program writing it closes it, and Joseph stopped the monitor by hand. Step 8 now stops it, and step 7 refuses to start while the monitor is not running. The notebook now has fixed cell IDs, so one commit always builds the same file.
+
 ### 28. The Colab notebook for Gemma 4 26B A4B
 
 Joseph approved the build on 12 November. `colab/make_gemma4_notebook.py` writes `colab/nfl_gemma4_colab.ipynb`. The notebook serves Gemma 4 26B A4B with vLLM, with thinking on, and runs `run_trial.py` against that server. Gemma 4 26B A4B is the only reasoning model reliable in both B and C, and finding A rests on it.
@@ -370,7 +381,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 
 1. Done on 12 November: the 200-play rationales are judged (entry 26).
 2. Check the smaller judge on the reasons it alone flags. Sheet 3 (`judge/labels_sheet_3.csv`) waits for Joseph's hand labels (entry 26).
-3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. The notebook for Gemma 4 26B A4B is built (entry 28); the pilot waits for Joseph.
+3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. Done on 12 November for Gemma 4 26B A4B with 4-bit weights (entries 28 and 29). The cost still needs the A100 rate reconciled (entry 29).
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Choose a conference venue, which Ian asks for.
 6. Get second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`). Lu Zhu declined on 11 November; Joseph asked Louis (entries 20 and 24).

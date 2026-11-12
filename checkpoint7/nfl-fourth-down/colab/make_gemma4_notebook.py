@@ -212,6 +212,8 @@ RUN = """\
 #@title 7. The run: the pilot's 30 calls or the full 1,800 (resumes if stopped)
 import json, os, subprocess, sys, time
 
+if "monitor" not in globals() or monitor.poll() is not None or os.path.exists(STOP_FILE):
+    raise RuntimeError("The card monitor is not running, so energy would go unrecorded. Run step 6 first.")
 out = f"{OUT_DIR}/{OUTPUT_NAME}"
 cmd = [sys.executable, "run_trial.py", "--models", MODEL_ID, "--cases", "cases_200/cases.json",
        "--server", SERVER_URL, "--output", out, "--resume", "--workers", str(WORKERS)]
@@ -259,6 +261,11 @@ summary = cm.summarize(
 json.dump(summary, open(f"{OUT_DIR}/run_info_{TAG}.json", "w"), indent=2)
 print(json.dumps(summary, indent=2))
 print("Not recorded:", summary["not_recorded"])
+# Stop the monitor, so it closes its file: Colab's Drive link uploads a file only once it is
+# closed. Step 6 starts the monitor again before another run.
+open(STOP_FILE, "w").close()
+monitor.wait(timeout=30)
+print("The card monitor has stopped; its file goes to Drive:", MONITOR_CSV)
 """
 
 HELP = """\
@@ -272,6 +279,7 @@ HELP = """\
 | A server error naming `limit-mm-per-prompt` | This vLLM reads that setting differently | Set `TEXT_ONLY` to False in step 1 and run steps 1 and 4 again |
 | `No reply carried thinking text` | Thinking is off or not split from the answer | Send Joseph the end of the server log |
 | Step 7 stops part way | The runtime ended | Run steps 1 to 4 and 6, then step 7 again; it skips finished calls |
+| `The card monitor is not running` | Step 8 stopped it, or step 6 has not run | Run step 6, then step 7 |
 
 After the pilot, send Joseph `run_info_<weights>_pilot.json` and the pilot's results file. After
 the full run, send `trial_200_gemma4_colab_<weights>_full.jsonl`, `run_info_<weights>_full.json`
@@ -312,6 +320,10 @@ def build(commit):
         new_code_cell(SUMMARY),
         new_markdown_cell(HELP),
     ]
+    for i, cell in enumerate(nb.cells):
+        cell.id = (
+            f"cell-{i:02d}"  # fixed IDs, so the same commit always builds the same file
+        )
     nb.metadata = {
         "accelerator": "GPU",
         "colab": {"gpuType": "A100", "provenance": []},

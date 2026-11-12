@@ -127,7 +127,7 @@ def build_prompt(g):
 def plan(games):
     jobs = []
     for model_id, pin in rt.ALL_MODELS:
-        if model_id in SKIP:
+        if model_id in SKIP or model_id in rt.RETIRED:
             continue
         for kind, g in games:
             jobs.append(

@@ -17,7 +17,16 @@ confirms that each new prompt holds exactly the lines of the old one, apart from
 reply-format line. The system B and D prompts are the same as before this step was added, so
 the system D test of 11 November 2026 still runs on this file's prompts.
 
-    python position/make_reordered.py      # writes position/cases_reordered.json
+    python position/make_reordered.py      # writes position/cases_reordered.json and
+                                           # the two rotation files below
+
+For figures balanced for order (study log entry 23), the 102 three-action plays also need the
+two rotations of the usual order in which each action comes first once:
+
+    rotation 2      field_goal, punt, try_for_first_down    (position/cases_rotation2.json)
+    rotation 3      punt, try_for_first_down, field_goal    (position/cases_rotation3.json)
+
+Each rotation file holds only the three-action plays, reordered by the same function.
 """
 
 import json
@@ -32,6 +41,8 @@ import run_trial as rt  # noqa: E402
 
 SOURCE = STUDY / "cases_200" / "cases.json"
 OUT = HERE / "cases_reordered.json"
+USUAL_THREE = ["try_for_first_down", "field_goal", "punt"]
+ROTATIONS = {2: HERE / "cases_rotation2.json", 3: HERE / "cases_rotation3.json"}
 
 
 ESTIMATES = {
@@ -115,10 +126,18 @@ def same_lines_but_reply(old, new):
     return body(old) == body(new)
 
 
-def reordered_cases(cases):
+def rotation(actions, number):
+    """Rotation 1 is the usual order; rotation k starts with the action listed k-th."""
+    if list(actions) != USUAL_THREE:
+        raise ValueError(f"not a three-action play in the usual order: {actions}")
+    k = number - 1
+    return list(actions[k:]) + list(actions[:k])
+
+
+def reordered_cases(cases, order_of=lambda actions: list(reversed(actions))):
     out = []
     for c in cases:
-        new_order = list(reversed(c["actions"]))
+        new_order = order_of(c["actions"])
         prompts = {}
         for cond, p in c["prompts"].items():
             q = reorder_prompt(p, c["actions"], new_order)
@@ -131,18 +150,39 @@ def reordered_cases(cases):
     return out
 
 
-def main():
-    data = json.loads(SOURCE.read_text(encoding="utf-8"))
-    cases = reordered_cases(rt.load_cases(SOURCE))
+def rotated_cases(cases, number):
+    """The three-action plays with their actions in the given rotation."""
+    three = [c for c in cases if len(c["actions"]) == 3]
+    return reordered_cases(three, lambda actions: rotation(actions, number))
+
+
+def write_cases(data, cases, path, note):
     out = {k: v for k, v in data.items() if k != "cases"}
-    out["note"] = (
-        "cases_200 with the actions in reverse order; written by position/make_reordered.py"
-    )
+    out["note"] = note
     out["cases"] = cases
-    OUT.write_text(
+    path.write_text(
         json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(f"wrote {len(cases)} cases to {OUT}")
+    print(f"wrote {len(cases)} cases to {path}")
+
+
+def main():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    source = rt.load_cases(SOURCE)
+    write_cases(
+        data,
+        reordered_cases(source),
+        OUT,
+        "cases_200 with the actions in reverse order; written by position/make_reordered.py",
+    )
+    for number, path in ROTATIONS.items():
+        write_cases(
+            data,
+            rotated_cases(source, number),
+            path,
+            f"the three-action plays of cases_200 in rotation {number}; written by "
+            "position/make_reordered.py",
+        )
 
 
 if __name__ == "__main__":

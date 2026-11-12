@@ -4,6 +4,21 @@ This folder trains two small models to make the fourth-down decision and scores 
 
 The two models are logistic regression and gradient-boosted trees. Logistic regression gives each input one weight per action and adds them up. Gradient-boosted trees add small decision trees one at a time, and each new tree corrects the errors of the trees before it. Both learn from the 2025 fourth downs whose best action has a probability of winning between 5% and 95%. Each training play is weighted by the win probability given up when the second-best action is chosen. The opening comment of `ml_baseline.py` gives the full method.
 
+## How the test plays stay out of training
+
+Data leakage means that information from the test plays reaches a model during training, so its score looks better than it is. Five steps keep the 200 test plays of 2026 out of training, with one exception, which the last step discloses.
+
+1. **The seasons are different.** Training uses only 2025 games (`TRAIN_SEASON` in `ml_baseline.py`), and every test play comes from a 2026 game. So no test play, and no test game, can enter training.
+2. **Cross-validation on 2025 alone chooses the settings.** It splits the 2025 plays into five folds and picks each model's settings from them. The 2026 plays never guide that choice.
+3. **The folds keep each game whole.** Plays from one game are alike. Suppose a game's first fourth down sat in a training fold and its second in the held-out fold. The held-out score would then look better than it should. So each game falls into exactly one fold (`GroupKFold`, grouped by game).
+4. **No input gives the answer away.** The inputs are the game situation and, for system C, the two success probabilities. No win probability is an input, so a model cannot read the best action from its inputs.
+5. **We scored the test plays once, with one exception.** A code review found the trees' chosen settings at the edge of the first grid of settings. So we widened the grid once and scored the 2026 plays again. The settings still came from 2025 alone. The trees' held-out 2025 score stayed at 0.10, and their 2026 scores moved by at most 0.01 points.
+
+Two limits remain, and neither is leakage:
+
+- The models learn nfl4th's best actions, and we score them against nfl4th's estimates, so their score is partly circular.
+- With system B's inputs, the trees' chosen settings again sit at the edge of the widened grid. They use 3 leaves, the smallest size, and 1,000 rounds, the most. A wider grid might score slightly better.
+
 ## Run it
 
 ```bash

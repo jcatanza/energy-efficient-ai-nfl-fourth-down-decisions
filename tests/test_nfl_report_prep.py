@@ -214,6 +214,80 @@ class TestRunAgreement(unittest.TestCase):
         self.assertEqual(sc.run_agreement(ok), (1, 3))
 
 
+class TestRotations(unittest.TestCase):
+    def setUp(self):
+        self.cases = json.loads((STUDY / "cases_200" / "cases.json").read_text())[
+            "cases"
+        ]
+
+    def test_rotation_puts_each_action_first_once(self):
+        usual = [TRY, FG, PUNT]
+        self.assertEqual(mr.rotation(usual, 1), usual)
+        self.assertEqual(mr.rotation(usual, 2), [FG, PUNT, TRY])
+        self.assertEqual(mr.rotation(usual, 3), [PUNT, TRY, FG])
+        with self.assertRaises(ValueError):
+            mr.rotation([TRY, FG], 2)
+
+    def test_committed_rotation_files_match_the_function(self):
+        for number, path in mr.ROTATIONS.items():
+            got = json.loads(path.read_text())["cases"]
+            want = mr.rotated_cases(self.cases, number)
+            self.assertEqual(len(got), 102)
+            self.assertEqual(got, want)
+            self.assertTrue(all(c["actions"][0] == want[0]["actions"][0] for c in got))
+
+
+class TestBestActionSplit(unittest.TestCase):
+    def test_split_counts_plays_try_share_and_given_up(self):
+        rows = [
+            {
+                "case_id": "c01",
+                "best": TRY,
+                "outcome": "ok",
+                "chosen": TRY,
+                "deficit_pp": 0.0,
+            },
+            {
+                "case_id": "c01",
+                "best": TRY,
+                "outcome": "ok",
+                "chosen": FG,
+                "deficit_pp": 2.0,
+            },
+            {
+                "case_id": "c02",
+                "best": FG,
+                "outcome": "ok",
+                "chosen": TRY,
+                "deficit_pp": 3.0,
+            },
+            {
+                "case_id": "c02",
+                "best": FG,
+                "outcome": "not_json",
+                "chosen": None,
+                "deficit_pp": None,
+            },
+        ]
+        s = sp.best_action_split(rows)
+        self.assertEqual(s["try"], {"plays": 1, "try_share": 0.5, "given": 1.0})
+        self.assertEqual(s["other"], {"plays": 1, "try_share": 1.0, "given": 3.0})
+        self.assertEqual(sp.split_cell(s["try"]), "try 50%, gives up 1.00")
+        empty = sp.best_action_split([dict(rows[3], best=TRY)])
+        self.assertEqual(sp.split_cell(empty["try"]), "no valid replies")
+
+    def test_committed_scores_hold_the_entry_21_table(self):
+        text = (STUDY / "results" / "position_scores_bc.md").read_text()
+        self.assertIn(
+            "| B | 85 where trying is best | try 88%, gives up 0.52 | try 65%, gives up 1.30 |",
+            text,
+        )
+        self.assertIn(
+            "| C | 115 where another action is best | try 49%, gives up 2.16 | try 30%, gives up 1.36 |",
+            text,
+        )
+
+
 class TestScorePosition(unittest.TestCase):
     def test_first_listed_reads_each_case_file(self):
         self.assertTrue(

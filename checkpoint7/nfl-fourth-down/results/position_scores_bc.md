@@ -88,3 +88,14 @@ Each cell is a change in win probability given up, in percentage points: the mea
 | Ministral 8B | -1.96 (-2.60 to -1.34) over 200 plays | -0.04 (-0.56 to 0.49) over 200 plays |
 | All six | -0.68 (-0.96 to -0.41) over 200 plays | -0.15 (-0.37 to 0.07) over 200 plays |
 | Five, without Llama 3.2 1B | -0.76 (-1.11 to -0.42) over 200 plays | -0.15 (-0.41 to 0.10) over 200 plays |
+
+## By nfl4th's best action
+
+The six models' replies, split by whether trying for a first down is nfl4th's best action on the play (study log entry 21). Try is the share of valid replies that try for a first down; gives up is the win probability given up per valid reply. This split was made after the results were seen.
+
+| System | Plays | Usual order | Reversed order |
+|---|---|---|---|
+| B | 85 where trying is best | try 88%, gives up 0.52 | try 65%, gives up 1.30 |
+| B | 115 where another action is best | try 77%, gives up 3.56 | try 49%, gives up 2.24 |
+| C | 85 where trying is best | try 79%, gives up 0.81 | try 43%, gives up 2.14 |
+| C | 115 where another action is best | try 49%, gives up 2.16 | try 30%, gives up 1.36 |

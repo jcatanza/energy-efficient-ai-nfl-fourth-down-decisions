@@ -36,6 +36,18 @@ class RepeatedTests(unittest.TestCase):
         self.assertEqual(rp.repeated(rs, rp.exact), [])
         self.assertEqual(len(rp.repeated(rs, rp.masked)), 2)
 
+    def test_committed_200_play_count_lists_every_model(self):
+        text = rp.OUT_MD_200.read_text(encoding="utf-8")
+        self.assertTrue(
+            text.startswith("# Reasons repeated on different plays: the 200 plays")
+        )
+        rows = [
+            line
+            for line in text.splitlines()
+            if line.startswith("| ") and "Model" not in line
+        ]
+        self.assertEqual(len(rows), 15)  # 7 small, 5 reasoning, the control, 2 large
+
 
 if __name__ == "__main__":
     unittest.main()

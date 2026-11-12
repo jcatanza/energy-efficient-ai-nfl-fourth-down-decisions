@@ -102,6 +102,32 @@ def pct(a, b):
     return f"{a:,} of {b:,} ({100 * a / b:.0f}%)" if b else "-"
 
 
+def best_action_split(rows):
+    """Split rows by whether trying for a first down is nfl4th's best action on the play.
+
+    For each part: the number of plays, the share of valid replies that try for a first down,
+    and the win probability given up per valid reply (study log entry 21).
+    """
+    out = {}
+    for part, try_is_best in (("try", True), ("other", False)):
+        rs = [r for r in rows if (r["best"] == sc.TRY) == try_is_best]
+        ok = [r for r in rs if r["outcome"] == "ok"]
+        out[part] = {
+            "plays": len({r["case_id"] for r in rs}),
+            "try_share": (sum(r["chosen"] == sc.TRY for r in ok) / len(ok))
+            if ok
+            else None,
+            "given": st.mean([r["deficit_pp"] for r in ok]),
+        }
+    return out
+
+
+def split_cell(s):
+    if s["try_share"] is None:
+        return "no valid replies"
+    return f"try {100 * s['try_share']:.0f}%, gives up {sc.f2(s['given'])}"
+
+
 def report(orig, reord, games, first_o, first_r):
     lines = [
         "# Position test: system D with the actions in reverse order",
@@ -253,6 +279,29 @@ def report_bc(orig, reord, games, first_o, first_r):
             cells.append(f"{sc.rng(diff)} over {n} plays")
         name = group_name(m)
         lines.append(f"| {name} | {cells[0]} | {cells[1]} |")
+    lines += [
+        "",
+        "## By nfl4th's best action",
+        "",
+        "The six models' replies, split by whether trying for a first down is nfl4th's best "
+        "action on the play (study log entry 21). Try is the share of valid replies that try "
+        "for a first down; gives up is the win probability given up per valid reply. This "
+        "split was made after the results were seen.",
+        "",
+        "| System | Plays | Usual order | Reversed order |",
+        "|---|---|---|---|",
+    ]
+    for cond, system in SYSTEMS_BC.items():
+        usual = best_action_split([r for r in orig[cond] if in_group(r, None)])
+        rev = best_action_split([r for r in reord[cond] if in_group(r, None)])
+        for part, words in (
+            ("try", "where trying is best"),
+            ("other", "where another action is best"),
+        ):
+            lines.append(
+                f"| {system} | {usual[part]['plays']} {words} | {split_cell(usual[part])} "
+                f"| {split_cell(rev[part])} |"
+            )
     lines.append("")
     return "\n".join(lines)
 

@@ -36,6 +36,20 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 12 November 2026
 
+### 26. The order test completed, and the 200-play rationales judged
+
+The evidence is in `results/order_balanced_bc.md`, which `position/score_balanced.py` writes; in `results/judge_200_scores.md`, from `judge/judge_200.py`; in `results/latency_200.md`, from `scores_200/latency_200.py`; and in `results/repeated_reasons_200.md`, from `reasons/repeated.py --plays 200`. The new runs are `results/trial_200_rotation2_bc.jsonl`, `results/trial_200_rotation3_bc.jsonl`, `results/trial_200_position_bc_gemma4.jsonl`, `results/judge_200.jsonl` and `results/weaker_judge_all.jsonl`. Joseph approved each run on 12 November. The runs of that day cost about $1.72 billed, by the key's usage before and after.
+
+- **Balanced for order, the success probabilities still help the small models.** The six models answered B and C in rotations 2 and 3 of the three-action plays: 7,344 calls, $0.22 billed. Each play's figure is the mean of its per-order means (entry 23). C minus B is -0.52 points (95% range -0.77 to -0.28, p < 0.001) for all six, and -0.60 (-0.90 to -0.30) without Llama 3.2 1B. The usual order gave -0.68 and the reversed order -0.15, so the reversed test alone overstated the loss. Invalid replies leave the per-order means, so in an order where a model often fails, the other models weigh more.
+- **Ministral 8B is not reliable in C once the order is balanced.** It gives up 0.88 points (0.62 to 1.19). Finding B fails on a third check, after the Holm adjustment (entry 19) and the reversed order (entry 15). After Holm over the six models, the success probabilities' gain passes for Ministral 8B (-1.26), Llama 3.1 8B (-0.72) and Command R7B (-0.34).
+- **Llama 3.2 1B answers "kick" when the punt is listed first.** In rotation 3 it gave that invalid action on 204 calls: every play in both systems, all with seed 1. Llama 3.2 3B's host refused many calls with HTTP 429, and every refused call was sent again until it was answered.
+- **Gemma 4 26B A4B stays reliable in reverse order, so finding A stands.** It gives up 0.24 points (0.15 to 0.34) in B and 0.22 (0.15 to 0.32) in C reversed, against 0.33 and 0.23 in the usual order; all four one-sided p-values are under 0.001. Reversing changes it by -0.10 in B (p = 0.18) and 0.00 in C (p = 0.97). Its small gain from the success probabilities, -0.10 in the usual order, is -0.01 in reverse. The 1,200 calls cost $0.39.
+- **Nearly every 200-play rationale argues for the model's own choice.** gpt-oss-120b judged all 25,414 valid replies twice: 50,828 calls, of which 3 came back empty. Each model and system argues for its choice on 98% or more of valid replies, except Llama 3.2 1B in B at 90.5%. So a wrong choice comes with a rationale for the wrong choice.
+- **The smaller judge agrees with the larger on the 50 plays.** gpt-oss-20b judged all 3,068 valid 50-play replies once. The two judges give the same yes-or-no answer on 3,050. Each flags 29, and 9 are flagged by gpt-oss-20b alone. `judge/labels_sheet_3.csv` holds those 9 and 41 that both pass, for Joseph's hand labels (open item 2).
+- **Latency, over calls answered at the first attempt.** Ministral 8B in C takes a median of 1.38 seconds and a 90th percentile of 2.05. Qwen3.5-9B with reasoning on takes 200 and 457 seconds in B. Qwen 2.5 7B on Colab takes 0.64 seconds in C.
+- **Repeated rationales on the 200 plays.** Llama 3.2 1B repeats a rationale from another play on 32.9% of its valid replies, and on 59.8% with numbers masked. Qwen 2.5 7B does so on 11.4%, and the reasoning models almost never.
+- **The split by best action is now scripted.** `position/score_position.py` writes the table of entry 21 into `results/position_scores_bc.md`, and the numbers match.
+
 ### 25. Risk and reward labels for system G: what the 2025 data say
 
 The evidence is in `results/risk_label_tables.md`, which `risk_labels/risk_label_tables.py` writes from the 2025 season only. The 200 test plays are all from 2026, so none of them is used. Lu Zhu's system G adds a label of low, medium or high risk for each action to system C, and it is hers to build (entry 24). By 12 November Joseph had suggested a first rule to her: a field goal's risk follows the field position around 40 yards, and a try's risk follows it around 25 yards.
@@ -80,7 +94,7 @@ Many tests pass more often by luck. Suppose 10 results each sat exactly at the c
 
 ### 21. Reversing the order removes the success probabilities' discrimination between plays
 
-This entry splits the runs of entries 15 and 17 by nfl4th's best action. We computed the split in the session of 11 November, and no committed script makes it yet (open item 14).
+This entry splits the runs of entries 15 and 17 by nfl4th's best action. We computed the split in the session of 11 November; `position/score_position.py` has written it since 12 November (entry 26).
 
 On the 200 plays, trying for a first down is nfl4th's best action on 85, the punt on 62 and the field goal on 53. Among the 3,355 training plays of 2025, trying is best on 1,351, or 40%. So trying is not almost always right, and it is costly when wrong. Always trying gives up 2.57 points per play. Always taking the first action of the reversed order gives up 1.99.
 
@@ -332,20 +346,20 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 
 ## Open items, 12 November 2026
 
-1. Judge the rationales of the 200-play replies.
-2. Check the smaller judge on the reasons it alone flags.
-3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24).
+1. Done on 12 November: the 200-play rationales are judged (entry 26).
+2. Check the smaller judge on the reasons it alone flags. Sheet 3 (`judge/labels_sheet_3.csv`) waits for Joseph's hand labels (entry 26).
+3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included.
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Choose a conference venue, which Ian asks for.
 6. Get second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`). Lu Zhu declined on 11 November; Joseph asked Louis (entries 20 and 24).
-7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Still open: the same test for the reasoning models, about $0.39 for Gemma 4 26B A4B alone and $2.29 for all six reasoning runs.
+7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). The other reasoning models and the control have not taken it, about $1.90.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
-9. Extend the repeated-rationale count to the 200-play replies (entry 14).
+9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26).
 10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.
 11. Decide the set of tests for the reliable check under the Holm adjustment: the 43 results, or a smaller set (entry 22). Joseph decides.
-12. Decide whether to run the two extra orders for figures balanced for order, about $0.17 (entry 23). Joseph decides.
-13. Report latency to Lu Zhu: the median and the 90th percentile of each call's time over calls that succeeded on the first attempt (entry 24).
-14. Put the split by best action of entry 21 into `position/score_position.py` before the paper cites it.
+12. Done on 12 November: the two extra orders ran, and the figures are balanced for order (entry 26).
+13. Report latency to Lu Zhu. The figures are in `results/latency_200.md` (entry 26); they are not yet sent.
+14. Done on 12 November: the split by best action is in `position/score_position.py` (entry 26).
 15. Done on 12 November: the data-leakage safeguards are listed in `ml_baseline/README.md` (pull request #82).
 
 ## Where earlier decisions are recorded

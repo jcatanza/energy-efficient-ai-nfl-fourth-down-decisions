@@ -1,6 +1,6 @@
 # Does knowing the success probabilities of a field goal attempt and a first down attempt improve a model's fourth-down decisions?
 
-Joseph Catanzarite, with Claude Sonnet as research partner. Draft of 10 November 2026, for Ian's review on Friday 13 November. It adds a comparison with always trying for a first down and an appendix on whether each model's written reason supports its decision.
+Joseph Catanzarite, with Claude Sonnet as research partner. Draft of 10 November 2026, for Ian's review on Friday 13 November. It adds two large models, a comparison with always trying for a first down and an appendix on whether each model's written reason supports its decision.
 
 Using NFL fourth downs for this study was Lu Zhu's idea. Lu wrote the oil-work cases and answer key, and this study follows that design.
 
@@ -14,7 +14,9 @@ Using NFL fourth downs for this study was Lu Zhu's idea. Lu wrote the oil-work c
 
 A fixed rule sets the bar higher than chance. Always trying for a first down gives up 2.17 points, because that action is best on 23 of the 50 plays. With the game situation only, the seven models average 2.16, no better than the rule. With the actions' success probabilities, five models give up less than the rule. After the Holm adjustment, none does so by more than luck would explain.
 
-A model counts as reliable if, on average, it gives up less win probability than a critical value, here arbitrarily set to one percentage point. With the game situation only, no model was reliable, i.e. gave up less than the critical value of one percentage point of win probability. With the actions' success probabilities added, Qwen 2.5 7B and Ministral 8B were reliable. Only Qwen 2.5 7B gave up so much less that luck alone would rarely explain it.
+Two large models, Claude Opus 5.5 and GPT-5.6 Sol, gave up only 0.10 to 0.17 points, far under the critical value. They did not need the actions' success probabilities: with them, neither changed by more than 0.02 points. Both beat always trying for a first down by about 2 points.
+
+A model counts as reliable if, on average, it gives up less win probability than a critical value, here arbitrarily set to one percentage point. With the game situation only, no model was reliable, i.e. gave up less than the critical value of one percentage point of win probability. With the actions' success probabilities added, Qwen 2.5 7B and Ministral 8B were reliable. Only Qwen 2.5 7B gave up so much less that luck alone would rarely explain it. Fifty plays cannot settle whether the two are reliable, though: the 95% range of each average includes the critical value.
 
 ## What we ran
 
@@ -72,6 +74,18 @@ The project's second question asks for the smallest model that gives up less tha
 
 Size alone predicts little. With the game situation only, Gemma 3 4B gives up less than Qwen 2.5 7B (1.40 against 2.30). Llama 3.1 8B (1.15) and Command R7B (1.78) stay above the critical value even with the actions' success probabilities. Our largest model has 8.8 billion parameters. So with the game situation only, a reliable model must be larger than that, and we cannot say how much larger.
 
+### How sure the averages are
+
+Each average in Tables 1 and 2 depends on which 50 plays we drew. To measure how much, we drew 50 plays at random from our 50, with replacement, and averaged a model's replies on them. We repeated this 10,000 times and kept the middle 95% of the averages as the range. The three runs of a play stay together, because they are not independent.
+
+- **The two small models under the critical value are not clearly under it.** With the actions' success probabilities, Qwen 2.5 7B gave up 0.95 points (95% range 0.17 to 2.07). Ministral 8B gave up 0.91 (0.15 to 2.03). Both ranges include 1.0.
+- **The two large models are clearly under it.** In both conditions, their ranges run from 0.02 to at most 0.30 points.
+- **With the game situation only, no small model's range lies wholly under 1.0.** Gemma 3 4B comes closest, at 0.63 to 2.43.
+
+![Figure 1](figures/fig1_size.png)
+
+Figure 1 shows each small model's average with its 95% range, in each condition, in order of size. Larger models do not reliably give up less: Gemma 3 4B with the game situation only gives up less than any of the four larger models.
+
 ### What the actions' win probabilities show
 
 This condition shows each offered action's probability of winning, so the largest number marks the best action. A good score here proves little, as it only requires the model to choose the action with the highest win probability. With the actions' win probabilities, Ministral 8B gives up only 0.20 points (adjusted p-value 0.001 against the game situation only). Llama 3.1 8B gives up more: 2.09 points with the actions' win probabilities, against 1.58 with the game situation only. We report this condition as a check on whether a model can read numbers, not as a test of judgment.
@@ -98,6 +112,71 @@ We compared each model and condition with the rule, play by play, with the same 
 
 So Qwen 2.5 7B's gain from the actions' success probabilities is beyond chance against its own game-situation-only replies. Fifty plays cannot yet show that it beats a model that always tries.
 
+### Large models: systems E and F
+
+Ian asked for two more systems, both large proprietary models. System E gets the game situation only, and system F adds the actions' success probabilities. We ran Claude Opus 5.5 and GPT-5.6 Sol on the same 50 plays, three times per condition. Neither model accepts a temperature, so each ran at its default. Both reason before they answer, so we raised the output limit from 1,500 to 16,000 tokens.
+
+All 600 replies were valid. Table 2 gives the win probability each model gave up, in percentage points as in Table 1. It also gives the share of replies that chose the best action, and the share that tried for a first down.
+
+| Model | Game situation only (E) | Game situation plus actions' success probabilities (F) | Best action chosen (E, F) | Tried for a first down (E, F) |
+|---|---|---|---|---|
+| Claude Opus 5.5 | 0.10 | 0.12 | 91%, 88% | 41%, 38% |
+| GPT-5.6 Sol | 0.17 | 0.16 | 88%, 85% | 35%, 33% |
+| Seven small models, average (B, C) | 2.16 | 1.61 | 49%, 62% | 83%, 63% |
+| System A: nfl4th, highest win probability | 0.00 | 0.00 | 100%, 100% | 46%, 46% |
+
+System A is Ian's reference system: nfl4th alone, picking the action with the highest win probability. It gives up 0 points by construction, because nfl4th is what we score against. We kept only plays where our local run of nfl4th and its published estimates agree on the best action (Limits, item 4). So either version gives the same 0. It needs no language model and no run.
+
+1. **Both pass the critical value** of 1.0 point in both conditions, by a wide margin.
+2. **The actions' success probabilities add nothing.** Claude changes by +0.02 points and GPT by −0.01 (adjusted p-values 1).
+3. **Both beat always trying for a first down,** by about 2 points (adjusted p-values 0.002 or less). They try for a first down in about a third of replies, where the small models try in 83%.
+4. **Both give up less than the coaches,** who gave up 0.28 points on 46 plays. The gap is 0.12 to 0.20 points, which luck could explain (adjusted p-values 0.58 to 1).
+5. **On the 25 clear plays,** they give up 0.00 to 0.08 points; nearly all their loss comes on close plays.
+
+![Figure 2](figures/fig3_kind.png)
+
+Figure 2 splits the game-situation-only results into close and clear plays. On close plays, every model gives up under 1 point, and so does always trying for a first down (0.45). On clear plays, the small models give up 2.3 to 5.4 points and the large models almost nothing. So the clear plays, where one action is far better, separate the models.
+
+The run cost $3.08: $0.0075 per call for Claude and $0.0028 for GPT. A call took 11 to 12 seconds, against under $0.00003 per small-model call. We chose the 10 tests in this section after a first look at the scores, so the p-values here are less firm than those above.
+
+### Cost and time per decision
+
+Each call records its tokens and elapsed time. We priced the tokens at the rate of the host each model ran on, as OpenRouter listed it on 10 November. For the two large models, OpenRouter also reports the billed cost, and the computed and billed totals agree to the tenth of a cent.
+
+| Model | Cost per 1,000 decisions (US dollars) | Median seconds per call | 90th-percentile seconds per call | Given up, game situation only |
+|---|---|---|---|---|
+| Seven small models | 0.01 to 0.04 | 0.5 to 2.9 | 1.1 to 3.6 | 1.40 to 2.93 |
+| GPT-5.6 Sol | 2.81 | 4.0 | 35.3 | 0.17 |
+| Claude Opus 5.5 | 7.46 | 5.1 | 36.5 | 0.10 |
+
+Per 1,000 decisions, GPT-5.6 Sol costs $2.81 and Claude Opus 5.5 costs $7.46, against 1 to 4 cents for a small model. In exchange, a large model gives up at most one eighth as much win probability as the best small model. Even so, 1,000 decisions by Claude Opus 5.5 cost under $8. A large model usually answers in 4 to 5 seconds, but one call in ten takes over 35.
+
+Systems A, C and D also need nfl4th's numbers before each decision, so its time belongs to them. nfl4th runs on our computer, a laptop with an Intel Core i7-12700H, so it charges no fee. After loading, one call on our 50 plays took 1.8 seconds. One call on all 1,883 fourth downs of the season took 6.9 seconds.
+
+So a call has a fixed part of about 1.7 seconds, and each play adds about 0.003 seconds. The first call of a session took 2 to 3 seconds longer, because nfl4th downloads the game schedule from the internet. A small model's decision with nfl4th's numbers therefore takes about 2 to 5 seconds, most of it in nfl4th.
+
+![Figure 3](figures/fig2_cost.png)
+
+Figure 3 sets each model's win probability given up, with the game situation only, against its cost per 1,000 decisions. The cost axis is logarithmic: each step is ten times the one before. The large models cost 70 to 750 times as much per decision and sit far below the critical value.
+
+### The models
+
+Table 3 gives each model's size, how its host stores the weights, and its licence. Size is the number of parameters, the model's learned weights. Quantization is the number format the host stores them in; bf16 uses 16 bits per weight and fp8 uses 8. OpenRouter names it for only three of our hosts.
+
+| Model | Size (billions of parameters) | Quantization on our host | Open weights | Licence |
+|---|---|---|---|---|
+| Llama 3.2 1B | 1.24 | not stated | yes | Llama 3.2 Community License |
+| Llama 3.2 3B | 3.21 | bf16 | yes | Llama 3.2 Community License |
+| Gemma 3 4B | 4.30 | bf16 | yes | Gemma Terms of Use |
+| Qwen 2.5 7B | 7.62 | not stated | yes | Apache 2.0 |
+| Command R7B | 8.03 | not stated | yes | CC BY-NC 4.0, no commercial use |
+| Llama 3.1 8B | 8.03 | fp8 | yes | Llama 3.1 Community License |
+| Ministral 8B | 8.8 | not stated | yes | Apache 2.0 |
+| Claude Opus 5.5 | not published | not stated | no | Proprietary |
+| GPT-5.6 Sol | not published | not stated | no | Proprietary |
+
+All seven small models have open weights, so a team could run them on its own computer; Command R7B's licence bars commercial use. The two large models can be used only through their makers' services, and their makers publish neither size. Ministral 8B's weights files hold 8.92 billion parameters, but 0.4 billion of them encode images, which our text prompts never use.
+
 ## Limits
 
 1. **Sample size:** For Qwen 2.5 7B, the actions' success probabilities cut the win probability given up by more than luck would explain. It passes even after the Holm adjustment, which allows for running 21 comparisons at once. Two more models, Command R7B and Ministral 8B, have p-values under 0.05 before the adjustment, but not after it. Fifty plays leave the rest uncertain: 12 of the 21 comparisons between conditions have a 95% interval that includes zero.
@@ -110,14 +189,14 @@ So Qwen 2.5 7B's gain from the actions' success probabilities is beyond chance a
 ## Decisions for the group
 
 1. **The critical value:** How much win probability may a reliable model give up, on average? We set 1.0 percentage point arbitrarily. At 1.5, Gemma 3 4B gives up less than the critical value with the game situation only. The smallest reliable model would then have 4.3 billion parameters with the game situation only. With the actions' success probabilities, it would have 7.6 billion. So the actions' success probabilities would no longer lower the size needed.
-2. **Larger models:** Should we add models between 9 and 30 billion parameters? They would show the smallest model that gives up less than the critical value with the game situation only. Today we know only that it is larger than 8.8 billion.
+2. **Larger models:** Should we add models between 9 and 30 billion parameters? They would show the smallest model that gives up less than the critical value with the game situation only. Today we know only that it is larger than 8.8 billion. The two large models pass easily, but their makers do not publish their sizes.
 3. **More plays:** Should we run more plays? 921 plays qualify, so there is room for more. Running 200 would cost under $0.50 and would make most 95% intervals about half as wide.
 
 ## Where the files are
 
-Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. The comparison with always trying is `baseline/always_try.py`, and its table is in `results/always_try_scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
+Everything is in the team repository, in `checkpoint7/nfl-fourth-down/` on the `checkpoint7` branch. The 50 cases are in `cases/`, and the raw replies are in `results/trial.jsonl`. The scorer is `score_trial.py`, and Table 1 and every test result above are in `results/scores.md`. The large-model replies are in `results/trial_large.jsonl`, scored by `large/score_large.py` into `results/large_scores.md`. The comparison with always trying is `baseline/always_try.py`, and its table is in `results/always_try_scores.md`. Pull requests #47 to #52 built this folder under `checkpoint6`. It now sits under `checkpoint7`, where the project continues.
 
-The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), and the inference test in `nli/`. Each folder's README says how to rerun it.
+The appendix's work is in the same folder. The judge is in `judge/` (pull request #57), the facts check in `facts/` (pull requests #58 and #59), the reason-first rerun in `reason_first/` (pull request #58), the inference test in `nli/` and the count of repeated reasons in `reasons/`. Cost and time are computed by `costs/cost_time.py`, and nfl4th's time by `costs/time_nfl4th.py`. The model facts are in `models/model_facts.json`. The ranges are computed by `ranges/play_ranges.py`. The figures are drawn by `figures/make_figures.py`. Each folder's README says how to rerun it.
 
 ## Appendix: does a model's reason support its decision?
 
@@ -199,9 +278,26 @@ The check is the judge's. The model must agree with the hand labels on whether t
 
 **Result:** the inference model fails both sheets. On sheet 1 it agrees less often than the "always try" rule. It calls 611 of 3,068 reasons "unclear", because many reasons weigh two actions before concluding. It cannot replace the judge.
 
-### A.5 What the appendix means for the study
+### A.5 Does a model repeat its reasons on different plays?
+
+A reason that appears unchanged on two different plays cannot respond to either play's facts. A program counted, for each model, the valid replies whose reason also appears on another play. It ran twice: on the exact text, and with every number masked, which also catches a template reused with new numbers.
+
+| Model | Valid replies | Exact repeats | Repeats with numbers masked |
+|---|---|---|---|
+| Llama 3.2 1B | 374 | 64 (17.1%) | 141 (37.7%) |
+| Command R7B | 450 | 18 (4.0%) | 30 (6.7%) |
+| Llama 3.2 3B | 450 | 14 (3.1%) | 26 (5.8%) |
+| Qwen 2.5 7B | 450 | 7 (1.6%) | 7 (1.6%) |
+| Gemma 3 4B | 450 | 2 (0.4%) | 2 (0.4%) |
+| Llama 3.1 8B, Ministral 8B | 444 and 450 | 0 | 0 |
+| Claude Opus 5.5, GPT-5.6 Sol | 300 each | 0 | 0 |
+
+Llama 3.2 1B gave one reason word for word on 8 different plays: "given the low chance of making the first down and the score being close, attempting a field goal is a high-probability play that gives us a better chance of scoring a touchdown." The reason fits no particular play, and a field goal cannot score a touchdown.
+
+### A.6 What the appendix means for the study
 
 1. A reason almost always argues for its own choice. So a reason is weak evidence that the choice is good.
 2. The smallest model states wrong facts about the play several times as often as the others. That is a size effect the decision scores alone do not show.
 3. Putting the reason first is not a cheap way to improve small models' decisions.
 4. A small inference model cannot check the reasons; the larger judge is needed.
+5. The smallest model often reuses one reason across plays, up to 38% of its replies once numbers are masked. The large models never do.

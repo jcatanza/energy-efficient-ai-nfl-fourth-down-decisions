@@ -1,0 +1,33 @@
+{
+  "rule": "Every hand-labeled set names the person who labeled it. tests/test_nfl_hand_labels.py fails when a file under checkpoint7/nfl-fourth-down holds filled hand labels and is not listed here with a labeler.",
+  "sets": [
+    {
+      "file": "judge/labels_sheet.csv",
+      "what": "Judge sheet 1: the action each of 50 rationales argues for (try for a first down, field goal, punt or unclear)",
+      "labeler": "Joseph Catanzarite",
+      "committed_utc": "2026-11-10 02:55",
+      "commit": "81d8ca4"
+    },
+    {
+      "file": "judge/labels_sheet_2.csv",
+      "what": "Judge sheet 2: the action each of 50 rationales argues for (29 the judge said do not argue for the choice, 21 it said do)",
+      "labeler": "Joseph Catanzarite",
+      "committed_utc": "2026-11-10 02:55",
+      "commit": "81d8ca4"
+    },
+    {
+      "file": "facts/facts_sheet.csv",
+      "what": "Facts sheet 1: whether the facts-check program is right or wrong about each of 50 replies",
+      "labeler": "Joseph Catanzarite",
+      "committed_utc": "2026-11-10 08:45",
+      "commit": "a7f5fe9"
+    },
+    {
+      "file": "facts/facts_sheet_2.csv",
+      "what": "Facts sheet 2: whether the fixed facts-check program is right or wrong about each of 50 new replies",
+      "labeler": "Joseph Catanzarite",
+      "committed_utc": "2026-11-10 10:02",
+      "commit": "cf5bc2c"
+    }
+  ]
+}

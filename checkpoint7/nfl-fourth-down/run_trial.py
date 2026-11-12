@@ -1,6 +1,8 @@
-"""Run the NFL fourth-down trial: send each case's prompt to the seven small models.
+"""Run the NFL fourth-down trial: send each case's prompt to the small models.
 
-The plan is 50 cases x 3 conditions x 7 models x 3 seeds = 3,150 calls. The script sends
+The first trial's plan was 50 cases x 3 conditions x 7 models x 3 seeds = 3,150 calls. From
+12 November 2026 a run leaves out the retired models (RETIRED below) unless --models names
+them, so the default plan has 6 models and 2,700 calls on the 50 cases. The script sends
 only `prompts[condition]` from cases/cases.json. It never reads key.json, so the answer key
 cannot leak into a prompt.
 
@@ -83,7 +85,30 @@ LARGE_MODELS = (
     ("openai/gpt-5.6-sol", ("openai",)),
 )
 LARGE_MAX_TOKENS = 16000
-ALL_MODELS = MODELS + LARGE_MODELS
+
+# Phase 3: small open-weight reasoning models. They accept a temperature, so they keep the
+# small models' 0.7; reasoning is switched on explicitly and the output limit is raised so the
+# working is not cut off. Each pin is a 16-bit (bf16) host that honours the seed where one exists;
+# Nemotron is served only at fp8. The "#reasoning-off" entry is a control: the same Qwen model
+# with reasoning switched off. API_MODEL maps such a label to the model OpenRouter knows.
+REASONING_MODELS = (
+    ("qwen/qwen3.5-9b", ("deepinfra/bf16", "parasail/bf16")),
+    ("ibm-granite/granite-4.2-8b", ("coreweave/bf16", "deepinfra/bf16")),
+    ("google/gemma-4-26b-a4b-it", ("coreweave/bf16", "parasail/bf16")),
+    ("openai/gpt-oss-20b", ("deepinfra/bf16",)),
+    ("nvidia/nemotron-3-nano-30b-a3b", ("nebius/fp8",)),
+    ("qwen/qwen3.5-9b#reasoning-off", ("deepinfra/bf16", "parasail/bf16")),
+)
+REASONING_OFF = {"qwen/qwen3.5-9b#reasoning-off"}
+API_MODEL = {"qwen/qwen3.5-9b#reasoning-off": "qwen/qwen3.5-9b"}
+ALL_MODELS = MODELS + LARGE_MODELS + REASONING_MODELS
+
+# Models that get no new calls. Joseph Catanzarite retired Llama 3.2 1B on 12 November 2026
+# (study log entry 27): its choices follow its random seed rather than the play. A retired model
+# stays in MODELS, so its earlier replies are still read and scored. A run sends it calls only
+# when --models names it.
+RETIRED = {"meta-llama/llama-3.2-1b-instruct"}
+ACTIVE_MODELS = tuple(m for m in MODELS if m[0] not in RETIRED)
 
 # HTTP statuses that stop the whole run: the key is wrong or the credits are gone.
 FATAL_STATUSES = (401, 402)
@@ -122,7 +147,7 @@ def load_cases(path=CASES_JSON):
     return cases
 
 
-def plan(cases, models=MODELS, conditions=CONDITIONS, seeds=SEEDS):
+def plan(cases, models=ACTIVE_MODELS, conditions=CONDITIONS, seeds=SEEDS):
     """Every call as a dict. Seed is the outermost loop, so a stopped run holds whole seeds."""
     jobs = []
     for seed in seeds:
@@ -208,7 +233,7 @@ def check_reply(raw, actions):
 def build_payload(job):
     """What is sent: the prompt as the only message, plain sampling settings and the provider pin.
 
-    There is no system message, no reasoning field and no JSON mode.
+    There is no system message and no JSON mode. Only the reasoning models get a reasoning field.
     """
     payload = {
         "model": job["model_id"],
@@ -221,11 +246,18 @@ def build_payload(job):
     if job["model_id"] in {m for m, _ in LARGE_MODELS}:
         del payload["temperature"]
         payload["max_tokens"] = LARGE_MAX_TOKENS
+    if job["model_id"] in {m for m, _ in REASONING_MODELS}:
+        payload["model"] = API_MODEL.get(job["model_id"], job["model_id"])
+        payload["max_tokens"] = LARGE_MAX_TOKENS
+        payload["reasoning"] = {"enabled": job["model_id"] not in REASONING_OFF}
     return payload
 
 
-def post_once(payload, api_key):
-    """One HTTP attempt. Raises RetryableError for transient failures, PermanentError otherwise."""
+def post_once(payload, api_key, url=OPENROUTER_URL):
+    """One HTTP attempt to url (OpenRouter unless --server names another).
+
+    Raises RetryableError for transient failures, PermanentError otherwise.
+    """
     import requests
 
     headers = {
@@ -234,7 +266,7 @@ def post_once(payload, api_key):
     }
     try:
         resp = requests.post(
-            OPENROUTER_URL, headers=headers, json=payload, timeout=REQUEST_TIMEOUT_S
+            url, headers=headers, json=payload, timeout=REQUEST_TIMEOUT_S
         )
     except (requests.Timeout, requests.ConnectionError) as e:
         raise RetryableError(type(e).__name__)
@@ -282,9 +314,16 @@ def call_with_retry(post, payload, sleep=time.sleep):
             raise
 
 
-def run_job(job, post, code_version=None, sleep=time.sleep):
-    """Send one call and return its record. Never raises for a failed call."""
+def run_job(job, post, code_version=None, sleep=time.sleep, server=OPENROUTER_URL):
+    """Send one call and return its record. Never raises for a failed call.
+
+    A server other than OpenRouter gets no provider pin, which only OpenRouter reads.
+    Records written before 10 November 2026 have no "server" field; all of them came
+    from OpenRouter, so read the field with rec.get("server", OPENROUTER_URL).
+    """
     payload = build_payload(job)
+    if server != OPENROUTER_URL:
+        del payload["provider"]
     started = time.monotonic()
     rec = {
         "case_id": job["case_id"],
@@ -293,9 +332,11 @@ def run_job(job, post, code_version=None, sleep=time.sleep):
         "seed": job["seed"],
         "prompt_sha256": hashlib.sha256(job["prompt"].encode()).hexdigest(),
         "decoding_params": {
-            k: payload.get(k) for k in ("temperature", "max_tokens", "seed", "provider")
+            k: payload.get(k)
+            for k in ("temperature", "max_tokens", "seed", "provider", "reasoning")
         },
         "code_version": code_version,
+        "server": server,
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
     try:
@@ -310,7 +351,8 @@ def run_job(job, post, code_version=None, sleep=time.sleep):
         )
         return rec
     choice = (body.get("choices") or [{}])[0]
-    raw = (choice.get("message") or {}).get("content")
+    message = choice.get("message") or {}
+    raw = message.get("content")
     outcome, action, rationale = check_reply(raw, job["actions"])
     usage = body.get("usage") or {}
     rec.update(
@@ -329,6 +371,7 @@ def run_job(job, post, code_version=None, sleep=time.sleep):
             "reasoning_tokens"
         ),
         cost_usd=usage.get("cost"),
+        reasoning_text=message.get("reasoning"),
         elapsed_s=round(time.monotonic() - started, 2),
     )
     return rec
@@ -363,22 +406,26 @@ def code_version():
         return None
 
 
-def run(jobs, output, api_key, workers=DEFAULT_WORKERS):
-    """Send the jobs on several threads and append each record to output as it arrives."""
+def run(jobs, output, api_key, workers=DEFAULT_WORKERS, url=OPENROUTER_URL):
+    """Send the jobs on several threads and append each record to output as it arrives.
+
+    Each record notes the server it came from, so replies from OpenRouter and from a
+    Colab copy of a model are never mixed up.
+    """
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     lock, stop = threading.Lock(), threading.Event()
     version = code_version()
 
     def post(payload):
-        return post_once(payload, api_key)
+        return post_once(payload, api_key, url)
 
     seen = Counter()
 
     def work(job):
         if stop.is_set():
             return None
-        rec = run_job(job, post, version)
+        rec = run_job(job, post, version, server=url)
         with lock:
             with output.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -420,6 +467,12 @@ def main():
     ap.add_argument(
         "--dry-run", action="store_true", help="count the calls and send nothing"
     )
+    ap.add_argument(
+        "--server",
+        default=OPENROUTER_URL,
+        help="the chat-completions address to call; for a local vLLM copy of a model,"
+        " such as http://localhost:8000/v1/chat/completions (no key needed)",
+    )
     args = ap.parse_args()
 
     cases = load_cases(args.cases)
@@ -428,7 +481,7 @@ def main():
         if unknown:
             ap.error(f"unknown case IDs: {sorted(unknown)}")
         cases = [c for c in cases if c["case_id"] in args.case_ids]
-    models = MODELS
+    models = ACTIVE_MODELS
     if args.models:
         unknown = set(args.models) - {m for m, _ in ALL_MODELS}
         if unknown:
@@ -452,7 +505,11 @@ def main():
     print(f"{len(jobs)} calls to send; per model: {dict(per_model)}")
     if args.dry_run or not jobs:
         return
-    seen = run(jobs, out, load_key(args.key_file), args.workers)
+    if args.server == OPENROUTER_URL:
+        key = load_key(args.key_file)
+    else:
+        key = "NOT-USED"  # a local vLLM server asks for no key
+    seen = run(jobs, out, key, args.workers, url=args.server)
     print(f"finished: {dict(seen)}")
 
 

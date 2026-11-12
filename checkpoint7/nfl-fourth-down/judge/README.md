@@ -47,6 +47,9 @@ arbitrarily.
 2. **Sheet 2** (`labels_sheet_2.csv`) holds 29 reasons the judge said do not argue for the
    choice and 21 it said do, in shuffled order. `python judge/score_judge.py --write-sheet-2` writes it.
 
+Joseph Catanzarite made the hand labels on both sheets. `hand_labels.json` in the study folder
+records who labeled every hand-labeled set, and a test fails when a labeled file is missing there.
+
 On sheet 2 the judge gave the exact same label on only 36 of 50 reasons; most misses were
 "argues for another" against "unclear". So the report does not split those two. Joseph Catanzarite
 chose the yes/no test after he had seen the sheet 2 labels, on the principle that the headline is a
@@ -77,6 +80,8 @@ The page shows only the reason and the offered actions, which is what the judge 
 | `labels_sheet.csv`, `labels_sheet_2.csv` | The two sheets of 50 reasons, with the hand labels. |
 | `labels_page.html`, `labels_page_2.html` | The labeling pages, built by `make_label_page.py`. |
 | `../results/judge.jsonl` | One record per judge call: 6,136 calls, two runs over 3,068 reasons. |
+| `weaker_judge.py` | Runs the smaller gpt-oss-20b on the 100 hand-labeled reasons and writes `../results/weaker_judge_scores.md`. |
+| `../results/weaker_judge.jsonl` | One record per gpt-oss-20b call: 200 calls, two runs over the 100 reasons. |
 
 ## Rerunning
 

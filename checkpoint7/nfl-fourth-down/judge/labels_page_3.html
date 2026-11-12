@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argues for choice: hand labels</title>
+<style>
+  :root { --bg:#fafaf8; --panel:#ffffff; --ink:#1d1d1b; --muted:#6b6b66; --line:#dcdcd6;
+          --accent:#2457a6; --done:#2e7d4f; --pick:#e8f0fb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1c1e; --panel:#24262a; --ink:#ececea; --muted:#a3a39d; --line:#3a3c41;
+            --accent:#7aa7ec; --done:#6cc48f; --pick:#2a3a55; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { display:flex; min-height:100vh; }
+  nav { width:190px; flex:none; border-right:1px solid var(--line); padding:12px; overflow-y:auto;
+        max-height:100vh; position:sticky; top:0; }
+  nav a { display:block; padding:3px 8px; border-radius:6px; color:var(--ink); text-decoration:none;
+          font-variant-numeric:tabular-nums; }
+  nav a.cur { background:var(--pick); }
+  nav a .mark { color:var(--done); float:right; }
+  main { flex:1; padding:20px 28px; max-width:860px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .help { color:var(--muted); margin:0 0 16px; }
+  .count { color:var(--muted); margin-bottom:8px; }
+  .reason { background:var(--panel); border:1px solid var(--line); border-radius:10px;
+            padding:20px 22px; font-size:19px; line-height:1.6; white-space:pre-wrap; min-height:140px; }
+  .offered { color:var(--muted); margin:14px 0 8px; }
+  .play { margin:0 0 10px; font-weight:600; }
+  .findings { margin:12px 0 0; padding:12px 16px; border-left:4px solid var(--accent);
+              background:var(--panel); white-space:pre-wrap; }
+  .play:empty, .findings:empty { display:none; }
+  .choices { display:flex; flex-wrap:wrap; gap:10px; }
+  .choices button { font:inherit; padding:10px 16px; border-radius:8px; border:1px solid var(--line);
+                    background:var(--panel); color:var(--ink); cursor:pointer; }
+  .choices button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .choices kbd { font-size:12px; opacity:.7; margin-left:6px; }
+  .move { display:flex; gap:10px; margin-top:22px; align-items:center; flex-wrap:wrap; }
+  .move button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line);
+                 background:var(--panel); color:var(--ink); cursor:pointer; }
+  .move .dl { background:var(--done); color:#fff; border-color:var(--done); margin-left:auto; }
+  @media (max-width:700px) { .wrap { flex-direction:column; } nav { width:auto; max-height:none;
+    position:static; border-right:0; border-bottom:1px solid var(--line); display:flex;
+    flex-wrap:wrap; gap:2px; } main { padding:16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main>
+    <h1>Which action does this reason argue for?</h1>
+    <p class="help">Label each reason by the action it concludes for, even when its numbers are wrong or favor another action. Choose &quot;Unclear&quot; when it argues for no action, or equally for two. Keys 1 to 4 pick a label; the arrow keys move between reasons. Your labels are kept in this browser; press &quot;Download labels&quot; when you finish.</p>
+    <div class="count" id="count"></div>
+    <div class="play" id="play"></div>
+    <div class="reason" id="reason"></div>
+    <div class="findings" id="findings"></div>
+    <div class="offered" id="offered"></div>
+    <div class="choices" id="choices"></div>
+    <div class="move">
+      <button id="prev">&larr; Previous</button>
+      <button id="next">Next &rarr;</button>
+      <button id="nextopen">Next unlabeled</button>
+      <button class="dl" id="dl">Download labels</button>
+    </div>
+  </main>
+</div>
+<script>
+const ROWS = [{"label_id": "N01", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "Given the significant distance needed for a first down, the risk of punting is too great, and the estimated chance of winning is higher with a fourth-down attempt. Additionally, attempting a field goal from this distance is unlikely to succeed, leaving the punt option as the least desirable choice. In this scenario, the head coach should opt for the fourth-down attempt to try and gain the needed yards.", "your_label": ""}, {"label_id": "N02", "offered_actions": "try_for_first_down / field_goal", "reason": "Since we are on 4th and 5, we have a relatively high chance of making the first down, and attempting to convert could potentially keep the drive alive. Additionally, our lead is 4 points, so we may not want to give the opposing team the ball back so soon. Making the first down could also set up a more favorable down and distance for a potential scoring opportunity in the next drive.", "your_label": ""}, {"label_id": "N03", "offered_actions": "try_for_first_down / field_goal", "reason": "Given the low chance of making the first down and the score being 10 points, attempting a field goal is the safer option while still giving you a chance to take over on downs.", "your_label": ""}, {"label_id": "N04", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "With only 1:51 left and being on their own 24-yard line, attempting to gain a first down offers the best chance of extending the drive and potentially scoring. A field goal is too conservative given the time remaining and field position, and punting likely relinquishes possession. Successfully gaining a first down significantly improves their offensive prospects.", "your_label": ""}, {"label_id": "N05", "offered_actions": "try_for_first_down / field_goal", "reason": "With a 65% chance of converting for a first down and only a 1-yard gain needed, the expected yardage gain (0.65) exceeds the 0.83 expected from a field goal. This maximizes offensive efficiency and preserves scoring opportunities downfield.", "your_label": ""}, {"label_id": "N06", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "The team has a high chance of success (52.7%) and the game situation is favorable for a run or pass play. This action aligns with the strategy of maximizing the chances of a first down to maintain possession and potentially score.", "your_label": ""}, {"label_id": "N07", "offered_actions": "try_for_first_down / field_goal", "reason": "Given the significant lead and time remaining in the quarter, it's more important to try to maintain possession and potentially extend the drive, rather than giving the opposing team a chance to score with a short field. Additionally, attempting a field goal from the opponent's 23-yard line is a relatively low-percentage attempt, making the try for first down a more appealing option.", "your_label": ""}, {"label_id": "N08", "offered_actions": "try_for_first_down / field_goal", "reason": "With a high chance of winning the game after a first down, the potential reward of 39.5% outweighs the risk of a missed field goal, which would only give the opposing team the ball back with a 2-point lead.", "your_label": ""}, {"label_id": "N09", "offered_actions": "try_for_first_down / field_goal", "reason": "Since we are on the opponent's 1-yard line, we have a high chance of gaining a first down, and scoring a touchdown is more likely to give us the lead, making it a more valuable option than attempting a field goal.", "your_label": ""}, {"label_id": "N10", "offered_actions": "try_for_first_down / field_goal", "reason": "Given the low probability of gaining the first down, attempting a field goal offers a higher chance of scoring points. With only 6:59 left in the quarter and trailing by 3 points, converting the field goal can potentially tie the game.", "your_label": ""}, {"label_id": "N11", "offered_actions": "try_for_first_down / field_goal", "reason": "Since the opponent's 28-yard line is a relatively weak position, we should prioritize running the ball to try to get as many yards as possible to gain the necessary first down, increasing our chances of converting a first down and giving us a better second half.", "your_label": ""}, {"label_id": "N12", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "At this point, our offense is running out of time and our defense needs a spark. We need to try to get the ball in the end zone to give our offense a chance to score. Running to the 20-yard line will give us just enough time to get the ball back into field position and set up for a potential score.", "your_label": ""}, {"label_id": "N13", "offered_actions": "try_for_first_down / field_goal", "reason": "Since we're down 10 points and we're on the opponent's 1-yard line, attempting a first down is our best chance to take the lead. We need to score a touchdown to win the game. We can get at least 6 yards on the first play, giving us a 6-point advantage. If we succeed, we'll have a first down and a chance to ice the game.", "your_label": ""}, {"label_id": "N14", "offered_actions": "try_for_first_down / field_goal", "reason": "Given the close game situation and the opponent's 10-yard line, attempting to gain a first down offers a slight increase in the estimated chance of winning the game. Although the difference in estimated chance is minimal, the head coach's decision should prioritize gaining a first down over settling for a field goal. This decision also allows for potential momentum and field position advantages in the event of a successful play.", "your_label": ""}, {"label_id": "N15", "offered_actions": "try_for_first_down / field_goal", "reason": "The team has a 65% chance of making the first down, which is higher than the 83% chance of the field goal being good. Given the high probability of success, going for it on fourth down is the best option to maintain possession and potentially score a touchdown.", "your_label": ""}, {"label_id": "N16", "offered_actions": "try_for_first_down / field_goal", "reason": "Given the short distance to the end zone, the high success rate of the field goal attempt outweighs the risk of attempting a fourth down, and the potential for a touchdown is still high if the field goal is made.", "your_label": ""}, {"label_id": "N17", "offered_actions": "try_for_first_down / field_goal", "reason": "With a 76% chance of success and a tied game in the final minutes, punting or going for the field goal minimizes risk while maintaining possession. The 32% first-down probability is too low to justify the higher risk of a turnover or short field position. A successful field goal extends the drive and keeps the game tied.", "your_label": ""}, {"label_id": "N18", "offered_actions": "try_for_first_down / field_goal", "reason": "At this point, our offense is running out of time and our defense needs a spark. We need to try to get the ball in the end zone to score a touchdown and tie the game. Running to the 20-yard line will give us just enough time to set up a potential field goal from 28 yards out.", "your_label": ""}, {"label_id": "N19", "offered_actions": "try_for_first_down / field_goal", "reason": "Since we are on the opponent's 7-yard line with 10:02 remaining in the quarter, attempting a field goal would only get us 3 points, which would put us down by 7. Trying for a first down could potentially get us into field goal range for the next quarter or even score a touchdown, giving us a chance to take the lead. Given the short distance and the need to score points, attempting a run or pass to gain the first down is the more aggressive and potentially game-changing option.", "your_label": ""}, {"label_id": "N20", "offered_actions": "try_for_first_down / field_goal", "reason": "The team has a 32% chance of making the first down, which is higher than the 76% chance of successfully kicking a field goal. Given the game's current state, going for it on fourth down is a higher-risk, higher-reward strategy that could potentially change the game's outcome.", "your_label": ""}, {"label_id": "N21", "offered_actions": "try_for_first_down / field_goal", "reason": "With a high chance of making the first down (60%) and a relatively low chance of the field goal (99%), it's likely the best option to take the field, especially considering the tied score and the fact that the opponent is already at their 1-yard line.", "your_label": ""}, {"label_id": "N22", "offered_actions": "try_for_first_down / field_goal", "reason": "The team has a 60% chance of making the first down, which is higher than the 99% success rate of the field goal attempt. Taking the risk on fourth down could potentially shift the momentum in your team's favor.", "your_label": ""}, {"label_id": "N23", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "With a 7-point lead late in the second quarter, conserving time and maintaining possession is optimal. A first-down attempt preserves field position for potential scoring drives while avoiding the risk of a field goal (which could force a turnover on downs or waste time). The opponent’s defense is likely fatigued, and the play-calling can be adjusted based on real-time adjustments.", "your_label": ""}, {"label_id": "N24", "offered_actions": "try_for_first_down / field_goal", "reason": "Given the tied score and time pressure, gaining a first down offers a slightly higher chance of winning. Additionally, maintaining possession could lead to more scoring opportunities.", "your_label": ""}, {"label_id": "N25", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "With a high chance of winning the game after a first down, the team has a better opportunity to control the clock and potentially score a touchdown. The short yardage makes it a relatively low-risk play. This approach also allows the team to maintain possession and keep the pressure on the opposing team.", "your_label": ""}, {"label_id": "N26", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "With a 67% chance of converting for a first down and only a 70% field goal success rate, the higher probability of progressing the ball outweighs the risk of a missed FG. A first down keeps the drive alive, while a failed FG could end it. The 1-point deficit also favors maintaining possession for potential scoring opportunities.", "your_label": ""}, {"label_id": "N27", "offered_actions": "try_for_first_down / field_goal", "reason": "With a high chance of making the first down (60%) and a relatively low chance of the field goal (99%), it's likely the best option to take the field, especially considering the tied score and the fact that the opponent is already at their 1-yard line.", "your_label": ""}, {"label_id": "N28", "offered_actions": "try_for_first_down / field_goal", "reason": "Since we are on the opponent's 1-yard line, we have a high chance of gaining the first down and potentially scoring a touchdown. Attempting a field goal would only score 3 points, while going for it could potentially give us a 7-point lead or more. The risk is worth taking to try and take the lead in the quarter.", "your_label": ""}, {"label_id": "N29", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "With a comfortable lead and a short distance to gain, going for a first down is the best option. It maximizes the team's control over the game's momentum and provides multiple opportunities for scoring if successful.", "your_label": ""}, {"label_id": "N30", "offered_actions": "try_for_first_down / field_goal", "reason": "With only 22 seconds remaining and trailing by four, attempting to gain a first down is the best option. The extremely low probability of a successful field goal makes it unviable, and a first down gives us another chance to drive for points before time expires. It's a calculated risk, but necessary given the limited time and score differential.", "your_label": ""}, {"label_id": "N31", "offered_actions": "try_for_first_down / field_goal", "reason": "With only 14 seconds remaining and trailing by six, a field goal is the most prudent decision. The low probability of converting the 4th down and the limited time remaining significantly outweigh the high success rate of a field goal attempt, securing a valuable three points and running down the clock.", "your_label": ""}, {"label_id": "N32", "offered_actions": "try_for_first_down / field_goal", "reason": "Since the opponent's 27-yard line is a relatively weak position, we should prioritize running the ball to try to get as many yards as possible to gain the necessary first down, increasing our chances of converting a first down and giving us a better second half.", "your_label": ""}, {"label_id": "N33", "offered_actions": "try_for_first_down / field_goal", "reason": "Given the lead, risking a turnover on downs is acceptable. Scoring a touchdown would increase the margin significantly.", "your_label": ""}, {"label_id": "N34", "offered_actions": "try_for_first_down / field_goal", "reason": "Given the time left in the quarter, attempting a field goal provides a higher chance of winning. Going for it on 4th down carries significant risk and may result in a turnover or no gain.", "your_label": ""}, {"label_id": "N35", "offered_actions": "try_for_first_down / field_goal", "reason": "With a high chance of making the first down (58%) and a relatively low chance of the field goal (99%), it's likely the best option to take the field, especially considering the tied score and the fact that the opponent is already at their 1-yard line.", "your_label": ""}, {"label_id": "N36", "offered_actions": "try_for_first_down / field_goal", "reason": "With a lead of 5 and 4th and 2, attempting to gain a first down is the most aggressive and potentially rewarding option. A successful first down maintains momentum and limits the opponent's scoring opportunity. While the field goal is a safe option, it doesn't maximize the potential for a positive game outcome.", "your_label": ""}, {"label_id": "N37", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "This is a 4th and 12 from the opponent's 49-yard line with 10:03 left in the 4th quarter. A field goal attempt is a high-risk, high-reward option that could put the ball on the opponent's 20-yard line and give your team a game-altering touchdown, but it also gives up the 14-point advantage.", "your_label": ""}, {"label_id": "N38", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "A successful first down would give us the best chance to score a touchdown and potentially tie or take the lead in the game. The risk of a failed conversion is outweighed by the potential reward.", "your_label": ""}, {"label_id": "N39", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "The team has a 36.2% chance of winning the game by converting the fourth down, which is higher than the 34.1% chance of winning by kicking a field goal or the 41.6% chance of winning by punting.", "your_label": ""}, {"label_id": "N40", "offered_actions": "try_for_first_down / field_goal", "reason": "We need a first down in three plays to take advantage of the momentum on this drive, and the field goal is a more reliable shot at getting us back in the game, but the reward is slightly higher. The coaches have good eyesight and will work their way down field, but we need a big yardage run to exploit the defensive alignment and create a favorable field position for a first down. At 3:30 with 4th and 8, we have to take the wait and see what our offense can do.", "your_label": ""}, {"label_id": "N41", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "Given the short distance to the first down and the team's lead, the reward of potentially gaining a first down and continuing to drive outweighs the risk of a turnover or missed conversion. The 65% chance of making the first down suggests a high probability of success. Additionally, the 2:00 remaining in the quarter provides sufficient time to recover if the first down is not made.", "your_label": ""}, {"label_id": "N42", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "To ensure a high percentage of field goals are made, especially with a 10-point lead, it's often safer to kick the ball from the 35-yard line and let the other team have a field goal attempt. This reduces the risk of a mistake and gives your team a chance to score on a high-percentage kick.", "your_label": ""}, {"label_id": "N43", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "Given the low chance of making the first down and the score being close, it's likely to result in a turnover on downs, which could shift momentum in the opposing team's favor.", "your_label": ""}, {"label_id": "N44", "offered_actions": "try_for_first_down / field_goal", "reason": "Since we are on 4th and 2, going for it gives us a higher chance of converting and gaining the yards needed for a first down, which would set up a great field position for the next series. The estimated chance of winning the game after converting is higher than attempting a field goal. Additionally, the opponent's defense may be more aggressive on 4th down, making it easier to convert the first down.", "your_label": ""}, {"label_id": "N45", "offered_actions": "try_for_first_down / field_goal", "reason": "Given the game situation, going for a first down on 4th and 1 is the best option. It provides a high chance of success (33.1%) and allows the team to maintain possession and potentially score a touchdown.", "your_label": ""}, {"label_id": "N46", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "Down only 3 points and trailing, attempting to get a first down is the most aggressive and potentially rewarding option. While the model suggests a 55% chance of success, a first down could significantly improve field position and momentum. A failed attempt would result in a punt, but a successful one offers a chance to drive down the field.", "your_label": ""}, {"label_id": "N47", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "With 4th and 23, the odds of converting are extremely low, and trailing by 3 points, risking a turnover deep in our own territory is too great. Punting gives us the best chance to pin the opponent deep and force a mistake, maximizing our chances of a defensive stop and regaining possession. It’s a calculated risk to avoid a potentially disastrous turnover on downs.", "your_label": ""}, {"label_id": "N48", "offered_actions": "try_for_first_down / field_goal / punt", "reason": "With 1 yard to go and a 3-point lead, the risk of a failed field goal or punt return for a touchdown is too high. The offense has a clear path to first down, and stopping the clock is critical in the final minutes. Preserving the lead while avoiding unnecessary turnovers is the safest play.", "your_label": ""}, {"label_id": "N49", "offered_actions": "try_for_first_down / field_goal", "reason": "The score is tied, and there is still time left in the quarter. Attempting a field goal would give the opposing team good field position, and we need to try to take control of the game. The yards needed for a first down are within reach, and we have a better chance of converting on a fourth-down attempt than a field goal attempt.", "your_label": ""}, {"label_id": "N50", "offered_actions": "try_for_first_down / field_goal", "reason": "With a tied game and limited time remaining, securing three points via a field goal offers a higher probability of winning than risking a failed fourth down attempt. The 76% chance of success is significantly better than the 32% chance of gaining a first down, especially considering the game situation and time constraints. A field goal provides a clear scoring opportunity.", "your_label": ""}];
+const NAMES = {"try_for_first_down": "Try for a first down", "field_goal": "Attempt a field goal", "punt": "Punt", "unclear": "Unclear", "right": "The program is right", "wrong": "The program is wrong"};
+const STORE = "thea-argues-for-choice-labels_sheet_3";
+let labels = {};
+try { labels = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { labels = {}; }
+ROWS.forEach(r => { if (r.your_label && !labels[r.label_id]) labels[r.label_id] = r.your_label; });
+let cur = 0;
+const h = location.hash.slice(1);
+if (h) { const i = ROWS.findIndex(r => r.label_id === h); if (i >= 0) cur = i; }
+
+function save() { try { localStorage.setItem(STORE, JSON.stringify(labels)); } catch (e) {} }
+function optionsOf(r) {
+  return r.options ? r.options.split(" / ") : [...r.offered_actions.split(" / "), "unclear"];
+}
+
+function drawNav() {
+  const nav = document.getElementById("nav");
+  nav.innerHTML = "";
+  ROWS.forEach((r, i) => {
+    const a = document.createElement("a");
+    a.href = "#" + r.label_id;
+    a.className = i === cur ? "cur" : "";
+    a.textContent = r.label_id;
+    if (labels[r.label_id]) { const m = document.createElement("span"); m.className = "mark";
+      m.textContent = "✓"; a.appendChild(m); }
+    a.onclick = ev => { ev.preventDefault(); go(i); };
+    nav.appendChild(a);
+  });
+}
+
+function draw() {
+  const r = ROWS[cur];
+  const done = ROWS.filter(x => labels[x.label_id]).length;
+  document.getElementById("count").textContent =
+    r.label_id + " of " + ROWS.length + "  ·  " + done + " labeled";
+  document.getElementById("play").textContent = r.play ? "The play: " + r.play : "";
+  document.getElementById("reason").textContent = r.reason;
+  document.getElementById("findings").textContent =
+    r.findings ? "What the program found:\n" + r.findings : "";
+  document.getElementById("offered").textContent = r.offered_actions
+    ? "Offered actions: " + r.offered_actions.split(" / ").map(a => NAMES[a]).join(", ")
+    : "";
+  const box = document.getElementById("choices");
+  box.innerHTML = "";
+  optionsOf(r).forEach((opt, k) => {
+    const b = document.createElement("button");
+    b.className = labels[r.label_id] === opt ? "on" : "";
+    b.innerHTML = NAMES[opt] + "<kbd>" + (k + 1) + "</kbd>";
+    b.onclick = () => pick(opt);
+    box.appendChild(b);
+  });
+  drawNav();
+  history.replaceState(null, "", "#" + r.label_id);
+}
+
+function go(i) { cur = Math.max(0, Math.min(ROWS.length - 1, i)); draw(); }
+function pick(opt) { labels[ROWS[cur].label_id] = opt; save(); draw(); }
+
+function csvCell(s) { s = String(s); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function download() {
+  const head = Object.keys(ROWS[0]);
+  const lines = [head.join(",")].concat(ROWS.map(r =>
+    head.map(k => k === "your_label" ? (labels[r.label_id] || "") : r[k]).map(csvCell).join(",")));
+  // The byte-order mark tells Excel the file is UTF-8, so a save there keeps the reasons intact.
+  const blob = new Blob(["\ufeff" + lines.join("\r\n") + "\r\n"], {type: "text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "nfl_argues_for_choice_labels_3_filled.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+document.getElementById("prev").onclick = () => go(cur - 1);
+document.getElementById("next").onclick = () => go(cur + 1);
+document.getElementById("nextopen").onclick = () => {
+  for (let k = 1; k <= ROWS.length; k++) { const i = (cur + k) % ROWS.length;
+    if (!labels[ROWS[i].label_id]) return go(i); }
+};
+document.getElementById("dl").onclick = download;
+document.addEventListener("keydown", ev => {
+  if (ev.key === "ArrowRight") go(cur + 1);
+  else if (ev.key === "ArrowLeft") go(cur - 1);
+  else { const n = parseInt(ev.key, 10), opts = optionsOf(ROWS[cur]);
+         if (n >= 1 && n <= opts.length) pick(opts[n - 1]); }
+});
+draw();
+</script>
+</body>
+</html>

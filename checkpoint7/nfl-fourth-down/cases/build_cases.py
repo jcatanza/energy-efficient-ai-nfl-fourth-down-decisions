@@ -42,6 +42,15 @@ STRATA = (
     ("clear_2", "clear", 2, 12),
     ("clear_3", "clear", 3, 13),
 )
+# The 200-play set for the next report. It holds the 50 above, because each group takes the plays
+# with the smallest hash first. Only 46 clear plays offering two actions are eligible, so that
+# group takes all 46 and the clear three-action group takes 54, keeping 100 close and 100 clear.
+STRATA_200 = (
+    ("close_2", "close", 2, 52),
+    ("close_3", "close", 3, 48),
+    ("clear_2", "clear", 2, 46),
+    ("clear_3", "clear", 3, 54),
+)
 CLOSE_BELOW, CLEAR_FROM = (
     2.0,
     5.0,
@@ -303,12 +312,16 @@ def load_frame(estimates_rds, components_csv):
     return frame, int(in_frame.sum())
 
 
-def pick_cases(frame):
-    """Take the eligible plays of each group with the smallest hash; then order all 50."""
+def pick_cases(frame, strata=STRATA, keep_ids=None):
+    """Take the eligible plays of each group with the smallest hash; then order them all.
+
+    keep_ids maps (game_id, play_id) to an existing case ID. Those plays keep their IDs, and the
+    others are numbered after them, in the same hash order.
+    """
     import pandas as pd
 
     parts, sizes = [], {}
-    for label, kind, n_act, k in STRATA:
+    for label, kind, n_act, k in strata:
         in_group = (frame.kind == kind) & (frame.n_opt == n_act)
         cand = frame[in_group & frame.eligible].copy()
         sizes[label] = {"in_frame": int(in_group.sum()), "eligible": len(cand)}
@@ -323,7 +336,18 @@ def pick_cases(frame):
         rank_hash("order", g, p) for g, p in zip(sel.game_id, sel.play_id)
     ]
     sel = sel.sort_values("order_h").reset_index(drop=True)
-    sel["case_id"] = [f"c{i + 1:02d}" for i in range(len(sel))]
+    if not keep_ids:
+        sel["case_id"] = [f"c{i + 1:02d}" for i in range(len(sel))]
+        return sel, sizes
+    old = [keep_ids.get((g, int(p))) for g, p in zip(sel.game_id, sel.play_id)]
+    missing = set(keep_ids.values()) - {c for c in old if c}
+    if missing:
+        raise ValueError(f"the larger set lost existing cases: {sorted(missing)}")
+    n = len(keep_ids)
+    new_ids = iter(f"c{i:02d}" for i in range(n + 1, len(sel) + 1))
+    sel["case_id"] = [c if c else next(new_ids) for c in old]
+    sel["sort_key"] = [int(c[1:]) for c in sel.case_id]
+    sel = sel.sort_values("sort_key").drop(columns="sort_key").reset_index(drop=True)
     return sel, sizes
 
 
@@ -354,15 +378,20 @@ def attach_state(sel, pbp_parquet):
 # ---------------------------------------------------------------- Components numbers from R
 
 
-def refresh_components(nfl_data, out_csv):
-    """Run nfl4th on every 2026 fourth down and freeze the result in out_csv.
+def refresh_components(nfl_data, out_csv, parquet=None):
+    """Run nfl4th on every fourth down of one play-by-play file and freeze the result in out_csv.
 
-    Needs R 4.3.3 with nfl4th 1.0.7 in ~/R/library and an internet connection: the package
-    reads the schedule (roof, spread, total) from the nflverse site while it runs.
+    The file is the 2026 season unless `parquet` names another; ml_baseline/ml_baseline.py
+    passes the 2025 file. Needs R 4.3.3 with nfl4th 1.0.7 in ~/R/library and an internet
+    connection: the package reads the schedule (roof, spread, total) from the nflverse site
+    while it runs.
     """
     import pandas as pd
 
-    parquet = Path(nfl_data) / "nfl4th" / "pbp_all" / f"play_by_play_{SEASON}.parquet"
+    if parquet is None:
+        parquet = (
+            Path(nfl_data) / "nfl4th" / "pbp_all" / f"play_by_play_{SEASON}.parquet"
+        )
     fourth = pd.read_parquet(parquet).query("down == 4")
     with tempfile.TemporaryDirectory(prefix="nfl_cases_") as work:
         src, out, meta = (
@@ -399,12 +428,20 @@ def coach_action(play_type):
     )
 
 
-def build(nfl_data, out_dir, test3, components_csv):
+def existing_ids(key_path=HERE / "key.json"):
+    """(game_id, play_id) -> case ID of the 50 cases."""
+    cases = json.loads(Path(key_path).read_text(encoding="utf-8"))["cases"]
+    return {(c["game_id"], int(c["play_id"])): c["case_id"] for c in cases}
+
+
+def build(nfl_data, out_dir, test3, components_csv, plays=50):
     d = Path(nfl_data) / "nfl4th"
     rds = d / "pre_computed_go_boost.rds"
     parquet = d / "pbp_all" / f"play_by_play_{SEASON}.parquet"
     frame, n_frame = load_frame(rds, components_csv)
-    sel, sizes = pick_cases(frame)
+    strata = STRATA if plays == 50 else STRATA_200
+    keep = None if plays == 50 else existing_ids()
+    sel, sizes = pick_cases(frame, strata, keep)
     if test3:
         sel = test3_subset(sel)
     sel = attach_state(sel, parquet)
@@ -471,7 +508,7 @@ def build(nfl_data, out_dir, test3, components_csv):
         "eligible_means": "The published file and the recomputed file offer the same actions "
         "and agree on the best action, on close or clear, and on not nearly decided.",
         "plays_in_frame": n_frame,
-        "groups": {s[0]: {"take": s[3], **sizes[s[0]]} for s in STRATA},
+        "groups": {s[0]: {"take": s[3], **sizes[s[0]]} for s in strata},
         "test3": test3,
         "estimates_sha256": sha256_of(rds),
         "play_by_play_sha256": sha256_of(parquet),
@@ -499,7 +536,7 @@ def build(nfl_data, out_dir, test3, components_csv):
     )
 
 
-TABLE_TITLE = "# The 50 NFL fourth-down cases: review table"
+TABLE_TITLE = "# The {n} NFL fourth-down cases: review table"
 TABLE_LEGEND = """Columns:
 
 - **acts**: the number of actions offered. 2 means try for the first down and attempt a field goal. 3 adds the punt.
@@ -543,7 +580,14 @@ def make_table(key):
 
 def table_file_text(key):
     """What chosen_cases.md holds: a title, the legend, then the table."""
-    return TABLE_TITLE + "\n\n" + TABLE_LEGEND + "\n\n" + make_table(key) + "\n"
+    return (
+        TABLE_TITLE.format(n=len(key))
+        + "\n\n"
+        + TABLE_LEGEND
+        + "\n\n"
+        + make_table(key)
+        + "\n"
+    )
 
 
 def main():
@@ -560,6 +604,13 @@ def main():
     ap.add_argument(
         "--components", default=str(COMPONENTS_CSV), help="the frozen R results"
     )
+    ap.add_argument(
+        "--plays",
+        type=int,
+        choices=(50, 200),
+        default=50,
+        help="50 (the study) or 200 (which keeps the 50 and their IDs)",
+    )
     args = ap.parse_args()
     if "NFL_DATA" not in os.environ:
         sys.exit(
@@ -571,10 +622,14 @@ def main():
         ap.error(
             "--test3 would overwrite the 50 cases in this folder; use another --out"
         )
+    if args.plays == 200 and args.out and Path(args.out).resolve() == HERE:
+        ap.error(
+            "--plays 200 would overwrite the 50 cases in this folder; use another --out"
+        )
     if args.refresh_components:
         refresh_components(os.environ["NFL_DATA"], args.components)
     elif args.out:
-        build(os.environ["NFL_DATA"], args.out, args.test3, args.components)
+        build(os.environ["NFL_DATA"], args.out, args.test3, args.components, args.plays)
     else:
         ap.error("give --out FOLDER to build the cases, or --refresh-components")
 

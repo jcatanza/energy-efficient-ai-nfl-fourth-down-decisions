@@ -1,0 +1,384 @@
+# NFL fourth-down study: findings, decisions and open items
+
+This log covers the study of fourth-down decisions in National Football League (NFL) games. It records what the study found, what was decided and why, and what is still open. Later reports draw on it.
+
+Each entry names the files that hold its evidence. Paths are relative to `checkpoint7/nfl-fourth-down/`, and the newest entries come first. An entry's numbers are a snapshot of its date. Scripts write the files it names, so those files hold the current values.
+
+## Terms
+
+- **Win probability given up:** the best action's chance of winning minus the chosen action's, in percentage points. 0 means the model chose nfl4th's best action.
+- **Critical value:** 1.0 percentage point. A model is reliable when its whole 95% range lies under it.
+- **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
+- **Hand labels (a standing rule):** every hand-labeled set names who labeled it in `hand_labels.json`. A test fails when a file holds filled hand labels and is missing there.
+- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model is reliable after Holm when its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The Phase 2 report set this rule for differences; entry 19 extends it to the reliable test.
+- **Colab runs (a standing rule):** from 12 November 2026, every Colab run records each of these where the runtime allows, and its results file says which it could not record. Joseph set the list, and he added its last three items later the same day.
+  - tokens in and out per call
+  - latency: the time from sending a request to receiving the whole reply, per call
+  - inference cost: compute units used, or the graphics card's hourly price times the time used
+  - performance: win probability given up, as for every other run
+  - energy use: the graphics card's power draw over the run, read with `nvidia-smi`; a CPU or TPU runtime has no such reading, so its results file says energy was not recorded
+  - inference time: the total time the run spent answering
+  - the runtime: graphics card, inference server and its version, model file and quantization
+  - memory use: peak graphics-card memory and peak system memory
+  - speed: the time to the first token of the reply, and the tokens written per second after it
+  - reasoning tokens: a reasoning model's hidden working, counted apart from the visible reply
+  - cost and energy per valid decision: the run's cost and energy divided by its valid replies, so a model that often fails to reply in the right form is not made to look cheap
+- **Systems A to F:** the six systems of the scope directive that Ian, the project supervisor, sent on 9 November 2026.
+
+| System | Who decides | What the prompt holds besides the game situation |
+|---|---|---|
+| A | nfl4th alone | No prompt; it takes its own best action |
+| B | A small model | Nothing |
+| C | A small model | The chance of making the first down and the chance the field goal is good |
+| D | A small model | nfl4th's win probability after each action |
+| E | A large model | Nothing |
+| F | A large model | As in C |
+
+## 12 November 2026
+
+### 27. Llama 3.2 1B gets no new calls
+
+Joseph Catanzarite decided on 12 November 2026 to send Llama 3.2 1B no new calls. Entry 16 took it out of the group averages on 11 November, so its new replies changed no group figure. Three findings say they carry little about the play:
+
+- Its choices follow its random seed rather than the play (entry 11).
+- It repeats a rationale from another play on 32.9% of its valid 200-play replies (entry 26).
+- In rotation 3 it answered "kick" on 204 calls, all invalid (entry 26).
+
+Its earlier replies stay, and its own figures stay in every per-model table. On 12 November its calls cost about $0.09 of the day's $1.72. The order runs billed $0.02 for its 1,228 calls. The judging cost about $0.07 more, estimated from its share of the judge's tokens, 1.14 million of 19.3 million (5.9%).
+
+`run_trial.py` lists it in `RETIRED`, and a run sends a retired model calls only when `--models` names it. The date test skips it too. `results/order_balanced_bc.md` now gives the five-model row before the six-model row.
+
+### 26. The order test completed, and the 200-play rationales judged
+
+The evidence is in `results/order_balanced_bc.md`, which `position/score_balanced.py` writes; in `results/judge_200_scores.md`, from `judge/judge_200.py`; in `results/latency_200.md`, from `scores_200/latency_200.py`; and in `results/repeated_reasons_200.md`, from `reasons/repeated.py --plays 200`. The new runs are `results/trial_200_rotation2_bc.jsonl`, `results/trial_200_rotation3_bc.jsonl`, `results/trial_200_position_bc_gemma4.jsonl`, `results/judge_200.jsonl` and `results/weaker_judge_all.jsonl`. Joseph approved each run on 12 November. The runs of that day cost about $1.72 billed, by the key's usage before and after.
+
+- **Balanced for order, the success probabilities still help the small models.** The six models answered B and C in rotations 2 and 3 of the three-action plays: 7,344 calls, $0.22 billed. Each play's figure is the mean of its per-order means (entry 23). C minus B is -0.60 points (95% range -0.90 to -0.30, p < 0.001) for the five models without Llama 3.2 1B. That is the group figure under entry 16; all six give -0.52 (-0.77 to -0.28). The usual order gave -0.68 and the reversed order -0.15, so the reversed test alone overstated the loss. Invalid replies leave the per-order means, so in an order where a model often fails, the other models weigh more.
+- **Ministral 8B is not reliable in C once the order is balanced.** It gives up 0.88 points (0.62 to 1.19). Finding B fails on a third check, after the Holm adjustment (entry 19) and the reversed order (entry 15). After Holm over the six models, the success probabilities' gain passes for Ministral 8B (-1.26), Llama 3.1 8B (-0.72) and Command R7B (-0.34).
+- **Llama 3.2 1B answers "kick" when the punt is listed first.** In rotation 3 it gave that invalid action on 204 calls: every play in both systems, all with seed 1. Llama 3.2 3B's host refused many calls with HTTP 429, and every refused call was sent again until it was answered.
+- **Gemma 4 26B A4B stays reliable in reverse order, so finding A stands.** It gives up 0.24 points (0.15 to 0.34) in B and 0.22 (0.15 to 0.32) in C reversed, against 0.33 and 0.23 in the usual order; all four one-sided p-values are under 0.001. Reversing changes it by -0.10 in B (p = 0.18) and 0.00 in C (p = 0.97). Its small gain from the success probabilities, -0.10 in the usual order, is -0.01 in reverse. The 1,200 calls cost $0.39.
+- **Nearly every 200-play rationale argues for the model's own choice.** gpt-oss-120b judged all 25,414 valid replies twice: 50,828 calls, of which 3 came back empty. Each model and system argues for its choice on 98% or more of valid replies, except Llama 3.2 1B in B at 90.5%. A wrong choice is one that gave up win probability, and in every group its rationale argues for it. The shares are 99.3% of 4,610 for the six small non-reasoning models without Llama 3.2 1B and 99.8% of 1,874 for the five reasoning models. The control gives 98.8% of 334, and the two large models 98.5% of 389. The judge reads only the visible rationale, so it does not see a reasoning model's hidden working.
+- **The smaller judge agrees with the larger on the 50 plays.** gpt-oss-20b judged all 3,068 valid 50-play replies once. The two judges give the same yes-or-no answer on 3,050. Each flags 29, and 9 are flagged by gpt-oss-20b alone. `judge/labels_sheet_3.csv` holds those 9 and 41 that both pass, for Joseph's hand labels (open item 2).
+- **Latency, over calls answered at the first attempt.** Ministral 8B in C takes a median of 1.38 seconds and a 90th percentile of 2.05. Qwen3.5-9B with reasoning on takes 200 and 457 seconds in B. Qwen 2.5 7B on Colab takes 0.64 seconds in C.
+- **Repeated rationales on the 200 plays.** Llama 3.2 1B repeats a rationale from another play on 32.9% of its valid replies, and on 59.8% with numbers masked. Qwen 2.5 7B does so on 11.4%, and the reasoning models almost never.
+- **The split by best action is now scripted.** `position/score_position.py` writes the table of entry 21 into `results/position_scores_bc.md`, and the numbers match.
+
+### 25. Risk and reward labels for system G: what the 2025 data say
+
+The evidence is in `results/risk_label_tables.md`, which `risk_labels/risk_label_tables.py` writes from the 2025 season only. The 200 test plays are all from 2026, so none of them is used. Lu Zhu's system G adds a label of low, medium or high risk for each action to system C, and it is hers to build (entry 24). By 12 November Joseph had suggested a first rule to her: a field goal's risk follows the field position around 40 yards, and a try's risk follows it around 25 yards.
+
+- **The field-goal rule fits.** The chance that the kick is good falls fastest around 40 yards, from 66% at 31 to 40 yards to 30% at 41 to 50.
+- **Field position hardly changes the chance of a first down.** That chance stays between 37% and 43% in every band of field position. It falls from 67% at 4th and 1 to 15% at 11 yards or more. So a try's risk label should come from yards to go.
+- **Field position sets the reward of a try.** Joseph pointed out that a try's gain is roughly the chance of converting times the chance of scoring from the new spot. After a first down, a drive scores 83% of the time from 21 to 30 yards out, but 42% from 61 to 70. At 4th and 2 or 3, the gain is 0.43 at the opponent's 30 and 0.22 at the team's own 30. The cost of failing is 0.20 and 0.40.
+- **A simpler option puts the success chances that system C shows into three bins.** Low risk is 67% or more, medium 34% to 66% and high 33% or less, for every action. These labels add no facts to system C, so any gain from them would come from the simpler form alone. That tests Joseph's view, from the team meeting of 11 November, that small models compare numbers poorly.
+- **Two cautions apply.** A single label of gain minus cost comes close to nfl4th's verdict, so it would hand over the answer as system D does. The labels also need testing in both action orders, because C's gain over B fell from 0.68 to 0.15 points when the order was reversed (entry 15).
+
+## 11 November 2026
+
+These four entries record what the discussions of 11 November settled. We wrote them on 12 November.
+
+### 24. What the team proposed, and what we took up
+
+- **Louis's framework goes into the paper's methods section.** His pull request #78 proposes eight stages, from building a case to a final pass or fail. It also lists nine kinds of reply failure and six conditions a system must meet. It grades each answer key from A to E by how well someone checked it. On 11 November Joseph decided to use the eight stages and the failure kinds in the paper's methods section. Our scorers stay the code behind the numbers.
+- **The framework adds what our measurements lack.** It labels each failed reply by its kind, and it counts a near-tie as agreement. It rescores under both nfl4th sources. Its fifth condition asks the team to fix the set of comparisons before the runs, which covers the gap of entry 19.
+- **His evaluation script is out of date.** It reads the 50-play results and passes a model on its average alone. It also types in the model sizes and the old baseline of 2.17 for always trying. Joseph's reply of 11 November asked him to fix these.
+- **Lu Zhu's proposal of 11 November is split.** System G adds rule-based risk labels to system C; it and the action-specific expected points are hers to build. The tracking of tokens and cost is ours. Every call records its tokens, and every call since the 50-play trial records its billed cost.
+- **Joseph's reply promised Lu two things.** One is latency: the median and the 90th percentile of each call's time, over calls that succeeded on the first attempt. The other is one reasoning model run on Colab.
+- **Lu Zhu declined to make the second labels for judge sheet 2.** She does not know enough about football. On 11 November Joseph asked Louis to be the second human scorer (entry 20).
+
+### 23. Balancing the order of the actions: two orders, or three rotations
+
+A figure balanced for order puts each action in each list position equally often, so the pull of a position cancels out. The 98 two-action plays need only the two orders already run, usual and reversed. The 102 three-action plays need three rotations, in which each action comes first once. The rotations are try, field goal, punt; field goal, punt, try; and punt, try, field goal. The reversed order, punt, field goal, try, is not one of them.
+
+- **The job needs two new orders, in systems B and C.** That makes 102 plays × 2 orders × 6 models × 3 seeds × 2 systems: 7,344 calls, about $0.17. The usual-order rerun made 7,200 calls in 38 minutes, so the run should take about 40. The whole job, with prompts, scoring and review, takes 2 to 2.5 hours. Joseph decides whether to run it.
+- **A random order per prompt is the wrong tool for evaluation.** Joseph proposed a scrambler that shuffles the actions in each prompt. Balancing does the same job without adding random noise, because every play meets every order equally often.
+- **A scrambler could help a deployed system.** It would ask in several orders and take the majority choice. That cancels the pull of a position, at the cost of more calls.
+
+### 22. When the reliable check needs the Holm adjustment, and over which set
+
+When the report reads a 95% range as a verdict, the range works as a test. A range that excludes zero is a test at the 5% level, because a 95% range misses the true value 5% of the time. A range whose upper end lies under the critical value is a test at the 2.5% level. Only the misses above the range count there.
+
+Many tests pass more often by luck. Suppose 10 results each sat exactly at the critical value. Each would pass by luck 2.5% of the time. But at least one of the ten would pass 1 - 0.975^10, or about 22%, of the time.
+
+- **The reliable check needs Holm only for claims that pick models out of the set.** A reader who looks up one model chosen in advance can read its range alone. The Phase 3 report picks from the set twice. Its H1 section lists the reliable models, and finding B rests on the one small non-reasoning model reliable with the success probabilities.
+- **The set of 43 is every model in every system it took.** The 7 small non-reasoning models in B, C and D give 21 results. The 5 reasoning models and the Qwen3.5-9B control in B, C and D give 18. The 2 large models in E and F give 4.
+- **Finding B changes with either set.** Ministral 8B in system C has a one-sided p-value of 0.0099. Over the 43, thirteen smaller p-values come first, so Holm multiplies it by 30, giving 0.297. Over the 7 small non-reasoning models in system C alone, its p-value is the smallest. So Holm multiplies it by 7, giving 0.069. Both values are above 0.025, so it fails.
+- **The set is still Joseph's decision.** We chose both sets after seeing the results, so their adjusted p-values are less firm than those of a set fixed in advance.
+
+### 21. Reversing the order removes the success probabilities' discrimination between plays
+
+This entry splits the runs of entries 15 and 17 by nfl4th's best action. We computed the split in the session of 11 November; `position/score_position.py` has written it since 12 November (entry 26).
+
+On the 200 plays, trying for a first down is nfl4th's best action on 85, the punt on 62 and the field goal on 53. Among the 3,355 training plays of 2025, trying is best on 1,351, or 40%. So trying is not almost always right, and it is costly when wrong. Always trying gives up 2.57 points per play. Always taking the first action of the reversed order gives up 1.99.
+
+In this table, "try" is the share of the six models' replies that try for a first down. "Gives up" is the win probability given up per reply.
+
+| System | Plays | Usual order | Reversed order |
+|---|---|---|---|
+| B | 85 where trying is best | try 88%, gives up 0.52 | try 65%, gives up 1.30 |
+| B | 115 where another action is best | try 77%, gives up 3.56 | try 49%, gives up 2.24 |
+| C | 85 where trying is best | try 79%, gives up 0.81 | try 43%, gives up 2.14 |
+| C | 115 where another action is best | try 49%, gives up 2.16 | try 30%, gives up 1.36 |
+
+- **Reversing the order makes the models try for a first down less often.** Command R7B is the exception, because it always tries. The fall hurts on the 85 plays where trying is best and helps on the other 115. In B the gain outweighs the loss, for a net change of -0.43 points. In C the two roughly cancel, for +0.10.
+- **In the usual order, the success probabilities discriminate between plays.** Adding them cuts trying from 88% to 79% where trying is best, but from 77% to 49% where it is not.
+- **In reverse order they do not.** Adding them cuts trying by about the same amount on both kinds of play: from 65% to 43%, and from 49% to 30%. So the gain of entry 15 disappears.
+
+### 20. Every hand-labeled set now names its labeler
+
+Joseph Catanzarite made every hand label so far: judge sheets 1 and 2 and facts sheets 1 and 2, 50 rows each, all committed on 10 November 2026. On 11 November he asked that every hand-labeled set record who labeled it. `hand_labels.json` now lists each set with its labeler, and `tests/test_nfl_hand_labels.py` fails when a labeled file is missing from that list.
+
+- **The second labels for judge sheet 2 have no labeler yet.** Lu Zhu declined on 11 November, because she does not know enough about football. The blank copy, `judge/labels_sheet_2_second.csv`, waits for another person.
+
+### 19. The Phase 3 results after the Holm adjustment
+
+The evidence is in `results/scores_200.md`, which `scores_200/score_200.py` writes. Lu Zhu asked on 11 November whether the 95% ranges of the Phase 3 report are Holm adjusted. They are not. The Phase 2 report applied the adjustment to its differences, but the 200-play scorer reported ranges only, and the Phase 3 report listed this as limit 6. The scorer now gives Holm-adjusted p-values beside each range.
+
+- **Two of the nine changes from the success probabilities no longer pass.** The range of C minus B excludes zero for 9 of the 15 models, and 7 pass after the adjustment over those 15. Gemma 4 26B A4B (-0.10 points, adjusted p = 0.085) and Nemotron 3 Nano 30B A3B (+0.37, adjusted p = 0.123) do not.
+- **One of the fourteen reliable results no longer passes.** Of 43 model-and-system cells, 14 have their whole range under the critical value, and 13 pass after the adjustment over all 43. Ministral 8B in system C does not (0.58, range 0.32 to 0.92, adjusted p = 0.297). Phase 2 never adjusted the reliable test, so this part of the rule is new.
+- **The H1 result stands.** Gemma 4 26B A4B in system C stays reliable after the adjustment.
+- **The order test already used the rule.** Entries 15 and 17 give Holm-adjusted p-values for the 12 single-model tests.
+
+### 18. With no data, the game redraws now say so
+
+Joseph asked on 11 November that the game-redraw functions in `ml_baseline/ml_baseline.py` fail gracefully on an empty list of results. Checking them showed a worse fault than a crash.
+
+- **Before the fix, no data could read as a significant result.** With no values, `game_p` returned 0.0, which the tables print as "p < 0.001". `game_range` returned "not a number" (NaN) for the mean and the 95% range, with warnings.
+- **Mismatched lists were cut short without a word.** When the list of values and the list of games had different lengths, the extra values were dropped.
+- **The fix makes the tables say there is no data.** With no values, the mean, the range and the p-value are NaN, and the tables print "no valid replies" and "no p-value". The Holm adjustment leaves out a test with no data. Mismatched lists now stop with an error that gives both lengths.
+- **No result changes.** Every model has valid replies on all 200 plays, so no committed result reached the empty case. All four scripts that use these functions were rerun, and every number in their results files is unchanged. Three table descriptions in the order-test files now name the measure, win probability given up.
+
+### 17. The date check: the usual order reproduces, so the order effect stands
+
+The evidence is in `results/position_date_check.md`, which `position/score_position.py` writes from `results/trial_200_usual_rerun_bc.jsonl`. The six models answered systems B and C again in the usual order on 11 November, the day of the reversed run: 7,200 calls, $0.17 billed. The earlier usual-order runs were made on 8 to 10 November.
+
+- **The usual order reproduces.** Today's usual order minus the earlier one is -0.02 points (95% range -0.07 to 0.03) in B and -0.01 (-0.04 to 0.02) in C, for the six models. On the same play, system and seed, each model made the same choice on 92% to 99% of its replies.
+- **Run on the same day, the order still matters in B and not on average in C.** Reversed minus today's usual order is -0.41 (-0.71 to -0.14), p = 0.002, in B and +0.11 (-0.17 to 0.38), p = 0.46, in C. So the change of entry 15 comes from the order, not from the date.
+- **The success probabilities' gain reproduces in the usual order and mostly goes in reverse.** C minus B is -0.68 in the earlier usual order, -0.67 today and -0.15 (-0.37 to 0.07) in reverse order.
+- The p-values here and in `results/position_scores_bc.md` come from the same 10,000 game redraws as the 95% ranges (`game_p` in `ml_baseline/ml_baseline.py`). Llama 3.2 1B's B figure moved most between the dates, by -0.28 points; it is out of the group averages (entry 16).
+
+### 16. Llama 3.2 1B leaves the group averages
+
+Joseph Catanzarite decided on 11 November 2026 to leave Llama 3.2 1B out of the group averages, because its choices follow its random seed rather than the play (entry 11). Its own figures stay in every per-model table. `results/scores_200.md` and both position-test files now give the group rows without it beside the rows with it, which the Phase 3 report quotes.
+
+| Average of the small non-reasoning models, win probability given up per valid reply | With Llama 3.2 1B (seven models) | Without it (six models) |
+|---|---|---|
+| System B | 2.32 | 2.28 |
+| System C | 1.52 | 1.38 |
+| System D | 1.77 | 1.62 |
+
+Leaving it out changes no conclusion of entries 13 and 15. In the position tests, reversed minus usual becomes -0.40 (95% range -0.68 to -0.14) in B, against -0.43 with it; +0.20 (-0.08 to +0.47) in C, against +0.10; and -0.26 (-0.47 to -0.06) in D, against -0.35. C minus B becomes -0.76 (-1.11 to -0.42) in the usual order and -0.15 (-0.41 to +0.10) in reverse order.
+
+### 15. Systems B and C with the actions reversed: the success probabilities' gain mostly goes
+
+The evidence is in `results/position_scores_bc.md`, which `position/score_position.py` writes from `results/trial_200_position_bc.jsonl`. The reversed prompts are in `position/cases_reordered.json`, written by `position/make_reordered.py`, which now also reverses system C's two success probabilities, so the field goal's chance comes first. The system B and D prompts in that file are unchanged, and the system D results of entry 13 reproduce exactly.
+
+The six small non-reasoning models that OpenRouter still serves answered systems B and C again with the actions in reverse order: 7,200 calls, $0.18 billed. The rule fixed before the results was that the order matters in a system when the six models' paired difference, reversed minus usual, has a 95% range that excludes zero.
+
+- **By that rule, the order matters in B and not in C.** In B, reversing lowered the win probability given up by 0.43 points (95% range 0.17 to 0.72). In C the change was 0.10 points (-0.19 to 0.38). In C, though, the models moved in opposite directions: Llama 3.2 3B gave up 0.73 less, while Command R7B, Llama 3.1 8B and Ministral 8B gave up 0.54 to 0.79 more.
+- **The success probabilities' gain mostly goes in reverse order.** This comparison and the next were read after the results were seen. Across the six models, C minus B is -0.68 points (-0.96 to -0.41) in the usual order and -0.15 (-0.37 to 0.07) in reverse order. Ministral 8B's gain falls from 1.96 points to 0.04, and the gains of Llama 3.1 8B (0.99) and Command R7B (0.66) fall to none. Gemma 3 4B is the exception: it gains 0.61 points in reverse order and none in the usual order.
+- **Ministral 8B is not reliable in C in reverse order.** It gives up 1.13 (0.78 to 1.49), against 0.58 (0.32 to 0.92) in the usual order. No small non-reasoning model is reliable in B or C in reverse order.
+- **The misses follow the action for some models and the position for others, and the split differs by system.** In B, Llama 3.1 8B (85% of its misses) and Llama 3.2 1B (79%) mostly pick the action listed first; the other four mostly still try for a first down, as in D. In C, Ministral 8B (96%), Llama 3.1 8B (95%), Llama 3.2 1B (78%) and Gemma 3 4B (66%) mostly pick the action listed first, Llama 3.2 3B splits (52% try for a first down, 43% pick the first-listed action), and only Command R7B (100%) still tries for a first down.
+- **For the reports and the paper:** the Phase 3 report says the success probabilities help the small non-reasoning models and make Ministral 8B reliable. Both hold only in the order the prompts used. The reasoning models and the large models did not take this test. Gemma 4 26B A4B, on which Finding A rests, would cost about $0.39 to test in B and C, and all five reasoning models and the control about $2.29, from their billed costs on the usual order.
+- With six models and two systems, some per-model ranges will exclude zero by chance (the report's Limit 6).
+
+### 14. Checks of the rationales: two paused, one done on 50 plays, one dropped
+
+Each check asks whether a model's rationale supports its decision. All four were proposed early on 10 November, before the team turned to Ian's scope directive of 9 November. The decisions are Joseph Catanzarite's, of 10 November 2026.
+
+- **Structured claims: paused.** The reply form would ask the model to list the claims behind its rationale, each tied to one line of the prompt, as in the oil-well study's claims checks. A claim might read `{"claim": "We trail by 7 points", "uses": "score"}`. A program could then check every claim against the prompt, and a claim tied to no line would count as unsupported. On the 50 plays, the estimate was under $0.10 for the seven small non-reasoning models and about $4 more for the two large models. The risk is that a new reply form changes the decisions, as the reason-first rerun showed, and Llama 3.2 1B may break the format. It waits, with the change-the-situation test, until the work due on 19 November is done.
+- **Change the situation: paused.** The test changes one fact on each play, such as the score, so that nfl4th's best action changes. The models then answer again, and the test asks whether the decision and the rationale change sensibly. Each changed play needs new win probabilities from nfl4th. On 50 plays, the estimate was about a day of work, under $1 for the seven small non-reasoning models and about $4 more for the two large models. It waits on the same terms as structured claims.
+- **Repeated rationales: done on 50 plays.** A rationale that appears word for word on different plays cannot be about any one play. On the 50 plays, 64 of Llama 3.2 1B's 374 valid replies repeat a rationale it gave on another play. Llama 3.1 8B, Ministral 8B and both large models repeat none. The count is in `results/repeated_reasons.md`, written by `reasons/repeated.py`, and in appendix A.5 of the Phase 2 report. Extending it to the 200-play replies and the reasoning models costs nothing and is open.
+- **A similarity measure: dropped.** It would score how close each rationale's wording is to a statement of each action. The natural-language inference model, a small model that decides whether one text implies another, is the stronger method of this kind. It agreed with the hand labels on 37 and 40 of 50, under the pass mark of 45, so the similarity measure would very likely fail too.
+
+### 13. The position test: both causes are real, and they differ by model
+
+The evidence is in `results/position_scores.md`, which `position/score_position.py` writes. The reversed prompts are in `position/cases_reordered.json`, written by `position/make_reordered.py`.
+
+The six small non-reasoning models that OpenRouter still serves answered system D again, with the actions in reverse order. Trying for a first down was now listed last. The rule for reading the result was fixed before it arrived. If the misses now picked whichever action came first, the lean followed the position. If they still tried for a first down, it followed the action.
+
+| What the misses do with trying for a first down listed last | Models, with their misses that do it |
+|---|---|
+| Still try for a first down: the lean follows the action | Command R7B (344 of 344), Ministral 8B (35 of 37), Llama 3.2 3B (156 of 193), Gemma 3 4B (155 of 234) |
+| Pick the action now listed first: the lean follows the position | Llama 3.1 8B (206 of 225), Llama 3.2 1B (184 of 241); Llama 3.2 1B follows its seed (entry 11), so its count may reflect that habit rather than a lean |
+
+- **The order changes the score.** Across the six models, the win probability given up fell from 1.79 to 1.45 points. Paired by play, the change is 0.35 points, with a 95% range of 0.13 to 0.59. It fell for four models, rose for Gemma 3 4B (1.09 to 1.41), and barely moved for Command R7B (2.53 to 2.56).
+- **For the reports:** every prompt in the study lists the actions in one fixed order. So the small non-reasoning models' figures in all three systems may depend partly on that order. The reasoning models show no lean in D, so the order matters less for them.
+- Qwen 2.5 7B is not in the test, because OpenRouter no longer serves it. The 3,600 calls cost $0.09.
+
+### 12. No model knows a 2026 game's score
+
+The evidence is in `results/date_test.md` and `results/date_test.jsonl`, which `dates/date_test.py` writes.
+
+Each model was asked the final score of 5 games from week 1 of the 2026 season. To check that the question works, each was also asked 4 control games. These were 3 games from week 1 of 2025 and the Super Bowl of February 2026. Qwen 2.5 7B was left out, because OpenRouter no longer serves it.
+
+- **No model named both scores of any 2026 game.**
+- **The question can detect knowledge.** Claude Opus 5.5 named 3 of the 4 control scores exactly, and GPT-5.6 Sol 2 of 4. Neither knew the February 2026 Super Bowl.
+- **The small models gave no score for any game,** the 2025 ones included. Most answered null for both scores. Another 17 replies declined outside the requested form: 13 in prose, often saying the game had not yet happened, and 4 as a bare null. So for them the test shows only that they do not recall recent games, not why.
+- The 126 calls cost $0.05.
+
+### 11. Run-to-run agreement, and a model that follows its seed
+
+The figures are in the "Each model" table of `results/scores_200.md`. They count the pairs of runs on one play, both valid, that chose the same action.
+
+- Most models agree with themselves on 74% to 100% of such pairs. Exceptions: Llama 3.2 3B in C (59%) and gpt-oss-20b in B (67%).
+- **Llama 3.2 1B follows its random seed, not the play.** Its runs agree on 12% of pairs in B, 49% in C and 39% in D. In run 1 it tries for a first down on all 597 of its valid replies, across the three systems. In run 2 most of its replies are invalid. In run 3 it mostly kicks or punts. Its figures therefore measure that habit, not judgment. Every report that shows Llama 3.2 1B should say so.
+
+### 10. Ian's required measurements, filled in
+
+Ian's directive lists required measurements for every system. Three were missing for some models, and two figures needed redrawing:
+
+1. **Size, active parameters, quantization and licence** now cover all 14 models (`results/model_facts.md`, written by `models/model_facts.py` from `models/model_facts.json`). Three reasoning models are mixtures of experts, which use only part of their weights for each token. Gemma 4 26B A4B uses 3.8 of its 25.8 billion parameters. The model gpt-oss-20b uses 3.6 of 20.9 billion, and Nemotron 3 Nano 3.5 of 31.6 billion. All five reasoning models have open weights.
+2. **Input, output and total tokens per decision** are in the cost table of `results/scores_200.md`. Each model's own tokenizer counts them.
+3. **Run-to-run agreement** is in the "Each model" table (entry 11).
+4. **Figures 4 and 5,** quality against size and quality against cost, are in `figures/`, drawn by `figures/make_figures_200.py`. Each marks the critical value and the gradient-boosted trees. Figure 5 leaves out Qwen 2.5 7B, whose Colab run had no bill.
+
+### 1. Every system scored on the 200 plays
+
+The evidence is in `results/scores_200.md` and `results/scored_calls_200.csv`, which `scores_200/score_200.py` writes.
+
+The 200 plays in `cases_200/` hold the 50 study plays unchanged as c01 to c50, plus 150 new ones. Half are close and half clear, and they come from 93 games. Every model answered each play three times in each of its systems.
+
+| System | Who decides | Win probability given up per play (lowest and highest model) |
+|---|---|---|
+| A | nfl4th alone | 0.00 |
+| B | Seven small non-reasoning models | 2.32 (1.57 to 2.60) |
+| C | Seven small non-reasoning models | 1.52 (0.58 to 2.46) |
+| D | Seven small non-reasoning models | 1.77 (0.23 to 2.67) |
+| B | Five small reasoning models | 1.26 (0.33 to 2.08) |
+| C | Five small reasoning models | 0.87 (0.23 to 1.36) |
+| D | Five small reasoning models | 0.00 (0.00 to 0.00) |
+| E | Claude Opus 5.5, GPT-5.6 Sol | 0.16, 0.28 |
+| F | Claude Opus 5.5, GPT-5.6 Sol | 0.21, 0.27 |
+| None | Gradient-boosted trees (entry 2) | 0.09 with B's inputs, 0.08 with C's |
+| None | The coaches' real choices, on 186 plays | 0.38 |
+
+Findings:
+
+1. **B against C is the directive's primary comparison.** The two success chances help 8 of the 13 small models. For those 8, the 95% range of the change excludes zero. They raise it for Nemotron 3 Nano (0.37 points). For the other 4 the range includes zero, and so it does for both large models in F against E.
+2. **Few small non-reasoning models are reliable.** Only Ministral 8B is, in C (0.58) and in D (0.23).
+3. **Reasoning models do better.** In D, four of the five always pick nfl4th's best action. Qwen3.5-9B misses on 2 of 600 replies. Gemma 4 26B A4B is reliable even in B (0.33) and in C (0.23).
+4. **Reasoning helps Qwen3.5-9B mainly without numbers.** Switched on, it gives up 0.99 in B, against 1.67 with reasoning off. In C the two are equal (0.73 and 0.74).
+5. **The large models are reliable but do worse than on the 50 plays.** On the 50 plays they gave up 0.10 to 0.17.
+6. **The cost per 1,000 calls rises with the kind of model.** It is $0.01 to $0.04 for the small non-reasoning models and $0.10 to $0.80 for the reasoning models. GPT-5.6 Sol costs $2.98, and Claude Opus 5.5 costs $7.76.
+
+**Check:** on c01 to c50, these files reproduce every number of the Phase 2 report's Table 1. Qwen 2.5 7B's replies on the 200 plays come from the Colab run (entry 3).
+
+### 2. A trained model as a baseline
+
+The evidence is in `ml_baseline/` and `results/ml_baseline_scores.md`.
+
+Joseph Catanzarite designed it, and logistic regression and gradient-boosted trees were trained. Each takes system B's five inputs, or C's seven, and no win probability. A training play's label is nfl4th's best action. Each play is weighted by its gap: the win probability given up by the second-best action. Training uses the 3,355 fourth downs of 2025 that are not nearly decided, from 285 games. Five-fold cross-validation chose the settings and kept each game in one fold.
+
+- **Result:** the trees give up 0.09 with B's inputs and 0.08 with C's. That is less than either large model on the same 200 plays. Logistic regression gives up 0.42 and 0.34.
+- **Size and speed:** the trees hold 4,500 to 15,000 learned numbers. They decide the 200 plays in under 40 milliseconds on a laptop processor.
+- **Caveat:** the trees learned from nfl4th's own answers, and the score measures agreement with nfl4th. That gives them an advantage the language models lack. State this wherever the result appears.
+- **Floor:** nfl4th uses five inputs that no model sees. The scope's Appendix B found that hiding them costs at most 0.08 points per play on average. The trees reach that floor.
+- **For the hypotheses:** this tests H3 directly. For H1 it gives a point of comparison, not a test, because H1 compares language models. It shows that the decision itself needs no language model. A language model would have to earn its place another way, for example by explaining the decision.
+- **The weights help the trees.** Without them, the trees give up 0.12 with B's inputs and 0.17 with C's.
+- **Unequal action counts need no correction.** Joseph Catanzarite asked whether a method such as SMOTE should balance the training set. SMOTE adds invented plays of the rarer action, each blended from two real plays. The recommendation was no, for three reasons:
+  1. The counts are only mildly unequal. Of the 3,355 training plays, the best action is to try for a first down on 1,351. It is to punt on 1,217 and to kick on 787.
+  2. The mistakes do not fall on the rarest action ("Counts for the study log" in `results/scores_200.md`). On the 200 plays, the trees with C's inputs miss 4 of the 53 field-goal plays. They miss 2 of the 62 punt plays and 15 of the 85 plays where trying is best. They already choose the field goal on 62 plays, where nfl4th chooses it on 53.
+  3. An invented play has no nfl4th win probability. So it has no true label and no gap to weight it by. A blend of plays at a team's own 40 and the opponent's 35 can easily carry the wrong label.
+
+### 3. Qwen 2.5 7B moved to Colab
+
+The evidence is in `colab/`, `results/trial_200_qwen_colab.jsonl` and `results/qwen_servers.md`.
+
+OpenRouter stopped serving Qwen 2.5 7B on 10 November 2026, after 1,259 of its 1,800 calls. The other 541 got HTTP 404. The Colab notebook ran all 1,800 calls on vLLM, an open-source server for language models, with the published weights. It ran on an A100, though the plan named an L4. It used commit d6583b6 and the same prompts, temperature (0.7) and seeds. All 1,800 replies were valid, at 0.7 seconds per call.
+
+On the 1,259 calls both servers answered, the decision is the same on 92%. Two runs on Colab agree just as often (92%), and two runs on OpenRouter agree on 96%. Colab's replies give up 0.13 points more (95% range 0.03 to 0.26), mostly in C (0.28). Reports must say that the server changed.
+
+### 4. A smaller judge
+
+The evidence is in `judge/weaker_judge.py` and `results/weaker_judge_scores.md`.
+
+gpt-oss-20b read the 100 hand-labeled reasons with the large judge's prompt and settings. It agrees with the hand labels on 50 of 50 on sheet 1 and 45 of 50 on sheet 2, the same as gpt-oss-120b. The two judges give the same yes-or-no answer on 94 of the 100. The 200 calls cost $0.004.
+
+Sheet 2 was drawn from the reasons gpt-oss-120b flagged, so this check rarely meets a reason that only gpt-oss-20b misreads. **Open:** before gpt-oss-20b replaces gpt-oss-120b, hand-label a sheet of the reasons it alone flags.
+
+### 5. How spread is shown
+
+Joseph Catanzarite asked whether the group cells of the tables should show bootstrapped 95% ranges, not the lowest and highest model. The recommendation was to keep the lowest and highest model. The two answer different questions:
+
+- The lowest and highest model show how far apart the models are. That spread is what a group cell needs to show.
+- A model's 95% range shows how far its own average could move with a different draw of plays. The reports give that range for each model.
+- A bootstrap over the seven chosen models would treat them as a random sample of all small models. Seven values also give an unreliable range.
+
+**Changed:** ranges now redraw whole games. Of the 200 plays, 167 share a game with another play. Ian's directive asks the study to account for runs that are not independent, and it cites Brill, Yurko and Wyner (2026) on dependence among plays. The Phase 2 report's ranges redrew single plays, so they may be too narrow.
+
+### 6. System D's lean toward trying for a first down
+
+In system D, the prompt shows the win probability after each action, so the best action is the one with the largest number. The small non-reasoning models still choose to try for a first down when another action has the larger number.
+
+| What is counted (seven small non-reasoning models, system D) | 50 study plays | 200 plays |
+|---|---|---|
+| Valid replies | 1,041 | 4,158 |
+| Replies that miss nfl4th's best action | 451 | 1,844 |
+| Of those, replies that try for a first down | 416 | 1,705 |
+
+The counts come from the section "Counts for the study log" in `results/scores_200.md`. Trying for a first down is nfl4th's best action on 85 of the 200 plays. It is also listed first on all 200 plays, so the lean may be toward whichever action comes first. Entry 13 gives the position test, which reorders the actions to tell the two causes apart. The reasoning models show no lean in D: 2,995 of their 2,997 valid replies pick nfl4th's best action.
+
+### 7. Weight-space programming: future work
+
+A blog post of 2 November 2026 by four MIT CSAIL researchers (Takehi, Teoh, Zhang and Khattab) describes it. A large model reads a smaller model's weights and edits them directly to meet a plain-language goal, with no gradient training. Source: https://rikiyat.github.io/blog/weight-space-programming/
+
+- **Headline:** GPT-6 Astra edited 131,072 weights of Qwen3.5-0.8B, about 0.016% of them. The model's score on the MATH-500 problems rose from 7.9% to 48.1%. Astra had a budget of 50 rounds, in each of which the model answered up to 512 practice problems; after 25 rounds the score was 14.1%.
+- **Limit:** it failed on Gemma 3 270M. The authors conclude it "could remove an obstacle that hid an ability, but it could not add an ability the model lacked."
+- **Editor:** only GPT-6 Astra was tested as the editor. The authors call it "a general-purpose frontier model, used as it is". They released their setup, which ran the editor through a coding tool with a Python sandbox and no graphics processor. Nobody tested Claude as the editor.
+- **Status:** it is a blog post from one team, with no paper. No experiment edited a judge or a classifier.
+- **Decision:** mention it as future work in the paper, not before 26 November. Entry 6 is the closest fit in this study, if the lean hides an ability the models have.
+
+### 8. Training dates and contamination
+
+Ian asks the study to confirm each model's training dates. He notes that a date alone does not prove a model never saw the data. The 2026 season opened on 9 September 2026.
+
+| Model | Date | Source |
+|---|---|---|
+| GPT-5.6 Sol | training cutoff 16 February 2026 | OpenRouter |
+| Claude Opus 5.5 | training cutoff June 2026; listed 22 September 2026 | Anthropic; OpenRouter |
+| Qwen3.5-9B | listed 10 March 2026 | OpenRouter |
+| Gemma 4 26B A4B | listed 3 April 2026 | OpenRouter |
+| Granite 4.2 8B | listed 31 August 2026 | OpenRouter |
+| gpt-oss-20b | listed 5 August 2025 | OpenRouter |
+| Nemotron 3 Nano 30B A3B | listed 14 December 2025 | OpenRouter |
+
+Entry 12 gives the direct test, which asked each model for a 2026 game's final score.
+
+### 9. What the runs cost, and what is planned
+
+The 200-play files record these billed costs: $0.20 for the small non-reasoning models, $2.89 for the reasoning models and $12.88 for the two large models. The first figure leaves out Qwen 2.5 7B's OpenRouter calls, and the last includes the large models' first 50 plays (`results/scores_200.md`). The large judge's run on the 50 plays came to about $0.55 at the November 2026 list price. The smaller judge's check cost $0.004.
+
+| Planned run | Estimate |
+|---|---|
+| Judge the rationales of all 200-play replies, twice, with gpt-oss-120b | about $5 |
+| Position test for system D, six small models on OpenRouter | about $0.10 |
+| Direct training-date test | under $0.10 |
+| Reasoning models on all 1,847 plays of 2026 | about $24 |
+| Large models on all 1,847 plays | about $121; not recommended, because their ranges already lie far under 1.0 |
+
+## Open items, 12 November 2026
+
+1. Done on 12 November: the 200-play rationales are judged (entry 26).
+2. Check the smaller judge on the reasons it alone flags. Sheet 3 (`judge/labels_sheet_3.csv`) waits for Joseph's hand labels (entry 26).
+3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included.
+4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
+5. Choose a conference venue, which Ian asks for.
+6. Get second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`). Lu Zhu declined on 11 November; Joseph asked Louis (entries 20 and 24).
+7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). The other reasoning models and the control have not taken it, about $1.90.
+8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
+9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26).
+10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.
+11. Decide the set of tests for the reliable check under the Holm adjustment: the 43 results, or a smaller set (entry 22). Joseph decides.
+12. Done on 12 November: the two extra orders ran, and the figures are balanced for order (entry 26).
+13. Report latency to Lu Zhu. The figures are in `results/latency_200.md` (entry 26); they are not yet sent.
+14. Done on 12 November: the split by best action is in `position/score_position.py` (entry 26).
+15. Done on 12 November: the data-leakage safeguards are listed in `ml_baseline/README.md` (pull request #82).
+
+## Where earlier decisions are recorded
+
+| Topic | File |
+|---|---|
+| Scope, terms and run settings | `scope_nfl_fourth_down_2026-11-07-rev38.md` |
+| The 50-play results and the Phase 2 analysis | `nfl_phase2_report_2026-11-10.md` |
+| The judge, its rulings and the hand labels | `judge/README.md` |
+| The trained-model method | `ml_baseline/README.md` and the opening comment of `ml_baseline/ml_baseline.py` |

@@ -88,7 +88,7 @@ class Plan(unittest.TestCase):
     cases = rt.load_cases()
 
     def test_full_plan_is_3150_distinct_calls(self):
-        jobs = rt.plan(self.cases)
+        jobs = rt.plan(self.cases, rt.MODELS)
         self.assertEqual(len(jobs), 3150)
         self.assertEqual(len({rt.job_key(j) for j in jobs}), 3150)
         self.assertEqual(
@@ -162,10 +162,44 @@ class Payload(unittest.TestCase):
         )
         self.assertEqual(rt.build_payload(JOB)["max_tokens"], rt.MAX_TOKENS)
 
+    def test_reasoning_model_keeps_temperature_and_turns_reasoning_on(self):
+        job = {**JOB, "model_id": "qwen/qwen3.5-9b", "provider_pin": ["deepinfra/bf16"]}
+        p = rt.build_payload(job)
+        self.assertEqual(p["temperature"], 0.7)
+        self.assertEqual(p["max_tokens"], rt.LARGE_MAX_TOKENS)
+        self.assertEqual(p["reasoning"], {"enabled": True})
+        self.assertEqual(p["model"], "qwen/qwen3.5-9b")
+
+    def test_reasoning_off_control_sends_the_real_model_name(self):
+        job = {
+            **JOB,
+            "model_id": "qwen/qwen3.5-9b#reasoning-off",
+            "provider_pin": ["deepinfra/bf16"],
+        }
+        p = rt.build_payload(job)
+        self.assertEqual(p["model"], "qwen/qwen3.5-9b")
+        self.assertEqual(p["reasoning"], {"enabled": False})
+
+    def test_retired_model_gets_no_calls_by_default(self):
+        (llama_1b,) = rt.RETIRED
+        self.assertEqual(llama_1b, "meta-llama/llama-3.2-1b-instruct")
+        self.assertIn(llama_1b, {m for m, _ in rt.MODELS})
+        self.assertNotIn(llama_1b, {m for m, _ in rt.ACTIVE_MODELS})
+        self.assertEqual(len(rt.ACTIVE_MODELS), len(rt.MODELS) - 1)
+        jobs = rt.plan(rt.load_cases())
+        self.assertNotIn(llama_1b, {j["model_id"] for j in jobs})
+        self.assertEqual(len(jobs), 450 * len(rt.ACTIVE_MODELS))
+
+    def test_small_models_send_no_reasoning_field(self):
+        self.assertNotIn("reasoning", rt.build_payload(JOB))
+
     def test_large_models_are_not_in_the_small_model_run(self):
         large = {m for m, _ in rt.LARGE_MODELS}
         self.assertFalse(large & {m for m, _ in rt.MODELS})
-        self.assertEqual(len(rt.ALL_MODELS), len(rt.MODELS) + len(rt.LARGE_MODELS))
+        self.assertEqual(
+            len(rt.ALL_MODELS),
+            len(rt.MODELS) + len(rt.LARGE_MODELS) + len(rt.REASONING_MODELS),
+        )
 
 
 class RunJob(unittest.TestCase):
@@ -298,7 +332,7 @@ class Resume(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "sub" / "r.jsonl"
             orig = rt.post_once
-            rt.post_once = lambda payload, key: body(reply())
+            rt.post_once = lambda payload, key, url: body(reply())
             try:
                 seen = rt.run(jobs, path, "KEY-NOT-USED", workers=3)
             finally:
@@ -307,6 +341,38 @@ class Resume(unittest.TestCase):
             self.assertEqual(len(lines), 4)
             self.assertEqual(seen["ok"] + seen["bad_action"], 4)
             self.assertNotIn("KEY-NOT-USED", path.read_text())
+            self.assertEqual(
+                {json.loads(x)["server"] for x in lines}, {rt.OPENROUTER_URL}
+            )
+
+    def test_run_sends_to_the_named_server_and_records_it(self):
+        jobs = rt.plan(rt.load_cases()[:1], rt.MODELS[:1], ("none",), (1,))
+        local = "http://localhost:8000/v1/chat/completions"
+        urls = []
+
+        def fake(payload, key, url):
+            urls.append(url)
+            return body(reply())
+
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "r.jsonl"
+            orig = rt.post_once
+            rt.post_once = fake
+            try:
+                rt.run(jobs, path, "NOT-USED", workers=1, url=local)
+            finally:
+                rt.post_once = orig
+            self.assertEqual(urls, [local])
+            rec = json.loads(path.read_text())
+            self.assertEqual(rec["server"], local)
+            self.assertIsNone(rec["decoding_params"]["provider"])
+
+    def test_local_server_gets_no_provider_pin(self):
+        sent = []
+        rt.run_job(JOB, lambda p: sent.append(p) or body(reply()), server="http://x/v1")
+        rt.run_job(JOB, lambda p: sent.append(p) or body(reply()))
+        self.assertNotIn("provider", sent[0])
+        self.assertIn("provider", sent[1])
 
 
 if __name__ == "__main__":

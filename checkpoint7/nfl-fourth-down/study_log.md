@@ -11,6 +11,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
 - **Hand labels (a standing rule):** every hand-labeled set names who labeled it in `hand_labels.json`. A test fails when a file holds filled hand labels and is missing there.
 - **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model is reliable after Holm when its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The Phase 2 report set this rule for differences; entry 19 extends it to the reliable test.
+- **Colab runs (a standing rule):** from 12 November 2026, every Colab run records each of these where the runtime allows, and its results file says which it could not record. The list is Joseph's.
+  - tokens in and out per call
+  - latency: the time from sending a request to receiving the whole reply, per call
+  - inference cost: compute units used, or the graphics card's hourly price times the time used
+  - performance: win probability given up, as for every other run
+  - energy use: the graphics card's power draw over the run, read with `nvidia-smi`; a CPU or TPU runtime has no such reading, so its results file says energy was not recorded
+  - inference time: the total time the run spent answering
+  - the runtime: graphics card, inference server and its version, model file and quantization
+  - memory use: peak graphics-card memory and peak system memory
 - **Systems A to F:** the six systems of the scope directive that Ian, the project supervisor, sent on 9 November 2026.
 
 | System | Who decides | What the prompt holds besides the game situation |

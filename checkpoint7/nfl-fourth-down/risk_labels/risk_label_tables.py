@@ -72,15 +72,33 @@ def band_of(value, bands):
     return None
 
 
-def average_by_band(rows, key, value, bands):
-    """For each band of rows[key], the count of rows and the mean of rows[value]."""
-    sums = {b: [0, 0.0] for b in bands}
+def means_by_band(rows, key, values, bands):
+    """In one pass over rows: for each band of rows[key], the count of rows and a dict with the
+    mean of each column named in values."""
+    if isinstance(values, str):
+        raise TypeError("values must be a tuple of column names, not one string")
+    sums = {b: [0, dict.fromkeys(values, 0.0)] for b in bands}
     for r in rows:
         b = band_of(r[key], bands)
         if b is not None:
             sums[b][0] += 1
-            sums[b][1] += r[value]
-    return [(b, n, (s / n if n else float("nan"))) for b, (n, s) in sums.items()]
+            for v in values:
+                sums[b][1][v] += r[v]
+    nan = float("nan")
+    return [
+        (b, n, {v: (s[v] / n if n else nan) for v in values})
+        for b, (n, s) in sums.items()
+    ]
+
+
+def column(means, value):
+    """One column of a means_by_band result, as (band, count, mean) triples."""
+    return [(b, n, m[value]) for b, n, m in means]
+
+
+def average_by_band(rows, key, value, bands):
+    """For each band of rows[key], the count of rows and the mean of rows[value]."""
+    return column(means_by_band(rows, key, (value,), bands), value)
 
 
 def pct(x):
@@ -151,11 +169,17 @@ def table(header, rows):
 
 
 def build(train, drives, cases):
-    fg = average_by_band(train, "yardline_100", "fg_make_pct", FIELD_BANDS)
+    by_field = means_by_band(
+        train, "yardline_100", ("fg_make_pct", "first_down_pct"), FIELD_BANDS
+    )
+    fg = column(by_field, "fg_make_pct")
+    fd_field = column(by_field, "first_down_pct")
     fd_togo = average_by_band(train, "ydstogo", "first_down_pct", TOGO_BANDS)
-    fd_field = average_by_band(train, "yardline_100", "first_down_pct", FIELD_BANDS)
-    td = average_by_band(drives, "yardline_100", "touchdown", DRIVE_BANDS)
-    score = average_by_band(drives, "yardline_100", "any_score", DRIVE_BANDS)
+    by_drive = means_by_band(
+        drives, "yardline_100", ("touchdown", "any_score"), DRIVE_BANDS
+    )
+    td = column(by_drive, "touchdown")
+    score = column(by_drive, "any_score")
     for name, averages in (
         ("field goal", fg),
         ("first down by yards to go", fd_togo),

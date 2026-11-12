@@ -68,6 +68,14 @@ class TestBands(unittest.TestCase):
         self.assertEqual(rl.band_label((2, 3)), "2–3")
         self.assertEqual(rl.band_label((51, 99)), "51 or more")
 
+    def test_means_by_band_reads_two_columns_in_one_pass(self):
+        rows = [{"y": 5, "a": 1.0, "b": 0.0}, {"y": 6, "a": 0.0, "b": 0.0}]
+        got = rl.means_by_band(rows, "y", ("a", "b"), [(1, 10)])
+        self.assertEqual(got, [((1, 10), 2, {"a": 0.5, "b": 0.0})])
+        self.assertEqual(rl.column(got, "a"), [((1, 10), 2, 0.5)])
+        with self.assertRaises(TypeError):
+            rl.means_by_band(rows, "y", "a", [(1, 10)])
+
     def test_average_by_band(self):
         rows = [{"y": 5, "v": 10.0}, {"y": 7, "v": 20.0}, {"y": 15, "v": 40.0}]
         got = rl.average_by_band(rows, "y", "v", [(1, 10), (11, 20), (21, 30)])

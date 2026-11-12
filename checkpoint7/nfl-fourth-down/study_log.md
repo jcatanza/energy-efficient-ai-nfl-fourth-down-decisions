@@ -22,6 +22,18 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | E | A large model | Nothing |
 | F | A large model | As in C |
 
+## 12 November 2026
+
+### 25. Risk and reward labels for system G: what the 2025 data say
+
+The evidence is in `results/risk_label_tables.md`, which `risk_labels/risk_label_tables.py` writes from the 2025 season only. The 200 test plays are all from 2026, so none of them is used. Lu Zhu's system G adds a label of low, medium or high risk for each action to system C, and it is hers to build (entry 24). By 12 November Joseph had suggested a first rule to her: a field goal's risk follows the field position around 40 yards, and a try's risk follows it around 25 yards.
+
+- **The field-goal rule fits.** The chance that the kick is good falls fastest around 40 yards, from 66% at 31 to 40 yards to 30% at 41 to 50.
+- **Field position hardly changes the chance of a first down.** That chance stays between 37% and 43% in every band of field position. It falls from 67% at 4th and 1 to 15% at 11 yards or more. So a try's risk label should come from yards to go.
+- **Field position sets the reward of a try.** Joseph pointed out that a try's gain is roughly the chance of converting times the chance of scoring from the new spot. After a first down, a drive scores 83% of the time from 21 to 30 yards out, but 42% from 61 to 70. At 4th and 2 or 3, the gain is 0.43 at the opponent's 30 and 0.22 at the team's own 30. The cost of failing is 0.20 and 0.40.
+- **A simpler option puts the success chances that system C shows into three bins.** Low risk is 67% or more, medium 34% to 66% and high 33% or less, for every action. These labels add no facts to system C, so any gain from them would come from the simpler form alone. That tests Joseph's view, from the team meeting of 11 November, that small models compare numbers poorly.
+- **Two cautions apply.** A single label of gain minus cost comes close to nfl4th's verdict, so it would hand over the answer as system D does. The labels also need testing in both action orders, because C's gain over B fell from 0.68 to 0.15 points when the order was reversed (entry 15).
+
 ## 11 November 2026
 
 These four entries record what the discussions of 11 November settled. We wrote them on 12 November.

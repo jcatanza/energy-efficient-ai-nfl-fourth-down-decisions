@@ -8,7 +8,8 @@ This folder turns `WORKFLOW_DECOMPOSITION_AND_VALIDATION.md` into reproducible m
 - best-action agreement and repeat stability;
 - performance against the registered fixed baseline;
 - the numeric-use diagnostic for the condition that supplies win probabilities; and
-- the smallest passing model over several critical values.
+- the smallest passing model over several critical values; and
+- action-order sensitivity from the repository's pre-specified balanced-position analysis.
 
 Run the 200-play scorer first, then the system evaluation:
 
@@ -18,6 +19,8 @@ py checkpoint7/evaluation/evaluate_system.py
 ```
 
 The evaluator reads `checkpoint7/nfl-fourth-down/results/scored_calls_200.csv` and the case-to-game mappings in `cases_200/key.json` by default. It computes the always-try fixed baseline from that key and reads model sizes from `models/model_facts.json`; neither value is duplicated in the evaluation specification. A model passes a critical value only when the upper end of its whole-game 95% range lies below that value. Use path overrides only for an explicitly identified sensitivity or regression run.
+
+The action-order table reads `nfl-fourth-down/results/order_balanced_bc.md`, which is produced by `position/score_balanced.py`. That registered analysis averages each play across all applicable action positions before applying the same whole-game range and primary reliability gate.
 
 The outputs are `results/system_evaluation.json` and `results/system_evaluation.md` in this folder.
 

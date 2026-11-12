@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -23,12 +24,24 @@ DEFAULT_SPEC = HERE / "evaluation_spec.json"
 DEFAULT_CALLS = HERE.parent / "nfl-fourth-down" / "results" / "scored_calls_200.csv"
 DEFAULT_KEY = HERE.parent / "nfl-fourth-down" / "cases_200" / "key.json"
 DEFAULT_MODEL_FACTS = HERE.parent / "nfl-fourth-down" / "models" / "model_facts.json"
+DEFAULT_ORDER_REPORT = HERE.parent / "nfl-fourth-down" / "results" / "order_balanced_bc.md"
 DEFAULT_JSON = HERE / "results" / "system_evaluation.json"
 DEFAULT_MARKDOWN = HERE / "results" / "system_evaluation.md"
 
 ML_BASELINE_DIR = HERE.parent / "nfl-fourth-down" / "ml_baseline"
 sys.path.insert(0, str(ML_BASELINE_DIR))
 from ml_baseline import game_range  # noqa: E402
+
+
+ORDER_MODEL_IDS = {
+    "Llama 3.2 1B": "meta-llama/llama-3.2-1b-instruct",
+    "Llama 3.2 3B": "meta-llama/llama-3.2-3b-instruct",
+    "Gemma 3 4B": "google/gemma-3-4b-it",
+    "Command R7B": "cohere/command-r7b-12-2024",
+    "Llama 3.1 8B": "meta-llama/llama-3.1-8b-instruct",
+    "Ministral 8B": "mistralai/ministral-8b-2512",
+}
+RANGE_RE = re.compile(r"(-?\d+\.\d+) \((-?\d+\.\d+) to (-?\d+\.\d+)\)")
 
 
 def mean(values):
@@ -98,6 +111,35 @@ def always_try_baseline(path=DEFAULT_KEY):
     return mean(deficits)
 
 
+def load_order_sensitivity(path=DEFAULT_ORDER_REPORT):
+    """Read the pre-specified action-position-balanced B/C results."""
+    rows = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(cells) != 5 or cells[0] not in ORDER_MODEL_IDS:
+            continue
+        for condition, cell in (("none", cells[1]), ("components", cells[2])):
+            match = RANGE_RE.search(cell.replace("**", ""))
+            if not match:
+                raise ValueError(f"cannot parse balanced-order result: {cell}")
+            mean_pp, lo_pp, hi_pp = map(float, match.groups())
+            rows.append(
+                {
+                    "model_id": ORDER_MODEL_IDS[cells[0]],
+                    "condition": condition,
+                    "mean_deficit_pp": mean_pp,
+                    "deficit_95_lo_pp": lo_pp,
+                    "deficit_95_hi_pp": hi_pp,
+                    "plays": int(cells[4].split()[0]),
+                }
+            )
+    if not rows:
+        raise ValueError(f"no per-model balanced-order results found in {path}")
+    return rows
+
+
 def _strict_deficit(row):
     if row["outcome"] == "ok" and row["deficit_pp"] is not None:
         return row["deficit_pp"]
@@ -160,6 +202,7 @@ def evaluate(
     range_fn=game_range,
     model_sizes=None,
     baseline_pp=None,
+    order_sensitivity=None,
 ):
     games = load_games() if games is None else games
     model_sizes = load_model_sizes() if model_sizes is None else model_sizes
@@ -168,6 +211,9 @@ def evaluate(
         grouped[(row["model_id"], row["condition"])].append(row)
 
     baseline_pp = always_try_baseline() if baseline_pp is None else baseline_pp
+    order_sensitivity = (
+        load_order_sensitivity() if order_sensitivity is None else order_sensitivity
+    )
     primary_pp = spec["primary_critical_value_pp"]
     summaries = []
     for (model, condition), group in sorted(grouped.items()):
@@ -217,6 +263,22 @@ def evaluate(
                 }
             )
 
+    balanced_order = []
+    summary_index = {(s["model_id"], s["condition"]): s for s in summaries}
+    for row in order_sensitivity:
+        item = dict(row)
+        item["below_primary_critical_value"] = row["deficit_95_hi_pp"] < primary_pp
+        usual = summary_index.get((row["model_id"], row["condition"]))
+        item["usual_order_below_primary_critical_value"] = (
+            usual["below_primary_critical_value"] if usual else None
+        )
+        item["conclusion_changes_after_balancing"] = (
+            usual is not None
+            and item["below_primary_critical_value"]
+            != usual["below_primary_critical_value"]
+        )
+        balanced_order.append(item)
+
     return {
         "spec_version": spec["spec_version"],
         "spec_status": spec["status"],
@@ -229,6 +291,11 @@ def evaluate(
         "model_size_source": str(DEFAULT_MODEL_FACTS),
         "summaries": summaries,
         "threshold_sensitivity": sensitivity,
+        "action_order_sensitivity": {
+            "source": str(DEFAULT_ORDER_REPORT),
+            "method": "per-play mean across every applicable action position",
+            "rows": balanced_order,
+        },
         "manual_gates": [
             {"gate": gate, "status": "not_evaluated", "reason": "labels not supplied"}
             for gate in spec["manual_gates"]
@@ -303,6 +370,30 @@ def render_markdown(result, spec):
         size = row["smallest_passing_size_billions"]
         lines.append(
             f"| {condition_names.get(row['condition'], row['condition'])} | {row['critical_value_pp']:.1f} | {model} | {size if size is not None else '-'} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Action-order sensitivity",
+            "",
+            "These results use the repository's pre-specified balanced-order analysis: each play is averaged across every applicable action position. A change means that balancing positions reverses the pass/fail conclusion at the primary critical value.",
+            "",
+            "| Model | Condition | Balanced-order deficit (95% range) | Primary gate | Changes conclusion |",
+            "|---|---|---:|---|---|",
+        ]
+    )
+    for row in result["action_order_sensitivity"]["rows"]:
+        lines.append(
+            "| {model} | {condition} | {mean:.2f} ({lo:.2f} to {hi:.2f}) | {gate} | {changed} |".format(
+                model=_short(row["model_id"]),
+                condition=condition_names.get(row["condition"], row["condition"]),
+                mean=row["mean_deficit_pp"],
+                lo=row["deficit_95_lo_pp"],
+                hi=row["deficit_95_hi_pp"],
+                gate=_yes_no(row["below_primary_critical_value"]),
+                changed="yes" if row["conclusion_changes_after_balancing"] else "no",
+            )
         )
 
     lines.extend(["", "## Manual gates", ""])

@@ -73,6 +73,25 @@ A blank result means no tested model passes both the response-reliability gate a
 | Game situation plus actions' win probabilities | 1.5 | gemma-3-4b-it | 4.300079472 |
 | Game situation plus actions' win probabilities | 2.0 | gemma-3-4b-it | 4.300079472 |
 
+## Action-order sensitivity
+
+These results use the repository's pre-specified balanced-order analysis: each play is averaged across every applicable action position. A change means that balancing positions reverses the pass/fail conclusion at the primary critical value.
+
+| Model | Condition | Balanced-order deficit (95% range) | Primary gate | Changes conclusion |
+|---|---|---:|---|---|
+| llama-3.2-1b-instruct | Game situation only | 2.66 (2.23 to 3.21) | fail | no |
+| llama-3.2-1b-instruct | Game situation plus actions' success probabilities | 2.58 (2.19 to 3.05) | fail | no |
+| llama-3.2-3b-instruct | Game situation only | 2.35 (1.89 to 2.83) | fail | no |
+| llama-3.2-3b-instruct | Game situation plus actions' success probabilities | 2.02 (1.65 to 2.42) | fail | no |
+| gemma-3-4b-it | Game situation only | 1.68 (1.28 to 2.09) | fail | no |
+| gemma-3-4b-it | Game situation plus actions' success probabilities | 1.34 (1.00 to 1.70) | fail | no |
+| command-r7b-12-2024 | Game situation only | 2.52 (1.94 to 3.10) | fail | no |
+| command-r7b-12-2024 | Game situation plus actions' success probabilities | 2.18 (1.68 to 2.71) | fail | no |
+| llama-3.1-8b-instruct | Game situation only | 2.06 (1.72 to 2.46) | fail | no |
+| llama-3.1-8b-instruct | Game situation plus actions' success probabilities | 1.34 (1.06 to 1.65) | fail | no |
+| ministral-8b-2512 | Game situation only | 2.15 (1.66 to 2.65) | fail | no |
+| ministral-8b-2512 | Game situation plus actions' success probabilities | 0.88 (0.62 to 1.19) | fail | yes |
+
 ## Manual gates
 
 - `evidence_fidelity`: **not evaluated** (labels not supplied).

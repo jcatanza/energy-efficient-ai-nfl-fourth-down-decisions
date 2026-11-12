@@ -124,6 +124,27 @@ class WorkflowEvaluationTests(unittest.TestCase):
             sizes["qwen/qwen3.5-9b"],
         )
 
+    def test_balanced_order_results_use_upper_range_for_primary_gate(self):
+        rows = module.load_order_sensitivity()
+        ministral_c = next(
+            row
+            for row in rows
+            if row["model_id"] == "mistralai/ministral-8b-2512"
+            and row["condition"] == "components"
+        )
+        self.assertEqual(ministral_c["plays"], 200)
+        self.assertAlmostEqual(ministral_c["mean_deficit_pp"], 0.88)
+        self.assertAlmostEqual(ministral_c["deficit_95_hi_pp"], 1.19)
+
+        result = module.evaluate(
+            self.rows(), self.spec, self.games, self.range_fn,
+            {"qwen/qwen-2.5-7b-instruct": 7.6}, 2.57,
+            order_sensitivity=[ministral_c],
+        )
+        balanced = result["action_order_sensitivity"]["rows"][0]
+        self.assertFalse(balanced["below_primary_critical_value"])
+        self.assertIsNone(balanced["usual_order_below_primary_critical_value"])
+
 
 if __name__ == "__main__":
     unittest.main()

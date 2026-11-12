@@ -36,6 +36,16 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 12 November 2026
 
+### 28. The Colab notebook for Gemma 4 26B A4B
+
+Joseph approved the build on 12 November. `colab/make_gemma4_notebook.py` writes `colab/nfl_gemma4_colab.ipynb`. The notebook serves Gemma 4 26B A4B with vLLM, with thinking on, and runs `run_trial.py` against that server. Gemma 4 26B A4B is the only reasoning model reliable in both B and C, and finding A rests on it.
+
+- **Each of two sets of weights writes its own results file.** The default is a community 4-bit build, `cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit`, at 17.2 GB. It fits the 24 GB limit for a 32 GB MacBook, but its page publishes no accuracy check against the 16-bit model. The other choice is Google's 16-bit weights, `google/gemma-4-26B-A4B-it`, at 51.6 GB. They match the OpenRouter replies but need an 80 GB card. Unsloth's documentation lists Google's quantization-aware 4-bit weights as GGUF files, the format of llama.cpp, and this notebook does not use them.
+- **The settings match the OpenRouter run.** The runner sends temperature 0.7, seeds 1 to 3 and at most 16,000 tokens, and the server adds none of the defaults in the download. Google recommends temperature 1.0 for Gemma 4, but the study keeps 0.7 so that the two runs compare.
+- **The runner switches thinking on in a new way for a local server.** vLLM does not read OpenRouter's reasoning field. So `run_trial.py` now sends `chat_template_kwargs` with `enable_thinking` to any server other than OpenRouter. Both sets of weights use Google's chat template. The preflight step stops when no reply carries thinking text.
+- **Every item of the Colab rule has a source.** `colab/gpu_monitor.py` samples the card's power and memory and the system memory once a second. `colab/colab_metrics.py` turns the samples, the records and the server's metrics page into the rule's figures. It subtracts idle power, measured for 60 seconds with the model loaded. The time to first token comes from the server's distribution, not from each call, and the results file says so.
+- **A pilot comes first.** Ten plays in the three systems with seed 1 make 30 calls. The full run makes 1,800.
+
 ### 27. Llama 3.2 1B gets no new calls
 
 Joseph Catanzarite decided on 12 November 2026 to send Llama 3.2 1B no new calls. Entry 16 took it out of the group averages on 11 November, so its new replies changed no group figure. Three findings say they carry little about the play:
@@ -360,17 +370,17 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 
 1. Done on 12 November: the 200-play rationales are judged (entry 26).
 2. Check the smaller judge on the reasons it alone flags. Sheet 3 (`judge/labels_sheet_3.csv`) waits for Joseph's hand labels (entry 26).
-3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included.
+3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. The notebook for Gemma 4 26B A4B is built (entry 28); the pilot waits for Joseph.
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Choose a conference venue, which Ian asks for.
 6. Get second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`). Lu Zhu declined on 11 November; Joseph asked Louis (entries 20 and 24).
-7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). The other reasoning models and the control have not taken it, about $1.90.
+7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). Joseph decided on 12 November to skip it for the other reasoning models and the control, which would have cost about $1.90.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26).
 10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.
 11. Decide the set of tests for the reliable check under the Holm adjustment: the 43 results, or a smaller set (entry 22). Joseph decides.
 12. Done on 12 November: the two extra orders ran, and the figures are balanced for order (entry 26).
-13. Report latency to Lu Zhu. The figures are in `results/latency_200.md` (entry 26); they are not yet sent.
+13. Report latency. The figures are in `results/latency_200.md` (entry 26). Joseph decided on 12 November that they go into the next report rather than to Lu Zhu alone.
 14. Done on 12 November: the split by best action is in `position/score_position.py` (entry 26).
 15. Done on 12 November: the data-leakage safeguards are listed in `ml_baseline/README.md` (pull request #82).
 

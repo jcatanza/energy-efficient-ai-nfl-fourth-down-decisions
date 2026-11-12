@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -20,8 +21,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DEFAULT_SPEC = HERE / "evaluation_spec.json"
 DEFAULT_CALLS = HERE.parent / "nfl-fourth-down" / "results" / "scored_calls_200.csv"
+DEFAULT_KEY = HERE.parent / "nfl-fourth-down" / "cases_200" / "key.json"
 DEFAULT_JSON = HERE / "results" / "system_evaluation.json"
 DEFAULT_MARKDOWN = HERE / "results" / "system_evaluation.md"
+
+ML_BASELINE_DIR = HERE.parent / "nfl-fourth-down" / "ml_baseline"
+sys.path.insert(0, str(ML_BASELINE_DIR))
+from ml_baseline import game_range  # noqa: E402
 
 
 def mean(values):
@@ -50,6 +56,15 @@ def load_calls(path=DEFAULT_CALLS):
     return rows
 
 
+def load_games(path=DEFAULT_KEY):
+    """Return case_id -> game_id for whole-game uncertainty redraws."""
+    cases = json.loads(Path(path).read_text(encoding="utf-8"))["cases"]
+    games = {case["case_id"]: case["game_id"] for case in cases}
+    if not games:
+        raise ValueError(f"no case-to-game mappings found in {path}")
+    return games
+
+
 def _strict_deficit(row):
     if row["outcome"] == "ok" and row["deficit_pp"] is not None:
         return row["deficit_pp"]
@@ -74,25 +89,39 @@ def repeat_agreement(rows):
     return mean(shares)
 
 
-def summarize_group(rows, minimum_valid_rate, baseline_pp, primary_pp):
+def summarize_group(
+    rows, minimum_valid_rate, baseline_pp, primary_pp, games, range_fn=game_range
+):
     attempts = len(rows)
     valid = sum(row["outcome"] == "ok" for row in rows)
     valid_rate = valid / attempts
     strict_deficit = mean(_strict_deficit(row) for row in rows)
+    valid_rows = [row for row in rows if row["outcome"] == "ok"]
+    try:
+        game_ids = [games[row["case_id"]] for row in valid_rows]
+    except KeyError as error:
+        raise ValueError(f"no game mapping for case {error.args[0]}") from error
+    deficit_range = range_fn(
+        [row["deficit_pp"] for row in valid_rows], game_ids
+    )
     return {
         "attempts": attempts,
         "valid": valid,
         "valid_rate": valid_rate,
+        "mean_deficit_pp_valid": deficit_range[0],
+        "deficit_95_lo_pp": deficit_range[1],
+        "deficit_95_hi_pp": deficit_range[2],
         "mean_deficit_pp_strict": strict_deficit,
         "best_action_share_strict": mean(_strict_match(row) for row in rows),
         "mean_repeat_agreement": repeat_agreement(rows),
         "response_reliability_gate": valid_rate >= minimum_valid_rate,
         "beats_fixed_baseline": strict_deficit < baseline_pp,
-        "below_primary_critical_value": strict_deficit < primary_pp,
+        "below_primary_critical_value": deficit_range[2] < primary_pp,
     }
 
 
-def evaluate(rows, spec):
+def evaluate(rows, spec, games=None, range_fn=game_range):
+    games = load_games() if games is None else games
     grouped = defaultdict(list)
     for row in rows:
         grouped[(row["model_id"], row["condition"])].append(row)
@@ -106,6 +135,8 @@ def evaluate(rows, spec):
             spec["minimum_schema_valid_rate"],
             baseline_pp,
             primary_pp,
+            games,
+            range_fn,
         )
         summary.update(
             {
@@ -116,7 +147,7 @@ def evaluate(rows, spec):
         )
         numeric = spec["numeric_use_check"]
         summary["numeric_use_gate"] = (
-            summary["mean_deficit_pp_strict"] <= numeric["maximum_mean_deficit_pp"]
+            summary["deficit_95_hi_pp"] <= numeric["maximum_mean_deficit_pp"]
             if condition == numeric["condition"]
             else None
         )
@@ -130,7 +161,7 @@ def evaluate(rows, spec):
                 s
                 for s in candidates
                 if s["response_reliability_gate"]
-                and s["mean_deficit_pp_strict"] < threshold
+                and s["deficit_95_hi_pp"] < threshold
                 and s["model_size_billions"] is not None
             ]
             passing.sort(key=lambda s: (s["model_size_billions"], s["model_id"]))
@@ -179,8 +210,8 @@ def render_markdown(result, spec):
         "",
         "## Component results",
         "",
-        "| Model | Condition | Valid | Strict deficit | Best-action share | Repeat agreement | Response gate | Beats fixed baseline | Numeric-use gate |",
-        "|---|---|---:|---:|---:|---:|---|---|---|",
+        "| Model | Condition | Valid | Valid-reply deficit (95% range) | Strict deficit | Best-action share | Repeat agreement | Response gate | Beats fixed baseline | Numeric-use gate |",
+        "|---|---|---:|---:|---:|---:|---:|---|---|---|",
     ]
     condition_names = spec["conditions"]
     ordered = sorted(
@@ -189,13 +220,16 @@ def render_markdown(result, spec):
     )
     for row in ordered:
         lines.append(
-            "| {model} | {condition} | {valid}/{attempts} ({rate:.1%}) | {deficit:.2f} | "
+            "| {model} | {condition} | {valid}/{attempts} ({rate:.1%}) | {valid_deficit:.2f} ({lo:.2f} to {hi:.2f}) | {deficit:.2f} | "
             "{best:.1%} | {agreement:.1%} | {response} | {baseline} | {numeric} |".format(
                 model=_short(row["model_id"]),
                 condition=condition_names.get(row["condition"], row["condition"]),
                 valid=row["valid"],
                 attempts=row["attempts"],
                 rate=row["valid_rate"],
+                valid_deficit=row["mean_deficit_pp_valid"],
+                lo=row["deficit_95_lo_pp"],
+                hi=row["deficit_95_hi_pp"],
                 deficit=row["mean_deficit_pp_strict"],
                 best=row["best_action_share_strict"],
                 agreement=row["mean_repeat_agreement"],
@@ -233,13 +267,14 @@ def render_markdown(result, spec):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--calls", default=str(DEFAULT_CALLS))
+    parser.add_argument("--key", default=str(DEFAULT_KEY))
     parser.add_argument("--spec", default=str(DEFAULT_SPEC))
     parser.add_argument("--json-out", default=str(DEFAULT_JSON))
     parser.add_argument("--markdown-out", default=str(DEFAULT_MARKDOWN))
     args = parser.parse_args()
 
     spec = load_spec(args.spec)
-    result = evaluate(load_calls(args.calls), spec)
+    result = evaluate(load_calls(args.calls), spec, load_games(args.key))
     json_out = Path(args.json_out)
     markdown_out = Path(args.markdown_out)
     json_out.parent.mkdir(parents=True, exist_ok=True)

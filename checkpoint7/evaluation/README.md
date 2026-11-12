@@ -3,6 +3,7 @@
 This folder turns `WORKFLOW_DECOMPOSITION_AND_VALIDATION.md` into reproducible mechanical checks. It reads the 200-play call-level CSV produced by the NFL scorer and reports:
 
 - schema-valid rate with invalid replies retained in the denominator;
+- decision loss with a 95% range produced by redrawing whole games;
 - strict decision loss, with invalid replies counted as the worst offered action;
 - best-action agreement and repeat stability;
 - performance against the registered fixed baseline;
@@ -16,7 +17,7 @@ py checkpoint7/nfl-fourth-down/scores_200/score_200.py
 py checkpoint7/evaluation/evaluate_system.py
 ```
 
-The evaluator reads `checkpoint7/nfl-fourth-down/results/scored_calls_200.csv` by default. Use `--calls` only for an explicitly identified sensitivity or regression run.
+The evaluator reads `checkpoint7/nfl-fourth-down/results/scored_calls_200.csv` and the case-to-game mappings in `cases_200/key.json` by default. A model passes a critical value only when the upper end of its whole-game 95% range lies below that value. Use `--calls` and `--key` only for an explicitly identified sensitivity or regression run.
 
 The outputs are `results/system_evaluation.json` and `results/system_evaluation.md` in this folder.
 

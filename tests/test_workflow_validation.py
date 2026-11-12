@@ -15,6 +15,13 @@ SPEC.loader.exec_module(module)
 class WorkflowEvaluationTests(unittest.TestCase):
     def setUp(self):
         self.spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+        self.games = {"c01": "game-a", "c02": "game-b"}
+
+    @staticmethod
+    def range_fn(values, games):
+        values = list(values)
+        value = sum(values) / len(values)
+        return value, value - 0.1, value + 0.1
 
     def rows(self):
         return [
@@ -54,18 +61,23 @@ class WorkflowEvaluationTests(unittest.TestCase):
         ]
 
     def test_invalid_reply_uses_worst_action_and_fails_validity_gate(self):
-        result = module.evaluate(self.rows(), self.spec)
+        result = module.evaluate(
+            self.rows(), self.spec, self.games, self.range_fn
+        )
         summary = result["summaries"][0]
         self.assertAlmostEqual(summary["mean_deficit_pp_strict"], 0.8 / 3)
         self.assertAlmostEqual(summary["valid_rate"], 2 / 3)
         self.assertFalse(summary["response_reliability_gate"])
         self.assertTrue(summary["numeric_use_gate"])
+        self.assertAlmostEqual(summary["deficit_95_hi_pp"], 0.1)
 
     def test_repeat_agreement_treats_invalid_as_an_outcome(self):
         self.assertAlmostEqual(module.repeat_agreement(self.rows()), 0.75)
 
     def test_failed_response_gate_excludes_model_from_threshold_table(self):
-        result = module.evaluate(self.rows(), self.spec)
+        result = module.evaluate(
+            self.rows(), self.spec, self.games, self.range_fn
+        )
         full = [
             row
             for row in result["threshold_sensitivity"]
@@ -83,6 +95,22 @@ class WorkflowEvaluationTests(unittest.TestCase):
     def test_default_input_is_the_200_play_score_file(self):
         self.assertEqual(module.DEFAULT_CALLS.name, "scored_calls_200.csv")
         self.assertTrue(module.DEFAULT_CALLS.is_file())
+
+    def test_reliability_uses_upper_range_not_mean(self):
+        def straddling_range(values, games):
+            return 0.95, 0.70, 1.20
+
+        result = module.evaluate(
+            self.rows(), self.spec, self.games, straddling_range
+        )
+        summary = result["summaries"][0]
+        self.assertFalse(summary["below_primary_critical_value"])
+        full_at_one = next(
+            row
+            for row in result["threshold_sensitivity"]
+            if row["condition"] == "full" and row["critical_value_pp"] == 1.0
+        )
+        self.assertIsNone(full_at_one["smallest_passing_model"])
 
 
 if __name__ == "__main__":

@@ -316,10 +316,10 @@ def findings(all_rows, chooser_rows, between, between_rows):
     nim, base = by_name[NIMBLE_NAMES[sn.NIMBLE]], by_name[NIMBLE_NAMES[sn.BASE]]
     out.append(
         [
-            "Nimble (Bespoke-Nimble-9B), from Bespoke Labs, is a bespoke version of "
-            "Qwen3.5-9B, fine-tuned to make decisions.",
-            "The fine-tuning uses LoRA (low-rank adaptation): it trains about 165 MiB of "
-            "added weights, while Qwen3.5-9B's own weights stay unchanged.",
+            "Nimble (Bespoke-Nimble-9B), from Bespoke Labs, is a fine-tuned version of "
+            "Qwen3.5-9B, adapted to make decisions using LoRA (low-rank adaptation).",
+            "LoRA trains about 165 MiB of added weights, while Qwen3.5-9B's own weights "
+            "stay unchanged.",
             "Nimble writes no reply: in one pass it gives each offered action a "
             "probability and picks the most probable.",
             "Switching the added weights off gives back plain Qwen3.5-9B, so the "

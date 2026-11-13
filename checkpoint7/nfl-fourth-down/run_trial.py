@@ -320,10 +320,17 @@ def run_job(job, post, code_version=None, sleep=time.sleep, server=OPENROUTER_UR
     A server other than OpenRouter gets no provider pin, which only OpenRouter reads.
     Records written before 10 November 2026 have no "server" field; all of them came
     from OpenRouter, so read the field with rec.get("server", OPENROUTER_URL).
+
+    A vLLM server does not read OpenRouter's reasoning field. It switches a model's
+    thinking on or off through the chat template, so the field becomes
+    chat_template_kwargs={"enable_thinking": ...} there (Gemma 4 and Qwen3.5 read it).
     """
     payload = build_payload(job)
     if server != OPENROUTER_URL:
         del payload["provider"]
+        reasoning = payload.pop("reasoning", None)
+        if reasoning is not None:
+            payload["chat_template_kwargs"] = {"enable_thinking": reasoning["enabled"]}
     started = time.monotonic()
     rec = {
         "case_id": job["case_id"],
@@ -333,7 +340,14 @@ def run_job(job, post, code_version=None, sleep=time.sleep, server=OPENROUTER_UR
         "prompt_sha256": hashlib.sha256(job["prompt"].encode()).hexdigest(),
         "decoding_params": {
             k: payload.get(k)
-            for k in ("temperature", "max_tokens", "seed", "provider", "reasoning")
+            for k in (
+                "temperature",
+                "max_tokens",
+                "seed",
+                "provider",
+                "reasoning",
+                "chat_template_kwargs",
+            )
         },
         "code_version": code_version,
         "server": server,
@@ -371,7 +385,8 @@ def run_job(job, post, code_version=None, sleep=time.sleep, server=OPENROUTER_UR
             "reasoning_tokens"
         ),
         cost_usd=usage.get("cost"),
-        reasoning_text=message.get("reasoning"),
+        # vLLM renamed reasoning_content to reasoning; OpenRouter uses reasoning.
+        reasoning_text=message.get("reasoning") or message.get("reasoning_content"),
         elapsed_s=round(time.monotonic() - started, 2),
     )
     return rec

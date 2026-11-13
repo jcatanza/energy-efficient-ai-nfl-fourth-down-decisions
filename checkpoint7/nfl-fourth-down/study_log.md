@@ -10,6 +10,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Critical value:** 1.0 percentage point. A model is reliable when its whole 95% range lies under it.
 - **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
 - **Hand labels (a standing rule):** every hand-labeled set names who labeled it in `hand_labels.json`. A test fails when a file holds filled hand labels and is missing there.
+- **Retired models (a standing rule):** a model that leaves the study's figures also leaves every new sample, hand-label sheet and judge check. Joseph Catanzarite set this rule on 12 November 2026, after 43 of his 150 hand labels turned out to be Llama 3.2 1B's reasons (entry 30). Sheets already drawn stay as drawn, and their scores leave the model out. `run_trial.py` lists the retired models in `RETIRED`.
 - **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model is reliable after Holm when its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The Phase 2 report set this rule for differences; entry 19 extends it to the reliable test.
 - **Colab runs (a standing rule):** from 12 November 2026, every Colab run records each of these where the runtime allows, and its results file says which it could not record. Joseph set the list, and he added its last three items later the same day.
   - tokens in and out per call
@@ -35,6 +36,37 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | F | A large model | As in C |
 
 ## 12 November 2026
+
+### 30. On the models still in the study, the larger judge is the more accurate
+
+Joseph Catanzarite labeled judge sheet 3 on 12 November (`hand_labels.json`). `judge/weaker_judge_sheet.py --score` writes `results/weaker_judge_sheet_3_scores.md`. Llama 3.2 1B left the study's figures (entries 16 and 27), so the scores leave its reasons out.
+
+- **Llama 3.2 1B's reasons took 43 of the 150 hand labels.** Sheet 3 holds 13 of them, and 8 are among the 9 reasons that only gpt-oss-20b flags. The script that drew sheet 3 took replies from all seven models. Its commit came 11.5 hours after entry 16 took Llama 3.2 1B out of the group averages. Joseph ruled that labeling a cut model's reasons wastes effort, and Terms now holds that rule. He chose not to label replacements, because every unlabeled reason from the models still in the study is one that both judges accept.
+- **On the models still in the study, the hand labels side with gpt-oss-120b on 5 of the 6 disagreements.** Those models gave 2,694 valid 50-play replies. The two judges give different yes/no answers on 6 of them, and all 6 have hand labels. With Llama 3.2 1B's reasons, the 18 disagreements split 9 to 9.
+- **Sheet 3 holds no failure from the models still in the study.** All 37 of its reasons from those models argue for the choice, by the hand labels. gpt-oss-120b agrees on all 37 and gpt-oss-20b on 36.
+- **The two gpt-oss-20b runs differ on 3 reasons of sheet 2.** Both ran at temperature 0. The sheet holds 27 reasons from models still in the study. On them, the run over all replies agrees with the hand labels on 21. The earlier run of entry 4 agrees on 24, as does gpt-oss-120b. On the whole of sheet 2, the earlier run meets the bar of 45 of 50. The run over all replies scores 42 and does not.
+- **The larger judge's mistakes fall mostly on Llama 3.2 1B.** Over the 150 hand labels, gpt-oss-120b makes 11 mistakes. In 7 it says a reason argues for the model's choice, but the hand label says it does not. Six of those 7 are Llama 3.2 1B's. A mistake distorts only the share of the model that wrote the reason. The 50-play report pools all seven models, and there the hand labels move the share in system C from 98.8% to 98.5%.
+
+### 29. Gemma 4 26B A4B with 4-bit weights stays reliable on Colab
+
+Joseph ran the notebook of entry 28 on 12 November, on a Colab A100 with 40 GB. He ran the 30-call pilot, then the 1,800 calls, with the community 4-bit weights. Every call gave a valid reply with thinking text. `colab/score_gemma4_colab.py` writes `results/gemma4_colab_scores.md`, and the run's files are in `results/colab_gemma4/`.
+
+- **The 4-bit model is reliable in all three systems, as the 16-bit model was.** It gives up 0.35 points (0.18 to 0.60) in B, 0.31 (0.20 to 0.44) in C and 0.00 in D. On OpenRouter the 16-bit model gave up 0.33, 0.23 and 0.00. After the Holm adjustment over the three systems, each reliable check has p < 0.001.
+- **The 4-bit weights change no result beyond luck.** Colab minus OpenRouter, paired by play, is +0.01 in B (p = 0.68) and +0.08 in C (p = 0.37). The two choose the same action on 547 of 599 calls in B, 534 of 600 in C and 599 of 599 in D. At temperature 0.7, two runs on one server also differ on some calls.
+- **The small gain from the success probabilities does not repeat.** C minus B is -0.10 on OpenRouter (p = 0.011) and -0.04 on Colab (p = 0.80). Entry 26 found -0.01 with the actions reversed.
+- **The run measured every item of the Colab rule.** The 1,800 calls took 20.5 minutes, 16 at a time, with a median of 7.6 seconds per call. Each reply ran at 81 tokens per second after a first token at 0.045 seconds. The card used 92.2 Wh, or 73.8 Wh above its idle 54.0 W, which is 0.051 Wh per valid decision. The weights take 17.2 GB. The card's peak of 36.7 GiB is vLLM's reservation, not the model's need.
+- **The cost depends on a rate not yet reconciled.** Step 1 held 16.73 compute units per hour, but Joseph read 6.73 in Colab's Resources panel. The session, pilot included, cost $1.80 at the first rate or $0.72 at the second. The calls alone cost $0.57 or $0.23. OpenRouter billed $0.50 for the same 1,800 calls with the 16-bit weights.
+- **The monitor's file reached Drive only after the monitor stopped.** Colab's Drive link uploads a file only after the program writing it closes it, and Joseph stopped the monitor by hand. Step 8 now stops it, and step 7 refuses to start while the monitor is not running. The notebook now has fixed cell IDs, so one commit always builds the same file.
+
+### 28. The Colab notebook for Gemma 4 26B A4B
+
+Joseph approved the build on 12 November. `colab/make_gemma4_notebook.py` writes `colab/nfl_gemma4_colab.ipynb`. The notebook serves Gemma 4 26B A4B with vLLM, with thinking on, and runs `run_trial.py` against that server. Gemma 4 26B A4B is the only reasoning model reliable in both B and C, and finding A rests on it.
+
+- **Each of two sets of weights writes its own results file.** The default is a community 4-bit build, `cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit`, at 17.2 GB. It fits the 24 GB limit for a 32 GB MacBook, but its page publishes no accuracy check against the 16-bit model. The other choice is Google's 16-bit weights, `google/gemma-4-26B-A4B-it`, at 51.6 GB. They match the OpenRouter replies but need an 80 GB card. Unsloth's documentation lists Google's quantization-aware 4-bit weights as GGUF files, the format of llama.cpp, and this notebook does not use them.
+- **The settings match the OpenRouter run.** The runner sends temperature 0.7, seeds 1 to 3 and at most 16,000 tokens, and the server adds none of the defaults in the download. Google recommends temperature 1.0 for Gemma 4, but the study keeps 0.7 so that the two runs compare.
+- **The runner switches thinking on in a new way for a local server.** vLLM does not read OpenRouter's reasoning field. So `run_trial.py` now sends `chat_template_kwargs` with `enable_thinking` to any server other than OpenRouter. Both sets of weights use Google's chat template. The preflight step stops when no reply carries thinking text.
+- **Every item of the Colab rule has a source.** `colab/gpu_monitor.py` samples the card's power and memory and the system memory once a second. `colab/colab_metrics.py` turns the samples, the records and the server's metrics page into the rule's figures. It subtracts idle power, measured for 60 seconds with the model loaded. The time to first token comes from the server's distribution, not from each call, and the results file says so.
+- **A pilot comes first.** Ten plays in the three systems with seed 1 make 30 calls. The full run makes 1,800.
 
 ### 27. Llama 3.2 1B gets no new calls
 
@@ -359,18 +391,18 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 ## Open items, 12 November 2026
 
 1. Done on 12 November: the 200-play rationales are judged (entry 26).
-2. Check the smaller judge on the reasons it alone flags. Sheet 3 (`judge/labels_sheet_3.csv`) waits for Joseph's hand labels (entry 26).
-3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included.
+2. Done on 12 November: sheet 3 is labeled and scored (entry 30). Still open for Joseph: whether gpt-oss-20b may replace gpt-oss-120b, which the evidence of entry 30 does not support, and whether the bar of 45 of 50 stays as written for sheets 1 and 2 as drawn.
+3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. Done on 12 November for Gemma 4 26B A4B with 4-bit weights (entries 28 and 29). The cost still needs the A100 rate reconciled (entry 29).
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Choose a conference venue, which Ian asks for.
 6. Get second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`). Lu Zhu declined on 11 November; Joseph asked Louis (entries 20 and 24).
-7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). The other reasoning models and the control have not taken it, about $1.90.
+7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). Joseph decided on 12 November to skip it for the other reasoning models and the control, which would have cost about $1.90.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26).
 10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.
 11. Decide the set of tests for the reliable check under the Holm adjustment: the 43 results, or a smaller set (entry 22). Joseph decides.
 12. Done on 12 November: the two extra orders ran, and the figures are balanced for order (entry 26).
-13. Report latency to Lu Zhu. The figures are in `results/latency_200.md` (entry 26); they are not yet sent.
+13. Report latency. The figures are in `results/latency_200.md` (entry 26). Joseph decided on 12 November that they go into the next report rather than to Lu Zhu alone.
 14. Done on 12 November: the split by best action is in `position/score_position.py` (entry 26).
 15. Done on 12 November: the data-leakage safeguards are listed in `ml_baseline/README.md` (pull request #82).
 

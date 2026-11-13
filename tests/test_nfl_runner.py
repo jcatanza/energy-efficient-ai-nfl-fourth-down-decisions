@@ -209,6 +209,49 @@ class RunJob(unittest.TestCase):
     def setUp(self):
         self.slept = []
 
+    def sent_to_local_server(self, model_id):
+        sent = []
+
+        def post(payload):
+            sent.append(payload)
+            return body(reply())
+
+        job = dict(JOB, model_id=model_id)
+        rec = rt.run_job(
+            job, post, sleep=self.no_sleep, server="http://localhost:8000/x"
+        )
+        return sent[0], rec
+
+    def test_a_local_server_gets_thinking_through_the_chat_template(self):
+        payload, rec = self.sent_to_local_server("google/gemma-4-26b-a4b-it")
+        self.assertNotIn("reasoning", payload)
+        self.assertNotIn("provider", payload)
+        self.assertEqual(payload["chat_template_kwargs"], {"enable_thinking": True})
+        self.assertEqual(
+            rec["decoding_params"]["chat_template_kwargs"], {"enable_thinking": True}
+        )
+
+    def test_the_control_gets_thinking_off_on_a_local_server(self):
+        payload, _ = self.sent_to_local_server("qwen/qwen3.5-9b#reasoning-off")
+        self.assertEqual(payload["chat_template_kwargs"], {"enable_thinking": False})
+
+    def test_a_small_model_gets_no_template_setting_on_a_local_server(self):
+        payload, _ = self.sent_to_local_server("qwen/qwen-2.5-7b-instruct")
+        self.assertNotIn("chat_template_kwargs", payload)
+
+    def test_openrouter_still_gets_its_reasoning_field(self):
+        sent = []
+        job = dict(JOB, model_id="google/gemma-4-26b-a4b-it")
+        rt.run_job(job, lambda p: sent.append(p) or body(reply()), sleep=self.no_sleep)
+        self.assertEqual(sent[0]["reasoning"], {"enabled": True})
+        self.assertNotIn("chat_template_kwargs", sent[0])
+
+    def test_reasoning_content_is_read_when_reasoning_is_absent(self):
+        answer = body(reply())
+        answer["choices"][0]["message"]["reasoning_content"] = "Short yardage, go."
+        rec = rt.run_job(JOB, lambda p: answer, sleep=self.no_sleep)
+        self.assertEqual(rec["reasoning_text"], "Short yardage, go.")
+
     def test_valid_reply_is_recorded(self):
         rec = rt.run_job(JOB, lambda p: body(reply()), sleep=self.no_sleep)
         self.assertEqual(rec["outcome"], "ok")

@@ -62,9 +62,10 @@ folder.
 
 **What you enter.** In step 1, set `CU_PER_HOUR` to the compute units per hour that Colab shows
 for the runtime (Runtime > View resources), and `USD_PER_CU` to what you paid per compute unit.
-Choose an A100 runtime. The model runs in BF16, a 16-bit number format, and the helper needs a
-card that supports it. The model card gives no memory figure. Nine billion weights at 2 bytes
-each come to about 18 GB, an estimate; step 4 prints the memory the model actually holds.
+Choose an L4 or an A100 runtime. The model runs in BF16, a 16-bit number format, and the helper
+needs a card that supports it. In the pilot of 13 November 2026, on an L4 with 22.5 GB, the card
+held at most 18.3 GB, and a prompt took 0.22 seconds. Restarting the session keeps the session's
+start time, so the cost still counts from the first run of step 1 on this runtime.
 
 **Where the results go.** `MyDrive/thea_runs/nfl_nimble/<mode>/`: eight results files, one per
 play set and order, the run's time segments and `run_info.json` with every figure. The monitor's
@@ -88,8 +89,14 @@ USD_PER_CU = 0.10  #@param {type:"number"}
 IDLE_SECONDS = %(idle)d
 DRIVE_ROOT = "/content/drive/MyDrive"
 WORK_DIR = "/content"
-if "SESSION_START" not in globals():
-    SESSION_START = time.time()  # when this runtime first ran step 1; compute units count from here
+# When this runtime first ran step 1; compute units count from here. The file outlives a restart
+# of the session, and a new runtime starts with an empty /content.
+START_FILE = f"{WORK_DIR}/session_start.txt"
+try:
+    SESSION_START = float(open(START_FILE).read())
+except (OSError, ValueError):
+    SESSION_START = time.time()
+    open(START_FILE, "w").write(repr(SESSION_START))
 """
 
 INSTALL = """\
@@ -102,6 +109,10 @@ print(done.stdout[-1500:])
 if done.returncode:
     print(done.stderr[-3000:])
     raise RuntimeError("pip install failed; the last lines of its error are above.")
+# Colab ships torchao 0.10.0, which this study does not use. PEFT 0.21.0 refuses any torchao below
+# 0.16.0 while it adds the adapter, so the pilot of 13 November stopped there until it was removed.
+gone = subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "torchao"], capture_output=True, text=True)
+print("torchao removed" if "Successfully uninstalled" in gone.stdout else "torchao was not installed")
 from importlib.metadata import version
 import torch
 print("torch", torch.__version__, "with CUDA", torch.version.cuda, "|",
@@ -111,7 +122,7 @@ print("If step 4 cannot import transformers or peft, use Runtime > Restart sessi
 
 LOAD = """\
 #@title 4. Download Nimble, check every file against its pinned hash, then load the model (several minutes)
-import subprocess, sys, time
+import shutil, subprocess, sys, time
 import torch
 from huggingface_hub import snapshot_download
 
@@ -122,8 +133,13 @@ gpu = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,driver_versio
                      capture_output=True, text=True).stdout.strip()
 print("GPU:", gpu or "none found; choose a GPU runtime first")
 if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
-    raise RuntimeError("Nimble's helper needs a CUDA card with BF16 support. Choose an A100 runtime.")
+    raise RuntimeError("Nimble's helper needs a CUDA card with BF16 support. Choose an L4 or an A100 runtime.")
 ADAPTER_DIR = snapshot_download(rn.ADAPTER_REPO, revision=rn.ADAPTER_REVISION)
+# Python saves compiled copies of imported code in __pycache__, beside the helper. Copies from an
+# earlier run of this step would be code the hash check has not seen, so they go first, and Python
+# writes no new ones.
+sys.dont_write_bytecode = True
+shutil.rmtree(f"{ADAPTER_DIR}/__pycache__", ignore_errors=True)
 problems = rn.verify_download(ADAPTER_DIR) + rn.check_contract(ADAPTER_DIR)
 if problems:
     raise RuntimeError("The download differs from the pinned files, so its code will not run:\\n" + "\\n".join(problems))
@@ -224,7 +240,7 @@ print("Results in", RESULTS_DIR)
 
 SUMMARY = """\
 #@title 8. The measurements: every item of the Colab rule, for each model and for the session
-import json, time
+import importlib.util, json, time
 from importlib.metadata import version
 
 records = rn.read_records(RESULTS_DIR)
@@ -236,6 +252,10 @@ runtime = {
     "adapter": f"{rn.ADAPTER_REPO} at {rn.ADAPTER_REVISION}", "base": f"{rn.BASE_REPO} at {rn.BASE_REVISION}",
     "precision": "bfloat16, as the helper sets it", "quantization": "none",
     "inference": "Nimble's inference.py: one forward pass per prompt, no server",
+    # Qwen3.5's linear-attention layers have optional fast libraries; without them transformers
+    # runs its plain version, which gives the same answers more slowly.
+    "linear_attention": ("fast libraries" if importlib.util.find_spec("fla") and importlib.util.find_spec("causal_conv1d")
+                         else "transformers' plain PyTorch version (flash-linear-attention and causal_conv1d not installed)"),
     "load_s": LOAD_S, "preflight_repeat_gap": REPEAT_GAP, "repo_commit": REPO_COMMIT, "run_mode": RUN_MODE,
 }
 every_segment = [s for model_segments in segments.values() for s in model_segments]
@@ -264,10 +284,11 @@ HELP = """\
 | What you see | What it means | What to do |
 |---|---|---|
 | `No file at .../thea_....bundle` | The bundle is not in the Drive folder | Upload it to `MyDrive/thea_runs`, or switch to `github` |
-| `needs a CUDA card with BF16 support` | The runtime has no suitable card | Choose an A100 runtime |
+| `needs a CUDA card with BF16 support` | The runtime has no suitable card | Choose an L4 or an A100 runtime |
 | `The download differs from the pinned files` | The adapter's files changed or are incomplete | Stop and send Joseph the list of files |
 | An import error naming transformers or peft | The install replaced a package already loaded | Runtime > Restart session, then steps 1 to 4 |
-| `CUDA out of memory` | The card is too small | Choose an A100 runtime |
+| `CUDA out of memory` | The card is too small, or an earlier load still holds it | Runtime > Restart session, then steps 1, 2 and 4; or choose an A100 |
+| `falling back to its reference PyTorch implementation` | Two optional fast libraries are missing | Nothing: the answers are the same, and step 8 records it |
 | `The adapter on and off give the same probabilities` | The adapter did not load, or switching it off failed | Send Joseph step 5's output |
 | Step 7 stops part way | The runtime ended | Run steps 1 to 4 and 6, then step 7 again; it skips finished prompts |
 | `prompts failed in a row` | The helper rejected several prompts | Send Joseph the error it names |

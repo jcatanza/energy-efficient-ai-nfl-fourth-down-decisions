@@ -482,6 +482,27 @@ class NotebookTest(unittest.TestCase):
             load.index("import inference"),
         )
 
+    def test_step_3_removes_torchao_after_the_install(self):
+        install = mn.build(self.COMMIT).cells[3].source
+        self.assertLess(
+            install.index("*PIP_PINS]"), install.index('"uninstall", "-y", "torchao"')
+        )
+
+    def test_step_4_clears_compiled_copies_before_the_hash_check(self):
+        load = mn.build(self.COMMIT).cells[4].source
+        check = load.index("rn.verify_download(ADAPTER_DIR)")
+        self.assertLess(load.index("sys.dont_write_bytecode = True"), check)
+        self.assertLess(load.index('shutil.rmtree(f"{ADAPTER_DIR}/__pycache__"'), check)
+
+    def test_the_session_start_survives_a_restart(self):
+        settings = mn.build(self.COMMIT).cells[1].source
+        with tempfile.TemporaryDirectory() as d:
+            code = settings.replace('WORK_DIR = "/content"', f"WORK_DIR = {d!r}")
+            first, second = {}, {}
+            exec(code, first)
+            exec(code, second)  # a restarted session: new globals, same disk
+            self.assertEqual(first["SESSION_START"], second["SESSION_START"])
+
     def test_a_committed_notebook_matches_its_generator(self):
         path = STUDY / "colab" / "nfl_nimble_colab.ipynb"
         if not path.exists():

@@ -1,6 +1,6 @@
 # NFL fourth-down study: the results at a glance
 
-Joseph Catanzarite, with Claude Sonnet as research partner, for Ian, the project supervisor, and the team. The results are as of study log entry 37, 13 November 2026. `exec_summary/build_at_a_glance.py` writes this page from the study's scorers.
+Joseph Catanzarite, with Claude Sonnet as research partner, for the team. The results are as of study log entry 37, 13 November 2026. `exec_summary/build_at_a_glance.py` writes this page from the study's scorers.
 
 Each figure is the win probability a choice gives up against nfl4th's best action, in percentage points per play. The plays are the 200 test plays of 2026. Lower is better, and 0 means nfl4th's best action every time. A bold figure is reliable: its whole 95% range lies under 1 point.
 

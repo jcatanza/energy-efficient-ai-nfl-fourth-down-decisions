@@ -258,8 +258,8 @@ def report(rows, chooser_rows):
     lines = [
         "# NFL fourth-down study: the results at a glance",
         "",
-        "Joseph Catanzarite, with Claude Sonnet as research partner, for Ian, the project "
-        f"supervisor, and the team. The results are as of {AS_OF}. "
+        "Joseph Catanzarite, with Claude Sonnet as research partner, for the team. "
+        f"The results are as of {AS_OF}. "
         "`exec_summary/build_at_a_glance.py` writes this page from the study's scorers.",
         "",
         "Each figure is the win probability a choice gives up against nfl4th's best action, "

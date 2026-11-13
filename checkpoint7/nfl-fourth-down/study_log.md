@@ -37,6 +37,18 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 13 November 2026
 
+### 37. Nimble beats its base model on the game situation alone, and loses to it with the success probabilities
+
+Joseph Catanzarite ran the Nimble notebook on a Colab L4 card on 13 November. The run used commit 83381ad, and `colab/run_nimble.py` is the same file at 775f62a. `colab/score_nimble.py` writes `results/nimble_scores.md`. The run's files are in `results/colab_nimble/`, copied unchanged from its Drive folder. Nimble and its base model, Qwen3.5-9B with the adapter switched off, each scored 2,256 prompts once, and every prompt gave a valid choice.
+
+- **With only the game situation, Nimble gives up less than its base model.** In system B, Nimble gives up 2.26 points (95% range 1.59 to 3.04) and its base model 2.95 (2.18 to 3.79). Paired by play, Nimble minus base is -0.68 (-1.13 to -0.26), with a Holm-adjusted p of 0.002 over the three systems. Neither is reliable in B.
+- **With the success probabilities, Nimble gives up more.** In system C, Nimble gives up 1.14 (0.76 to 1.55) and is not reliable. Its base model gives up 0.58 (0.35 to 0.84) and is reliable, with a Holm-adjusted p of 0.008 over the six results. Nimble minus base is +0.56 (0.25 to 0.91), p = 0.002. In system D both give up 0.00.
+- **Choosing by probability loses to writing a reply.** Qwen3.5-9B writing text on OpenRouter gives up 0.99 in B with reasoning on and 1.67 with it off. Nimble's 2.26 is worse than both. The methods differ, so this compares two ways of using one base model, not two models.
+- **Balanced for order, the picture holds.** Nimble gives up 2.32 in B and 1.30 in C, and its base model 2.53 and 1.04. Re-averaged to the real mix with the between plays, both are reliable in C, at 0.71 and 0.73. Neither is reliable in B, at 1.86 and 1.58.
+- **Nimble keeps its choice across orders more often.** It picks the same action in every order on 247 of the 300 plays in B and 233 in C. Its base model does so on 241 and 183. On 92 of the 4,512 prompts two actions tie for the top probability, and every tie goes to the action listed first.
+- **Each choice takes about a fifth of a second and very little energy.** The median prompt takes 0.214 seconds for Nimble and 0.230 for its base model. Each decision uses about 0.002 Wh above the card's idle power, against 0.051 Wh for Gemma 4 26B A4B on an A100 (entry 29). The Colab session, model loading included, took 0.66 hours and cost $0.129 at the rate that `colab/nfl_nimble_colab.ipynb` read in its step 1. The card's memory peaked at 18,732 MiB of 23,034.
+- **Each prompt ran once, with no seeds.** Each figure has one value per play, where the OpenRouter runs average three seeds. The rows join `results/all_replies.csv` (entry 36), which now holds 72,746 rows from 33 run files.
+
 ### 36. Every model reply of the study is now in one CSV file
 
 Lu Zhu asked on 13 November for the raw results of the experiments in one CSV file. `all_replies/build_all_replies.py` writes `results/all_replies.csv`, and `all_replies/README.md` says what each column holds. `results/all_replies_runs.md` counts each run's rows.
@@ -477,7 +489,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 16. Done on 13 November: 100 between plays ran for four models, and every model's score is re-averaged to the real mix of 2026 plays (entry 31).
 17. Done on 13 November: Joseph kept the critical value at 1.0 point for re-averaged figures. Reports give the plain and the re-averaged figures side by side. Over close and clear plays, 26 of the 40 results pass it, against 14 on the equal split (entry 31).
 18. Done on 13 November: the draft rules page is checked on 2014 to 2025 (entry 32), and Joseph approved a revised text the same day (entry 34).
-19. Build the Colab notebook that compares Nimble with Qwen3.5-9B (entry 33). Joseph approved the build on 13 November.
+19. Done on 13 November: the Colab notebook compared Nimble with Qwen3.5-9B on an L4 card, and both are scored (entry 37).
 20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page.
 
 ## Where earlier decisions are recorded

@@ -52,6 +52,12 @@ KEYS = {
     TEST_200: STUDY / "cases_200" / "key.json",
     BETWEEN_100: STUDY / "cases_between" / "key.json",
 }
+NIMBLE_ORDERS = {
+    "usual": "usual order",
+    "reversed": "actions in reverse order",
+    "rotation 2": "actions in rotation 2",
+    "rotation 3": "actions in rotation 3",
+}
 # (run file in results/, the plays it asks about, the run's name), in the order they ran.
 # trial.jsonl (the trial of 8 November) and trial_large.jsonl (the large models on the 50 plays)
 # are left out: trial_200.jsonl and trial_large_200.jsonl hold the same calls, with the same
@@ -124,6 +130,22 @@ RUNS = (
     ("trial_between_rotation2_gemma4.jsonl", BETWEEN_100, "Actions in rotation 2"),
     ("trial_between_rotation3.jsonl", BETWEEN_100, "Actions in rotation 3"),
     ("trial_between_rotation3_gemma4.jsonl", BETWEEN_100, "Actions in rotation 3"),
+    # Nimble and its base model score each prompt once on Colab, with no text and no seeds
+    # (colab/run_nimble.py; study log entry 37).
+    (
+        "colab_nimble/pilot/nimble_200_usual.jsonl",
+        TEST_200,
+        "Nimble and its base model on Colab, pilot",
+    ),
+    *(
+        (
+            f"colab_nimble/full/nimble_{ps}_{order.replace(' ', '')}.jsonl",
+            TEST_200 if ps == "200" else BETWEEN_100,
+            f"Nimble and its base model on Colab, {NIMBLE_ORDERS[order]}",
+        )
+        for ps in ("200", "between")
+        for order in ("usual", "reversed", "rotation 2", "rotation 3")
+    ),
 )
 # Qwen 2.5 7B's OpenRouter replies on the 200 plays: OpenRouter answered only 1,259 of its
 # 1,800 calls, so results/scores_200.md takes this model's replies from the Colab run instead.

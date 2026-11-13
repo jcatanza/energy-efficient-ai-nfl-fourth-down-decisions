@@ -1,10 +1,23 @@
 # NFL fourth-down case data
 
+## Folder layout
+
+- `action_risk/`: action-EP calculation scripts, specification, tests, prototype
+  outputs and metadata, dependency list, and frozen `source_data/` artifacts.
+- `game_status_risk/`: game-status classification script, rules, and tests.
+- This folder: shared case CSVs and metadata, `test_cases.json`, and
+  `build_json_cases.py`, which combines both assessments.
+
+Existing metadata records the paths and implementation hashes at the time each
+artifact was generated. Those historical records are preserved; older paths to
+action models now resolve under `action_risk/`. Regeneration records current paths
+and hashes. Moving the files does not change the frozen model or case values.
+
 `nfl_fourth_down_cases.csv` contains one row per selected case (200 total), with
 57 columns in the existing case order. It now includes calculated action EP.
-Rebuild with `python3 checkpoint8/risk_assessment/build_nfl_cases.py` from the repository root,
-using the dependencies in `requirements-ep-prototype.txt` and local frozen
-artifacts in `source_data/`. The builder verifies unique case/play identifiers,
+Rebuild with `python3 checkpoint8/risk_assessment/action_risk/build_nfl_cases.py` from the repository root,
+using the dependencies in `action_risk/requirements-ep-prototype.txt` and local frozen
+artifacts in `action_risk/source_data/`. The builder verifies unique case/play identifiers,
 joins, game states, probability ranges, model parity, agreement with the frozen
 key, and reference best actions before writing. No network or training is needed.
 `nfl_fourth_down_cases.meta.json` records source and output SHA-256 hashes.
@@ -72,9 +85,43 @@ The original checkpoint7 files are unchanged.
 
 ## Action-EP development prototype
 
-The source download and inspection are documented in `source_data/README.md`.
+The source download and inspection are documented in `action_risk/source_data/README.md`.
 The same calculation has been applied to all 200 cases. The separate five-case
-prototype remains available for review: see [EP_SPEC.md](EP_SPEC.md),
-[ep_prototype_cases.csv](ep_prototype_cases.csv), and `ep_prototype.py`.
+prototype remains available for review: see [EP_SPEC.md](action_risk/EP_SPEC.md),
+[ep_prototype_cases.csv](action_risk/ep_prototype_cases.csv), and `action_risk/ep_prototype.py`.
 The EP method remains provisional; all calculation assumptions are documented in
 the specification. Reference WPs and best-action answers are unchanged.
+
+## Game-status risk labels
+
+See [GAME_STATUS_RISK.md](game_status_risk/GAME_STATUS_RISK.md) for deterministic risk-need and
+risk-capacity rules, thresholds, interpretations, and limitations. Run
+`python3 checkpoint8/risk_assessment/game_status_risk/game_status_risk.py` to create the separate
+`nfl_fourth_down_cases_with_game_risk.csv` export with per-case explanations.
+The original case CSV remains unchanged. This script uses only Python's standard
+library and does not require the EP model dependencies.
+
+## Model-facing JSON test cases
+
+`test_cases.json` is one JSON object with a shared `system_prompt` followed by a
+`cases` array containing all 200 cases in their original order. Rebuild it with
+`python3 checkpoint8/risk_assessment/build_json_cases.py`.
+Each case contains only `case_id`, `game_status`, `available_actions`, and
+`risk_assessment`. The export explicitly selects inputs; game/play IDs, reference
+win probabilities, best actions, sampling labels, and observed coach actions are
+excluded. Risk levels and reasons are recomputed with `game_status_risk/game_status_risk.py`.
+The applicable rule version is `score_clock_capacity_v1`; version tracking stays
+outside the model-facing cases.
+
+Probabilities use 0–1 and are rounded to three decimal places. A punt has an empty action
+object because the sources define no comparable punt-success probability.
+Expected points are rounded to two decimal places in the JSON export only;
+the calculations and source CSV retain their original precision. They describe the next scoring event
+before the current half ends, not win probability. The definition is included
+in each case so cases can be read independently. This export includes mean
+action EP, not conditional EP or branch-dispersion summaries.
+
+The shared prompt defines the task and three possible actions, with the objective
+of maximizing win probability. Send `system_prompt` as the system message and
+each individual case as the user message; the JSON key alone does not assign
+an API message role. The exporter does not run any model calls.

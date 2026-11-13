@@ -1,0 +1,23 @@
+{
+  "case_ids": [
+    "c01",
+    "c02",
+    "c03",
+    "c05",
+    "c08"
+  ],
+  "xgboost_version": "2.1.4",
+  "max_ordinary_current_ep_abs_error": 0.0,
+  "published_fg_ep_uses_observed_action_special_handling": true,
+  "ordinary_state_validation_count": 130,
+  "ordinary_state_validation_max_error": 2.0908191800117493e-07,
+  "source_sha256": {
+    "nfl_fourth_down_cases.csv": "9f4376427834ef7b06b95c18b00661edc701fe1e55e8e477a953d63b3cde3861",
+    "source_data/play_by_play_2026.parquet": "8211d9a24b0e162732ccb048b8d416354b54e968a4b6fde1cde87059f4ae67ed",
+    "source_data/ep_model.rda": "fa45093d478fdd4534fa48860678ff99d597a67c340821db075c47fdab9102af",
+    "source_data/fd_model.rds": "db1c1763e763df41e11e013088d77889ddf57f75025e8529e1f587e0c2c4c31a",
+    "source_data/punt_data.rds": "9ef19afb5f8dca144b686a19c05c5f9305a231070278365afaa98074ff4bf05d"
+  },
+  "output_sha256": "63cdec464025a998c59398b79b0dfbfa7179230c202a82fdd5c3be670945892a",
+  "main_csv_unchanged": true
+}

@@ -166,21 +166,62 @@ def write_cases(data, cases, path, note):
     print(f"wrote {len(cases)} cases to {path}")
 
 
-def main():
-    data = json.loads(SOURCE.read_text(encoding="utf-8"))
-    source = rt.load_cases(SOURCE)
+def main(argv=None):
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument(
+        "--source",
+        default=str(SOURCE),
+        help="the cases.json to reorder (default: cases_200/cases.json)",
+    )
+    ap.add_argument(
+        "--out-dir",
+        help="write the three files here instead of position/ (used for cases_between/)",
+    )
+    ap.add_argument(
+        "--reverse-two-action-only",
+        action="store_true",
+        help="put only the two-action plays in the reversed file: for figures balanced for "
+        "order, a three-action play needs its rotations, not its reverse",
+    )
+    args = ap.parse_args(argv)
+    src = Path(args.source)
+    # The files in position/ belong to the 200 plays: only the default run may write them.
+    if not args.out_dir and (
+        src.resolve() != SOURCE.resolve() or args.reverse_two_action_only
+    ):
+        ap.error(
+            "--source and --reverse-two-action-only need --out-dir, so that the 200 plays' "
+            "files in position/ are not overwritten"
+        )
+    name = src.parent.name
+    out_dir = Path(args.out_dir) if args.out_dir else None
+    out = out_dir / OUT.name if out_dir else OUT
+    rotations = (
+        {n: out_dir / p.name for n, p in ROTATIONS.items()} if out_dir else ROTATIONS
+    )
+    data = json.loads(src.read_text(encoding="utf-8"))
+    source = rt.load_cases(src)
+    to_reverse = source
+    reversed_note = f"{name} with the actions in reverse order"
+    if args.reverse_two_action_only:
+        to_reverse = [c for c in source if len(c["actions"]) == 2]
+        reversed_note = (
+            f"the two-action plays of {name} with the actions in reverse order"
+        )
     write_cases(
         data,
-        reordered_cases(source),
-        OUT,
-        "cases_200 with the actions in reverse order; written by position/make_reordered.py",
+        reordered_cases(to_reverse),
+        out,
+        f"{reversed_note}; written by position/make_reordered.py",
     )
-    for number, path in ROTATIONS.items():
+    for number, path in rotations.items():
         write_cases(
             data,
             rotated_cases(source, number),
             path,
-            f"the three-action plays of cases_200 in rotation {number}; written by "
+            f"the three-action plays of {name} in rotation {number}; written by "
             "position/make_reordered.py",
         )
 

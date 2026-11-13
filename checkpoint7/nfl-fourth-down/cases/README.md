@@ -40,6 +40,8 @@ The answer key and the Full prompt use the published numbers. Components uses th
    ```
 
    Two runs give byte-identical files. To build three plays only, add `--test3` and give another folder to `--out`. The script refuses `--test3` with `--out .`, because that would overwrite the 50 cases.
+
+   The other two sets come from the same script. `--plays 200 --out ../cases_200` builds the 200 plays. `--plays between --out ../cases_between` builds the 100 between plays: their gap is 2 points or more but under 5, which the 50 and the 200 leave out. They split into 50 plays with two actions and 50 with three, and their IDs run from b01 to b100. Then `python3 ../position/make_reordered.py --source ../cases_between/cases.json --out-dir ../cases_between --reverse-two-action-only` writes their actions in every other order the balanced figures need.
 3. To recompute `components_2026.csv`, replace `--out .` with `--refresh-components`. This needs R 4.3.3 with nfl4th 1.0.7 in `~/R/library`. It also needs the internet, because the package reads the schedule from the nflverse site. Later runs can differ if nflverse changes the schedule. So the frozen file is the input of record.
 
 `key.json` records the SHA-256 of the three input files and of the prompt draft. If one of them changes, the hash shows it.

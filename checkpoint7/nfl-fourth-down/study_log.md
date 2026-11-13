@@ -35,6 +35,31 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | E | A large model | Nothing |
 | F | A large model | As in C |
 
+## 13 November 2026
+
+### 32. The draft rules page holds on the 11 seasons it was not written from
+
+`rules_page/rules_evidence.py` writes `results/rules_evidence.md`. The rules page is a pilot for system B, drafted on 12 November. It holds six fourth-down rules in words, written from nfl4th's best actions on the 3,355 plays of 2025 that the trained-model baseline learns from. Joseph Catanzarite asked for the rules to come from play-by-play data. On 13 November he chose our own files over Kaggle's play-by-play sets, which hold no play our files lack. So the check uses nfl4th's published estimates for 2014 to 2025 and each season's play-by-play file. No 2026 play is used.
+
+- **The script reproduces the 2025 figures.** It counts the same 3,355 plays and the same plays under each rule. The program that follows the rules gives up 0.27 points, the conventional rule 0.63 and always trying 1.59, as the draft says.
+- **On 2014 to 2024, the program gives up 0.25 points.** Those 35,774 plays were not used to write the rules. Season by season, it gives up 0.22 to 0.29. The conventional rule gives up 0.56 and always trying 1.54. So the in-sample 0.27 overstates the rules only a little.
+- **Each rule's claim holds season by season.** On 4th and 1, trying is best on 93% to 97% of plays in every season. On a team's own side with 4 or more to go, punting is best on 78% to 85%. At the opponent's 40 or closer with 4 or more to go, the field goal is best on 67% to 78%.
+- **One claim is stronger than 2025 showed, and one rests on few plays.** From the opponent's 41 to 50 with 11 or more to go, punting is best on 83% of the earlier plays, against 71% in 2025. Only 76 plays in the 11 seasons have a team trailing by 9 or more in the last five minutes.
+- **These are nfl4th's verdicts.** One model judged every season, so the check shows that the rules match nfl4th on far more plays. It says nothing about what coaches chose. The test on the 200 plays of 2026 happens once, after Joseph approves the rules page.
+
+### 31. The between plays, and each model's score re-averaged to real 2026 games
+
+`cases_between/` holds 100 between plays, and `real_mix/score_real_mix.py` writes `results/real_mix_scores.md`. On 13 November Joseph Catanzarite concluded that the study design should not have left out the plays between close and clear. Real 2026 games not nearly decided hold 1,542 fourth downs: 851 close, 538 between and 153 clear. The 200 test plays hold 100 close and 100 clear. So a plain average gives clear plays half the weight, against 10% in real games, and gives between plays none.
+
+- **The between plays follow the rules of the 200.** `cases/build_cases.py --plays between` draws 50 plays with two actions and 50 with three, with IDs b01 to b100. Of the 538 between plays, 504 are eligible. The 100 come from 68 games, and 55 of those games also give plays to the 200. The 50-play and 200-play files rebuild byte for byte.
+- **Four models answered them.** Joseph chose Gemma 3 4B, Llama 3.1 8B, Ministral 8B and Gemma 4 26B A4B. He left out Llama 3.2 3B and Command R7B, which score close to always trying for a first down. Llama 3.2 3B's host had also refused most calls in 3 of 5 earlier runs. Their 200-play figures stay.
+- **The runs.** Each model answered systems B, C and D with seeds 1 to 3, in every order the balanced figures need (entry 23). That made 9,000 calls, of which 8,954 gave valid replies; Llama 3.1 8B gave 45 of the 46 invalid ones. The runs took 58 minutes and cost $0.72, by the account's usage before and after.
+- **How the figures are re-averaged.** A group is one kind of play with two or three actions. Each group's real count comes from the builders' records, not from typed numbers. A figure weights each group's mean by its real count. The ranges redraw the games of both sets together.
+- **Over close and clear plays, every small model gives up less.** Ministral 8B in B gives up 2.54 points plain and 1.13 re-averaged. 26 of the 40 results are reliable before Holm, against 14 plain. Weighting by the number of actions as well as the kind moves a figure by up to 0.24 points: the Qwen3.5-9B control in B gives up 1.28, against 1.04 by kind alone.
+- **The between plays raise the small models' figures again.** On the between plays alone in system B, Gemma 3 4B gives up 1.32, Llama 3.1 8B 1.66 and Ministral 8B 1.86. With them, Gemma 3 4B is reliable in no system: it gives up 0.95 in B, 0.96 in C and 0.95 in D. The four models keep 6 of their 12 reliable results, against 9 over close and clear alone.
+- **Gemma 4 26B A4B stays reliable with the between plays.** It gives up 0.30 points in B, 0.23 in C and 0.00 in D. On the between plays alone it gives up 0.25 in B.
+- **Balanced for order and re-averaged with the between plays, Ministral 8B is reliable in system C.** It gives up 0.55 (0.47 to 0.63). On the equal split it gave up 0.88 (0.62 to 1.19), which is why finding B failed (entry 26). Two cautions apply. The Holm adjustment waits for open item 11. And the re-averaging was chosen after the 200-play results were known.
+
 ## 12 November 2026
 
 ### 30. On the models still in the study, the larger judge is the more accurate
@@ -98,7 +123,7 @@ The evidence is in `results/order_balanced_bc.md`, which `position/score_balance
 
 The evidence is in `results/risk_label_tables.md`, which `risk_labels/risk_label_tables.py` writes from the 2025 season only. The 200 test plays are all from 2026, so none of them is used. Lu Zhu's system G adds a label of low, medium or high risk for each action to system C, and it is hers to build (entry 24). By 12 November Joseph had suggested a first rule to her: a field goal's risk follows the field position around 40 yards, and a try's risk follows it around 25 yards.
 
-- **The field-goal rule fits.** The chance that the kick is good falls fastest around 40 yards, from 66% at 31 to 40 yards to 30% at 41 to 50.
+- **The field-goal rule fits.** The chance that the kick is good falls fastest around 40 yards from the opponent's goal line. It is 66% from 31 to 40 yards out, which means kicks of 48 to 57 yards. It is 30% from 41 to 50 yards out, or kicks of 58 to 67 yards.
 - **Field position hardly changes the chance of a first down.** That chance stays between 37% and 43% in every band of field position. It falls from 67% at 4th and 1 to 15% at 11 yards or more. So a try's risk label should come from yards to go.
 - **Field position sets the reward of a try.** Joseph pointed out that a try's gain is roughly the chance of converting times the chance of scoring from the new spot. After a first down, a drive scores 83% of the time from 21 to 30 yards out, but 42% from 61 to 70. At 4th and 2 or 3, the gain is 0.43 at the opponent's 30 and 0.22 at the team's own 30. The cost of failing is 0.20 and 0.40.
 - **A simpler option puts the success chances that system C shows into three bins.** Low risk is 67% or more, medium 34% to 66% and high 33% or less, for every action. These labels add no facts to system C, so any gain from them would come from the simpler form alone. That tests Joseph's view, from the team meeting of 11 November, that small models compare numbers poorly.
@@ -388,23 +413,26 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 | Reasoning models on all 1,847 plays of 2026 | about $24 |
 | Large models on all 1,847 plays | about $121; not recommended, because their ranges already lie far under 1.0 |
 
-## Open items, 12 November 2026
+## Open items, 13 November 2026
 
 1. Done on 12 November: the 200-play rationales are judged (entry 26).
-2. Done on 12 November: sheet 3 is labeled and scored (entry 30). Still open for Joseph: whether gpt-oss-20b may replace gpt-oss-120b, which the evidence of entry 30 does not support, and whether the bar of 45 of 50 stays as written for sheets 1 and 2 as drawn.
+2. Done on 12 November: sheet 3 is labeled and scored (entry 30). Joseph decided on 13 November that gpt-oss-120b stays the judge, as the evidence of entry 30 supports. He also decided that the bar of 45 of 50 stays as written for sheets 1 and 2 as drawn. The bar first appears in commit 81d8ca4 of 9 November, the commit that also holds sheet 1's labels, so git cannot show that the bar came first.
 3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. Done on 12 November for Gemma 4 26B A4B with 4-bit weights (entries 28 and 29). The cost still needs the A100 rate reconciled (entry 29).
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
-5. Choose a conference venue, which Ian asks for.
-6. Get second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`). Lu Zhu declined on 11 November; Joseph asked Louis (entries 20 and 24).
+5. Done on 13 November: Joseph accepted the ICLR 2027 workshop as the venue Ian asks for, with the Connecticut Sports Analytics Symposium poster of 22 March 2027 as the backup.
+6. Get second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`). Lu Zhu declined on 11 November; Joseph asked Louis (entries 20 and 24). Louis is asked to label only the 27 rows from models still in the study (Terms: retired models). The scorer reads a sheet only when every row is labeled, because `read_labels` in `judge/score_judge.py` returns None while any row is empty, so his sheet needs a change there before it can be scored.
 7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). Joseph decided on 12 November to skip it for the other reasoning models and the control, which would have cost about $1.90.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26).
 10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.
-11. Decide the set of tests for the reliable check under the Holm adjustment: the 43 results, or a smaller set (entry 22). Joseph decides.
+11. Decide the set of tests for the reliable check under the Holm adjustment: the 43 results, or a smaller set (entry 22). Joseph decides. Under the retired-models rule in Terms, the set without Llama 3.2 1B holds 40 results. That set changes no verdict: Ministral 8B in system C gets 0.267 over the 40 instead of 0.297 over the 43. The re-averaged figures of entry 31 wait for the same choice.
 12. Done on 12 November: the two extra orders ran, and the figures are balanced for order (entry 26).
 13. Report latency. The figures are in `results/latency_200.md` (entry 26). Joseph decided on 12 November that they go into the next report rather than to Lu Zhu alone.
 14. Done on 12 November: the split by best action is in `position/score_position.py` (entry 26).
 15. Done on 12 November: the data-leakage safeguards are listed in `ml_baseline/README.md` (pull request #82).
+16. Done on 13 November: 100 between plays ran for four models, and every model's score is re-averaged to the real mix of 2026 plays (entry 31).
+17. Decide whether the critical value of 1.0 point suits figures re-averaged to the real mix. Over close and clear plays, 26 of the 40 results pass it, against 14 on the equal split (entry 31). Joseph decides.
+18. Done on 13 November: the draft rules page is checked on 2014 to 2025 (entry 32). The draft itself waits for Joseph's review.
 
 ## Where earlier decisions are recorded
 

@@ -1,6 +1,7 @@
 """Build the NFL fourth-down cases for the trial.
 
-Picks 50 plays from the 2026 season with a fixed selection seed, takes the two Components
+Picks 50 plays from the 2026 season with a fixed selection seed (or 200, or the 100 between
+plays, with --plays), takes the two Components
 numbers from the frozen nfl4th results (components_2026.csv), and writes each case as a prompt
 in the three conditions. The answer key is the published estimates file.
 
@@ -51,6 +52,14 @@ STRATA_200 = (
     ("clear_2", "clear", 2, 46),
     ("clear_3", "clear", 3, 54),
 )
+# The between set (study log entry 31): 100 plays whose gap is 2 points or more but under 5,
+# which the 50 and the 200 leave out. Half offer two actions, as in the other sets. Its case IDs
+# start with "b", so they never match an ID of the 200.
+STRATA_BETWEEN = (
+    ("between_2", "between", 2, 50),
+    ("between_3", "between", 3, 50),
+)
+BETWEEN_PREFIX = "b"
 CLOSE_BELOW, CLEAR_FROM = (
     2.0,
     5.0,
@@ -261,14 +270,16 @@ def classify(w):
     }
 
 
-def load_frame(estimates_rds, components_csv):
-    """Return (frame, n): the 2026 plays in games not nearly decided, split into close and clear,
-    and how many there are.
+def load_frame(estimates_rds, components_csv, kinds=("close", "clear")):
+    """Return (frame, n): the 2026 plays in games not nearly decided whose kind is in `kinds`,
+    and how many there are. The 50 and the 200 take close and clear; the between set takes
+    between.
 
     The answer key is the published file. The recomputed file (nfl4th 1.0.7 on our machine)
     supplies the Components numbers. The two sources differ a little, so a play is eligible
     only if both give the same offered actions, best action and kind.
     """
+    import numpy as np
     import pandas as pd
     import pyreadr
 
@@ -291,7 +302,7 @@ def load_frame(estimates_rds, components_csv):
         a["offered"],
         a["kind"],
     )
-    in_frame = a["live"] & (a["kind"] != "between")
+    in_frame = a["live"] & np.isin(a["kind"], list(kinds))
     ok_actions = [
         (n == 2 and p == (True, True, False)) or (n == 3)
         for n, p in zip(a["offered"], a["pattern"])
@@ -312,11 +323,12 @@ def load_frame(estimates_rds, components_csv):
     return frame, int(in_frame.sum())
 
 
-def pick_cases(frame, strata=STRATA, keep_ids=None):
+def pick_cases(frame, strata=STRATA, keep_ids=None, prefix="c"):
     """Take the eligible plays of each group with the smallest hash; then order them all.
 
     keep_ids maps (game_id, play_id) to an existing case ID. Those plays keep their IDs, and the
-    others are numbered after them, in the same hash order.
+    others are numbered after them, in the same hash order. Without keep_ids, the IDs are the
+    prefix and a number from 01.
     """
     import pandas as pd
 
@@ -337,7 +349,7 @@ def pick_cases(frame, strata=STRATA, keep_ids=None):
     ]
     sel = sel.sort_values("order_h").reset_index(drop=True)
     if not keep_ids:
-        sel["case_id"] = [f"c{i + 1:02d}" for i in range(len(sel))]
+        sel["case_id"] = [f"{prefix}{i + 1:02d}" for i in range(len(sel))]
         return sel, sizes
     old = [keep_ids.get((g, int(p))) for g, p in zip(sel.game_id, sel.play_id)]
     missing = set(keep_ids.values()) - {c for c in old if c}
@@ -438,10 +450,12 @@ def build(nfl_data, out_dir, test3, components_csv, plays=50):
     d = Path(nfl_data) / "nfl4th"
     rds = d / "pre_computed_go_boost.rds"
     parquet = d / "pbp_all" / f"play_by_play_{SEASON}.parquet"
-    frame, n_frame = load_frame(rds, components_csv)
-    strata = STRATA if plays == 50 else STRATA_200
-    keep = None if plays == 50 else existing_ids()
-    sel, sizes = pick_cases(frame, strata, keep)
+    between = plays == "between"
+    kinds = ("between",) if between else ("close", "clear")
+    frame, n_frame = load_frame(rds, components_csv, kinds)
+    strata = {50: STRATA, 200: STRATA_200, "between": STRATA_BETWEEN}[plays]
+    keep = existing_ids() if plays == 200 else None
+    sel, sizes = pick_cases(frame, strata, keep, BETWEEN_PREFIX if between else "c")
     if test3:
         sel = test3_subset(sel)
     sel = attach_state(sel, parquet)
@@ -506,7 +520,9 @@ def build(nfl_data, out_dir, test3, components_csv, plays=50):
         "selection_method": "In each group, take the eligible plays with the smallest SHA-256 "
         "of 'seed|group|game_id|play_id'; order the cases by the same hash with group 'order'.",
         "eligible_means": "The published file and the recomputed file offer the same actions "
-        "and agree on the best action, on close or clear, and on not nearly decided.",
+        "and agree on the best action, on "
+        + ("between" if between else "close or clear")
+        + ", and on not nearly decided.",
         "plays_in_frame": n_frame,
         "groups": {s[0]: {"take": s[3], **sizes[s[0]]} for s in strata},
         "test3": test3,
@@ -580,10 +596,15 @@ def make_table(key):
 
 def table_file_text(key):
     """What chosen_cases.md holds: a title, the legend, then the table."""
+    legend = TABLE_LEGEND
+    if any(k["kind"] == "between" for k in key):
+        legend = legend.replace(
+            "5 or more is clear.", "5 or more is clear. From 2 up to 5 is between."
+        )
     return (
         TABLE_TITLE.format(n=len(key))
         + "\n\n"
-        + TABLE_LEGEND
+        + legend
         + "\n\n"
         + make_table(key)
         + "\n"
@@ -606,25 +627,30 @@ def main():
     )
     ap.add_argument(
         "--plays",
-        type=int,
-        choices=(50, 200),
-        default=50,
-        help="50 (the study) or 200 (which keeps the 50 and their IDs)",
+        choices=("50", "200", "between"),
+        default="50",
+        help="50 (the study), 200 (which keeps the 50 and their IDs) or between "
+        "(100 plays with a gap from 2 up to 5 points, IDs b01 to b100)",
     )
     args = ap.parse_args()
+    args.plays = int(args.plays) if args.plays.isdigit() else args.plays
     if "NFL_DATA" not in os.environ:
         sys.exit(
             "Set NFL_DATA to the data folder first, for example: export NFL_DATA=~/data/thea-nfl"
         )
     if args.refresh_components and (args.out or args.test3):
         ap.error("--refresh-components cannot be combined with --out or --test3")
+    if args.test3 and args.plays == "between":
+        ap.error(
+            "--test3 picks close and clear plays, so it cannot build the between set"
+        )
     if args.test3 and args.out and Path(args.out).resolve() == HERE:
         ap.error(
             "--test3 would overwrite the 50 cases in this folder; use another --out"
         )
-    if args.plays == 200 and args.out and Path(args.out).resolve() == HERE:
+    if args.plays != 50 and args.out and Path(args.out).resolve() == HERE:
         ap.error(
-            "--plays 200 would overwrite the 50 cases in this folder; use another --out"
+            f"--plays {args.plays} would overwrite the 50 cases in this folder; use another --out"
         )
     if args.refresh_components:
         refresh_components(os.environ["NFL_DATA"], args.components)

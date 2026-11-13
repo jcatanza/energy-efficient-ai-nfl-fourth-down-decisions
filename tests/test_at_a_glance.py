@@ -79,7 +79,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
     def test_every_language_model_figure_and_bold_matches(self):
         letters = {"B": ("B", "E"), "C": ("C", "F"), "D": ("D",)}
         self.assertEqual(len(self.models), 17)
-        for name, _kind, b, c, d, secs, cost, _energy in self.models:
+        for name, _kind, b, c, d, secs, cost, _energy, _above in self.models:
             for col, cell in zip("BCD", (b, c, d)):
                 if name in NIMBLE_NAMES:
                     src = self.nimble[(NIMBLE_NAMES[name], col)][3]
@@ -136,7 +136,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
         self.assertEqual(fixed_row[1], first_number(self.rules_2026[fixed][3]))
 
     def test_energy_comes_from_each_run_s_own_record(self):
-        energy = {r[0]: r[7] for r in self.models}
+        energy = {r[0]: (r[7], r[8]) for r in self.models}
         gemma = json.loads(
             (RESULTS / "colab_gemma4" / "run_info_awq-4bit_full.json").read_text()
         )
@@ -153,12 +153,12 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
         for name, info in expected.items():
             n = info["valid_replies"]
             want = (
-                f"{1000 * info['energy_wh'] / n:.1f} "
-                f"({1000 * info['energy_above_idle_wh'] / n:.1f})"
+                f"{1000 * info['energy_wh'] / n:.1f}",
+                f"{1000 * info['energy_above_idle_wh'] / n:.1f}",
             )
             self.assertEqual(energy[name], want, name)
         others = [v for k, v in energy.items() if k not in expected]
-        self.assertEqual(set(others), {"not measured"})
+        self.assertEqual(set(others), {("not measured", "not measured")})
 
     def test_between_plays_match_the_re_averaging_report_and_the_csv(self):
         self.assertEqual(len(self.between), 6)

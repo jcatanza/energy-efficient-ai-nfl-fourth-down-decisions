@@ -19,25 +19,25 @@ nfl4th is a public fourth-down model, and its win probabilities are the study's 
 
 System B gives the game situation only. C adds the chances of making the first down and the field goal, and D adds nfl4th's win probability after each action. The large models answered B and C, which the study calls E and F for them.
 
-| Model | Kind | B: situation only | C: plus success chances | D: plus win probabilities | Seconds per call | Cost per 1,000 calls | Energy per 1,000 decisions, Wh: total (above idle) |
-|---|---|---|---|---|---|---|---|
-| Llama 3.2 3B | Small, answers at once | 2.58 | 2.46 | 2.15 | 1.7 | $0.04 | not measured |
-| Gemma 3 4B | Small, answers at once | 1.57 | 1.51 | 1.09 | 1.2 | $0.02 | not measured |
-| Qwen 2.5 7B | Small, answers at once | 2.60 | 1.00 | 1.64 | 0.6 | Colab, no bill | not measured |
-| Command R7B | Small, answers at once | 2.53 | 1.87 | 2.53 | 1.3 | $0.02 | not measured |
-| Llama 3.1 8B | Small, answers at once | 1.84 | 0.85 | 2.09 | 3.3 | $0.01 | not measured |
-| Ministral 8B | Small, answers at once | 2.54 | **0.58** | **0.23** | 1.4 | $0.04 | not measured |
-| Qwen3.5-9B, reasoning on | Small, reasons first | 0.99 | 0.73 | **0.00** | 139.3 | $0.80 | not measured |
-| Granite 4.2 8B | Small, reasons first | 2.08 | 1.01 | **0.00** | 14.8 | $0.26 | not measured |
-| gpt-oss-20b | Small, reasons first | 1.91 | 0.99 | **0.00** | 5.9 | $0.10 | not measured |
-| Gemma 4 26B A4B | Small, reasons first | **0.33** | **0.23** | **0.00** | 9.3 | $0.28 | not measured |
-| Gemma 4 26B A4B, 4-bit weights on Colab | Small, reasons first | **0.35** | **0.31** | **0.00** | 7.6 | Colab, no bill | 51.2 (41.0) |
-| Nemotron 3 Nano 30B A3B | Small, reasons first | 0.99 | 1.36 | **0.00** | 2.4 | $0.13 | not measured |
-| Qwen3.5-9B, reasoning off (control) | Small, reasoning switched off | 1.67 | 0.74 | **0.07** | 4.2 | $0.04 | not measured |
-| Claude Opus 5.5 | Large | **0.16** | **0.21** | not run | 5.0 | $7.76 | not measured |
-| GPT-5.6 Sol | Large | **0.28** | **0.27** | not run | 3.5 | $2.98 | not measured |
-| Nimble (Bespoke-Nimble-9B) | Small, scores the actions | 2.26 | 1.14 | **0.00** | 0.2 | Colab, no bill | 4.4 (2.3) |
-| Qwen3.5-9B, scoring the actions without Nimble | Small, scores the actions | 2.95 | **0.58** | **0.00** | 0.2 | Colab, no bill | 4.3 (2.0) |
+| Model | Kind | B: situation only | C: plus success chances | D: plus win probabilities | Seconds per call | Cost per 1,000 calls | Energy per 1,000 decisions, Wh | Energy above idle per 1,000 decisions, Wh |
+|---|---|---|---|---|---|---|---|---|
+| Llama 3.2 3B | Small, answers at once | 2.58 | 2.46 | 2.15 | 1.7 | $0.04 | not measured | not measured |
+| Gemma 3 4B | Small, answers at once | 1.57 | 1.51 | 1.09 | 1.2 | $0.02 | not measured | not measured |
+| Qwen 2.5 7B | Small, answers at once | 2.60 | 1.00 | 1.64 | 0.6 | Colab, no bill | not measured | not measured |
+| Command R7B | Small, answers at once | 2.53 | 1.87 | 2.53 | 1.3 | $0.02 | not measured | not measured |
+| Llama 3.1 8B | Small, answers at once | 1.84 | 0.85 | 2.09 | 3.3 | $0.01 | not measured | not measured |
+| Ministral 8B | Small, answers at once | 2.54 | **0.58** | **0.23** | 1.4 | $0.04 | not measured | not measured |
+| Qwen3.5-9B, reasoning on | Small, reasons first | 0.99 | 0.73 | **0.00** | 139.3 | $0.80 | not measured | not measured |
+| Granite 4.2 8B | Small, reasons first | 2.08 | 1.01 | **0.00** | 14.8 | $0.26 | not measured | not measured |
+| gpt-oss-20b | Small, reasons first | 1.91 | 0.99 | **0.00** | 5.9 | $0.10 | not measured | not measured |
+| Gemma 4 26B A4B | Small, reasons first | **0.33** | **0.23** | **0.00** | 9.3 | $0.28 | not measured | not measured |
+| Gemma 4 26B A4B, 4-bit weights on Colab | Small, reasons first | **0.35** | **0.31** | **0.00** | 7.6 | Colab, no bill | 51.2 | 41.0 |
+| Nemotron 3 Nano 30B A3B | Small, reasons first | 0.99 | 1.36 | **0.00** | 2.4 | $0.13 | not measured | not measured |
+| Qwen3.5-9B, reasoning off (control) | Small, reasoning switched off | 1.67 | 0.74 | **0.07** | 4.2 | $0.04 | not measured | not measured |
+| Claude Opus 5.5 | Large | **0.16** | **0.21** | not run | 5.0 | $7.76 | not measured | not measured |
+| GPT-5.6 Sol | Large | **0.28** | **0.27** | not run | 3.5 | $2.98 | not measured | not measured |
+| Nimble (Bespoke-Nimble-9B) | Small, scores the actions | 2.26 | 1.14 | **0.00** | 0.2 | Colab, no bill | 4.4 | 2.3 |
+| Qwen3.5-9B, scoring the actions without Nimble | Small, scores the actions | 2.95 | **0.58** | **0.00** | 0.2 | Colab, no bill | 4.3 | 2.0 |
 
 ## Table 2. Choosers that use no language model
 
@@ -80,7 +80,7 @@ Only these models answered the between plays, in the usual order of the actions.
 - The reliable check here comes before the Holm adjustment, a correction for running many tests at once. Which results that adjustment counts together is still open (study log, open item 11).
 - Every prompt here lists trying for a first down first. Ministral 8B in system C is reliable here. It is not reliable after the Holm adjustment, or with the order of the actions balanced (study log entries 19 and 26).
 - Seconds per call are wall-clock times on different servers, so they compare only roughly.
-- A monitor read the card's power once a second, so energy exists only for the Colab runs. Gemma 4 26B A4B with 4-bit weights ran on an A100 card, and Nimble and its base model on an L4. OpenRouter reports no energy. The figure in brackets leaves out the power the card draws while it holds the model but scores nothing.
+- A monitor read the card's power once a second, so energy exists only for the Colab runs. Gemma 4 26B A4B with 4-bit weights ran on an A100 card, and Nimble and its base model on an L4. OpenRouter reports no energy. Idle is the power the card draws while it holds the model in memory but makes no decisions. Energy above idle leaves that out, so it is the extra energy the decisions themselves cost.
 - The Colab row of Gemma 4 26B A4B runs the same model with 4-bit weights, so the findings count Gemma 4 26B A4B once.
 - Qwen 2.5 7B's figures come from its run on Colab, because OpenRouter answered too few of its calls. Nimble's Colab time cost about $0.012 per 1,000 decisions.
 - The coaches' figure covers only the plays where the coach's real choice was one of the offered actions.

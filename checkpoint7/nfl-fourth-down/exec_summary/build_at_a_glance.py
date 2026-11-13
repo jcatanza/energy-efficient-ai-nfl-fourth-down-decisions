@@ -229,11 +229,12 @@ def energy_text(row, short):
     return f"{row['energy'][0]:.1f} Wh for {short.get(row['name'], row['name'])}"
 
 
-def energy_cell(row):
+def energy_cells(row):
+    """The two energy cells: all the card's energy, and the part above its idle draw."""
     if row["energy"] is None:
-        return "not measured"
+        return "not measured | not measured"
     total, above = row["energy"]
-    return f"{total:.1f} ({above:.1f})"
+    return f"{total:.1f} | {above:.1f}"
 
 
 def names(items):
@@ -419,14 +420,14 @@ def report(rows, chooser_rows, between, between_rows):
         "",
         "| Model | Kind | B: situation only | C: plus success chances "
         "| D: plus win probabilities | Seconds per call | Cost per 1,000 calls "
-        "| Energy per 1,000 decisions, Wh: total (above idle) |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Energy per 1,000 decisions, Wh | Energy above idle per 1,000 decisions, Wh |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
         f = r["figs"]
         lines.append(
             f"| {r['name']} | {r['kind']} | {cell(f['none'])} | {cell(f['components'])} "
-            f"| {cell(f['full'])} | {r['secs']:.1f} | {cost_cell(r)} | {energy_cell(r)} |"
+            f"| {cell(f['full'])} | {r['secs']:.1f} | {cost_cell(r)} | {energy_cells(r)} |"
         )
     lines += [
         "",
@@ -478,8 +479,9 @@ def report(rows, chooser_rows, between, between_rows):
         "roughly.",
         "- A monitor read the card's power once a second, so energy exists only for the "
         "Colab runs. Gemma 4 26B A4B with 4-bit weights ran on an A100 card, and Nimble and "
-        "its base model on an L4. OpenRouter reports no energy. The figure in brackets "
-        "leaves out the power the card draws while it holds the model but scores nothing.",
+        "its base model on an L4. OpenRouter reports no energy. Idle is the power the card "
+        "draws while it holds the model in memory but makes no decisions. Energy above idle "
+        "leaves that out, so it is the extra energy the decisions themselves cost.",
         "- The Colab row of Gemma 4 26B A4B runs the same model with 4-bit weights, so the "
         "findings count Gemma 4 26B A4B once.",
         "- Qwen 2.5 7B's figures come from its run on Colab, because OpenRouter answered too "

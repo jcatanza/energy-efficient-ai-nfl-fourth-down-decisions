@@ -78,3 +78,12 @@ prototype remains available for review: see [EP_SPEC.md](EP_SPEC.md),
 [ep_prototype_cases.csv](ep_prototype_cases.csv), and `ep_prototype.py`.
 The EP method remains provisional; all calculation assumptions are documented in
 the specification. Reference WPs and best-action answers are unchanged.
+
+## Game-status risk labels
+
+See [GAME_STATUS_RISK.md](GAME_STATUS_RISK.md) for deterministic risk-need and
+risk-capacity rules, thresholds, interpretations, and limitations. Run
+`python3 checkpoint8/risk_assessment/game_status_risk.py` to create the separate
+`nfl_fourth_down_cases_with_game_risk.csv` export with per-case explanations.
+The original case CSV remains unchanged. This script uses only Python's standard
+library and does not require the EP model dependencies.

@@ -2,7 +2,17 @@
 
 Joseph Catanzarite, with Claude Sonnet as research partner, for the team. The results are as of study log entry 37, 13 November 2026. `exec_summary/build_at_a_glance.py` writes this page from the study's scorers.
 
-nfl4th is a public fourth-down model, and its win probabilities are the study's answer key. Each figure is the win probability a choice gives up against nfl4th's best action, in percentage points per play. Tables 1 and 2 use the 200 test plays of 2026. Tables 3 and 4 use the 100 between plays, on which nfl4th's two best actions differ by 2 to 5 points. Lower is better, and 0 means nfl4th's best action every time. A bold figure is reliable: its whole 95% range lies under 1 point.
+nfl4th is a public fourth-down model, and its win probabilities are the study's answer key. Each figure is the win probability a choice gives up against nfl4th's best action, in percentage points per play. Lower is better, and 0 means nfl4th's best action every time. A bold figure is reliable: its whole 95% range lies under 1 point.
+
+## Close, between and clear plays
+
+nfl4th gives each action a play offers a chance to win. A play's gap is the difference between the chances of its two best actions, in percentage points. For example, on play c01 nfl4th gives trying for a first down a 56.1% chance to win and a field goal 56.9%. The gap is 0.84 points, so the play is close.
+
+- A close play has a gap under 2 points.
+- A between play has a gap of 2 points or more, but under 5.
+- A clear play has a gap of 5 points or more.
+
+In 2026, games not yet nearly decided held 1,542 fourth downs: 851 close, 538 between and 153 clear. The 200 test plays hold 100 close plays and 100 clear ones. The 100 between plays add the kind they lack. Tables 1 and 2 use the 200 test plays, and Tables 3 and 4 use the 100 between plays.
 
 ## What the tables show
 

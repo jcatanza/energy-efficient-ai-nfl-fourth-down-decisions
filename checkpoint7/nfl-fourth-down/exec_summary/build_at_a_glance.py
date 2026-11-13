@@ -14,6 +14,7 @@ left the study (study log entries 16 and 27), so it is not shown.
     uvx --with numpy python -I exec_summary/build_at_a_glance.py
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -385,6 +386,59 @@ def findings(all_rows, chooser_rows, between, between_rows):
     return out
 
 
+ACTION_WORDS = {
+    "try_for_first_down": "trying for a first down",
+    "field_goal": "a field goal",
+    "punt": "a punt",
+}
+
+
+def kind_of(gap):
+    """close, between or clear, by the thresholds cases/build_cases.py uses."""
+    if gap < sr.bc.CLOSE_BELOW:
+        return "close"
+    return "clear" if gap >= sr.bc.CLEAR_FROM else "between"
+
+
+def plays_section():
+    """The lines that define close, between and clear plays, from the answer keys."""
+    cases = json.loads(sc.KEY_200.read_text(encoding="utf-8"))["cases"]
+    first = cases[0]
+    (top, p_top), (second, p_second) = sorted(
+        first["win_probability"].items(), key=lambda kv: -kv[1]
+    )[:2]
+    gap = 100 * (p_top - p_second)
+    if kind_of(gap) != first["kind"]:
+        raise ValueError(
+            f"{first['case_id']}: its gap gives {kind_of(gap)}, the key {first['kind']}"
+        )
+    test = {
+        k: sum(c["kind"] == k for c in cases) for k in ("close", "between", "clear")
+    }
+    real = rm.by_kind(rm.real_counts(), rm.ALL_SIX)
+    close, clear = sr.bc.CLOSE_BELOW, sr.bc.CLEAR_FROM
+    return [
+        "## Close, between and clear plays",
+        "",
+        "nfl4th gives each action a play offers a chance to win. A play's gap is the "
+        "difference between the chances of its two best actions, in percentage points. "
+        f"For example, on play {first['case_id']} nfl4th gives {ACTION_WORDS[second]} a "
+        f"{100 * p_second:.1f}% chance to win and {ACTION_WORDS[top]} {100 * p_top:.1f}%. "
+        f"The gap is {gap:.2f} points, so the play is {first['kind']}.",
+        "",
+        f"- A close play has a gap under {close:g} points.",
+        f"- A between play has a gap of {close:g} points or more, but under {clear:g}.",
+        f"- A clear play has a gap of {clear:g} points or more.",
+        "",
+        f"In 2026, games not yet nearly decided held {sum(real.values()):,} fourth downs: "
+        f"{real['close']:,} close, {real['between']:,} between and {real['clear']:,} clear. "
+        f"The 200 test plays hold {test['close']} close plays and {test['clear']} clear "
+        "ones. The 100 between plays add the kind they lack. Tables 1 and 2 use the 200 test "
+        "plays, and Tables 3 and 4 use the 100 between plays.",
+        "",
+    ]
+
+
 def report(rows, chooser_rows, between, between_rows):
     nimble_cost = next(r["colab_dollars"] for r in rows if r["kind"] == SCORES)
     lines = [
@@ -397,12 +451,10 @@ def report(rows, chooser_rows, between, between_rows):
         "nfl4th is a public fourth-down model, and its win probabilities are the study's "
         "answer key. "
         "Each figure is the win probability a choice gives up against nfl4th's best action, "
-        "in percentage points per play. Tables 1 and 2 use the 200 test plays of 2026. "
-        "Tables 3 and 4 use the 100 between plays, on which nfl4th's two best actions differ "
-        "by 2 to 5 points. Lower is better, and 0 "
-        "means nfl4th's best action every time. A bold figure is reliable: its whole 95% "
-        "range lies under 1 point.",
+        "in percentage points per play. Lower is better, and 0 means nfl4th's best action "
+        "every time. A bold figure is reliable: its whole 95% range lies under 1 point.",
         "",
+        *plays_section(),
         "## What the tables show",
         "",
     ]

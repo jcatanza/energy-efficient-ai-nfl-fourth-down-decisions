@@ -217,6 +217,36 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
             f"{sum(rand) / len(rand):.2f}",
         )
 
+    def test_the_kinds_of_play_match_the_builder_and_the_real_mix(self):
+        sys.path.insert(0, str(STUDY / "cases"))
+        import build_cases as bc
+
+        self.assertIn(
+            f"- A close play has a gap under {bc.CLOSE_BELOW:g} points.", self.page
+        )
+        self.assertIn(
+            f"- A between play has a gap of {bc.CLOSE_BELOW:g} points or more, "
+            f"but under {bc.CLEAR_FROM:g}.",
+            self.page,
+        )
+        self.assertIn(
+            f"- A clear play has a gap of {bc.CLEAR_FROM:g} points or more.", self.page
+        )
+        mix = (RESULTS / "real_mix_scores.md").read_text(encoding="utf-8")
+        total, close, between, clear = re.search(
+            r"not nearly decided: ([\d,]+)\. By kind: close ([\d,]+), between ([\d,]+), "
+            r"clear ([\d,]+)\.",
+            mix,
+        ).groups()
+        self.assertIn(
+            f"held {total} fourth downs: {close} close, {between} between and {clear} clear.",
+            self.page,
+        )
+        self.assertLess(
+            self.page.index("## Close, between and clear plays"),
+            self.page.index("between play", self.page.index("## What the tables")),
+        )
+
     def test_llama_3_2_1b_is_not_on_the_page_except_in_the_note(self):
         self.assertNotIn("Llama 3.2 1B |", self.page)
         self.assertEqual(self.page.count("Llama 3.2 1B"), 1)

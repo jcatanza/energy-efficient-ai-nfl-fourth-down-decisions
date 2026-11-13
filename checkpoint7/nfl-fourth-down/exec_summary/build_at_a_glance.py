@@ -419,7 +419,7 @@ def report(rows, chooser_rows, between, between_rows):
         "",
         "| Model | Kind | B: situation only | C: plus success chances "
         "| D: plus win probabilities | Seconds per call | Cost per 1,000 calls "
-        "| Card energy per 1,000 decisions, Wh: total (above idle) |",
+        "| Energy per 1,000 decisions, Wh: total (above idle) |",
         "|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:

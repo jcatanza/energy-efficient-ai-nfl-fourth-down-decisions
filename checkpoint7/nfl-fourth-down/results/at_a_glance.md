@@ -19,7 +19,7 @@ nfl4th is a public fourth-down model, and its win probabilities are the study's 
 
 System B gives the game situation only. C adds the chances of making the first down and the field goal, and D adds nfl4th's win probability after each action. The large models answered B and C, which the study calls E and F for them.
 
-| Model | Kind | B: situation only | C: plus success chances | D: plus win probabilities | Seconds per call | Cost per 1,000 calls | Card energy per 1,000 decisions, Wh: total (above idle) |
+| Model | Kind | B: situation only | C: plus success chances | D: plus win probabilities | Seconds per call | Cost per 1,000 calls | Energy per 1,000 decisions, Wh: total (above idle) |
 |---|---|---|---|---|---|---|---|
 | Llama 3.2 3B | Small, answers at once | 2.58 | 2.46 | 2.15 | 1.7 | $0.04 | not measured |
 | Gemma 3 4B | Small, answers at once | 1.57 | 1.51 | 1.09 | 1.2 | $0.02 | not measured |

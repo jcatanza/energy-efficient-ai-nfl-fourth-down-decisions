@@ -37,6 +37,30 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 13 November 2026
 
+### 35. The program that follows the rules page gives up 0.24 points on the 300 plays of 2026
+
+Joseph chose on 13 November to score the program once on both sets of 2026 plays. They are the 200 test plays and the 100 between plays. `rules_page/score_rules_2026.py` holds the scorer, and `results/rules_2026_score.md` holds the figures. The scorer went into the repository in commit 74d47fe, before it ran. The result followed in the next commit.
+
+- **On the 200 test plays, the program gives up 0.26 points (95% range 0.09 to 0.51).** It picks nfl4th's best action on 86% of them. On the 100 between plays it gives up 0.21 (0.09 to 0.35) and picks the best on 91%. On all 300 it gives up 0.24 (0.13 to 0.41).
+- **The rules held up on 2026.** The 2026 sets hold 100 close, 100 between and 100 clear plays, a different mix from a season's. Weighted to that mix, the 2025 figures predict 0.29 points, and the 2026 plays gave 0.24. On clear plays the program gave up 0.28 in 2026, against 0.46 in 2025.
+- **Among the language models scored so far with only the game situation, only Claude Opus 5.5 gives up fewer points on the 200 test plays.** It gives up 0.16, and GPT-5.6 Sol 0.28 (system E). The best small model in system B, Gemma 4 26B A4B, gives up 0.33. The six small non-reasoning models average 2.28. The coaches' real choices give up 0.38 on the 186 plays where their choice was offered, and the trained gradient-boosted trees 0.09. No test of chance compared these figures.
+- **Rules 4 and 1 cost the most points.** Rule 4 decides 93 of the 300 plays and gives up 0.31 per play. Rule 1 decides 53 and gives up 0.43 per play. Rules 2 and 5 give up 0.07 and 0.11.
+- **The figure shows what a model would score by following every rule exactly.** A model that reads the rules page may misread a rule or ignore one. The pilot, a small trial run with the rules page in the system B prompt, measures how close each model comes to the program's figures.
+- **The scorer reads the answer key as the model scorer does.** Always trying for the first down gives up 2.57 on the 200 test plays, the same figure as in `results/scores_200.md`.
+- **No model has read the rules page yet.** Lu Zhu sees the plan first (open item 20).
+
+### 34. Joseph approved a revised rules page, and a test freezes it
+
+`rules_page/rules_page.txt` holds the text, and `tests/test_nfl_rules_page.py` pins its SHA-256 hash, a fingerprint of the file's text. The same test pins the program that follows the rules, `rules_choice()` in `rules_page/rules_evidence.py`, so the two cannot drift apart. `results/rules_evidence.md` holds the figures.
+
+- **Joseph withdrew his approval of the first draft on 13 November.** Rule 4 said that trying was "a close second", which reported how often trying was best, not by how much. Rule 3 said a long field goal "usually misses". The 30% behind that claim was nfl4th's estimated chance that a kick would be good, averaged over plays where teams almost never kicked.
+- **Real kicks did better than that estimate.** In 2025, teams tried 48 kicks of 58 to 67 yards, and 28 were good.
+- **Each revised rule names one action: the one that gave up the fewest points in its situation in 2025.** Rules 2 to 5 changed. Rules 1 and 6 kept their words, and a last line says that rule 6 comes first. In every situation, the rule's action also gives up the fewest points on 2014 to 2024.
+- **The revised rules give up 0.24 points on the 2025 plays and 0.22 on the 35,774 plays of 2014 to 2024.** Only the 2025 plays went into writing them. The first draft gave up 0.27 and 0.25. Season by season, the revised rules give up 0.21 to 0.26.
+- **Two exceptions fail on 2014 to 2024, so the rules leave them out.** One is a field goal on 4th and 2 or 3 at the opponent's 11 to 20. It gives up 0.24 on 2025 and 0.23 on 2014 to 2024. The other is a field goal with 11 or more to go at the opponent's 41 to 45. It gives up 0.23 on 2025 but 0.25 on 2014 to 2024. Keeping it would fit the rules to 2025.
+- **The seasons 2014 to 2024 stay a check, not a source.** Joseph asked whether NFL rule changes since 2014 make the older seasons misleading. He then agreed to keep them as a check, because nobody wrote the rules from them. The figures show no drift. Nobody checked whether nfl4th's estimates allow for each season's rule changes.
+- **No 2026 play has a score yet, and no model has read the rules page.** The program gets its score on the 2026 plays once, after this commit. Lu Zhu sees the plan before any model reads the rules page. At Joseph's request, the note to her gives both figures.
+
 ### 33. Two ideas from Joseph, and where each went
 
 The evidence for the first idea is in `results/rules_evidence.md` (entry 32). The facts about the two models come from their model card and repository, which this repository does not copy. On 12 November Joseph Catanzarite proposed two ideas. The first was to give a small model text on fourth-down logic from before the 2026 season, to see whether its choices improve. The second was to try open-weights models built for decisions.
@@ -50,8 +74,8 @@ The evidence for the first idea is in `results/rules_evidence.md` (entry 32). Th
 
 `rules_page/rules_evidence.py` writes `results/rules_evidence.md`. The rules page is a pilot for system B, drafted on 12 November. It holds six fourth-down rules in words, written from nfl4th's best actions on the 3,355 plays of 2025 that the trained-model baseline learns from. Joseph Catanzarite asked for the rules to come from play-by-play data. On 13 November he chose our own files over Kaggle's play-by-play sets, which hold no play our files lack. So the check uses nfl4th's published estimates for 2014 to 2025 and each season's play-by-play file. No 2026 play is used.
 
-- **The script reproduces the 2025 figures.** It counts the same 3,355 plays and the same plays under each rule. The program that follows the rules gives up 0.27 points, the conventional rule 0.63 and always trying 1.59, as the draft says.
-- **On 2014 to 2024, the program gives up 0.25 points.** Those 35,774 plays were not used to write the rules. Season by season, it gives up 0.22 to 0.29. The conventional rule gives up 0.56 and always trying 1.54. So the in-sample 0.27 overstates the rules only a little.
+- **The script reproduces the 2025 figures.** It counts the same 3,355 plays and the same plays under each rule. The program that follows the rules gives up 0.27 points, a fixed rule 0.63 and always trying 1.59, as the draft says. The fixed rule tries only on 4th and 1, kicks a field goal at the opponent's 40 or closer, and punts elsewhere.
+- **On 2014 to 2024, the program gives up 0.25 points.** Those 35,774 plays were not used to write the rules. Season by season, it gives up 0.22 to 0.29. The fixed rule gives up 0.56 and always trying 1.54. So the in-sample 0.27 overstates the rules only a little.
 - **Each rule's claim holds season by season.** On 4th and 1, trying is best on 93% to 97% of plays in every season. On a team's own side with 4 or more to go, punting is best on 78% to 85%. At the opponent's 40 or closer with 4 or more to go, the field goal is best on 67% to 78%.
 - **One claim is stronger than 2025 showed, and one rests on few plays.** From the opponent's 41 to 50 with 11 or more to go, punting is best on 83% of the earlier plays, against 71% in 2025. Only 76 plays in the 11 seasons have a team trailing by 9 or more in the last five minutes.
 - **These are nfl4th's verdicts.** One model judged every season, so the check shows that the rules match nfl4th on far more plays. It says nothing about what coaches chose. The test on the 200 plays of 2026 happens once, after Joseph approves the rules page.
@@ -133,7 +157,7 @@ The evidence is in `results/order_balanced_bc.md`, which `position/score_balance
 
 The evidence is in `results/risk_label_tables.md`, which `risk_labels/risk_label_tables.py` writes from the 2025 season only. The 200 test plays are all from 2026, so none of them is used. Lu Zhu's system G adds a label of low, medium or high risk for each action to system C, and it is hers to build (entry 24). By 12 November Joseph had suggested a first rule to her: a field goal's risk follows the field position around 40 yards, and a try's risk follows it around 25 yards. On 12 November Joseph sent her this entry's tables in a note. The note also gave his rule for a try's reward and the option of three bins.
 
-- **The field-goal rule fits.** The chance that the kick is good falls fastest around 40 yards from the opponent's goal line. It is 66% from 31 to 40 yards out, which means kicks of 48 to 57 yards. It is 30% from 41 to 50 yards out, or kicks of 58 to 67 yards.
+- **The field-goal rule fits.** nfl4th's estimated chance that the kick is good falls fastest around 40 yards from the opponent's goal line. It is 66% from 31 to 40 yards out, which means kicks of 48 to 57 yards. It is 30% from 41 to 50 yards out, or kicks of 58 to 67 yards. These are estimates for every play in the band, and on most of those plays nobody kicked. Corrected on 13 November: real 2025 kicks of 58 to 67 yards were good 28 times in 48 (entry 34).
 - **Field position hardly changes the chance of a first down.** That chance stays between 37% and 43% in every band of field position. It falls from 67% at 4th and 1 to 15% at 11 yards or more. So a try's risk label should come from yards to go.
 - **Field position sets the reward of a try.** Joseph pointed out that a try's gain is roughly the chance of converting times the chance of scoring from the new spot. After a first down, a drive scores 83% of the time from 21 to 30 yards out, but 42% from 61 to 70. At 4th and 2 or 3, the gain is 0.43 at the opponent's 30 and 0.22 at the team's own 30. The cost of failing is 0.20 and 0.40.
 - **A simpler option puts the success chances that system C shows into three bins.** Low risk is 67% or more, medium 34% to 66% and high 33% or less, for every action. These labels add no facts to system C, so any gain from them would come from the simpler form alone. That tests Joseph's view, from the team meeting of 11 November, that small models compare numbers poorly.
@@ -442,8 +466,9 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 15. Done on 12 November: the data-leakage safeguards are listed in `ml_baseline/README.md` (pull request #82).
 16. Done on 13 November: 100 between plays ran for four models, and every model's score is re-averaged to the real mix of 2026 plays (entry 31).
 17. Done on 13 November: Joseph kept the critical value at 1.0 point for re-averaged figures. Reports give the plain and the re-averaged figures side by side. Over close and clear plays, 26 of the 40 results pass it, against 14 on the equal split (entry 31).
-18. Done on 13 November: the draft rules page is checked on 2014 to 2025 (entry 32). The draft itself waits for Joseph's review.
+18. Done on 13 November: the draft rules page is checked on 2014 to 2025 (entry 32), and Joseph approved a revised text the same day (entry 34).
 19. Build the Colab notebook that compares Nimble with Qwen3.5-9B (entry 33). Joseph approved the build on 13 November.
+20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page.
 
 ## Where earlier decisions are recorded
 

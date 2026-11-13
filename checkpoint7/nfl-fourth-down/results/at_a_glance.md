@@ -8,10 +8,10 @@ nfl4th is a public fourth-down model, and its win probabilities are the study's 
 
 1. When the prompt holds nfl4th's win probability after each action (system D), 9 of the 14 small models are reliable. All 5 that are not reliable answer at once, and Command R7B gives up the most, 2.53 points.
 2. With only the game situation, 3 of the 16 language models are reliable. They are Gemma 4 26B A4B, Claude Opus 5.5 and GPT-5.6 Sol.
-3. The heuristics based on nfl4th are six rules of thumb in plain words. One says, "On 4th and 2 or 3, try for the first down." We wrote them from nfl4th's best actions in the 2025 season. A program that follows them exactly uses no language model and gives up 0.26 points. With only the game situation, Claude Opus 5.5 gives up fewer.
+3. The heuristics extracted from nfl4th are six rules of thumb in plain words. One says, "On 4th and 2 or 3, try for the first down." We wrote them from nfl4th's best actions in the 2025 season. A program that follows them exactly uses no language model and gives up 0.26 points. With only the game situation, Claude Opus 5.5 gives up fewer.
 4. System C adds the chances of making the first down and the field goal. Those chances help all 6 small models that answer at once. Their average falls from 2.28 points to 1.38.
 5. Nimble is an add-on to Qwen3.5-9B that scores the offered actions without writing a reply. With only the game situation it gives up 2.26 points, against 2.95 for Qwen3.5-9B without the add-on. With the success chances it gives up 1.14, against 0.58.
-6. The small models that answer at once take 0.6 to 3.3 seconds per call. Those that reason first take 2.4 to 139.3 seconds. Claude Opus 5.5 costs $7.76 per 1,000 calls, and the heuristics based on nfl4th cost nothing to run.
+6. The small models that answer at once take 0.6 to 3.3 seconds per call. Those that reason first take 2.4 to 139.3 seconds. Claude Opus 5.5 costs $7.76 per 1,000 calls, and the heuristics extracted from nfl4th cost nothing to run.
 
 ## Table 1. Language models
 
@@ -42,7 +42,7 @@ System B gives the game situation only. C adds the chances of making the first d
 |---|---|---|
 | nfl4th's best action (system A) | 0.00 | 200 |
 | Gradient-boosted trees trained on 2025, game situation only | 0.09 | 200 |
-| Heuristics based on nfl4th | 0.26 | 200 |
+| Heuristics extracted from nfl4th | 0.26 | 200 |
 | The coaches' actual choices | 0.38 | 186 |
 | Simplest heuristics: try for 1st down only on 4th and 1, else attempt a field goal at the opponent's 40 or closer, else punt | 0.75 | 200 |
 | Always try for a first down | 2.57 | 200 |

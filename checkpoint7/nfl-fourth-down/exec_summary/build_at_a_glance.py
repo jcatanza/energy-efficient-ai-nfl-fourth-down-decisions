@@ -51,7 +51,7 @@ NIMBLE_NAMES = {
     sn.BASE: "Qwen3.5-9B, scoring the actions without Nimble",
 }
 COACH = "Coach's real choice (plays where it was an offered action)"
-HEURISTICS = "Heuristics based on nfl4th"
+HEURISTICS = "Heuristics extracted from nfl4th"
 
 
 def language_models():
@@ -196,7 +196,7 @@ def findings(rows, chooser_rows):
     better = [r["name"] for r in rows if given(r["figs"]["none"]) < rules]
     out.append(
         [
-            "The heuristics based on nfl4th are six rules of thumb in plain words.",
+            "The heuristics extracted from nfl4th are six rules of thumb in plain words.",
             'One says, "On 4th and 2 or 3, try for the first down."',
             "We wrote them from nfl4th's best actions in the 2025 season.",
             "A program that follows them exactly uses no language model and gives up "
@@ -250,7 +250,7 @@ def findings(rows, chooser_rows):
             f"Those that reason first take {min(r['secs'] for r in reasons):.1f} to "
             f"{max(r['secs'] for r in reasons):.1f} seconds.",
             f"Claude Opus 5.5 costs ${opus['dollars']:.2f} per 1,000 calls, and the "
-            "heuristics based on nfl4th cost nothing to run.",
+            "heuristics extracted from nfl4th cost nothing to run.",
         ]
     )
     return out

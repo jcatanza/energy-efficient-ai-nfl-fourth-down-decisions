@@ -107,7 +107,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
             row, src = self.choosers[mine], self.rules_200[theirs]
             self.assertEqual(row[1], first_number(src[1]), mine)
             self.assertEqual(row[2], src[2], mine)
-        rules = self.choosers["Heuristics based on nfl4th"]
+        rules = self.choosers["Heuristics extracted from nfl4th"]
         self.assertEqual(
             rules[1], first_number(self.rules_2026["The approved rules"][3])
         )

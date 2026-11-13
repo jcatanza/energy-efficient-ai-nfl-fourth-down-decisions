@@ -96,7 +96,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
             "A random choice among the offered actions, on average": (
                 "Random pick among the offered actions"
             ),
-            "The coaches' real choices": (
+            "The coaches' actual choices": (
                 "Coach's real choice (plays where it was an offered action)"
             ),
             "Gradient-boosted trees trained on 2025, game situation only": (
@@ -107,7 +107,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
             row, src = self.choosers[mine], self.rules_200[theirs]
             self.assertEqual(row[1], first_number(src[1]), mine)
             self.assertEqual(row[2], src[2], mine)
-        rules = self.choosers["The program that follows the rules page"]
+        rules = self.choosers["Heuristics based on nfl4th"]
         self.assertEqual(
             rules[1], first_number(self.rules_2026["The approved rules"][3])
         )
@@ -115,7 +115,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
             k for k in self.rules_2026 if k.startswith("Try only on 4th and 1")
         )
         fixed_row = next(
-            v for k, v in self.choosers.items() if k.startswith("Try only")
+            v for k, v in self.choosers.items() if k.startswith("Simplest heuristics")
         )
         self.assertEqual(fixed_row[1], first_number(self.rules_2026[fixed][3]))
 

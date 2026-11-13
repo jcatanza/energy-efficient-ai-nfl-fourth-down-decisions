@@ -51,6 +51,7 @@ NIMBLE_NAMES = {
     sn.BASE: "Qwen3.5-9B, scoring the actions without Nimble",
 }
 COACH = "Coach's real choice (plays where it was an offered action)"
+HEURISTICS = "Heuristics based on nfl4th"
 
 
 def language_models():
@@ -117,11 +118,11 @@ def choosers(key, games):
     return [
         ("nfl4th's best action (system A)", 0.0, n_all),
         ("Gradient-boosted trees trained on 2025, game situation only", trees, n_all),
-        ("The program that follows the rules page", rules, len(plays)),
-        ("The coaches' real choices", coach, n_coach),
+        (HEURISTICS, rules, len(plays)),
+        ("The coaches' actual choices", coach, n_coach),
         (
-            "Try only on 4th and 1, else a field goal at the opponent's 40 or closer, "
-            "else punt",
+            "Simplest heuristics: try for 1st down only on 4th and 1, else attempt a field "
+            "goal at the opponent's 40 or closer, else punt",
             fixed_rule,
             len(plays),
         ),
@@ -191,14 +192,15 @@ def findings(rows, chooser_rows):
         ]
     )
 
-    rules = dict((n, v) for n, v, _ in chooser_rows)[
-        "The program that follows the rules page"
-    ]
+    rules = dict((n, v) for n, v, _ in chooser_rows)[HEURISTICS]
     better = [r["name"] for r in rows if given(r["figs"]["none"]) < rules]
     out.append(
         [
-            "The program that follows the six rules of the rules page uses no language "
-            f"model and gives up {sc.f2(rules)} points.",
+            "The heuristics based on nfl4th are six rules of thumb in plain words.",
+            'One says, "On 4th and 2 or 3, try for the first down."',
+            "We wrote them from nfl4th's best actions in the 2025 season.",
+            "A program that follows them exactly uses no language model and gives up "
+            f"{sc.f2(rules)} points.",
             f"With only the game situation, {names(better)} "
             f"{'gives' if len(better) == 1 else 'give'} up fewer."
             if better
@@ -229,9 +231,10 @@ def findings(rows, chooser_rows):
     nim, base = by_name[NIMBLE_NAMES[sn.NIMBLE]], by_name[NIMBLE_NAMES[sn.BASE]]
     out.append(
         [
-            "Nimble scores the offered actions without writing a reply.",
+            "Nimble is an add-on to Qwen3.5-9B that scores the offered actions without "
+            "writing a reply.",
             f"With only the game situation it gives up {sc.f2(given(nim['figs']['none']))} "
-            f"points, against {sc.f2(given(base['figs']['none']))} for its base model.",
+            f"points, against {sc.f2(given(base['figs']['none']))} for Qwen3.5-9B without the add-on.",
             f"With the success chances it gives up {sc.f2(given(nim['figs']['components']))},"
             f" against {sc.f2(given(base['figs']['components']))}.",
         ]
@@ -246,8 +249,8 @@ def findings(rows, chooser_rows):
             f" to {max(r['secs'] for r in at_once):.1f} seconds per call.",
             f"Those that reason first take {min(r['secs'] for r in reasons):.1f} to "
             f"{max(r['secs'] for r in reasons):.1f} seconds.",
-            f"Claude Opus 5.5 costs ${opus['dollars']:.2f} per 1,000 calls, and the rules "
-            "page program costs nothing to run.",
+            f"Claude Opus 5.5 costs ${opus['dollars']:.2f} per 1,000 calls, and the "
+            "heuristics based on nfl4th cost nothing to run.",
         ]
     )
     return out
@@ -262,6 +265,8 @@ def report(rows, chooser_rows):
         f"The results are as of {AS_OF}. "
         "`exec_summary/build_at_a_glance.py` writes this page from the study's scorers.",
         "",
+        "nfl4th is a public fourth-down model, and its win probabilities are the study's "
+        "answer key. "
         "Each figure is the win probability a choice gives up against nfl4th's best action, "
         "in percentage points per play. The plays are the 200 test plays of 2026. Lower is "
         "better, and 0 "
@@ -304,10 +309,12 @@ def report(rows, chooser_rows):
         "",
         "## Notes",
         "",
-        "- A model's figure averages its valid replies over three runs with different seeds. "
+        "- A valid reply names an offered action in the requested form. A model's figure "
+        "averages its valid replies over three runs with different random seeds. "
         "Nimble and its base model score each prompt once, so their figures have one value "
         "per play.",
-        "- The reliable check here comes before the Holm adjustment for many tests. Which "
+        "- The reliable check here comes before the Holm adjustment, a correction for "
+        "running many tests at once. Which "
         "results that adjustment counts together is still open (study log, open item 11).",
         "- Every prompt here lists trying for a first down first. Ministral 8B in system C "
         "is reliable here. It is not reliable after the Holm adjustment, or with the order of "

@@ -87,3 +87,28 @@ risk-capacity rules, thresholds, interpretations, and limitations. Run
 `nfl_fourth_down_cases_with_game_risk.csv` export with per-case explanations.
 The original case CSV remains unchanged. This script uses only Python's standard
 library and does not require the EP model dependencies.
+
+## Model-facing JSON test cases
+
+`test_cases.json` is one JSON object with a shared `system_prompt` followed by a
+`cases` array containing all 200 cases in their original order. Rebuild it with
+`python3 checkpoint8/risk_assessment/build_json_cases.py`.
+Each case contains only `case_id`, `game_status`, `available_actions`, and
+`risk_assessment`. The export explicitly selects inputs; game/play IDs, reference
+win probabilities, best actions, sampling labels, and observed coach actions are
+excluded. Risk levels and reasons are recomputed with `game_status_risk.py`.
+The applicable rule version is `score_clock_capacity_v1`; version tracking stays
+outside the model-facing cases.
+
+Probabilities use 0–1 and are rounded to three decimal places. A punt has an empty action
+object because the sources define no comparable punt-success probability.
+Expected points are rounded to two decimal places in the JSON export only;
+the calculations and source CSV retain their original precision. They describe the next scoring event
+before the current half ends, not win probability. The definition is included
+in each case so cases can be read independently. This export includes mean
+action EP, not conditional EP or branch-dispersion summaries.
+
+The shared prompt defines the task and three possible actions, with the objective
+of maximizing win probability. Send `system_prompt` as the system message and
+each individual case as the user message; the JSON key alone does not assign
+an API message role. The exporter does not run any model calls.

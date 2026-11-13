@@ -316,10 +316,17 @@ def findings(all_rows, chooser_rows, between, between_rows):
     nim, base = by_name[NIMBLE_NAMES[sn.NIMBLE]], by_name[NIMBLE_NAMES[sn.BASE]]
     out.append(
         [
-            "Nimble is an add-on to Qwen3.5-9B that scores the offered actions without "
-            "writing a reply.",
-            f"With only the game situation it gives up {sc.f2(given(nim['figs']['none']))} "
-            f"points, against {sc.f2(given(base['figs']['none']))} for Qwen3.5-9B without the add-on.",
+            "Nimble (Bespoke-Nimble-9B), from Bespoke Labs, is a bespoke version of "
+            "Qwen3.5-9B, fine-tuned to make decisions.",
+            "The fine-tuning uses LoRA (low-rank adaptation): it trains about 165 MiB of "
+            "added weights, while Qwen3.5-9B's own weights stay unchanged.",
+            "Nimble writes no reply: in one pass it gives each offered action a "
+            "probability and picks the most probable.",
+            "Switching the added weights off gives back plain Qwen3.5-9B, so the "
+            "comparison isolates the fine-tuning.",
+            f"With only the game situation Nimble gives up "
+            f"{sc.f2(given(nim['figs']['none']))} points, against "
+            f"{sc.f2(given(base['figs']['none']))} for Qwen3.5-9B without the added weights.",
             f"With the success chances it gives up {sc.f2(given(nim['figs']['components']))},"
             f" against {sc.f2(given(base['figs']['components']))}.",
         ]

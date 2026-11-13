@@ -7,6 +7,7 @@ Run from the repo root:
     python -m unittest discover -s tests -v
 """
 
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -156,6 +157,35 @@ class KeyFilesTest(unittest.TestCase):
 
     def test_the_page_hash_is_the_approved_one(self):
         self.assertEqual(sr.page_sha256(), APPROVED_SHA256)
+
+
+def _can_rebuild():
+    try:
+        import pandas  # noqa: F401
+        import pyarrow  # noqa: F401
+        import pyreadr  # noqa: F401
+    except ImportError:
+        return False
+    return "NFL_DATA" in os.environ
+
+
+class ResultFileTest(unittest.TestCase):
+    """The one-time score of 13 November 2026 (study log entry 35)."""
+
+    def test_the_result_names_the_approved_text(self):
+        text = sr.OUT_MD.read_text(encoding="utf-8")
+        self.assertIn(f"SHA-256 `{APPROVED_SHA256}`", text)
+
+    @unittest.skipUnless(_can_rebuild(), "needs NFL_DATA, pandas, pyarrow and pyreadr")
+    def test_the_scorer_rebuilds_the_committed_result(self):
+        sets = [(name, sr.load_2026(path)) for name, path in sr.SETS]
+        plays_2025, _ = sr.rev.load_plays(
+            os.environ["NFL_DATA"], seasons=[sr.rev.RULES_SEASON]
+        )
+        self.assertEqual(
+            sr.report(sets, plays_2025, sr.page_sha256()),
+            sr.OUT_MD.read_text(encoding="utf-8"),
+        )
 
 
 if __name__ == "__main__":

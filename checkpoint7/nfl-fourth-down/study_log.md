@@ -37,6 +37,18 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 13 November 2026
 
+### 35. The program that follows the rules page gives up 0.24 points on the 300 plays of 2026
+
+Joseph chose on 13 November to score the program once on both sets of 2026 plays. They are the 200 test plays and the 100 between plays. `rules_page/score_rules_2026.py` holds the scorer, and `results/rules_2026_score.md` holds the figures. The scorer went into the repository in commit 74d47fe, before it ran. The result followed in the next commit.
+
+- **On the 200 test plays, the program gives up 0.26 points (95% range 0.09 to 0.51).** It picks nfl4th's best action on 86% of them. On the 100 between plays it gives up 0.21 (0.09 to 0.35) and picks the best on 91%. On all 300 it gives up 0.24 (0.13 to 0.41).
+- **The rules held up on 2026.** The 2026 sets hold 100 close, 100 between and 100 clear plays, a different mix from a season's. Weighted to that mix, the 2025 figures predict 0.29 points, and the 2026 plays gave 0.24. On clear plays the program gave up 0.28 in 2026, against 0.46 in 2025.
+- **Among the language models scored so far with only the game situation, only Claude Opus 5.5 gives up fewer points on the 200 test plays.** It gives up 0.16, and GPT-5.6 Sol 0.28 (system E). The best small model in system B, Gemma 4 26B A4B, gives up 0.33. The six small non-reasoning models average 2.28. The coaches' real choices give up 0.38 on the 186 plays where their choice was offered, and the trained gradient-boosted trees 0.09. No test of chance compared these figures.
+- **Rules 4 and 1 cost the most points.** Rule 4 decides 93 of the 300 plays and gives up 0.31 per play. Rule 1 decides 53 and gives up 0.43 per play. Rules 2 and 5 give up 0.07 and 0.11.
+- **The figure shows what a model would score by following every rule exactly.** A model that reads the rules page may misread a rule or ignore one. The pilot, a small trial run with the rules page in the system B prompt, measures how close each model comes to the program's figures.
+- **The scorer reads the answer key as the model scorer does.** Always trying for the first down gives up 2.57 on the 200 test plays, the same figure as in `results/scores_200.md`.
+- **No model has read the rules page yet.** Lu Zhu sees the plan first (open item 20).
+
 ### 34. Joseph approved a revised rules page, and a test freezes it
 
 `rules_page/rules_page.txt` holds the text, and `tests/test_nfl_rules_page.py` pins its SHA-256 hash, a fingerprint of the file's text. The same test pins the program that follows the rules, `rules_choice()` in `rules_page/rules_evidence.py`, so the two cannot drift apart. `results/rules_evidence.md` holds the figures.
@@ -456,7 +468,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 17. Done on 13 November: Joseph kept the critical value at 1.0 point for re-averaged figures. Reports give the plain and the re-averaged figures side by side. Over close and clear plays, 26 of the 40 results pass it, against 14 on the equal split (entry 31).
 18. Done on 13 November: the draft rules page is checked on 2014 to 2025 (entry 32), and Joseph approved a revised text the same day (entry 34).
 19. Build the Colab notebook that compares Nimble with Qwen3.5-9B (entry 33). Joseph approved the build on 13 November.
-20. Score the program that follows the rules page on the 2026 plays, once, now that its text is frozen (entry 34). Lu Zhu sees the plan before any model reads the rules page.
+20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page.
 
 ## Where earlier decisions are recorded
 

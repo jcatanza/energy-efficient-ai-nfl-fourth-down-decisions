@@ -7,7 +7,9 @@ Run from the repo root:
     python -m unittest discover -s tests -v
 """
 
+import csv
 import importlib.util
+import json
 import re
 import sys
 import unittest
@@ -17,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STUDY = ROOT / "checkpoint7" / "nfl-fourth-down"
 RESULTS = STUDY / "results"
 PAGE = RESULTS / "at_a_glance.md"
+GEMMA_COLAB = "Gemma 4 26B A4B, 4-bit weights on Colab"
 NIMBLE_NAMES = {
     "Nimble (Bespoke-Nimble-9B)": "Nimble (Bespoke-Nimble-9B)",
     "Qwen3.5-9B, scoring the actions without Nimble": "Qwen3.5-9B, adapter off",
@@ -61,14 +64,27 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
             for r in table_after(rules, "## Table 1.")
             if r[0] == "The 200 test plays"
         }
+        cls.rules_between = {
+            r[1]: r
+            for r in table_after(rules, "## Table 1.")
+            if r[0] == "The 100 between plays"
+        }
+        gemma = (RESULTS / "gemma4_colab_scores.md").read_text(encoding="utf-8")
+        cls.gemma_colab = {r[0]: r for r in table_after(gemma, "## Decisions")}
+        mix = (RESULTS / "real_mix_scores.md").read_text(encoding="utf-8")
+        cls.between_pub = {(r[0], r[1]): r for r in table_after(mix, "## Table 3.")}
+        cls.between = table_after(cls.page, "## Table 3.")
+        cls.between_choosers = {r[0]: r for r in table_after(cls.page, "## Table 4.")}
 
     def test_every_language_model_figure_and_bold_matches(self):
         letters = {"B": ("B", "E"), "C": ("C", "F"), "D": ("D",)}
-        self.assertEqual(len(self.models), 16)
-        for name, _kind, b, c, d, secs, cost in self.models:
+        self.assertEqual(len(self.models), 17)
+        for name, _kind, b, c, d, secs, cost, _energy in self.models:
             for col, cell in zip("BCD", (b, c, d)):
                 if name in NIMBLE_NAMES:
                     src = self.nimble[(NIMBLE_NAMES[name], col)][3]
+                elif name == GEMMA_COLAB:
+                    src = self.gemma_colab[col][2]
                 else:
                     found = [self.each.get((name, s)) for s in letters[col]]
                     found = [f for f in found if f]
@@ -80,7 +96,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
                 self.assertEqual(
                     cell.startswith("**"), range_top(src) < 1.0, (name, col)
                 )
-            if name not in NIMBLE_NAMES:
+            if name not in NIMBLE_NAMES and name != GEMMA_COLAB:
                 published = self.cost[name]
                 self.assertEqual(secs, published[2], name)
                 expected = (
@@ -118,6 +134,88 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
             v for k, v in self.choosers.items() if k.startswith("Simplest heuristics")
         )
         self.assertEqual(fixed_row[1], first_number(self.rules_2026[fixed][3]))
+
+    def test_energy_comes_from_each_run_s_own_record(self):
+        energy = {r[0]: r[7] for r in self.models}
+        gemma = json.loads(
+            (RESULTS / "colab_gemma4" / "run_info_awq-4bit_full.json").read_text()
+        )
+        nimble = json.loads(
+            (RESULTS / "colab_nimble" / "full" / "run_info.json").read_text()
+        )
+        expected = {
+            GEMMA_COLAB: gemma,
+            "Nimble (Bespoke-Nimble-9B)": nimble["bespokelabs/bespoke-nimble-9b"],
+            "Qwen3.5-9B, scoring the actions without Nimble": nimble[
+                "qwen/qwen3.5-9b#adapter-off"
+            ],
+        }
+        for name, info in expected.items():
+            n = info["valid_replies"]
+            want = (
+                f"{1000 * info['energy_wh'] / n:.1f} "
+                f"({1000 * info['energy_above_idle_wh'] / n:.1f})"
+            )
+            self.assertEqual(energy[name], want, name)
+        others = [v for k, v in energy.items() if k not in expected]
+        self.assertEqual(set(others), {"not measured"})
+
+    def test_between_plays_match_the_re_averaging_report_and_the_csv(self):
+        self.assertEqual(len(self.between), 6)
+        nimble = {}
+        with open(RESULTS / "all_replies.csv", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if (
+                    r["plays"] == "100 between plays"
+                    and r["run"] == "Nimble and its base model on Colab, usual order"
+                    and r["outcome"] == "ok"
+                ):
+                    key = (r["model_id"], r["system"])
+                    nimble.setdefault(key, []).append(float(r["win_prob_given_up_pp"]))
+        ids = {
+            "Nimble (Bespoke-Nimble-9B)": "bespokelabs/bespoke-nimble-9b",
+            "Qwen3.5-9B, scoring the actions without Nimble": "qwen/qwen3.5-9b#adapter-off",
+        }
+        for name, b, c, d in self.between:
+            for col, cell in zip("BCD", (b, c, d)):
+                if name in ids:
+                    vals = nimble[(ids[name], col)]
+                    self.assertEqual(
+                        first_number(cell), f"{sum(vals) / len(vals):.2f}", (name, col)
+                    )
+                    continue
+                src = self.between_pub[(name, col)][3]
+                self.assertEqual(first_number(cell), first_number(src), (name, col))
+                self.assertEqual(
+                    cell.startswith("**"), range_top(src) < 1.0, (name, col)
+                )
+
+    def test_between_choosers_match_the_rules_score_and_the_key(self):
+        rows = self.between_choosers
+        self.assertEqual(
+            rows["Heuristics extracted from nfl4th"][1],
+            first_number(self.rules_between["The approved rules"][3]),
+        )
+        self.assertEqual(
+            rows["Always try for a first down"][1],
+            first_number(self.rules_between["Always try for the first down"][3]),
+        )
+        key = json.loads((STUDY / "cases_between" / "key.json").read_text())["cases"]
+        coach, rand = [], []
+        for k in key:
+            wp = k["win_probability"]
+            best = max(wp.values())
+            rand.append(sum(100 * (best - v) for v in wp.values()) / len(wp))
+            if k["coach_action"] in wp:
+                coach.append(100 * (best - wp[k["coach_action"]]))
+        self.assertEqual(rows["The coaches' actual choices"][2], str(len(coach)))
+        self.assertEqual(
+            rows["The coaches' actual choices"][1], f"{sum(coach) / len(coach):.2f}"
+        )
+        self.assertEqual(
+            rows["A random choice among the offered actions, on average"][1],
+            f"{sum(rand) / len(rand):.2f}",
+        )
 
     def test_llama_3_2_1b_is_not_on_the_page_except_in_the_note(self):
         self.assertNotIn("Llama 3.2 1B |", self.page)

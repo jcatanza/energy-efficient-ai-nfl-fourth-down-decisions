@@ -33,7 +33,9 @@ for p in (
 import rules_evidence as rev  # noqa: E402
 import run_trial as rt  # noqa: E402
 import score_200 as sc  # noqa: E402
+import score_gemma4_colab as g4  # noqa: E402
 import score_nimble as sn  # noqa: E402
+import score_real_mix as rm  # noqa: E402
 import score_rules_2026 as sr  # noqa: E402
 import score_trial as st  # noqa: E402
 
@@ -52,6 +54,14 @@ NIMBLE_NAMES = {
 }
 COACH = "Coach's real choice (plays where it was an offered action)"
 HEURISTICS = "Heuristics extracted from nfl4th"
+SIMPLEST = (
+    "Simplest heuristics: try for 1st down only on 4th and 1, else attempt a field "
+    "goal at the opponent's 40 or closer, else punt"
+)
+COACHES = "The coaches' actual choices"
+ALWAYS_TRY = "Always try for a first down"
+RANDOM_PICK = "A random choice among the offered actions, on average"
+GEMMA_COLAB = "Gemma 4 26B A4B, 4-bit weights on Colab"
 
 
 def language_models():
@@ -81,8 +91,25 @@ def language_models():
                     "secs": u["secs"],
                     "dollars": None if u["colab"] else u["dollars"],
                     "colab": u["colab"],
+                    "energy": None,
                 }
             )
+    info, summary, recs = g4.rebuild()  # raises if a figure differs from run_info
+    gemma = g4.scored(recs, key)
+    at = next(i for i, r in enumerate(rows) if r["name"] == sc.NAMES[g4.MODEL])
+    rows.insert(
+        at + 1,
+        {
+            "name": GEMMA_COLAB,
+            "kind": SMALL_REASONS,
+            "figs": {c: sc.model_scores(gemma[c], games) for c in CONDITIONS},
+            "secs": summary["latency_median_s"],
+            "dollars": None,
+            "colab": True,
+            "energy": per_thousand(summary),
+            "variant": True,  # the same model as the row above, so findings count it once
+        },
+    )
     key_all, _ = sn.rm.load_info()
     by_order = sn.scored_by_order(sn.load_records(), key_all)
     _, rebuilt = sn.rebuild()
@@ -100,9 +127,60 @@ def language_models():
                 "dollars": None,
                 "colab": True,
                 "colab_dollars": 1000 * r["cost_usd"] / r["valid_replies"],
+                "energy": per_thousand(r),
             }
         )
-    return rows, key, games
+    return rows, key, games, by_order
+
+
+def per_thousand(summary):
+    """(card energy, energy above idle) per 1,000 valid decisions, in Wh."""
+    valid = summary["valid_replies"]
+    return (
+        1000 * summary["energy_wh"] / valid,
+        1000 * summary["energy_above_idle_wh"] / valid,
+    )
+
+
+def between_models(by_order):
+    """(name, {condition: model_scores}) for the language models that answered the
+    100 between plays, in the usual order of the actions."""
+    key_all, (_, _, games_all) = rm.load_info()
+    split = sc.split(rm.load_between("usual", key_all))
+    out = []
+    for group in ("small", "reasoning", "large"):
+        for model in sc.LISTED[group]:
+            if model in split and model not in rt.RETIRED:
+                figs = {
+                    c: sc.model_scores(split[model][c], games_all)
+                    if split[model].get(c)
+                    else None
+                    for c in CONDITIONS
+                }
+                out.append((sc.NAMES[model], figs))
+    for model, name in NIMBLE_NAMES.items():
+        figs = {
+            c: sc.model_scores(sn.pick(by_order["usual"], model, c, "b"), games_all)
+            for c in CONDITIONS
+        }
+        out.append((name, figs))
+    return out
+
+
+def between_choosers():
+    """(name, points given up, plays) on the 100 between plays."""
+    fixed = st.fixed_strategies(st.load_key(rm.KEY_BETWEEN))
+    coach, n_coach = fixed[COACH](None)
+    always_try, n_all = fixed["Always try for a first down"](None)
+    random_pick, _ = fixed["Random pick among the offered actions"](None)
+    plays = sr.load_2026(sr.SETS[1][1])
+    return [
+        (HEURISTICS, sr.score(plays, rev.rules_choice)["mean"], len(plays)),
+        (COACHES, coach, n_coach),
+        (SIMPLEST, sr.score(plays, rev.fixed_choice)["mean"], len(plays)),
+        (ALWAYS_TRY, always_try, n_all),
+        (RANDOM_PICK, random_pick, n_all),
+    ]
 
 
 def choosers(key, games):
@@ -119,15 +197,10 @@ def choosers(key, games):
         ("nfl4th's best action (system A)", 0.0, n_all),
         ("Gradient-boosted trees trained on 2025, game situation only", trees, n_all),
         (HEURISTICS, rules, len(plays)),
-        ("The coaches' actual choices", coach, n_coach),
-        (
-            "Simplest heuristics: try for 1st down only on 4th and 1, else attempt a field "
-            "goal at the opponent's 40 or closer, else punt",
-            fixed_rule,
-            len(plays),
-        ),
-        ("Always try for a first down", always_try, n_all),
-        ("A random choice among the offered actions, on average", random_pick, n_all),
+        (COACHES, coach, n_coach),
+        (SIMPLEST, fixed_rule, len(plays)),
+        (ALWAYS_TRY, always_try, n_all),
+        (RANDOM_PICK, random_pick, n_all),
     ]
 
 
@@ -152,6 +225,17 @@ def cost_cell(row):
     return f"${row['dollars']:.2f}"
 
 
+def energy_text(row, short):
+    return f"{row['energy'][0]:.1f} Wh for {short.get(row['name'], row['name'])}"
+
+
+def energy_cell(row):
+    if row["energy"] is None:
+        return "not measured"
+    total, above = row["energy"]
+    return f"{total:.1f} ({above:.1f})"
+
+
 def names(items):
     items = list(items)
     if len(items) == 1:
@@ -159,8 +243,9 @@ def names(items):
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def findings(rows, chooser_rows):
+def findings(all_rows, chooser_rows, between, between_rows):
     """The findings, each a list of sentences built from the figures."""
+    rows = [r for r in all_rows if not r.get("variant")]
     out = []
     with_d = [r for r in rows if r["figs"]["full"] is not None]
     d_not = [r for r in with_d if not is_reliable(r["figs"]["full"])]
@@ -253,10 +338,46 @@ def findings(rows, chooser_rows):
             "heuristics extracted from nfl4th cost nothing to run.",
         ]
     )
+
+    short = {
+        GEMMA_COLAB: "Gemma 4 26B A4B with 4-bit weights",
+        NIMBLE_NAMES[sn.NIMBLE]: "Nimble",
+        NIMBLE_NAMES[sn.BASE]: "Nimble's base model",
+    }
+    measured = [r for r in all_rows if r["energy"] is not None]
+    out.append(
+        [
+            "Only the Colab runs measured the card's energy, with a monitor that read its "
+            "power once a second.",
+            f"Per 1,000 decisions, the card used {energy_text(measured[0], short)}.",
+            *(
+                [f"It used {names(energy_text(r, short) for r in measured[1:])}."]
+                if measured[1:]
+                else []
+            ),
+            "Different cards ran these runs, so the figures compare only roughly.",
+        ]
+    )
+
+    b_ok = [name for name, figs in between if is_reliable(figs["none"])]
+    least = min(
+        ((name, given(figs["none"])) for name, figs in between if figs["none"]),
+        key=lambda pair: pair[1],
+    )
+    heuristics = dict((n, v) for n, v, _ in between_rows)[HEURISTICS]
+    out.append(
+        [
+            f"Of the {len(between)} language models that answered the 100 between plays, "
+            f"{len(b_ok)} {'is' if len(b_ok) == 1 else 'are'} reliable with only the "
+            "game situation.",
+            f"{least[0]} gives up the least there, {sc.f2(least[1])} points, against "
+            f"{sc.f2(heuristics)} for the heuristics extracted from nfl4th.",
+        ]
+    )
     return out
 
 
-def report(rows, chooser_rows):
+def report(rows, chooser_rows, between, between_rows):
     nimble_cost = next(r["colab_dollars"] for r in rows if r["kind"] == SCORES)
     lines = [
         "# NFL fourth-down study: the results at a glance",
@@ -268,15 +389,18 @@ def report(rows, chooser_rows):
         "nfl4th is a public fourth-down model, and its win probabilities are the study's "
         "answer key. "
         "Each figure is the win probability a choice gives up against nfl4th's best action, "
-        "in percentage points per play. The plays are the 200 test plays of 2026. Lower is "
-        "better, and 0 "
+        "in percentage points per play. Tables 1 and 2 use the 200 test plays of 2026. "
+        "Tables 3 and 4 use the 100 between plays, on which nfl4th's two best actions differ "
+        "by 2 to 5 points. Lower is better, and 0 "
         "means nfl4th's best action every time. A bold figure is reliable: its whole 95% "
         "range lies under 1 point.",
         "",
         "## What the tables show",
         "",
     ]
-    for i, sentences in enumerate(findings(rows, chooser_rows), 1):
+    for i, sentences in enumerate(
+        findings(rows, chooser_rows, between, between_rows), 1
+    ):
         lines.append(f"{i}. " + " ".join(sentences))
     lines += [
         "",
@@ -287,14 +411,15 @@ def report(rows, chooser_rows):
         "models answered B and C, which the study calls E and F for them.",
         "",
         "| Model | Kind | B: situation only | C: plus success chances "
-        "| D: plus win probabilities | Seconds per call | Cost per 1,000 calls |",
-        "|---|---|---|---|---|---|---|",
+        "| D: plus win probabilities | Seconds per call | Cost per 1,000 calls "
+        "| Card energy per 1,000 decisions, Wh: total (above idle) |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
         f = r["figs"]
         lines.append(
             f"| {r['name']} | {r['kind']} | {cell(f['none'])} | {cell(f['components'])} "
-            f"| {cell(f['full'])} | {r['secs']:.1f} | {cost_cell(r)} |"
+            f"| {cell(f['full'])} | {r['secs']:.1f} | {cost_cell(r)} | {energy_cell(r)} |"
         )
     lines += [
         "",
@@ -304,6 +429,29 @@ def report(rows, chooser_rows):
         "|---|---|---|",
     ]
     for name, value, n in chooser_rows:
+        lines.append(f"| {name} | {sc.f2(value)} | {n} |")
+    lines += [
+        "",
+        "## Table 3. Language models on the 100 between plays",
+        "",
+        "Only these models answered the between plays, in the usual order of the actions.",
+        "",
+        "| Model | B: situation only | C: plus success chances | D: plus win probabilities |",
+        "|---|---|---|---|",
+    ]
+    for name, figs in between:
+        lines.append(
+            f"| {name} | {cell(figs['none'])} | {cell(figs['components'])} "
+            f"| {cell(figs['full'])} |"
+        )
+    lines += [
+        "",
+        "## Table 4. Choosers that use no language model, on the 100 between plays",
+        "",
+        "| Chooser | Points given up | Plays |",
+        "|---|---|---|",
+    ]
+    for name, value, n in between_rows:
         lines.append(f"| {name} | {sc.f2(value)} | {n} |")
     lines += [
         "",
@@ -321,6 +469,12 @@ def report(rows, chooser_rows):
         "the actions balanced (study log entries 19 and 26).",
         "- Seconds per call are wall-clock times on different servers, so they compare only "
         "roughly.",
+        "- A monitor read the card's power once a second, so energy exists only for the "
+        "Colab runs. Gemma 4 26B A4B with 4-bit weights ran on an A100 card, and Nimble and "
+        "its base model on an L4. OpenRouter reports no energy. The figure in brackets "
+        "leaves out the power the card draws while it holds the model but scores nothing.",
+        "- The Colab row of Gemma 4 26B A4B runs the same model with 4-bit weights, so the "
+        "findings count Gemma 4 26B A4B once.",
         "- Qwen 2.5 7B's figures come from its run on Colab, because OpenRouter answered too "
         f"few of its calls. Nimble's Colab time cost about ${nimble_cost:.3f} per 1,000 "
         "decisions.",
@@ -336,8 +490,10 @@ def report(rows, chooser_rows):
 
 
 def build():
-    rows, key, games = language_models()
-    return report(rows, choosers(key, games))
+    rows, key, games, by_order = language_models()
+    return report(
+        rows, choosers(key, games), between_models(by_order), between_choosers()
+    )
 
 
 def main():

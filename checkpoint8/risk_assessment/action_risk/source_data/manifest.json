@@ -1,0 +1,48 @@
+{
+  "sources": {
+    "play_by_play_2026.parquet": {
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
+      "bytes": 10122154,
+      "sha256": "8211d9a24b0e162732ccb048b8d416354b54e968a4b6fde1cde87059f4ae67ed"
+    },
+    "pre_computed_go_boost.rds": {
+      "url": "https://github.com/nflverse/nfl4th/releases/download/nfl4th_infrastructure/pre_computed_go_boost.rds",
+      "bytes": 1559865,
+      "sha256": "2b1ab98fd7fe986292b69534a8097f53dd3aca2251b0e77f7e0d3f97e1ffba0d"
+    },
+    "ep_model.rda": {
+      "url": "https://raw.githubusercontent.com/nflverse/fastrmodels/master/data/ep_model.rda",
+      "bytes": 2864452,
+      "sha256": "fa45093d478fdd4534fa48860678ff99d597a67c340821db075c47fdab9102af"
+    },
+    "fd_model.rds": {
+      "url": "https://github.com/nflverse/nfl4th/releases/download/model_archive/fd_model.rds",
+      "bytes": 9107324,
+      "sha256": "db1c1763e763df41e11e013088d77889ddf57f75025e8529e1f587e0c2c4c31a"
+    },
+    "punt_data.rds": {
+      "url": "https://raw.githubusercontent.com/nflverse/nfl4th/master/data-raw/punt_data.rds",
+      "bytes": 46612,
+      "sha256": "9ef19afb5f8dca144b686a19c05c5f9305a231070278365afaa98074ff4bf05d"
+    }
+  },
+  "inspection": {
+    "play_by_play_rows": 23822,
+    "play_by_play_columns": 372,
+    "matched_project_cases": 200,
+    "matched_cases_with_ep": 200,
+    "action_specific_ep_columns": [],
+    "rds_status": "Inspected using pyreadr 0.5.9; all 200 project cases match.",
+    "rds_rows": 51484,
+    "rds_columns": [
+      "game_id",
+      "play_id",
+      "go_boost",
+      "go_wp",
+      "punt_wp",
+      "fg_wp"
+    ],
+    "rds_matches_original_frozen_hash": false,
+    "published_ep_caveat": "Actual field-goal rows receive action-conditioned EP special handling in nflfastR."
+  }
+}

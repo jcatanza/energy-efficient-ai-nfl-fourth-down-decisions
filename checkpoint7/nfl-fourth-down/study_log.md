@@ -384,7 +384,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. Done on 12 November for Gemma 4 26B A4B with 4-bit weights (entries 28 and 29). The cost still needs the A100 rate reconciled (entry 29).
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Choose a conference venue, which Ian asks for.
-6. Get second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`). Lu Zhu declined on 11 November; Joseph asked Louis (entries 20 and 24).
+6. Done on 13 November: Louis independently made the second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`; entries 20 and 24).
 7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). Joseph decided on 12 November to skip it for the other reasoning models and the control, which would have cost about $1.90.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26).

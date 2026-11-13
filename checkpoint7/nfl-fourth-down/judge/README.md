@@ -49,6 +49,8 @@ arbitrarily.
 
 Joseph Catanzarite made the hand labels on both sheets. `hand_labels.json` in the study folder
 records who labeled every hand-labeled set, and a test fails when a labeled file is missing there.
+Louis Pierre independently labeled the second copy of sheet 2 in
+`labels_sheet_2_second.csv` on 13 November 2026.
 
 On sheet 2 the judge gave the exact same label on only 36 of 50 reasons; most misses were
 "argues for another" against "unclear". So the report does not split those two. Joseph Catanzarite

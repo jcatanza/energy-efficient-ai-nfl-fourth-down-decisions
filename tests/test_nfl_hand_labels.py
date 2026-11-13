@@ -59,10 +59,10 @@ class TestHandLabels(unittest.TestCase):
                 self.assertTrue(has_filled_labels(STUDY / rel))
                 self.assertTrue(entry["labeler"].strip())
 
-    def test_a_blank_sheet_needs_no_labeler(self):
-        self.assertFalse(
-            has_filled_labels(STUDY / "judge" / "labels_sheet_2_second.csv")
-        )
+    def test_the_second_sheet_labels_name_their_labeler(self):
+        rel = "judge/labels_sheet_2_second.csv"
+        self.assertTrue(has_filled_labels(STUDY / rel))
+        self.assertEqual(registry()[rel]["labeler"], "Louis Pierre")
 
     def test_the_label_id_column_is_not_a_label(self):
         self.assertEqual(label_columns(["﻿label_id", "your_label"]), ["your_label"])

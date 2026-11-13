@@ -16,6 +16,11 @@
       "commit": "81d8ca4"
     },
     {
+      "file": "judge/labels_sheet_2_second.csv",
+      "what": "Independent second labels for judge sheet 2: the action each of 50 rationales argues for",
+      "labeler": "Louis Pierre"
+    },
+    {
       "file": "facts/facts_sheet.csv",
       "what": "Facts sheet 1: whether the facts-check program is right or wrong about each of 50 replies",
       "labeler": "Joseph Catanzarite",

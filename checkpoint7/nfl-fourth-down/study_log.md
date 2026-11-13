@@ -37,6 +37,16 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 13 November 2026
 
+### 38. A runner for Together AI's Tev1 decision models
+
+Joseph Catanzarite approved a Colab run of Together AI's two decision models, Tev1 4B and Tev1 0.8B, on 13 November. Beside them run the Qwen3.5 models that Together AI retrained them from. `colab/run_tev1.py` scores the prompts, and `colab/make_tev1_notebook.py` builds `colab/nfl_tev1_colab.ipynb`. Nothing has run yet.
+
+- **Tev1 is a full retraining, not an add-on.** The repositories `togethercomputer/Tev1-4B-experimental` and `togethercomputer/Tev1-0.8B-experimental` hold complete weights for Qwen3.5-4B and Qwen3.5-0.8B. They hold no helper code and no checksums. The Ollama page of 30 September 2026 calls them adapters, but the repositories' files show otherwise.
+- **One method scores all four models.** Each prompt is the chat the Tev1 model cards ask for. It holds their system instruction, then the play, the question and the actions under the letters A, B and C. The runner reads each letter's probability as the first word of the reply and takes the most probable, as Nimble's helper does. It also counts the prompts on which a model's most probable next word is not a letter.
+- **The licence of the retrained weights is not final.** The model cards say it "is being finalized", and the Ollama page calls the code MIT. Qwen3.5 is under Apache 2.0. Joseph approved evaluating the models, and the study keeps its own records but no copy of the weights.
+- **The runner checks each download before it loads.** It pins each repository's revision. It refuses a download whose files differ from the published list or include any Python file. It also records every file's SHA-256 hash, because the repositories publish none.
+- **The run makes 9,024 prompts, the same 2,256 per model as Nimble's.** A pilot, a small trial run of 60 prompts, comes first.
+
 ### 37. Nimble beats its base model on the game situation alone, and loses to it with the success probabilities
 
 Joseph Catanzarite ran the Nimble notebook on a Colab L4 card on 13 November. The run used commit 83381ad, and `colab/run_nimble.py` is the same file at 775f62a. `colab/score_nimble.py` writes `results/nimble_scores.md`. The run's files are in `results/colab_nimble/`, copied unchanged from its Drive folder. Nimble and its base model, Qwen3.5-9B with the adapter switched off, each scored 2,256 prompts once, and every prompt gave a valid choice.
@@ -491,6 +501,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 18. Done on 13 November: the draft rules page is checked on 2014 to 2025 (entry 32), and Joseph approved a revised text the same day (entry 34).
 19. Done on 13 November: the Colab notebook compared Nimble with Qwen3.5-9B on an L4 card, and both are scored (entry 37).
 20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page.
+21. Run the Tev1 notebook on a Colab L4, the pilot and then the full run (Joseph), and score it as Nimble was scored (entry 38).
 
 ## Where earlier decisions are recorded
 

@@ -24,10 +24,10 @@ The build checks itself against the scorers' own files. The small models' rows o
 | `actions_offered` | The actions the play offers, in alphabetical order. The prompt's order differs in some runs, and the run's name says which order it used. |
 | `best` | nfl4th's best action: the offered action with the highest win probability. |
 | `coach_action` | The action the coach chose in the real game. |
-| `model_id` | The model's OpenRouter name. `qwen/qwen3.5-9b#reasoning-off` is Qwen3.5-9B with its reasoning switched off, run as a control. A Colab run uses the same name as OpenRouter, and the run's name says Colab. `bespokelabs/bespoke-nimble-9b` is Nimble, and `qwen/qwen3.5-9b#adapter-off` is its base model with Nimble's adapter switched off. |
+| `model_id` | The model's OpenRouter name. `qwen/qwen3.5-9b#reasoning-off` is Qwen3.5-9B with its reasoning switched off, run as a control. A Colab run uses the same name as OpenRouter, and the run's name says Colab. `bespokelabs/bespoke-nimble-9b` is Nimble, and `qwen/qwen3.5-9b#adapter-off` is its base model with Nimble's adapter switched off. `togethercomputer/tev1-4b-experimental` and `togethercomputer/tev1-0.8b-experimental` are Tev1 4B and Tev1 0.8B, and `qwen/qwen3.5-4b#tev1-prompt` and `qwen/qwen3.5-0.8b#tev1-prompt` are their base models, given the same prompt. |
 | `system` | B, C or D for the small and reasoning models; E or F for Claude Opus 5.5 and GPT-5.6 Sol. |
 | `condition` | The code's name for what the prompt adds to the game situation. `none` (systems B and E) adds nothing. `components` (systems C and F) adds the chance of making the first down and of making the field goal. `full` (system D) adds nfl4th's win probability after each action. |
-| `seed` | The call's random seed, 1, 2 or 3. Nimble and its base model score each prompt once, with no sampling, so their rows all have seed 1. |
+| `seed` | The call's random seed, 1, 2 or 3. Nimble, the Tev1 models and their base models score each prompt once, with no sampling, so their rows all have seed 1. |
 | `outcome` | `ok` for a valid reply. Otherwise: `empty` (no text), `not_json` (no JSON object in the text), `missing_field` (no action or no reason), `bad_action` (an action the play does not offer), or `call_error` (the call failed after its retries). |
 | `chosen` | The action a valid reply names; empty for an invalid reply. |
 | `picked_best` | `True` when `chosen` is `best`; empty for an invalid reply. |
@@ -58,4 +58,4 @@ An empty cell means the record has no value. The run "Reason before choice" and 
 - The file leaves out `results/date_test.jsonl`, because it asks the models about game dates and makes no fourth-down decision.
 - The file leaves out the baselines that use no language model. The trained models' choices are in `results/ml_baseline_choices.csv`, and `rules_page/score_rules_2026.py` scores the rules program.
 - The judge's verdict on whether a reason argues for its choice is in `results/judged_replies.csv`. The facts check is in `results/facts_replies.csv`.
-- Nimble's probability for each action stays in its run files in `results/colab_nimble/full/`, and `results/nimble_scores.md` scores the run.
+- Nimble's probability for each action stays in its run files in `results/colab_nimble/full/`, and `results/nimble_scores.md` scores the run. The Tev1 models' probabilities stay in `results/colab_tev1/full/`, and `results/tev1_scores.md` scores that run.

@@ -39,10 +39,19 @@ A valid reply is one whose outcome is `ok`.
 | 100 between plays | Nimble and its base model on Colab, actions in reverse order | `colab_nimble/full/nimble_between_reversed.jsonl` | 2 | 50 | 300 | 300 |
 | 100 between plays | Nimble and its base model on Colab, actions in rotation 2 | `colab_nimble/full/nimble_between_rotation2.jsonl` | 2 | 50 | 300 | 300 |
 | 100 between plays | Nimble and its base model on Colab, actions in rotation 3 | `colab_nimble/full/nimble_between_rotation3.jsonl` | 2 | 50 | 300 | 300 |
+| 200 test plays | Tev1 and its base models on Colab, pilot | `colab_tev1/pilot/tev1_200_usual.jsonl` | 4 | 5 | 60 | 60 |
+| 200 test plays | Tev1 and its base models on Colab, usual order | `colab_tev1/full/tev1_200_usual.jsonl` | 4 | 200 | 2,400 | 2,400 |
+| 200 test plays | Tev1 and its base models on Colab, actions in reverse order | `colab_tev1/full/tev1_200_reversed.jsonl` | 4 | 98 | 1,176 | 1,176 |
+| 200 test plays | Tev1 and its base models on Colab, actions in rotation 2 | `colab_tev1/full/tev1_200_rotation2.jsonl` | 4 | 102 | 1,224 | 1,224 |
+| 200 test plays | Tev1 and its base models on Colab, actions in rotation 3 | `colab_tev1/full/tev1_200_rotation3.jsonl` | 4 | 102 | 1,224 | 1,224 |
+| 100 between plays | Tev1 and its base models on Colab, usual order | `colab_tev1/full/tev1_between_usual.jsonl` | 4 | 100 | 1,200 | 1,200 |
+| 100 between plays | Tev1 and its base models on Colab, actions in reverse order | `colab_tev1/full/tev1_between_reversed.jsonl` | 4 | 50 | 600 | 600 |
+| 100 between plays | Tev1 and its base models on Colab, actions in rotation 2 | `colab_tev1/full/tev1_between_rotation2.jsonl` | 4 | 50 | 600 | 600 |
+| 100 between plays | Tev1 and its base models on Colab, actions in rotation 3 | `colab_tev1/full/tev1_between_rotation3.jsonl` | 4 | 50 | 600 | 600 |
 
-In all: 72,746 rows from 33 run files, 70,748 of them valid replies, from 17 model names.
+In all: 81,830 rows from 42 run files, 79,832 of them valid replies, from 21 model names.
 
-Outcomes: `bad_action` 1,062, `call_error` 542, `empty` 5, `missing_field` 11, `not_json` 378, `ok` 70,748.
+Outcomes: `bad_action` 1,062, `call_error` 542, `empty` 5, `missing_field` 11, `not_json` 378, `ok` 79,832.
 
 A repeated call leaves its earlier failed attempt in the run file. These earlier records are not rows: 502 in all, in `trial_reasoning_200_rest.jsonl` (162), `trial_large_200.jsonl` (1), `trial_200_position.jsonl` (11), `trial_200_position_bc.jsonl` (136), `trial_200_rotation2_bc.jsonl` (48), `trial_200_rotation3_bc.jsonl` (144).
 

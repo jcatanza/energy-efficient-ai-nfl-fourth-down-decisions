@@ -550,5 +550,74 @@ class PairingGuardTests(unittest.TestCase):
         self.assertIn('new Blob(["\\ufeff" + lines.join', mlp.build_page([]))
 
 
+def check_row(lid, hand, judge, chosen="punt", model="m/a"):
+    return {
+        "label_id": lid,
+        "hand": hand,
+        "judge": judge,
+        "chosen": chosen,
+        "result": None,
+        "model_id": model,
+    }
+
+
+class SecondLabelerTests(unittest.TestCase):
+    """Study log entry 41: sheet 2 labeled twice, counted on models still in the study."""
+
+    RETIRED = next(iter(jr.rt.RETIRED))
+
+    def lines(self, first, second):
+        return "\n".join(sj.second_labeler_lines(first, second, "Ann", "Ben"))
+
+    def test_counts_leave_out_retired_models(self):
+        first = [
+            check_row("M01", "punt", "punt"),
+            check_row("M02", "punt", "unclear"),
+            check_row("M03", "field_goal", "punt", model=self.RETIRED),
+        ]
+        second = [
+            check_row("M01", "punt", "punt"),
+            check_row("M02", "unclear", "unclear"),
+            check_row("M03", "punt", "punt", model=self.RETIRED),
+        ]
+        text = self.lines(first, second)
+        self.assertIn(
+            "leave out the 1 reasons from retired models, so they cover 2", text
+        )
+        self.assertIn("| Ann and the judge | 1 of 2 | 1 of 2 |", text)
+        self.assertIn("| Ben and the judge | 2 of 2 | 2 of 2 |", text)
+        self.assertIn("| Ann and Ben | 1 of 2 | 1 of 2 |", text)
+        self.assertNotIn("different yes/no answers", text)
+
+    def test_where_the_second_labeler_and_the_judge_split(self):
+        first = [check_row("M01", "punt", "punt"), check_row("M02", "unclear", "punt")]
+        second = [
+            check_row("M01", "unclear", "punt"),
+            check_row("M02", "field_goal", "punt"),
+        ]
+        text = self.lines(first, second)
+        self.assertIn("On the 2 reasons where Ben and the judge give different", text)
+        self.assertIn("Ann gives the judge's answer on 1.", text)
+        self.assertIn("| M02 | m/a | punt | field_goal | punt | unclear |", text)
+
+    def test_copies_that_do_not_pair_are_refused(self):
+        with self.assertRaises(ValueError):
+            self.lines(
+                [check_row("M01", "punt", "punt")], [check_row("M02", "punt", "punt")]
+            )
+
+    def test_labelers_come_from_the_record(self):
+        self.assertEqual(sj.labeler_of(jr.SHEET2), "Joseph Catanzarite")
+        self.assertEqual(sj.labeler_of(sj.SHEET2_SECOND), "Louis Pierre")
+
+    def test_the_committed_report_scores_louis_on_the_27_reasons(self):
+        text = sj.OUT_MD.read_text(encoding="utf-8")
+        self.assertIn("so they cover 27 reasons", text)
+        self.assertIn("| Louis Pierre and the judge | 20 of 27 | 15 of 27 |", text)
+        self.assertIn(
+            "| Joseph Catanzarite and Louis Pierre | 21 of 27 | 18 of 27 |", text
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

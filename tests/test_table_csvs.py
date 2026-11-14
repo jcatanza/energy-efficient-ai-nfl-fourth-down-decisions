@@ -28,7 +28,7 @@ def expected_files():
 class CommittedCsvFilesTest(unittest.TestCase):
     def test_every_table_of_every_registered_page_has_its_current_csv(self):
         files = expected_files()
-        self.assertEqual(len(files), 28)
+        self.assertEqual(len(files), 34)
         for name, text in files.items():
             path = tc.TABLES / name
             self.assertTrue(path.exists(), name)

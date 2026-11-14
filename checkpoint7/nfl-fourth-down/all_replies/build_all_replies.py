@@ -146,6 +146,22 @@ RUNS = (
         for ps in ("200", "between")
         for order in ("usual", "reversed", "rotation 2", "rotation 3")
     ),
+    # Tev1 4B, Tev1 0.8B and their Qwen3.5 base models, scored the same way on Colab
+    # (colab/run_tev1.py; study log entry 42).
+    (
+        "colab_tev1/pilot/tev1_200_usual.jsonl",
+        TEST_200,
+        "Tev1 and its base models on Colab, pilot",
+    ),
+    *(
+        (
+            f"colab_tev1/full/tev1_{ps}_{order.replace(' ', '')}.jsonl",
+            TEST_200 if ps == "200" else BETWEEN_100,
+            f"Tev1 and its base models on Colab, {NIMBLE_ORDERS[order]}",
+        )
+        for ps in ("200", "between")
+        for order in ("usual", "reversed", "rotation 2", "rotation 3")
+    ),
 )
 # Qwen 2.5 7B's OpenRouter replies on the 200 plays: OpenRouter answered only 1,259 of its
 # 1,800 calls, so results/scores_200.md takes this model's replies from the Colab run instead.

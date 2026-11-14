@@ -24,6 +24,19 @@ NIMBLE_NAMES = {
     "Nimble (Bespoke-Nimble-9B)": "Nimble (Bespoke-Nimble-9B)",
     "Qwen3.5-9B, scoring the actions without Nimble": "Qwen3.5-9B, adapter off",
 }
+# The page's name -> (the name in results/tev1_scores.md, the model ID in the run files).
+TEV1 = {
+    "Tev1 4B": ("Tev1 4B", "togethercomputer/tev1-4b-experimental"),
+    "Qwen3.5-4B (Tev1 4B's base model)": (
+        "Qwen3.5-4B, its base model",
+        "qwen/qwen3.5-4b#tev1-prompt",
+    ),
+    "Tev1 0.8B": ("Tev1 0.8B", "togethercomputer/tev1-0.8b-experimental"),
+    "Qwen3.5-0.8B (Tev1 0.8B's base model)": (
+        "Qwen3.5-0.8B, its base model",
+        "qwen/qwen3.5-0.8b#tev1-prompt",
+    ),
+}
 
 
 def table_after(text, heading):
@@ -58,6 +71,8 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
         cls.rules_200 = {r[0]: r for r in table_after(scores, "## Rules that need")}
         nimble = (RESULTS / "nimble_scores.md").read_text(encoding="utf-8")
         cls.nimble = {(r[0], r[1]): r for r in table_after(nimble, "## Table 1.")}
+        tev1 = (RESULTS / "tev1_scores.md").read_text(encoding="utf-8")
+        cls.tev1 = {(r[0], r[1]): r for r in table_after(tev1, "## Table 1.")}
         rules = (RESULTS / "rules_2026_score.md").read_text(encoding="utf-8")
         cls.rules_2026 = {
             r[1]: r
@@ -78,11 +93,13 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
 
     def test_every_language_model_figure_and_bold_matches(self):
         letters = {"B": ("B", "E"), "C": ("C", "F"), "D": ("D",)}
-        self.assertEqual(len(self.models), 17)
+        self.assertEqual(len(self.models), 21)
         for name, _kind, b, c, d, secs, cost, _energy, _above in self.models:
             for col, cell in zip("BCD", (b, c, d)):
                 if name in NIMBLE_NAMES:
                     src = self.nimble[(NIMBLE_NAMES[name], col)][3]
+                elif name in TEV1:
+                    src = self.tev1[(TEV1[name][0], col)][3]
                 elif name == GEMMA_COLAB:
                     src = self.gemma_colab[col][2]
                 else:
@@ -96,7 +113,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
                 self.assertEqual(
                     cell.startswith("**"), range_top(src) < 1.0, (name, col)
                 )
-            if name not in NIMBLE_NAMES and name != GEMMA_COLAB:
+            if name not in NIMBLE_NAMES and name not in TEV1 and name != GEMMA_COLAB:
                 published = self.cost[name]
                 self.assertEqual(secs, published[2], name)
                 expected = (
@@ -150,6 +167,10 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
                 "qwen/qwen3.5-9b#adapter-off"
             ],
         }
+        tev1 = json.loads(
+            (RESULTS / "colab_tev1" / "full" / "run_info.json").read_text()
+        )
+        expected.update({name: tev1[model] for name, (_, model) in TEV1.items()})
         for name, info in expected.items():
             n = info["valid_replies"]
             want = (
@@ -161,13 +182,17 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
         self.assertEqual(set(others), {("not measured", "not measured")})
 
     def test_between_plays_match_the_re_averaging_report_and_the_csv(self):
-        self.assertEqual(len(self.between), 6)
+        self.assertEqual(len(self.between), 10)
+        runs = (
+            "Nimble and its base model on Colab, usual order",
+            "Tev1 and its base models on Colab, usual order",
+        )
         nimble = {}
         with open(RESULTS / "all_replies.csv", encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 if (
                     r["plays"] == "100 between plays"
-                    and r["run"] == "Nimble and its base model on Colab, usual order"
+                    and r["run"] in runs
                     and r["outcome"] == "ok"
                 ):
                     key = (r["model_id"], r["system"])
@@ -175,6 +200,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
         ids = {
             "Nimble (Bespoke-Nimble-9B)": "bespokelabs/bespoke-nimble-9b",
             "Qwen3.5-9B, scoring the actions without Nimble": "qwen/qwen3.5-9b#adapter-off",
+            **{name: model for name, (_, model) in TEV1.items()},
         }
         for name, b, c, d in self.between:
             for col, cell in zip("BCD", (b, c, d)):

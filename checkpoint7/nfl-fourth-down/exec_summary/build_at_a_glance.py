@@ -3,7 +3,8 @@
 Joseph Catanzarite asked on 13 November 2026 for a compact, readable summary of the model
 results for the team, beside the full table of replies in results/all_replies.csv. Every
 number here comes from the study's own scorers, called as functions: scores_200/score_200.py
-for the language models, colab/score_nimble.py for Nimble and its base model, and
+for the language models, colab/score_nimble.py for Nimble and its base model,
+colab/score_tev1.py for the Tev1 models and their base models, and
 rules_page/score_rules_2026.py and ml_baseline/ for the choosers that use no language model.
 The findings are written from the same numbers, so a later result changes their words as well
 as their figures.
@@ -38,11 +39,12 @@ import score_gemma4_colab as g4  # noqa: E402
 import score_nimble as sn  # noqa: E402
 import score_real_mix as rm  # noqa: E402
 import score_rules_2026 as sr  # noqa: E402
+import score_tev1 as t1  # noqa: E402
 import score_trial as st  # noqa: E402
 import table_csvs  # noqa: E402
 
 OUT_MD = STUDY / "results" / "at_a_glance.md"
-AS_OF = "study log entry 37, 13 November 2026"
+AS_OF = "study log entry 42, 14 November 2026"
 CONDITIONS = ("none", "components", "full")
 SMALL_AT_ONCE = "Small, answers at once"
 SMALL_REASONS = "Small, reasons first"
@@ -53,6 +55,12 @@ KINDS = (("small", SMALL_AT_ONCE), ("reasoning", SMALL_REASONS), ("large", LARGE
 NIMBLE_NAMES = {
     sn.NIMBLE: "Nimble (Bespoke-Nimble-9B)",
     sn.BASE: "Qwen3.5-9B, scoring the actions without Nimble",
+}
+TEV1_NAMES = {
+    t1.TEV1_4B: "Tev1 4B",
+    t1.QWEN_4B: "Qwen3.5-4B (Tev1 4B's base model)",
+    t1.TEV1_08B: "Tev1 0.8B",
+    t1.QWEN_08B: "Qwen3.5-0.8B (Tev1 0.8B's base model)",
 }
 COACH = "Coach's real choice (plays where it was an offered action)"
 HEURISTICS = "Heuristics extracted from nfl4th"
@@ -132,6 +140,27 @@ def language_models():
                 "energy": per_thousand(r),
             }
         )
+    by_order_tev1 = sn.scored_by_order(t1.load_records(), key_all)
+    _, rebuilt_tev1 = t1.rebuild()  # raises if a figure differs from run_info
+    for model, name in TEV1_NAMES.items():
+        r = rebuilt_tev1[model]
+        rows.append(
+            {
+                "name": name,
+                "kind": SCORES,
+                "figs": {
+                    c: sc.model_scores(
+                        sn.pick(by_order_tev1["usual"], model, c, "c"), games
+                    )
+                    for c in CONDITIONS
+                },
+                "secs": r["latency_median_s"],
+                "dollars": None,
+                "colab": True,
+                "colab_dollars": 1000 * r["cost_usd"] / r["valid_replies"],
+                "energy": per_thousand(r),
+            }
+        )
     return rows, key, games, by_order
 
 
@@ -163,6 +192,15 @@ def between_models(by_order):
     for model, name in NIMBLE_NAMES.items():
         figs = {
             c: sc.model_scores(sn.pick(by_order["usual"], model, c, "b"), games_all)
+            for c in CONDITIONS
+        }
+        out.append((name, figs))
+    by_order_tev1 = sn.scored_by_order(t1.load_records(), key_all)
+    for model, name in TEV1_NAMES.items():
+        figs = {
+            c: sc.model_scores(
+                sn.pick(by_order_tev1["usual"], model, c, "b"), games_all
+            )
             for c in CONDITIONS
         }
         out.append((name, figs))
@@ -340,6 +378,39 @@ def findings(all_rows, chooser_rows, between, between_rows):
         ]
     )
 
+    t4, b4 = by_name[TEV1_NAMES[t1.TEV1_4B]], by_name[TEV1_NAMES[t1.QWEN_4B]]
+    t08, b08 = by_name[TEV1_NAMES[t1.TEV1_08B]], by_name[TEV1_NAMES[t1.QWEN_08B]]
+    choices = t1.choice_counts(t1.load_records()[("200", "usual")])
+    always = [
+        TEV1_NAMES[m]
+        for m in (t1.TEV1_4B, t1.TEV1_08B)
+        if choices[(m, "none")]["try_for_first_down"]
+        == sum(choices[(m, "none")].values())
+    ]
+    always_try = dict((n, v) for n, v, _ in chooser_rows)[ALWAYS_TRY]
+    out.append(
+        [
+            "Tev1 4B and Tev1 0.8B, from Together AI, are Qwen3.5-4B and Qwen3.5-0.8B "
+            "retrained in full to make decisions.",
+            "They are scored the way Nimble is, beside the models they were retrained from.",
+            *(
+                [
+                    f"With only the game situation, {names(always)} "
+                    f"{'tries' if len(always) == 1 else 'try'} for a first down on every play, "
+                    f"so {'it gives' if len(always) == 1 else 'each gives'} up "
+                    f"{sc.f2(always_try)} points, as the rule of always trying does."
+                ]
+                if always
+                else []
+            ),
+            f"With the success chances, Tev1 4B gives up {sc.f2(given(t4['figs']['components']))}"
+            f" points, against {sc.f2(given(b4['figs']['components']))} for Qwen3.5-4B.",
+            f"With the win probabilities, Tev1 0.8B gives up "
+            f"{sc.f2(given(t08['figs']['full']))}, against "
+            f"{sc.f2(given(b08['figs']['full']))} for Qwen3.5-0.8B.",
+        ]
+    )
+
     at_once = [r for r in rows if r["kind"] == SMALL_AT_ONCE]
     reasons = [r for r in rows if r["kind"] == SMALL_REASONS]
     opus = by_name["Claude Opus 5.5"]
@@ -358,6 +429,8 @@ def findings(all_rows, chooser_rows, between, between_rows):
         GEMMA_COLAB: "Gemma 4 26B A4B with 4-bit weights",
         NIMBLE_NAMES[sn.NIMBLE]: "Nimble",
         NIMBLE_NAMES[sn.BASE]: "Nimble's base model",
+        TEV1_NAMES[t1.QWEN_4B]: "Qwen3.5-4B",
+        TEV1_NAMES[t1.QWEN_08B]: "Qwen3.5-0.8B",
     }
     measured = [r for r in all_rows if r["energy"] is not None]
     out.append(
@@ -534,8 +607,8 @@ def report(rows, chooser_rows, between, between_rows):
         "",
         "- A valid reply names an offered action in the requested form. A model's figure "
         "averages its valid replies over three runs with different random seeds. "
-        "Nimble and its base model score each prompt once, so their figures have one value "
-        "per play.",
+        "Nimble, the Tev1 models and their base models score each prompt once, so their "
+        "figures have one value per play.",
         "- The reliable check here comes before the Holm adjustment, a correction for "
         "running many tests at once. Which "
         "results that adjustment counts together is still open (study log, open item 11).",
@@ -545,8 +618,8 @@ def report(rows, chooser_rows, between, between_rows):
         "- Seconds per call are wall-clock times on different servers, so they compare only "
         "roughly.",
         "- A monitor read the card's power once a second, so energy exists only for the "
-        "Colab runs. Gemma 4 26B A4B with 4-bit weights ran on an A100 card, and Nimble and "
-        "its base model on an L4. OpenRouter reports no energy. Idle is the power the card "
+        "Colab runs. Gemma 4 26B A4B with 4-bit weights ran on an A100 card, and Nimble, the "
+        "Tev1 models and their base models on an L4. OpenRouter reports no energy. Idle is the power the card "
         "draws while it holds the model in memory but makes no decisions. Energy above idle "
         "leaves that out, so it is the extra energy the decisions themselves cost.",
         "- The Colab row of Gemma 4 26B A4B runs the same model with 4-bit weights, so the "
@@ -559,7 +632,8 @@ def report(rows, chooser_rows, between, between_rows):
         "- Llama 3.2 1B left the study, because its choices follow its random seed rather "
         "than the play.",
         "- The full figures, with their 95% ranges, are in `results/scores_200.md`, "
-        "`results/nimble_scores.md` and `results/rules_2026_score.md`. Every model reply is "
+        "`results/nimble_scores.md`, `results/tev1_scores.md` and "
+        "`results/rules_2026_score.md`. Every model reply is "
         "a row of `results/all_replies.csv`.",
     ]
     return "\n".join(lines) + "\n"

@@ -37,6 +37,35 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 14 November 2026
 
+### 42. With only the game situation, both Tev1 models always try for a first down
+
+Joseph Catanzarite ran `colab/nfl_tev1_colab.ipynb` on a Colab L4 card on 14 November, at commit b31fdfd, after a pilot, a small trial run of 60 prompts. Four models each scored the same 2,256 prompts as Nimble. They are Tev1 4B and Tev1 0.8B, and Qwen3.5-4B and Qwen3.5-0.8B, the models Together AI retrained them from. `colab/score_tev1.py` writes `results/tev1_scores.md` from the run files in `results/colab_tev1/`, copied unchanged from the run's Drive folder.
+
+- **Every prompt gave a valid choice, in the models' own format.** All 9,024 prompts gave one, and on every prompt each model's most probable next token was an option letter. On 288 prompts two actions tied for the top probability, and every tie went to the action listed first.
+- **With only the game situation, both Tev1 models try for a first down on all 200 test plays.** So each gives up 2.57 points, exactly what the rule "always try for a first down" gives up. Their base models give up 2.58 (Qwen3.5-4B) and 2.65 (Qwen3.5-0.8B). None of the four is reliable in system B.
+- **With the success probabilities, Tev1 4B is no better than its base model.** In system C, Tev1 4B gives up 0.75 (95% range 0.47 to 1.11) and Qwen3.5-4B 0.67 (0.38 to 1.02), and neither is reliable. Tev1 0.8B still tries for a first down on 199 of the 200 plays and gives up 2.55.
+- **With the win probabilities, Tev1 0.8B beats its base model.** In system D, Tev1 0.8B gives up 0.49 and is reliable, while Qwen3.5-0.8B gives up 1.24 and is not. Paired by play, Tev1 0.8B minus its base model is -0.75 (-1.16 to -0.34), p < 0.001. The other five differences have p = 1.000. Both 4B models give up 0.00 in D.
+- **The retraining makes the choices depend far less on the order of the actions.** In system B, Tev1 4B picks the same action in every order on 217 of the 300 plays, against 51 for its base model. Tev1 0.8B does so on 296, against 140. Balanced for order and re-averaged to the real mix of 2026 plays, Tev1 4B gives up 1.65 in B. Its base model gives up 2.51, and neither is reliable. In C both are reliable, at 0.70 and 0.59.
+- **The Holm adjustment runs over each table's own results.** Table 1 adjusts the reliable check over its 12 results, and Table 3 adjusts the 6 differences, as `results/nimble_scores.md` adjusts its own tables.
+- **Each Tev1 model runs at its base model's speed and energy.** The median prompt took 0.138 seconds for Tev1 4B, 0.137 for Qwen3.5-4B and 0.099 for both 0.8B models. Per 1,000 decisions, the card used 2.8 Wh for each 4B model and 1.5 Wh for each 0.8B model. The Colab session took 0.50 hours and cost $0.098.
+- **The results page and the table of all replies now include the run.** `results/at_a_glance.md` adds the four models, and `results/all_replies.csv` holds 81,830 rows from 42 run files.
+
+### 41. A second labeler agrees with the judge on 20 of 27 sheet-2 reasons, and with the first labeler on 21
+
+Louis Pierre labeled judge sheet 2 a second time on 13 November, independently, in `judge/labels_sheet_2_second.csv` (open item 6). Each label names the action a reason argues for, or "unclear". `judge/score_judge.py` now scores the second copy in `results/judge_scores.md`, and `hand_labels.json` names both labelers.
+
+- **The counts cover the 27 reasons from models still in the study.** Llama 3.2 1B wrote the other 23 of the 50, and every check leaves out a retired model (Terms: retired models; entry 27). Its share is large because sheet 2 holds every reason the judge flagged as arguing for another action or as unclear. Llama 3.2 1B wrote 18 of those 29 flagged reasons, from only 374 of the 3,068 valid replies.
+
+| Pair | Yes/no answer agrees | Exact label agrees |
+|---|---|---|
+| Joseph Catanzarite and the judge | 24 of 27 | 21 of 27 |
+| Louis Pierre and the judge | 20 of 27 | 15 of 27 |
+| Joseph Catanzarite and Louis Pierre | 21 of 27 | 18 of 27 |
+
+- **The judge is about as close to each labeler as the labelers are to each other.** On the yes/no question, the judge agrees with the two labelers on 22 of 27 on average, and the two labelers agree on 21. Of the 27 reasons, 11 are ones the judge flagged, and the two labelers differ on 6 of the 27.
+- **Where Louis and the judge differ, Joseph mostly gives the judge's answer.** They differ on 7 reasons, and Joseph gives the judge's answer on 5.
+- **These counts get no verdict.** The pass mark of 45 (set arbitrarily) applies to a whole sheet of 50, and the 27 reasons are not one.
+
 ### 40. Each call now keeps its OpenRouter ID and two of OpenRouter's own times
 
 Lu Zhu asked on 13 November which latency figures to keep with our results, and left the choice to Joseph Catanzarite. OpenRouter keeps its own record of every call. Its documentation lists three times in milliseconds, `latency`, `generation_time` and `moderation_latency`, but does not say what each one measures. On 14 November `openrouter_times/latency_probe.py` sent three calls to find out, all on play c01 in system C with seed 1. Its results are in `openrouter_times/probe_2026-11-14.json`, and the three calls cost $0.0004. A streamed call sends the reply in pieces as the model writes it, so our clock can time the first piece.
@@ -514,7 +543,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. Done on 12 November for Gemma 4 26B A4B with 4-bit weights (entries 28 and 29). The cost still needs the A100 rate reconciled (entry 29). On 12 November Joseph read the rate in Colab's Resources panel. On Colab Pro, the A100 with 40 GB costs 6.73 compute units an hour. A unit costs $0.10, so an hour costs about $0.67. Reconciling it with the 16.73 of step 1 waits for the next A100 session. Joseph decided on 13 November that the Colab result goes into the paper, due 26 November.
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Done on 13 November: Joseph accepted the ICLR 2027 workshop as the venue Ian asks for, with the Connecticut Sports Analytics Symposium poster of 22 March 2027 as the backup.
-6. Done on 13 November: Louis independently made the second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`; entries 20 and 24).
+6. Done on 13 November: Louis independently made the second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`; entries 20 and 24). Louis labeled all 50 rows, and entry 41 scores the 27 from models still in the study.
 7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). Joseph decided on 12 November to skip it for the other reasoning models and the control, which would have cost about $1.90.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26).
@@ -529,7 +558,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 18. Done on 13 November: the draft rules page is checked on 2014 to 2025 (entry 32), and Joseph approved a revised text the same day (entry 34).
 19. Done on 13 November: the Colab notebook compared Nimble with Qwen3.5-9B on an L4 card, and both are scored (entry 37).
 20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page.
-21. Run the Tev1 notebook on a Colab L4, the pilot and then the full run (Joseph), and score it as Nimble was scored (entry 38).
+21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and `colab/score_tev1.py` scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 
 ## Where earlier decisions are recorded

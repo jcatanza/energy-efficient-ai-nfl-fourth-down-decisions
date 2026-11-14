@@ -23,13 +23,17 @@ The report (results/judge_scores.md) gives:
   4. the average win probability given up, for replies that argue for their choice and for those
      that do not;
   5. for the condition with actions' win probabilities, whether the figures each reason cites
-     favor its choice (own_numbers.py; no model call).
+     favor its choice (own_numbers.py; no model call);
+  6. once a second person has labeled every row of judge/labels_sheet_2_second.csv, how the two
+     labelers and the judge agree on sheet 2, counted only on reasons from models still in the
+     study (study log entry 41). hand_labels.json names each labeler.
 
     python judge/score_judge.py
 """
 
 import argparse
 import csv
+import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -46,6 +50,9 @@ import score_trial as st  # noqa: E402
 JUDGE = STUDY / "results" / "judge.jsonl"
 OUT_MD = STUDY / "results" / "judge_scores.md"
 OUT_CSV = STUDY / "results" / "judged_replies.csv"
+# The second labeler's copy of sheet 2: the same 50 rows in the same order, labeled by someone else.
+SHEET2_SECOND = HERE / "labels_sheet_2_second.csv"
+HAND_LABELS = STUDY / "hand_labels.json"
 PASS_MARK = 45  # of the 50 hand labels; set arbitrarily
 
 RESULTS = ("argues for choice", "argues for another", "unclear", "judge failed")
@@ -191,6 +198,7 @@ def label_check(sample, labels, rows, prefix="L", reasons=None):
                 "judge": row["run1"],
                 "chosen": row["chosen"],
                 "result": row["result"],
+                "model_id": rep["model_id"],
             }
         )
     return out
@@ -285,6 +293,79 @@ def check2_lines(check2):
     return lines
 
 
+def labeler_of(path):
+    """The labeler hand_labels.json names for a sheet, given as a path in the study folder."""
+    rel = Path(path).resolve().relative_to(STUDY).as_posix()
+    for s in json.loads(HAND_LABELS.read_text(encoding="utf-8"))["sets"]:
+        if s["file"] == rel:
+            return s["labeler"]
+    raise ValueError(f"{rel} is not in hand_labels.json")
+
+
+def second_labeler_lines(first, second, first_by=None, second_by=None):
+    """Sheet 2 labeled twice: both labelers and the judge, on reasons from models still in the study.
+
+    first and second are label_check results for the same draw, row for row. A reason from a
+    retired model (run_trial.RETIRED) is left out of every count, as every sample and check of
+    the study leaves it out. The pass mark applies to a whole sheet of 50, so these counts get no
+    verdict.
+    """
+    first_by = first_by or labeler_of(jr.SHEET2)
+    second_by = second_by or labeler_of(SHEET2_SECOND)
+    if [c["label_id"] for c in first] != [c["label_id"] for c in second]:
+        raise ValueError("the two copies of sheet 2 do not pair row for row")
+    pairs = [
+        (a, b) for a, b in zip(first, second) if a["model_id"] not in jr.rt.RETIRED
+    ]
+    a_rows, b_rows = [a for a, _ in pairs], [b for _, b in pairs]
+    n, left_out = len(pairs), len(first) - len(pairs)
+
+    def says_yes(label, c):
+        return label == c["chosen"]
+
+    both_yes_no = sum(
+        says_yes(a["hand"], a) == says_yes(b["hand"], b) for a, b in pairs
+    )
+    both_exact = sum(a["hand"] == b["hand"] for a, b in pairs)
+    split = [
+        (a, b)
+        for a, b in pairs
+        if b["judge"] is not None and says_yes(b["hand"], b) != says_yes(b["judge"], b)
+    ]
+    sides = sum(says_yes(a["hand"], a) == says_yes(a["judge"], a) for a, _ in split)
+    lines = [
+        "### Second sheet, labeled a second time",
+        "",
+        f"{second_by} labeled sheet 2 independently. The counts below leave out the {left_out} "
+        f"reasons from retired models, so they cover {n} reasons. The pass mark of {PASS_MARK} "
+        "applies to a whole sheet of 50, so these counts get no verdict.",
+        "",
+        "| Pair | Yes/no answer agrees | Exact label agrees |",
+        "|---|---|---|",
+        f"| {first_by} and the judge | {yes_no_agreement(a_rows)} of {n} "
+        f"| {sum(c['hand'] == c['judge'] for c in a_rows)} of {n} |",
+        f"| {second_by} and the judge | {yes_no_agreement(b_rows)} of {n} "
+        f"| {sum(c['hand'] == c['judge'] for c in b_rows)} of {n} |",
+        f"| {first_by} and {second_by} | {both_yes_no} of {n} | {both_exact} of {n} |",
+        "",
+    ]
+    if split:
+        lines += [
+            f"On the {len(split)} reasons where {second_by} and the judge give different yes/no "
+            f"answers, {first_by} gives the judge's answer on {sides}.",
+            "",
+            f"| Label | Model | Model's choice | {second_by} | Judge | {first_by} |",
+            "|---|---|---|---|---|---|",
+        ]
+        lines += [
+            f"| {b['label_id']} | {MODEL_NAMES.get(b['model_id'], b['model_id'])} "
+            f"| {b['chosen']} | {b['hand']} | {b['judge']} | {a['hand']} |"
+            for a, b in split
+        ]
+        lines.append("")
+    return lines
+
+
 def other_trial_report(rows):
     """The report for a trial other than the main one: the hand labels were drawn from the main
     trial, so the section that checks them is replaced by a note."""
@@ -308,7 +389,7 @@ def other_trial_report(rows):
     return text[:start] + note + text[end:]
 
 
-def report(rows, check, check2=None):
+def report(rows, check, check2=None, second=None):
     lines = []
     w = lines.append
     w("# Argues for choice: does the reason argue for the action the model chose?")
@@ -354,6 +435,8 @@ def report(rows, check, check2=None):
                 )
     w("")
     lines.extend(check2_lines(check2))
+    if check2 is not None and second is not None:
+        lines.extend(second_labeler_lines(check2, second))
     w("## The judge against itself")
     w("")
     same, both = self_agreement(rows)
@@ -515,7 +598,18 @@ def main():
                 "M",
                 read_reasons(jr.SHEET2),
             )
-    OUT_MD.write_text(report(rows, check, check2), encoding="utf-8")
+    second = None
+    if check2 is not None and SHEET2_SECOND.exists():
+        labels_second = read_labels(SHEET2_SECOND)
+        if labels_second is not None:
+            second = label_check(
+                draw_sample_2(replies, rows),
+                labels_second,
+                rows,
+                "M",
+                read_reasons(SHEET2_SECOND),
+            )
+    OUT_MD.write_text(report(rows, check, check2, second), encoding="utf-8")
     write_csv(rows)
     print(f"wrote {OUT_MD} and {OUT_CSV}")
 

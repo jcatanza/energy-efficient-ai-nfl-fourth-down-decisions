@@ -24,10 +24,10 @@ The build checks itself against the scorers' own files. The small models' rows o
 | `actions_offered` | The actions the play offers, in alphabetical order. The prompt's order differs in some runs, and the run's name says which order it used. |
 | `best` | nfl4th's best action: the offered action with the highest win probability. |
 | `coach_action` | The action the coach chose in the real game. |
-| `model_id` | The model's OpenRouter name. `qwen/qwen3.5-9b#reasoning-off` is Qwen3.5-9B with its reasoning switched off, run as a control. A Colab run uses the same name as OpenRouter, and the run's name says Colab. |
+| `model_id` | The model's OpenRouter name. `qwen/qwen3.5-9b#reasoning-off` is Qwen3.5-9B with its reasoning switched off, run as a control. A Colab run uses the same name as OpenRouter, and the run's name says Colab. `bespokelabs/bespoke-nimble-9b` is Nimble, and `qwen/qwen3.5-9b#adapter-off` is its base model with Nimble's adapter switched off. |
 | `system` | B, C or D for the small and reasoning models; E or F for Claude Opus 5.5 and GPT-5.6 Sol. |
 | `condition` | The code's name for what the prompt adds to the game situation. `none` (systems B and E) adds nothing. `components` (systems C and F) adds the chance of making the first down and of making the field goal. `full` (system D) adds nfl4th's win probability after each action. |
-| `seed` | The call's random seed, 1, 2 or 3. |
+| `seed` | The call's random seed, 1, 2 or 3. Nimble and its base model score each prompt once, with no sampling, so their rows all have seed 1. |
 | `outcome` | `ok` for a valid reply. Otherwise: `empty` (no text), `not_json` (no JSON object in the text), `missing_field` (no action or no reason), `bad_action` (an action the play does not offer), or `call_error` (the call failed after its retries). |
 | `chosen` | The action a valid reply names; empty for an invalid reply. |
 | `picked_best` | `True` when `chosen` is `best`; empty for an invalid reply. |
@@ -42,7 +42,7 @@ The build checks itself against the scorers' own files. The small models' rows o
 | `finish_reason` | Why the reply ended, as the server reported it: `stop` at its natural end, `length` at the token limit. |
 | `timestamp` | When the runner wrote the record, in UTC. |
 
-An empty cell means the record has no value. The run "Reason before choice" and the small models' rows on c01 to c50 have no `cost_usd` and no `reasoning_tokens`. The Colab runs have no `cost_usd`, because OpenRouter did not serve them, and Qwen 2.5 7B on Colab also has no `reasoning_tokens`. A failed call has no tokens and no provider.
+An empty cell means the record has no value. The run "Reason before choice" and the small models' rows on c01 to c50 have no `cost_usd` and no `reasoning_tokens`. The Colab runs have no `cost_usd`, because OpenRouter did not serve them, and Qwen 2.5 7B on Colab also has no `reasoning_tokens`. A failed call has no tokens and no provider. Nimble's rows have input tokens and time only, because Nimble writes no text and runs without a server.
 
 ## Before averaging rows
 
@@ -50,7 +50,7 @@ An empty cell means the record has no value. The run "Reason before choice" and 
 2. **Qwen 2.5 7B has two runs on the 200 test plays.** OpenRouter answered only 1,259 of its 1,800 calls, so `results/scores_200.md` uses its Colab run instead.
 3. **The trial of 8 November is part of the 200-play run.** Its replies are the rows of "Small models" and of Qwen 2.5 7B on OpenRouter on c01 to c50. The large models' 50-play replies are the rows of "Large models" on c01 to c50.
 4. **Llama 3.2 1B's rows stay in.** Its choices follow its random seed rather than the play. So the paper leaves it out of each group's average (study log entries 11 and 27).
-5. **A pilot is a small trial run before the full run.** The three pilots asked 5, 5 and 10 plays.
+5. **A pilot is a small trial run before the full run.** The four pilots asked 5, 5, 10 and 5 plays.
 
 ## What is not in the file
 
@@ -58,4 +58,4 @@ An empty cell means the record has no value. The run "Reason before choice" and 
 - The file leaves out `results/date_test.jsonl`, because it asks the models about game dates and makes no fourth-down decision.
 - The file leaves out the baselines that use no language model. The trained models' choices are in `results/ml_baseline_choices.csv`, and `rules_page/score_rules_2026.py` scores the rules program.
 - The judge's verdict on whether a reason argues for its choice is in `results/judged_replies.csv`. The facts check is in `results/facts_replies.csv`.
-- Nimble and its base model are not in the file, because their run is not scored yet.
+- Nimble's probability for each action stays in its run files in `results/colab_nimble/full/`, and `results/nimble_scores.md` scores the run.

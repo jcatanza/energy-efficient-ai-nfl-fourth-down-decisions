@@ -30,10 +30,19 @@ A valid reply is one whose outcome is `ok`.
 | 100 between plays | Actions in rotation 2 | `trial_between_rotation2_gemma4.jsonl` | 1 | 50 | 450 | 450 |
 | 100 between plays | Actions in rotation 3 | `trial_between_rotation3.jsonl` | 3 | 50 | 1,350 | 1,344 |
 | 100 between plays | Actions in rotation 3 | `trial_between_rotation3_gemma4.jsonl` | 1 | 50 | 450 | 450 |
+| 200 test plays | Nimble and its base model on Colab, pilot | `colab_nimble/pilot/nimble_200_usual.jsonl` | 2 | 5 | 30 | 30 |
+| 200 test plays | Nimble and its base model on Colab, usual order | `colab_nimble/full/nimble_200_usual.jsonl` | 2 | 200 | 1,200 | 1,200 |
+| 200 test plays | Nimble and its base model on Colab, actions in reverse order | `colab_nimble/full/nimble_200_reversed.jsonl` | 2 | 98 | 588 | 588 |
+| 200 test plays | Nimble and its base model on Colab, actions in rotation 2 | `colab_nimble/full/nimble_200_rotation2.jsonl` | 2 | 102 | 612 | 612 |
+| 200 test plays | Nimble and its base model on Colab, actions in rotation 3 | `colab_nimble/full/nimble_200_rotation3.jsonl` | 2 | 102 | 612 | 612 |
+| 100 between plays | Nimble and its base model on Colab, usual order | `colab_nimble/full/nimble_between_usual.jsonl` | 2 | 100 | 600 | 600 |
+| 100 between plays | Nimble and its base model on Colab, actions in reverse order | `colab_nimble/full/nimble_between_reversed.jsonl` | 2 | 50 | 300 | 300 |
+| 100 between plays | Nimble and its base model on Colab, actions in rotation 2 | `colab_nimble/full/nimble_between_rotation2.jsonl` | 2 | 50 | 300 | 300 |
+| 100 between plays | Nimble and its base model on Colab, actions in rotation 3 | `colab_nimble/full/nimble_between_rotation3.jsonl` | 2 | 50 | 300 | 300 |
 
-In all: 68,204 rows from 24 run files, 66,206 of them valid replies, from 15 model names.
+In all: 72,746 rows from 33 run files, 70,748 of them valid replies, from 17 model names.
 
-Outcomes: `bad_action` 1,062, `call_error` 542, `empty` 5, `missing_field` 11, `not_json` 378, `ok` 66,206.
+Outcomes: `bad_action` 1,062, `call_error` 542, `empty` 5, `missing_field` 11, `not_json` 378, `ok` 70,748.
 
 A repeated call leaves its earlier failed attempt in the run file. These earlier records are not rows: 502 in all, in `trial_reasoning_200_rest.jsonl` (162), `trial_large_200.jsonl` (1), `trial_200_position.jsonl` (11), `trial_200_position_bc.jsonl` (136), `trial_200_rotation2_bc.jsonl` (48), `trial_200_rotation3_bc.jsonl` (144).
 

@@ -37,6 +37,16 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 13 November 2026
 
+### 36. Every model reply of the study is now in one CSV file
+
+Lu Zhu asked on 13 November for the raw results of the experiments in one CSV file. `all_replies/build_all_replies.py` writes `results/all_replies.csv`, and `all_replies/README.md` says what each column holds. `results/all_replies_runs.md` counts each run's rows.
+
+- **The file holds 68,204 rows, one per call, from 24 run files.** Of these, 66,206 are valid replies, from 15 model names. Each row gives the play, its game situation, the model's choice, the win probability it gives up, and the call's tokens, time and cost.
+- **Two run files are not read, because later files hold copies of their calls.** The 3,150 calls of `trial.jsonl` are the small models' rows of `trial_200.jsonl` on c01 to c50, with the same timestamps. The 600 calls of `trial_large.jsonl` are rows of `trial_large_200.jsonl` in the same way. Reading both would count 3,750 calls twice, so the build stops if any call appears twice.
+- **The build checks itself against the scorers.** The small models' rows on c01 to c50 equal `results/scored_calls.csv`, and the rows behind `results/scores_200.md` equal `results/scored_calls_200.csv`. Two more runs match their published figures by hand. On Colab, Gemma 4 26B A4B gives up 0.35, 0.31 and 0.00 in systems B, C and D. With the actions reversed on OpenRouter, it gives up 0.24 and 0.22 in B and C.
+- **The same model, play, condition and seed can appear in more than one run.** For example, the usual-order run of 11 November repeats calls of the small models' run. A figure must name its runs before it averages rows. Qwen 2.5 7B's OpenRouter rows keep their own run name, because the scores use its Colab run.
+- **The file leaves out each reply's reason and full text,** which stay in the run files. It also leaves out the date test, the baselines that use no language model, and Nimble, whose run is not yet scored.
+
 ### 35. The program that follows the rules page gives up 0.24 points on the 300 plays of 2026
 
 Joseph chose on 13 November to score the program once on both sets of 2026 plays. They are the 200 test plays and the 100 between plays. `rules_page/score_rules_2026.py` holds the scorer, and `results/rules_2026_score.md` holds the figures. The scorer went into the repository in commit 74d47fe, before it ran. The result followed in the next commit.

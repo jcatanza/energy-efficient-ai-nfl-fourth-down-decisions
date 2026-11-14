@@ -37,6 +37,22 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 14 November 2026
 
+### 41. A second labeler agrees with the judge on 20 of 27 sheet-2 reasons, and with the first labeler on 21
+
+Louis Pierre labeled judge sheet 2 a second time on 13 November, independently, in `judge/labels_sheet_2_second.csv` (open item 6). Each label names the action a reason argues for, or "unclear". `judge/score_judge.py` now scores the second copy in `results/judge_scores.md`, and `hand_labels.json` names both labelers.
+
+- **The counts cover the 27 reasons from models still in the study.** Llama 3.2 1B wrote the other 23 of the 50, and every check leaves out a retired model (Terms: retired models; entry 27). Its share is large because sheet 2 holds every reason the judge flagged as arguing for another action or as unclear. Llama 3.2 1B wrote 18 of those 29 flagged reasons, from only 374 of the 3,068 valid replies.
+
+| Pair | Yes/no answer agrees | Exact label agrees |
+|---|---|---|
+| Joseph Catanzarite and the judge | 24 of 27 | 21 of 27 |
+| Louis Pierre and the judge | 20 of 27 | 15 of 27 |
+| Joseph Catanzarite and Louis Pierre | 21 of 27 | 18 of 27 |
+
+- **The judge is about as close to each labeler as the labelers are to each other.** On the yes/no question, the judge agrees with the two labelers on 22 of 27 on average, and the two labelers agree on 21. Of the 27 reasons, 11 are ones the judge flagged, and the two labelers differ on 6 of the 27.
+- **Where Louis and the judge differ, Joseph mostly gives the judge's answer.** They differ on 7 reasons, and Joseph gives the judge's answer on 5.
+- **These counts get no verdict.** The pass mark of 45 (set arbitrarily) applies to a whole sheet of 50, and the 27 reasons are not one.
+
 ### 40. Each call now keeps its OpenRouter ID and two of OpenRouter's own times
 
 Lu Zhu asked on 13 November which latency figures to keep with our results, and left the choice to Joseph Catanzarite. OpenRouter keeps its own record of every call. Its documentation lists three times in milliseconds, `latency`, `generation_time` and `moderation_latency`, but does not say what each one measures. On 14 November `openrouter_times/latency_probe.py` sent three calls to find out, all on play c01 in system C with seed 1. Its results are in `openrouter_times/probe_2026-11-14.json`, and the three calls cost $0.0004. A streamed call sends the reply in pieces as the model writes it, so our clock can time the first piece.
@@ -514,7 +530,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. Done on 12 November for Gemma 4 26B A4B with 4-bit weights (entries 28 and 29). The cost still needs the A100 rate reconciled (entry 29). On 12 November Joseph read the rate in Colab's Resources panel. On Colab Pro, the A100 with 40 GB costs 6.73 compute units an hour. A unit costs $0.10, so an hour costs about $0.67. Reconciling it with the 16.73 of step 1 waits for the next A100 session. Joseph decided on 13 November that the Colab result goes into the paper, due 26 November.
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Done on 13 November: Joseph accepted the ICLR 2027 workshop as the venue Ian asks for, with the Connecticut Sports Analytics Symposium poster of 22 March 2027 as the backup.
-6. Done on 13 November: Louis independently made the second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`; entries 20 and 24). He labeled all 50 rows, and entry 41 scores the 27 from models still in the study.
+6. Done on 13 November: Louis independently made the second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`; entries 20 and 24). Louis labeled all 50 rows, and entry 41 scores the 27 from models still in the study.
 7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). Joseph decided on 12 November to skip it for the other reasoning models and the control, which would have cost about $1.90.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26).

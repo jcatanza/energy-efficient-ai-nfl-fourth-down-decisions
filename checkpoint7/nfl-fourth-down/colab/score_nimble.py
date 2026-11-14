@@ -130,19 +130,21 @@ def pick(rows, model, condition, prefix=None):
     ]
 
 
-def usual_table(rows_usual, rows_openrouter, games):
-    """Table 1 rows: (name, system, (mean, low, high), Holm-adjusted p, valid, best share)."""
+def usual_table(rows_usual, rows_openrouter, games, names=NAMES, openrouter=OPENROUTER):
+    """Table 1 rows: (name, system, (mean, low, high), Holm-adjusted p, valid, best share).
+
+    The Holm adjustment runs over every row of the table; score_tev1.py passes its own models."""
     cells = []
-    for model in NAMES:
+    for model in names:
         for cond, system in SYSTEMS.items():
             rows = pick(rows_usual, model, cond, "c")
             fig, p, n = g4.given_up(rows, games)
             best = st.mean([r["match"] for r in rows if r["outcome"] == "ok"])
-            cells.append([NAMES[model], system, fig, p, n, best])
+            cells.append([names[model], system, fig, p, n, best])
     for c, adj in zip(cells, st.holm([c[3] for c in cells])):
         c[3] = adj
     ref = []
-    for model, name in OPENROUTER.items():
+    for model, name in openrouter.items():
         for cond, system in SYSTEMS.items():
             rows = pick(rows_openrouter, model, cond)
             fig, _, n = g4.given_up(rows, games)
@@ -165,11 +167,11 @@ def difference_table(rows_usual, games):
     return out
 
 
-def balanced_table(by_order, info, counts):
+def balanced_table(by_order, info, counts, names=NAMES):
     """Table 3 rows: (name, system, balanced on the 200, close and clear re-averaged, all six)."""
     n_actions, kinds, games = info
     out = []
-    for model in NAMES:
+    for model in names:
         for cond, system in SYSTEMS.items():
             picked = {o: pick(rows, model, cond) for o, rows in by_order.items()}
             values, missing = sb.balanced_play_values(picked, n_actions)
@@ -185,15 +187,15 @@ def balanced_table(by_order, info, counts):
                 [games[c] for c in cases],
                 counts,
             )
-            out.append((NAMES[model], system, plain, figs["cc"], figs["six"]))
+            out.append((names[model], system, plain, figs["cc"], figs["six"]))
     return out
 
 
-def order_agreement(by_order, n_actions):
+def order_agreement(by_order, n_actions, names=NAMES):
     """{(model, condition): (plays whose choice is the same in every order, plays with every
     order they need)}."""
     out = {}
-    for model in NAMES:
+    for model in names:
         for cond in SYSTEMS:
             chosen = {}
             for order, rows in by_order.items():

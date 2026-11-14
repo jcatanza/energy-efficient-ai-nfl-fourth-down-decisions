@@ -1,6 +1,6 @@
 # NFL fourth-down study: the results at a glance
 
-Joseph Catanzarite, with Claude Sonnet as research partner, for the team. The results are as of study log entry 37, 13 November 2026. `exec_summary/build_at_a_glance.py` writes this page from the study's scorers.
+Joseph Catanzarite, with Claude Sonnet as research partner, for the team. The results are as of study log entry 42, 14 November 2026. `exec_summary/build_at_a_glance.py` writes this page from the study's scorers.
 
 nfl4th is a public fourth-down model, and its win probabilities are the study's answer key. Each figure is the win probability a choice gives up against nfl4th's best action, in percentage points per play. Lower is better, and 0 means nfl4th's best action every time. A bold figure is reliable: its whole 95% range lies under 1 point.
 
@@ -16,14 +16,15 @@ The study leaves out fourth downs that come when the game is nearly decided. On 
 
 ## What the tables show
 
-1. When the prompt holds nfl4th's win probability after each action (system D), 9 of the 14 small models are reliable. All 5 that are not reliable answer at once, and Command R7B gives up the most, 2.53 points.
-2. With only the game situation, 3 of the 16 language models are reliable. They are Gemma 4 26B A4B, Claude Opus 5.5 and GPT-5.6 Sol.
+1. When the prompt holds nfl4th's win probability after each action (system D), 12 of the 18 small models are reliable. The 6 that are not reliable are Llama 3.2 3B, Gemma 3 4B, Qwen 2.5 7B, Command R7B, Llama 3.1 8B and Qwen3.5-0.8B (Tev1 0.8B's base model), and Command R7B gives up the most, 2.53 points.
+2. With only the game situation, 3 of the 20 language models are reliable. They are Gemma 4 26B A4B, Claude Opus 5.5 and GPT-5.6 Sol.
 3. The heuristics extracted from nfl4th are six rules of thumb in plain words. One says, "On 4th and 2 or 3, try for the first down." We wrote them from nfl4th's best actions in the 2025 season. A program that follows them exactly uses no language model and gives up 0.26 points. With only the game situation, Claude Opus 5.5 gives up fewer.
 4. System C adds the chances of making the first down and the field goal. Those chances help all 6 small models that answer at once. Their average falls from 2.28 points to 1.38.
 5. Nimble (Bespoke-Nimble-9B), from Bespoke Labs, is a fine-tuned version of Qwen3.5-9B, adapted to make decisions using LoRA (low-rank adaptation). LoRA trains about 165 MiB of added weights, while Qwen3.5-9B's own weights stay unchanged. Nimble writes no reply: in one pass it gives each offered action a probability and picks the most probable. Switching the added weights off gives back plain Qwen3.5-9B, so the comparison isolates the fine-tuning. With only the game situation Nimble gives up 2.26 points, against 2.95 for Qwen3.5-9B without the added weights. With the success chances it gives up 1.14, against 0.58.
-6. The small models that answer at once take 0.6 to 3.3 seconds per call. Those that reason first take 2.4 to 139.3 seconds. Claude Opus 5.5 costs $7.76 per 1,000 calls, and the heuristics extracted from nfl4th cost nothing to run.
-7. Only the Colab runs measured the card's energy, with a monitor that read its power once a second. Per 1,000 decisions, the card used 51.2 Wh for Gemma 4 26B A4B with 4-bit weights. It used 4.4 Wh for Nimble and 4.3 Wh for Nimble's base model. Different cards ran these runs, so the figures compare only roughly.
-8. Of the 6 language models that answered the 100 between plays, 1 is reliable with only the game situation. Gemma 4 26B A4B gives up the least there, 0.25 points, against 0.21 for the heuristics extracted from nfl4th.
+6. Tev1 4B and Tev1 0.8B, from Together AI, are Qwen3.5-4B and Qwen3.5-0.8B retrained in full to make decisions. They are scored the way Nimble is, beside the models they were retrained from. With only the game situation, Tev1 4B and Tev1 0.8B try for a first down on every play, so each gives up 2.57 points, as the rule of always trying does. With the success chances, Tev1 4B gives up 0.75 points, against 0.67 for Qwen3.5-4B. With the win probabilities, Tev1 0.8B gives up 0.49, against 1.24 for Qwen3.5-0.8B.
+7. The small models that answer at once take 0.6 to 3.3 seconds per call. Those that reason first take 2.4 to 139.3 seconds. Claude Opus 5.5 costs $7.76 per 1,000 calls, and the heuristics extracted from nfl4th cost nothing to run.
+8. Only the Colab runs measured the card's energy, with a monitor that read its power once a second. Per 1,000 decisions, the card used 51.2 Wh for Gemma 4 26B A4B with 4-bit weights. It used 4.4 Wh for Nimble, 4.3 Wh for Nimble's base model, 2.8 Wh for Tev1 4B, 2.8 Wh for Qwen3.5-4B, 1.5 Wh for Tev1 0.8B and 1.5 Wh for Qwen3.5-0.8B. Different cards ran these runs, so the figures compare only roughly.
+9. Of the 10 language models that answered the 100 between plays, 1 is reliable with only the game situation. Gemma 4 26B A4B gives up the least there, 0.25 points, against 0.21 for the heuristics extracted from nfl4th.
 
 ## Table 1. Language models
 
@@ -37,8 +38,10 @@ System B gives the game situation only. C adds the chances of making the first d
 | Gemma 4 26B A4B, 4-bit weights on Colab | Small, reasons first | **0.35** | **0.31** | **0.00** | 7.6 | Colab, no bill | 51.2 | 41.0 |
 | Qwen3.5-9B, scoring the actions without Nimble | Small, scores the actions | 2.95 | **0.58** | **0.00** | 0.2 | Colab, no bill | 4.3 | 2.0 |
 | Ministral 8B | Small, answers at once | 2.54 | **0.58** | **0.23** | 1.4 | $0.04 | not measured | not measured |
+| Qwen3.5-4B (Tev1 4B's base model) | Small, scores the actions | 2.58 | 0.67 | **0.00** | 0.1 | Colab, no bill | 2.8 | 1.6 |
 | Qwen3.5-9B, reasoning on | Small, reasons first | 0.99 | 0.73 | **0.00** | 139.3 | $0.80 | not measured | not measured |
 | Qwen3.5-9B, reasoning off (control) | Small, reasoning switched off | 1.67 | 0.74 | **0.07** | 4.2 | $0.04 | not measured | not measured |
+| Tev1 4B | Small, scores the actions | 2.57 | 0.75 | **0.00** | 0.1 | Colab, no bill | 2.8 | 1.6 |
 | Llama 3.1 8B | Small, answers at once | 1.84 | 0.85 | 2.09 | 3.3 | $0.01 | not measured | not measured |
 | gpt-oss-20b | Small, reasons first | 1.91 | 0.99 | **0.00** | 5.9 | $0.10 | not measured | not measured |
 | Qwen 2.5 7B | Small, answers at once | 2.60 | 1.00 | 1.64 | 0.6 | Colab, no bill | not measured | not measured |
@@ -48,6 +51,8 @@ System B gives the game situation only. C adds the chances of making the first d
 | Gemma 3 4B | Small, answers at once | 1.57 | 1.51 | 1.09 | 1.2 | $0.02 | not measured | not measured |
 | Command R7B | Small, answers at once | 2.53 | 1.87 | 2.53 | 1.3 | $0.02 | not measured | not measured |
 | Llama 3.2 3B | Small, answers at once | 2.58 | 2.46 | 2.15 | 1.7 | $0.04 | not measured | not measured |
+| Tev1 0.8B | Small, scores the actions | 2.57 | 2.55 | **0.49** | 0.1 | Colab, no bill | 1.5 | 0.7 |
+| Qwen3.5-0.8B (Tev1 0.8B's base model) | Small, scores the actions | 2.65 | 2.56 | 1.24 | 0.1 | Colab, no bill | 1.5 | 0.7 |
 
 ## Table 2. Choosers that use no language model
 
@@ -71,8 +76,12 @@ Only these models answered the between plays, in the usual order of the actions.
 | Ministral 8B | 1.86 | **0.53** | **0.35** |
 | Qwen3.5-9B, scoring the actions without Nimble | 2.46 | 0.71 | **0.00** |
 | Llama 3.1 8B | 1.66 | **0.71** | 1.69 |
+| Qwen3.5-4B (Tev1 4B's base model) | 1.67 | 0.76 | **0.00** |
 | Nimble (Bespoke-Nimble-9B) | 2.33 | 0.76 | **0.00** |
+| Tev1 4B | 1.84 | 1.11 | **0.00** |
 | Gemma 3 4B | 1.32 | 1.31 | 1.40 |
+| Tev1 0.8B | 1.84 | 1.82 | 1.04 |
+| Qwen3.5-0.8B (Tev1 0.8B's base model) | 2.23 | 2.00 | 1.09 |
 
 ## Table 4. Choosers that use no language model, on the 100 between plays
 
@@ -86,13 +95,13 @@ Only these models answered the between plays, in the usual order of the actions.
 
 ## Notes
 
-- A valid reply names an offered action in the requested form. A model's figure averages its valid replies over three runs with different random seeds. Nimble and its base model score each prompt once, so their figures have one value per play.
+- A valid reply names an offered action in the requested form. A model's figure averages its valid replies over three runs with different random seeds. Nimble, the Tev1 models and their base models score each prompt once, so their figures have one value per play.
 - The reliable check here comes before the Holm adjustment, a correction for running many tests at once. Which results that adjustment counts together is still open (study log, open item 11).
 - Every prompt here lists trying for a first down first. Ministral 8B in system C is reliable here. It is not reliable after the Holm adjustment, or with the order of the actions balanced (study log entries 19 and 26).
 - Seconds per call are wall-clock times on different servers, so they compare only roughly.
-- A monitor read the card's power once a second, so energy exists only for the Colab runs. Gemma 4 26B A4B with 4-bit weights ran on an A100 card, and Nimble and its base model on an L4. OpenRouter reports no energy. Idle is the power the card draws while it holds the model in memory but makes no decisions. Energy above idle leaves that out, so it is the extra energy the decisions themselves cost.
+- A monitor read the card's power once a second, so energy exists only for the Colab runs. Gemma 4 26B A4B with 4-bit weights ran on an A100 card, and Nimble, the Tev1 models and their base models on an L4. OpenRouter reports no energy. Idle is the power the card draws while it holds the model in memory but makes no decisions. Energy above idle leaves that out, so it is the extra energy the decisions themselves cost.
 - The Colab row of Gemma 4 26B A4B runs the same model with 4-bit weights, so the findings count Gemma 4 26B A4B once.
 - Qwen 2.5 7B's figures come from its run on Colab, because OpenRouter answered too few of its calls. Nimble's Colab time cost about $0.012 per 1,000 decisions.
 - The coaches' figure covers only the plays where the coach's real choice was one of the offered actions.
 - Llama 3.2 1B left the study, because its choices follow its random seed rather than the play.
-- The full figures, with their 95% ranges, are in `results/scores_200.md`, `results/nimble_scores.md` and `results/rules_2026_score.md`. Every model reply is a row of `results/all_replies.csv`.
+- The full figures, with their 95% ranges, are in `results/scores_200.md`, `results/nimble_scores.md`, `results/tev1_scores.md` and `results/rules_2026_score.md`. Every model reply is a row of `results/all_replies.csv`.

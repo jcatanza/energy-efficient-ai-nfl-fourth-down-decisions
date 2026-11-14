@@ -37,6 +37,19 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 14 November 2026
 
+### 42. With only the game situation, both Tev1 models always try for a first down
+
+Joseph Catanzarite ran `colab/nfl_tev1_colab.ipynb` on a Colab L4 card on 14 November, at commit b31fdfd, after a pilot, a small trial run of 60 prompts. Four models each scored the same 2,256 prompts as Nimble. They are Tev1 4B and Tev1 0.8B, and Qwen3.5-4B and Qwen3.5-0.8B, the models Together AI retrained them from. `colab/score_tev1.py` writes `results/tev1_scores.md` from the run files in `results/colab_tev1/`, copied unchanged from the run's Drive folder.
+
+- **Every prompt gave a valid choice, in the models' own format.** All 9,024 prompts gave one, and on every prompt each model's most probable next token was an option letter. On 288 prompts two actions tied for the top probability, and every tie went to the action listed first.
+- **With only the game situation, both Tev1 models try for a first down on all 200 test plays.** So each gives up 2.57 points, exactly what the rule "always try for a first down" gives up. Their base models give up 2.58 (Qwen3.5-4B) and 2.65 (Qwen3.5-0.8B). None of the four is reliable in system B.
+- **With the success probabilities, Tev1 4B is no better than its base model.** In system C, Tev1 4B gives up 0.75 (95% range 0.47 to 1.11) and Qwen3.5-4B 0.67 (0.38 to 1.02), and neither is reliable. Tev1 0.8B still tries for a first down on 199 of the 200 plays and gives up 2.55.
+- **With the win probabilities, Tev1 0.8B beats its base model.** In system D, Tev1 0.8B gives up 0.49 and is reliable, while Qwen3.5-0.8B gives up 1.24 and is not. Paired by play, Tev1 0.8B minus its base model is -0.75 (-1.16 to -0.34), p < 0.001. The other five differences have p = 1.000. Both 4B models give up 0.00 in D.
+- **The retraining makes the choices depend far less on the order of the actions.** In system B, Tev1 4B picks the same action in every order on 217 of the 300 plays, against 51 for its base model. Tev1 0.8B does so on 296, against 140. Balanced for order and re-averaged to the real mix of 2026 plays, Tev1 4B gives up 1.65 in B. Its base model gives up 2.51, and neither is reliable. In C both are reliable, at 0.70 and 0.59.
+- **The Holm adjustment runs over each table's own results.** Table 1 adjusts the reliable check over its 12 results, and Table 3 adjusts the 6 differences, as `results/nimble_scores.md` adjusts its own tables.
+- **Each Tev1 model runs at its base model's speed and energy.** The median prompt took 0.138 seconds for Tev1 4B, 0.137 for Qwen3.5-4B and 0.099 for both 0.8B models. Per 1,000 decisions, the card used 2.8 Wh for each 4B model and 1.5 Wh for each 0.8B model. The Colab session took 0.50 hours and cost $0.098.
+- **The results page and the table of all replies now include the run.** `results/at_a_glance.md` adds the four models, and `results/all_replies.csv` holds 81,830 rows from 42 run files.
+
 ### 41. A second labeler agrees with the judge on 20 of 27 sheet-2 reasons, and with the first labeler on 21
 
 Louis Pierre labeled judge sheet 2 a second time on 13 November, independently, in `judge/labels_sheet_2_second.csv` (open item 6). Each label names the action a reason argues for, or "unclear". `judge/score_judge.py` now scores the second copy in `results/judge_scores.md`, and `hand_labels.json` names both labelers.
@@ -545,7 +558,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 18. Done on 13 November: the draft rules page is checked on 2014 to 2025 (entry 32), and Joseph approved a revised text the same day (entry 34).
 19. Done on 13 November: the Colab notebook compared Nimble with Qwen3.5-9B on an L4 card, and both are scored (entry 37).
 20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page.
-21. Run the Tev1 notebook on a Colab L4, the pilot and then the full run (Joseph), and score it as Nimble was scored (entry 38).
+21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and `colab/score_tev1.py` scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 
 ## Where earlier decisions are recorded

@@ -1,0 +1,13 @@
+Model,System,Try for a first down,Field goal,Punt
+Tev1 4B,B,200,0,0
+Tev1 4B,C,83,80,37
+Tev1 4B,D,86,53,61
+"Qwen3.5-4B, its base model",B,178,21,1
+"Qwen3.5-4B, its base model",C,115,45,40
+"Qwen3.5-4B, its base model",D,85,53,62
+Tev1 0.8B,B,200,0,0
+Tev1 0.8B,C,199,1,0
+Tev1 0.8B,D,131,28,41
+"Qwen3.5-0.8B, its base model",B,95,105,0
+"Qwen3.5-0.8B, its base model",C,90,110,0
+"Qwen3.5-0.8B, its base model",D,19,102,79

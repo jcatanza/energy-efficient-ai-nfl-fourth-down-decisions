@@ -1,0 +1,13 @@
+Model,System,200 test plays (figure),200 test plays (range low),200 test plays (range high),200 test plays (reliable),"Close and clear plays, re-averaged (figure)","Close and clear plays, re-averaged (range low)","Close and clear plays, re-averaged (range high)","Close and clear plays, re-averaged (reliable)","With the 100 between plays, re-averaged (figure)","With the 100 between plays, re-averaged (range low)","With the 100 between plays, re-averaged (range high)","With the 100 between plays, re-averaged (reliable)"
+Tev1 4B,B,2.77,2.13,3.43,no,1.31,1.12,1.51,no,1.65,1.44,1.87,no
+Tev1 4B,C,0.94,0.65,1.26,no,0.54,0.41,0.68,yes,0.70,0.58,0.83,yes
+Tev1 4B,D,0.07,0.02,0.12,no,0.07,0.03,0.11,yes,0.07,0.04,0.11,yes
+"Qwen3.5-4B, its base model",B,3.23,2.78,3.70,no,2.29,2.05,2.52,no,2.51,2.32,2.70,no
+"Qwen3.5-4B, its base model",C,0.94,0.68,1.23,no,0.52,0.42,0.62,yes,0.59,0.51,0.68,yes
+"Qwen3.5-4B, its base model",D,0.00,0.00,0.00,no,0.00,0.00,0.00,yes,0.01,0.00,0.02,yes
+Tev1 0.8B,B,2.66,2.02,3.34,no,1.18,0.98,1.38,no,1.47,1.28,1.67,no
+Tev1 0.8B,C,2.49,2.01,3.00,no,1.13,0.97,1.31,no,1.44,1.27,1.61,no
+Tev1 0.8B,D,0.82,0.62,1.03,no,0.52,0.41,0.63,yes,0.78,0.66,0.91,yes
+"Qwen3.5-0.8B, its base model",B,2.60,2.13,3.09,no,1.23,1.05,1.42,no,1.57,1.40,1.74,no
+"Qwen3.5-0.8B, its base model",C,2.57,2.11,3.03,no,1.19,1.02,1.35,no,1.49,1.33,1.66,no
+"Qwen3.5-0.8B, its base model",D,2.05,1.73,2.37,no,0.93,0.83,1.04,no,1.17,1.07,1.27,no

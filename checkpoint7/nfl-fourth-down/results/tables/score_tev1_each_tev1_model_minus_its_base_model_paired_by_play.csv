@@ -1,0 +1,7 @@
+Tev1 model,System,Plays,Difference (figure),Difference (range low),Difference (range high),Holm-adjusted p
+Tev1 4B,B,200,-0.00,-0.29,0.25,1.000
+Tev1 4B,C,200,0.08,-0.12,0.29,1.000
+Tev1 4B,D,200,0.00,0.00,0.00,1.000
+Tev1 0.8B,B,200,-0.07,-0.66,0.53,1.000
+Tev1 0.8B,C,200,-0.01,-0.63,0.63,1.000
+Tev1 0.8B,D,200,-0.75,-1.16,-0.34,<0.001

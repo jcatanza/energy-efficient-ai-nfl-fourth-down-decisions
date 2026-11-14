@@ -1,0 +1,5 @@
+Model,Prompts,Median seconds per prompt,90th percentile,"Run time, minutes","Energy, Wh","Above idle per decision, Wh","Cost per 1,000 decisions","Peak card memory, MiB"
+Tev1 4B,"2,256",0.138,0.141,5.3,6.35,0.0016,$0.008,"10,546"
+"Qwen3.5-4B, its base model","2,256",0.137,0.141,5.3,6.35,0.0016,$0.008,"10,024"
+Tev1 0.8B,"2,256",0.099,0.102,3.9,3.44,0.0007,$0.006,"2,914"
+"Qwen3.5-0.8B, its base model","2,256",0.099,0.101,3.9,3.44,0.0007,$0.006,"2,914"

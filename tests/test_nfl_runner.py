@@ -418,5 +418,135 @@ class Resume(unittest.TestCase):
         self.assertIn("provider", sent[1])
 
 
+class OpenRouterTimes(unittest.TestCase):
+    """Study log entry 40: each record keeps the reply's ID and OpenRouter's own times."""
+
+    RECORD = {"latency": 240, "generation_time": 29943, "total_cost": 0.0003}
+
+    def test_a_record_keeps_the_generation_id(self):
+        rec = rt.run_job(JOB, lambda p: dict(body(reply()), id="gen-1"))
+        self.assertEqual(rec["generation_id"], "gen-1")
+        self.assertIsNone(rt.run_job(JOB, lambda p: body(reply()))["generation_id"])
+
+    def test_times_are_read_once_openrouter_has_written_its_record(self):
+        asked, slept = Counter(), []
+
+        def get(generation_id):
+            asked[generation_id] += 1
+            return self.RECORD if asked[generation_id] > 1 else None
+
+        times, errors = rt.fetch_times(["gen-1", "gen-1", None], get, 2, slept.append)
+        self.assertEqual(
+            times,
+            {
+                "gen-1": {
+                    "openrouter_latency_ms": 240,
+                    "openrouter_generation_time_ms": 29943,
+                }
+            },
+        )
+        self.assertEqual(asked, Counter({"gen-1": 2}))
+        self.assertEqual(slept, list(rt.GENERATION_WAITS_S[:2]))
+        self.assertEqual(errors, Counter())
+
+    def test_a_failure_is_counted_only_after_the_last_wait(self):
+        def get(generation_id):
+            raise rt.RetryableError("HTTP 500: busy")
+
+        times, errors = rt.fetch_times(["gen-1"], get, 1, lambda s: None)
+        self.assertEqual(times, {})
+        self.assertEqual(errors, Counter({"RetryableError: HTTP 500: busy": 1}))
+
+    def test_only_the_named_records_change_and_the_rest_stay_byte_for_byte(self):
+        named = json.dumps({"case_id": "c01", "generation_id": "gen-1"}) + "\n"
+        other = (
+            json.dumps({"case_id": "c02", "generation_id": "gen-2"}, indent=None) + "\n"
+        )
+        old = '{"case_id":  "c03"}\n'
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "r.jsonl"
+            path.write_text(named + other + old, encoding="utf-8")
+            new = {"gen-1": {"openrouter_latency_ms": 348}}
+            self.assertEqual(rt.add_times(path, new), 1)
+            lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+            self.assertEqual(json.loads(lines[0])["openrouter_latency_ms"], 348)
+            self.assertEqual(lines[1:], [other, old])
+            self.assertEqual(rt.add_times(path, new), 0)
+            self.assertEqual([p.name for p in Path(d).iterdir()], ["r.jsonl"])
+
+    def test_only_openrouter_records_with_an_id_and_no_times_are_looked_up(self):
+        records = [
+            {"generation_id": "gen-1", "server": rt.OPENROUTER_URL},
+            {"generation_id": "gen-2"},  # no server field: an OpenRouter record
+            {"generation_id": "gen-3", "server": "http://localhost:8000/x"},
+            {"server": rt.OPENROUTER_URL},  # written before the ID was kept
+            {
+                "generation_id": "gen-5",
+                "openrouter_latency_ms": 1,
+                "openrouter_generation_time_ms": 2,
+            },
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "r.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in records))
+            self.assertEqual(rt.records_without_times(path), ["gen-1", "gen-2"])
+
+    def run_with(self, url, get, earlier=None):
+        jobs = rt.plan(rt.load_cases()[:2], rt.MODELS[:1], ("none",), (1,))
+        replies = iter(range(len(jobs)))
+        originals = rt.post_once, rt.get_generation, rt.GENERATION_WAITS_S
+        rt.post_once = lambda payload, key, u: dict(
+            body(reply()), id=f"gen-{next(replies)}"
+        )
+        rt.get_generation = get
+        rt.GENERATION_WAITS_S = (0,)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                path = Path(d) / "r.jsonl"
+                if earlier:
+                    path.write_text(json.dumps(earlier) + "\n")
+                rt.run(jobs, path, "KEY-NOT-USED", workers=2, url=url)
+                return [json.loads(x) for x in path.read_text().splitlines()]
+        finally:
+            rt.post_once, rt.get_generation, rt.GENERATION_WAITS_S = originals
+
+    def test_a_stopped_run_gets_its_times_on_the_next_run(self):
+        earlier = {"case_id": "c99", "generation_id": "gen-old"}
+        recs = self.run_with(
+            rt.OPENROUTER_URL, lambda i, key: self.RECORD, earlier=earlier
+        )
+        self.assertEqual(len(recs), 3)
+        self.assertEqual(recs[0]["case_id"], "c99")
+        self.assertEqual(recs[0]["openrouter_latency_ms"], 240)
+
+    def test_a_run_on_openrouter_adds_the_times_after_its_last_call(self):
+        recs = self.run_with(rt.OPENROUTER_URL, lambda i, key: self.RECORD)
+        self.assertEqual(len(recs), 2)
+        for rec in recs:
+            self.assertEqual(rec["openrouter_latency_ms"], 240)
+            self.assertEqual(rec["openrouter_generation_time_ms"], 29943)
+            self.assertNotIn("total_cost", rec)
+
+    def test_a_failed_lookup_does_not_fail_a_finished_run(self):
+        def get(i, key):
+            raise RuntimeError("no network")
+
+        originals = rt.records_without_times
+        rt.records_without_times = lambda output: (_ for _ in ()).throw(OSError("disk"))
+        try:
+            recs = self.run_with(rt.OPENROUTER_URL, get)
+        finally:
+            rt.records_without_times = originals
+        self.assertEqual(len(recs), 2)
+        self.assertTrue(all("openrouter_latency_ms" not in r for r in recs))
+
+    def test_a_run_on_another_server_asks_openrouter_for_nothing(self):
+        def get(i, key):
+            raise AssertionError("OpenRouter was asked about a local call")
+
+        recs = self.run_with("http://localhost:8000/v1/chat/completions", get)
+        self.assertTrue(all("openrouter_latency_ms" not in r for r in recs))
+
+
 if __name__ == "__main__":
     unittest.main()

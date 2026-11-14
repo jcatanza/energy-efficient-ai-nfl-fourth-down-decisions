@@ -37,6 +37,22 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 14 November 2026
 
+### 40. Each call now keeps its OpenRouter ID and two of OpenRouter's own times
+
+Lu Zhu asked on 13 November which latency figures to keep with our results, and left the choice to Joseph Catanzarite. OpenRouter keeps its own record of every call. Its documentation lists three times in milliseconds, `latency`, `generation_time` and `moderation_latency`, but does not say what each one measures. On 14 November `openrouter_times/latency_probe.py` sent three calls to find out, all on play c01 in system C with seed 1. Its results are in `openrouter_times/probe_2026-11-14.json`, and the three calls cost $0.0004. A streamed call sends the reply in pieces as the model writes it, so our clock can time the first piece.
+
+| Call | Our clock | OpenRouter's latency | OpenRouter's generation_time |
+|---|---|---|---|
+| Ministral 8B, sent as `run_trial.py` sends it | whole wait 1.204 s | 348 ms | 854 ms |
+| Ministral 8B, streamed | first piece 0.499 s; whole wait 1.276 s | 334 ms | 1,021 ms |
+| Gemma 4 26B A4B, reasoning on, streamed | first thinking piece 0.567 s; first answer piece 30.226 s; whole wait 32.360 s | 240 ms | 29,943 ms |
+
+- **`latency` is the wait for the first piece of output, thinking included.** In the two streamed calls our clock saw the first piece 0.17 and 0.33 seconds later, about one trip between us and OpenRouter. For Gemma 4 the latency was 0.24 seconds, but the answer began 30.2 seconds in. So it does not give the time to the recommendation.
+- **`generation_time` covers OpenRouter's whole handling of the call, and it overlaps `latency`.** In the second call the two add up to 1.355 seconds, more than the 1.276 seconds our clock measured, so one cannot follow the other. Our clock read 0.35 and 0.26 seconds more than `generation_time` in the two Ministral calls. In the Gemma call the gap was 2.4 seconds, and three calls cannot explain it.
+- **The runner now saves the reply's ID and those two times.** `run_trial.py` keeps `generation_id` in each record. After the last call of a run on OpenRouter, it reads OpenRouter's record of each call and adds `openrouter_latency_ms` and `openrouter_generation_time_ms`. The lookups cost nothing and come after the run, so the run takes no longer. `moderation_latency` was empty on all three calls, and the runner does not save it. The judge and the date test call OpenRouter with their own code and save neither time.
+- **Records written before 14 November hold no ID.** So the runner cannot read OpenRouter's times for them, and their whole wait per call, `elapsed_s`, stays their latency figure.
+- **Reasoning tokens measure the thinking, and the runner already saved them.** The Gemma call wrote 853 reasoning tokens of its 930 output tokens, the same 853 that OpenRouter's record gives. The calls do not stream, so the study records neither the time to the recommendation nor the time the answer took to stream.
+
 ### 39. Every table of the results page and its five sources is now also a CSV file
 
 Lu Zhu asked on 14 November for every generated table as a CSV file, named after the script that makes it. Joseph Catanzarite agreed the names and the columns the same day. `table_csvs.py` reads each table of a registered results page and writes it to `results/tables/`. Each of the six scripts below calls it right after it writes its page.

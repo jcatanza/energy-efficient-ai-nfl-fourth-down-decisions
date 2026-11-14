@@ -32,10 +32,12 @@ HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(STUDY / "ml_baseline"))
+sys.path.append(str(STUDY))
 
 import rules_evidence as rev  # noqa: E402
 import ml_baseline as mb  # noqa: E402
 import build_cases as bc  # noqa: E402
+import table_csvs  # noqa: E402
 
 TRY, FG, PUNT = rev.TRY, rev.FG, rev.PUNT
 PAGE = HERE / "rules_page.txt"
@@ -244,6 +246,7 @@ def main():
     sets = [(name, load_2026(path)) for name, path in SETS]
     plays_2025, _ = rev.load_plays(os.environ["NFL_DATA"], seasons=[rev.RULES_SEASON])
     OUT_MD.write_text(report(sets, plays_2025, page_sha256()), encoding="utf-8")
+    table_csvs.write(OUT_MD, __file__)
     print(f"wrote {OUT_MD}")
 
 

@@ -1,0 +1,7 @@
+Model,"B: situation only, percentage points lost (figure)","B: situation only, percentage points lost (reliable)","C: plus success chances, percentage points lost (figure)","C: plus success chances, percentage points lost (reliable)","D: plus win probabilities, percentage points lost (figure)","D: plus win probabilities, percentage points lost (reliable)"
+Gemma 4 26B A4B,0.25,yes,0.29,yes,0.00,yes
+Ministral 8B,1.86,no,0.53,yes,0.35,yes
+"Qwen3.5-9B, scoring the actions without Nimble",2.46,no,0.71,no,0.00,yes
+Llama 3.1 8B,1.66,no,0.71,yes,1.69,no
+Nimble (Bespoke-Nimble-9B),2.33,no,0.76,no,0.00,yes
+Gemma 3 4B,1.32,no,1.31,no,1.40,no

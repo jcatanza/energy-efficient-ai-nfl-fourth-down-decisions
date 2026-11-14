@@ -1,0 +1,7 @@
+Model,System,200 test plays (figure),200 test plays (range low),200 test plays (range high),200 test plays (reliable),"Close and clear plays, re-averaged (figure)","Close and clear plays, re-averaged (range low)","Close and clear plays, re-averaged (range high)","Close and clear plays, re-averaged (reliable)","With the 100 between plays, re-averaged (figure)","With the 100 between plays, re-averaged (range low)","With the 100 between plays, re-averaged (range high)","With the 100 between plays, re-averaged (reliable)"
+Nimble (Bespoke-Nimble-9B),B,2.32,1.65,3.08,no,1.34,0.99,1.70,no,1.86,1.50,2.23,no
+Nimble (Bespoke-Nimble-9B),C,1.30,0.92,1.72,no,0.60,0.47,0.74,yes,0.71,0.60,0.83,yes
+Nimble (Bespoke-Nimble-9B),D,0.00,0.00,0.00,no,0.00,0.00,0.00,yes,0.00,0.00,0.00,yes
+"Qwen3.5-9B, adapter off",B,2.53,1.91,3.19,no,1.20,1.00,1.40,no,1.58,1.36,1.81,no
+"Qwen3.5-9B, adapter off",C,1.04,0.75,1.35,no,0.60,0.47,0.73,yes,0.73,0.61,0.86,yes
+"Qwen3.5-9B, adapter off",D,0.00,0.00,0.00,no,0.00,0.00,0.01,yes,0.00,0.00,0.01,yes

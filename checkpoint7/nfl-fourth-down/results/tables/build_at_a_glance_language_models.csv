@@ -1,0 +1,18 @@
+Model,Kind,"B: situation only, percentage points lost (figure)","B: situation only, percentage points lost (reliable)","C: plus success chances, percentage points lost (figure)","C: plus success chances, percentage points lost (reliable)","D: plus win probabilities, percentage points lost (figure)","D: plus win probabilities, percentage points lost (reliable)",Seconds per call,"Cost per 1,000 calls","Energy per 1,000 decisions, Wh","Energy above idle per 1,000 decisions, Wh"
+Claude Opus 5.5,Large,0.16,yes,0.21,yes,not run,,5.0,$7.76,not measured,not measured
+Gemma 4 26B A4B,"Small, reasons first",0.33,yes,0.23,yes,0.00,yes,9.3,$0.28,not measured,not measured
+GPT-5.6 Sol,Large,0.28,yes,0.27,yes,not run,,3.5,$2.98,not measured,not measured
+"Gemma 4 26B A4B, 4-bit weights on Colab","Small, reasons first",0.35,yes,0.31,yes,0.00,yes,7.6,"Colab, no bill",51.2,41.0
+"Qwen3.5-9B, scoring the actions without Nimble","Small, scores the actions",2.95,no,0.58,yes,0.00,yes,0.2,"Colab, no bill",4.3,2.0
+Ministral 8B,"Small, answers at once",2.54,no,0.58,yes,0.23,yes,1.4,$0.04,not measured,not measured
+"Qwen3.5-9B, reasoning on","Small, reasons first",0.99,no,0.73,no,0.00,yes,139.3,$0.80,not measured,not measured
+"Qwen3.5-9B, reasoning off (control)","Small, reasoning switched off",1.67,no,0.74,no,0.07,yes,4.2,$0.04,not measured,not measured
+Llama 3.1 8B,"Small, answers at once",1.84,no,0.85,no,2.09,no,3.3,$0.01,not measured,not measured
+gpt-oss-20b,"Small, reasons first",1.91,no,0.99,no,0.00,yes,5.9,$0.10,not measured,not measured
+Qwen 2.5 7B,"Small, answers at once",2.60,no,1.00,no,1.64,no,0.6,"Colab, no bill",not measured,not measured
+Granite 4.2 8B,"Small, reasons first",2.08,no,1.01,no,0.00,yes,14.8,$0.26,not measured,not measured
+Nimble (Bespoke-Nimble-9B),"Small, scores the actions",2.26,no,1.14,no,0.00,yes,0.2,"Colab, no bill",4.4,2.3
+Nemotron 3 Nano 30B A3B,"Small, reasons first",0.99,no,1.36,no,0.00,yes,2.4,$0.13,not measured,not measured
+Gemma 3 4B,"Small, answers at once",1.57,no,1.51,no,1.09,no,1.2,$0.02,not measured,not measured
+Command R7B,"Small, answers at once",2.53,no,1.87,no,2.53,no,1.3,$0.02,not measured,not measured
+Llama 3.2 3B,"Small, answers at once",2.58,no,2.46,no,2.15,no,1.7,$0.04,not measured,not measured

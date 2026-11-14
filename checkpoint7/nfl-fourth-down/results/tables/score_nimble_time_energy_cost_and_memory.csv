@@ -1,0 +1,3 @@
+Model,Prompts,Median seconds per prompt,90th percentile,"Run time, minutes","Energy, Wh","Above idle per decision, Wh","Cost per 1,000 decisions","Peak card memory, MiB"
+Nimble (Bespoke-Nimble-9B),"2,256",0.214,0.227,8.5,10.03,0.0023,$0.012,"18,732"
+"Qwen3.5-9B, adapter off","2,256",0.230,0.240,9.0,9.71,0.0020,$0.013,"18,732"

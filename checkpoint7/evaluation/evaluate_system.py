@@ -20,6 +20,7 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
 DEFAULT_SPEC = HERE / "evaluation_spec.json"
 DEFAULT_CALLS = HERE.parent / "nfl-fourth-down" / "results" / "scored_calls_200.csv"
 DEFAULT_KEY = HERE.parent / "nfl-fourth-down" / "cases_200" / "key.json"
@@ -47,6 +48,14 @@ RANGE_RE = re.compile(r"(-?\d+\.\d+) \((-?\d+\.\d+) to (-?\d+\.\d+)\)")
 def mean(values):
     values = list(values)
     return sum(values) / len(values) if values else None
+
+
+def repository_path(path):
+    """Return a stable POSIX path relative to the repository root."""
+    try:
+        return Path(path).resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError as error:
+        raise ValueError(f"input path is outside the repository: {path}") from error
 
 
 def load_spec(path=DEFAULT_SPEC):
@@ -203,6 +212,9 @@ def evaluate(
     model_sizes=None,
     baseline_pp=None,
     order_sensitivity=None,
+    key_source=DEFAULT_KEY,
+    model_facts_source=DEFAULT_MODEL_FACTS,
+    order_report_source=DEFAULT_ORDER_REPORT,
 ):
     games = load_games() if games is None else games
     model_sizes = load_model_sizes() if model_sizes is None else model_sizes
@@ -286,13 +298,13 @@ def evaluate(
         "fixed_baseline": {
             "name": spec["meaningful_fixed_baseline"]["name"],
             "mean_deficit_pp": baseline_pp,
-            "source": str(DEFAULT_KEY),
+            "source": repository_path(key_source),
         },
-        "model_size_source": str(DEFAULT_MODEL_FACTS),
+        "model_size_source": repository_path(model_facts_source),
         "summaries": summaries,
         "threshold_sensitivity": sensitivity,
         "action_order_sensitivity": {
-            "source": str(DEFAULT_ORDER_REPORT),
+            "source": repository_path(order_report_source),
             "method": "per-play mean across every applicable action position",
             "rows": balanced_order,
         },
@@ -408,18 +420,24 @@ def main():
     parser.add_argument("--calls", default=str(DEFAULT_CALLS))
     parser.add_argument("--key", default=str(DEFAULT_KEY))
     parser.add_argument("--model-facts", default=str(DEFAULT_MODEL_FACTS))
+    parser.add_argument("--order-report", default=str(DEFAULT_ORDER_REPORT))
     parser.add_argument("--spec", default=str(DEFAULT_SPEC))
     parser.add_argument("--json-out", default=str(DEFAULT_JSON))
     parser.add_argument("--markdown-out", default=str(DEFAULT_MARKDOWN))
     args = parser.parse_args()
 
     spec = load_spec(args.spec)
+    order_sensitivity = load_order_sensitivity(args.order_report)
     result = evaluate(
         load_calls(args.calls),
         spec,
         load_games(args.key),
         model_sizes=load_model_sizes(args.model_facts),
         baseline_pp=always_try_baseline(args.key),
+        order_sensitivity=order_sensitivity,
+        key_source=args.key,
+        model_facts_source=args.model_facts,
+        order_report_source=args.order_report,
     )
     json_out = Path(args.json_out)
     markdown_out = Path(args.markdown_out)

@@ -5,9 +5,9 @@
   "fixed_baseline": {
     "name": "always_try_for_first_down",
     "mean_deficit_pp": 2.5741924999999997,
-    "source": "independent research\\thea\\checkpoint7\\nfl-fourth-down\\cases_200\\key.json"
+    "source": "checkpoint7/nfl-fourth-down/cases_200/key.json"
   },
-  "model_size_source": "independent research\\thea\\checkpoint7\\nfl-fourth-down\\models\\model_facts.json",
+  "model_size_source": "checkpoint7/nfl-fourth-down/models/model_facts.json",
   "summaries": [
     {
       "attempts": 600,
@@ -859,7 +859,7 @@
     }
   ],
   "action_order_sensitivity": {
-    "source": "independent research\\thea\\checkpoint7\\nfl-fourth-down\\results\\order_balanced_bc.md",
+    "source": "checkpoint7/nfl-fourth-down/results/order_balanced_bc.md",
     "method": "per-play mean across every applicable action position",
     "rows": [
       {

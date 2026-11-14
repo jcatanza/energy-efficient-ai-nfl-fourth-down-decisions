@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -123,6 +124,28 @@ class WorkflowEvaluationTests(unittest.TestCase):
             sizes["qwen/qwen3.5-9b#reasoning-off"],
             sizes["qwen/qwen3.5-9b"],
         )
+
+    def test_result_sources_are_repository_relative_and_use_overrides(self):
+        result = module.evaluate(
+            self.rows(), self.spec, self.games, self.range_fn,
+            {"qwen/qwen-2.5-7b-instruct": 7.6}, 2.57,
+            order_sensitivity=[],
+            key_source=ROOT / "tests" / "fixtures" / "key.json",
+            model_facts_source=ROOT / "tests" / "fixtures" / "models.json",
+            order_report_source=ROOT / "tests" / "fixtures" / "order.md",
+        )
+        self.assertEqual(result["fixed_baseline"]["source"], "tests/fixtures/key.json")
+        self.assertEqual(result["model_size_source"], "tests/fixtures/models.json")
+        self.assertEqual(
+            result["action_order_sensitivity"]["source"],
+            "tests/fixtures/order.md",
+        )
+        self.assertNotIn("C:\\", json.dumps(result))
+
+    def test_source_outside_repository_is_refused(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, "outside the repository"):
+                module.repository_path(Path(directory) / "key.json")
 
     def test_balanced_order_results_use_upper_range_for_primary_gate(self):
         rows = module.load_order_sensitivity()

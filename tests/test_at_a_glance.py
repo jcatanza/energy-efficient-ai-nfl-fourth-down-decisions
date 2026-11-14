@@ -239,7 +239,13 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
             mix,
         ).groups()
         self.assertIn(
-            f"held {total} fourth downs: {close} close, {between} between and {clear} clear.",
+            f"In 2026, {total} fourth downs remain: {close} close, {between} between "
+            f"and {clear} clear.",
+            self.page,
+        )
+        self.assertIn(
+            f"nfl4th gives its best action under a {bc.LIVE_LOW:g}% or over a "
+            f"{bc.LIVE_HIGH:g}% chance to win.",
             self.page,
         )
         self.assertLess(

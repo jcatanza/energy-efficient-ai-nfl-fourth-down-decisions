@@ -422,6 +422,7 @@ def plays_section():
     }
     real = rm.by_kind(rm.real_counts(), rm.ALL_SIX)
     close, clear = sr.bc.CLOSE_BELOW, sr.bc.CLEAR_FROM
+    low, high = sr.bc.LIVE_LOW, sr.bc.LIVE_HIGH
     return [
         "## Close, between and clear plays",
         "",
@@ -435,7 +436,9 @@ def plays_section():
         f"- A between play has a gap of {close:g} points or more, but under {clear:g}.",
         f"- A clear play has a gap of {clear:g} points or more.",
         "",
-        f"In 2026, games not yet nearly decided held {sum(real.values()):,} fourth downs: "
+        "The study leaves out fourth downs that come when the game is nearly decided. "
+        f"On such a play, nfl4th gives its best action under a {low:g}% or over a {high:g}% "
+        f"chance to win. In 2026, {sum(real.values()):,} fourth downs remain: "
         f"{real['close']:,} close, {real['between']:,} between and {real['clear']:,} clear. "
         f"The 200 test plays hold {test['close']} close plays and {test['clear']} clear "
         "ones. The 100 between plays add the kind they lack. Tables 1 and 2 use the 200 test "

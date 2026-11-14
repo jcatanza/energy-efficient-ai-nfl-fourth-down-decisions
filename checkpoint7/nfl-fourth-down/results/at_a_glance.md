@@ -12,7 +12,7 @@ nfl4th gives each action a play offers a chance to win. A play's gap is the diff
 - A between play has a gap of 2 points or more, but under 5.
 - A clear play has a gap of 5 points or more.
 
-In 2026, games not yet nearly decided held 1,542 fourth downs: 851 close, 538 between and 153 clear. The 200 test plays hold 100 close plays and 100 clear ones. The 100 between plays add the kind they lack. Tables 1 and 2 use the 200 test plays, and Tables 3 and 4 use the 100 between plays.
+The study leaves out fourth downs that come when the game is nearly decided. On such a play, nfl4th gives its best action under a 5% or over a 95% chance to win. In 2026, 1,542 fourth downs remain: 851 close, 538 between and 153 clear. The 200 test plays hold 100 close plays and 100 clear ones. The 100 between plays add the kind they lack. Tables 1 and 2 use the 200 test plays, and Tables 3 and 4 use the 100 between plays.
 
 ## What the tables show
 

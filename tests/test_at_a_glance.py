@@ -251,6 +251,20 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
         self.assertNotIn("Llama 3.2 1B |", self.page)
         self.assertEqual(self.page.count("Llama 3.2 1B"), 1)
 
+    def test_tables_1_and_3_run_from_fewest_points_lost_in_system_c(self):
+        for heading, rows, c_col in (
+            ("Table 1", self.models, 3),
+            ("Table 3", self.between, 2),
+        ):
+            c = [float(first_number(r[c_col])) for r in rows]
+            self.assertEqual(c, sorted(c), heading)
+
+    def test_every_points_column_says_percentage_points_lost(self):
+        for heading in ("## Table 1.", "## Table 2.", "## Table 3.", "## Table 4."):
+            lines = self.page.split(heading, 1)[1].splitlines()
+            header = next(line for line in lines if line.startswith("|"))
+            self.assertIn("percentage points lost", header.lower(), heading)
+
 
 @unittest.skipUnless(importlib.util.find_spec("numpy"), "needs numpy")
 class RebuildTest(unittest.TestCase):

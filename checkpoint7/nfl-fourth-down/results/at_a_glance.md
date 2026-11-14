@@ -27,31 +27,31 @@ In 2026, games not yet nearly decided held 1,542 fourth downs: 851 close, 538 be
 
 ## Table 1. Language models
 
-System B gives the game situation only. C adds the chances of making the first down and the field goal, and D adds nfl4th's win probability after each action. The large models answered B and C, which the study calls E and F for them.
+System B gives the game situation only. C adds the chances of making the first down and the field goal, and D adds nfl4th's win probability after each action. The large models answered B and C, which the study calls E and F for them. The rows run from the fewest percentage points lost in system C to the most.
 
-| Model | Kind | B: situation only | C: plus success chances | D: plus win probabilities | Seconds per call | Cost per 1,000 calls | Energy per 1,000 decisions, Wh | Energy above idle per 1,000 decisions, Wh |
+| Model | Kind | B: situation only, percentage points lost | C: plus success chances, percentage points lost | D: plus win probabilities, percentage points lost | Seconds per call | Cost per 1,000 calls | Energy per 1,000 decisions, Wh | Energy above idle per 1,000 decisions, Wh |
 |---|---|---|---|---|---|---|---|---|
-| Llama 3.2 3B | Small, answers at once | 2.58 | 2.46 | 2.15 | 1.7 | $0.04 | not measured | not measured |
-| Gemma 3 4B | Small, answers at once | 1.57 | 1.51 | 1.09 | 1.2 | $0.02 | not measured | not measured |
-| Qwen 2.5 7B | Small, answers at once | 2.60 | 1.00 | 1.64 | 0.6 | Colab, no bill | not measured | not measured |
-| Command R7B | Small, answers at once | 2.53 | 1.87 | 2.53 | 1.3 | $0.02 | not measured | not measured |
-| Llama 3.1 8B | Small, answers at once | 1.84 | 0.85 | 2.09 | 3.3 | $0.01 | not measured | not measured |
+| Claude Opus 5.5 | Large | **0.16** | **0.21** | not run | 5.0 | $7.76 | not measured | not measured |
+| Gemma 4 26B A4B | Small, reasons first | **0.33** | **0.23** | **0.00** | 9.3 | $0.28 | not measured | not measured |
+| GPT-5.6 Sol | Large | **0.28** | **0.27** | not run | 3.5 | $2.98 | not measured | not measured |
+| Gemma 4 26B A4B, 4-bit weights on Colab | Small, reasons first | **0.35** | **0.31** | **0.00** | 7.6 | Colab, no bill | 51.2 | 41.0 |
+| Qwen3.5-9B, scoring the actions without Nimble | Small, scores the actions | 2.95 | **0.58** | **0.00** | 0.2 | Colab, no bill | 4.3 | 2.0 |
 | Ministral 8B | Small, answers at once | 2.54 | **0.58** | **0.23** | 1.4 | $0.04 | not measured | not measured |
 | Qwen3.5-9B, reasoning on | Small, reasons first | 0.99 | 0.73 | **0.00** | 139.3 | $0.80 | not measured | not measured |
-| Granite 4.2 8B | Small, reasons first | 2.08 | 1.01 | **0.00** | 14.8 | $0.26 | not measured | not measured |
-| gpt-oss-20b | Small, reasons first | 1.91 | 0.99 | **0.00** | 5.9 | $0.10 | not measured | not measured |
-| Gemma 4 26B A4B | Small, reasons first | **0.33** | **0.23** | **0.00** | 9.3 | $0.28 | not measured | not measured |
-| Gemma 4 26B A4B, 4-bit weights on Colab | Small, reasons first | **0.35** | **0.31** | **0.00** | 7.6 | Colab, no bill | 51.2 | 41.0 |
-| Nemotron 3 Nano 30B A3B | Small, reasons first | 0.99 | 1.36 | **0.00** | 2.4 | $0.13 | not measured | not measured |
 | Qwen3.5-9B, reasoning off (control) | Small, reasoning switched off | 1.67 | 0.74 | **0.07** | 4.2 | $0.04 | not measured | not measured |
-| Claude Opus 5.5 | Large | **0.16** | **0.21** | not run | 5.0 | $7.76 | not measured | not measured |
-| GPT-5.6 Sol | Large | **0.28** | **0.27** | not run | 3.5 | $2.98 | not measured | not measured |
+| Llama 3.1 8B | Small, answers at once | 1.84 | 0.85 | 2.09 | 3.3 | $0.01 | not measured | not measured |
+| gpt-oss-20b | Small, reasons first | 1.91 | 0.99 | **0.00** | 5.9 | $0.10 | not measured | not measured |
+| Qwen 2.5 7B | Small, answers at once | 2.60 | 1.00 | 1.64 | 0.6 | Colab, no bill | not measured | not measured |
+| Granite 4.2 8B | Small, reasons first | 2.08 | 1.01 | **0.00** | 14.8 | $0.26 | not measured | not measured |
 | Nimble (Bespoke-Nimble-9B) | Small, scores the actions | 2.26 | 1.14 | **0.00** | 0.2 | Colab, no bill | 4.4 | 2.3 |
-| Qwen3.5-9B, scoring the actions without Nimble | Small, scores the actions | 2.95 | **0.58** | **0.00** | 0.2 | Colab, no bill | 4.3 | 2.0 |
+| Nemotron 3 Nano 30B A3B | Small, reasons first | 0.99 | 1.36 | **0.00** | 2.4 | $0.13 | not measured | not measured |
+| Gemma 3 4B | Small, answers at once | 1.57 | 1.51 | 1.09 | 1.2 | $0.02 | not measured | not measured |
+| Command R7B | Small, answers at once | 2.53 | 1.87 | 2.53 | 1.3 | $0.02 | not measured | not measured |
+| Llama 3.2 3B | Small, answers at once | 2.58 | 2.46 | 2.15 | 1.7 | $0.04 | not measured | not measured |
 
 ## Table 2. Choosers that use no language model
 
-| Chooser | Points given up | Plays |
+| Chooser | Percentage points lost | Plays |
 |---|---|---|
 | nfl4th's best action (system A) | 0.00 | 200 |
 | Gradient-boosted trees trained on 2025, game situation only | 0.09 | 200 |
@@ -63,20 +63,20 @@ System B gives the game situation only. C adds the chances of making the first d
 
 ## Table 3. Language models on the 100 between plays
 
-Only these models answered the between plays, in the usual order of the actions.
+Only these models answered the between plays, in the usual order of the actions. The rows run from the fewest percentage points lost in system C to the most.
 
-| Model | B: situation only | C: plus success chances | D: plus win probabilities |
+| Model | B: situation only, percentage points lost | C: plus success chances, percentage points lost | D: plus win probabilities, percentage points lost |
 |---|---|---|---|
-| Gemma 3 4B | 1.32 | 1.31 | 1.40 |
-| Llama 3.1 8B | 1.66 | **0.71** | 1.69 |
-| Ministral 8B | 1.86 | **0.53** | **0.35** |
 | Gemma 4 26B A4B | **0.25** | **0.29** | **0.00** |
-| Nimble (Bespoke-Nimble-9B) | 2.33 | 0.76 | **0.00** |
+| Ministral 8B | 1.86 | **0.53** | **0.35** |
 | Qwen3.5-9B, scoring the actions without Nimble | 2.46 | 0.71 | **0.00** |
+| Llama 3.1 8B | 1.66 | **0.71** | 1.69 |
+| Nimble (Bespoke-Nimble-9B) | 2.33 | 0.76 | **0.00** |
+| Gemma 3 4B | 1.32 | 1.31 | 1.40 |
 
 ## Table 4. Choosers that use no language model, on the 100 between plays
 
-| Chooser | Points given up | Plays |
+| Chooser | Percentage points lost | Plays |
 |---|---|---|
 | Heuristics extracted from nfl4th | 0.21 | 100 |
 | The coaches' actual choices | 0.50 | 91 |

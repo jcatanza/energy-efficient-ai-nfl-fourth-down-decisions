@@ -220,6 +220,11 @@ def cell(fig):
     return f"**{text}**" if is_reliable(fig) else text
 
 
+def c_order(fig):
+    """Sort key for Tables 1 and 3: percentage points lost in system C, fewest first."""
+    return float("inf") if fig is None else given(fig)
+
+
 def cost_cell(row):
     if row["colab"]:
         return "Colab, no bill"
@@ -468,14 +473,17 @@ def report(rows, chooser_rows, between, between_rows):
         "",
         "System B gives the game situation only. C adds the chances of making the first down "
         "and the field goal, and D adds nfl4th's win probability after each action. The large "
-        "models answered B and C, which the study calls E and F for them.",
+        "models answered B and C, which the study calls E and F for them. The rows run from "
+        "the fewest percentage points lost in system C to the most.",
         "",
-        "| Model | Kind | B: situation only | C: plus success chances "
-        "| D: plus win probabilities | Seconds per call | Cost per 1,000 calls "
+        "| Model | Kind | B: situation only, percentage points lost "
+        "| C: plus success chances, percentage points lost "
+        "| D: plus win probabilities, percentage points lost | Seconds per call "
+        "| Cost per 1,000 calls "
         "| Energy per 1,000 decisions, Wh | Energy above idle per 1,000 decisions, Wh |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
-    for r in rows:
+    for r in sorted(rows, key=lambda r: c_order(r["figs"]["components"])):
         f = r["figs"]
         lines.append(
             f"| {r['name']} | {r['kind']} | {cell(f['none'])} | {cell(f['components'])} "
@@ -485,7 +493,7 @@ def report(rows, chooser_rows, between, between_rows):
         "",
         "## Table 2. Choosers that use no language model",
         "",
-        "| Chooser | Points given up | Plays |",
+        "| Chooser | Percentage points lost | Plays |",
         "|---|---|---|",
     ]
     for name, value, n in chooser_rows:
@@ -494,12 +502,15 @@ def report(rows, chooser_rows, between, between_rows):
         "",
         "## Table 3. Language models on the 100 between plays",
         "",
-        "Only these models answered the between plays, in the usual order of the actions.",
+        "Only these models answered the between plays, in the usual order of the actions. "
+        "The rows run from the fewest percentage points lost in system C to the most.",
         "",
-        "| Model | B: situation only | C: plus success chances | D: plus win probabilities |",
+        "| Model | B: situation only, percentage points lost "
+        "| C: plus success chances, percentage points lost "
+        "| D: plus win probabilities, percentage points lost |",
         "|---|---|---|---|",
     ]
-    for name, figs in between:
+    for name, figs in sorted(between, key=lambda item: c_order(item[1]["components"])):
         lines.append(
             f"| {name} | {cell(figs['none'])} | {cell(figs['components'])} "
             f"| {cell(figs['full'])} |"
@@ -508,7 +519,7 @@ def report(rows, chooser_rows, between, between_rows):
         "",
         "## Table 4. Choosers that use no language model, on the 100 between plays",
         "",
-        "| Chooser | Points given up | Plays |",
+        "| Chooser | Percentage points lost | Plays |",
         "|---|---|---|",
     ]
     for name, value, n in between_rows:

@@ -29,8 +29,11 @@ DEFAULT_ORDER_REPORT = HERE.parent / "nfl-fourth-down" / "results" / "order_bala
 DEFAULT_JSON = HERE / "results" / "system_evaluation.json"
 DEFAULT_MARKDOWN = HERE / "results" / "system_evaluation.md"
 
-ML_BASELINE_DIR = HERE.parent / "nfl-fourth-down" / "ml_baseline"
+NFL_STUDY_DIR = HERE.parent / "nfl-fourth-down"
+ML_BASELINE_DIR = NFL_STUDY_DIR / "ml_baseline"
+sys.path.insert(0, str(NFL_STUDY_DIR))
 sys.path.insert(0, str(ML_BASELINE_DIR))
+import run_trial  # noqa: E402
 from ml_baseline import game_range  # noqa: E402
 
 
@@ -220,6 +223,8 @@ def evaluate(
     model_sizes = load_model_sizes() if model_sizes is None else model_sizes
     grouped = defaultdict(list)
     for row in rows:
+        if row["model_id"] in run_trial.RETIRED:
+            continue
         grouped[(row["model_id"], row["condition"])].append(row)
 
     baseline_pp = always_try_baseline() if baseline_pp is None else baseline_pp
@@ -278,6 +283,8 @@ def evaluate(
     balanced_order = []
     summary_index = {(s["model_id"], s["condition"]): s for s in summaries}
     for row in order_sensitivity:
+        if row["model_id"] in run_trial.RETIRED:
+            continue
         item = dict(row)
         item["below_primary_critical_value"] = row["deficit_95_hi_pp"] < primary_pp
         usual = summary_index.get((row["model_id"], row["condition"]))

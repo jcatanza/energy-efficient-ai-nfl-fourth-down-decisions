@@ -168,6 +168,36 @@ class WorkflowEvaluationTests(unittest.TestCase):
         self.assertFalse(balanced["below_primary_critical_value"])
         self.assertIsNone(balanced["usual_order_below_primary_critical_value"])
 
+    def test_retired_models_are_excluded_from_every_evaluation_table(self):
+        retired = next(iter(module.run_trial.RETIRED))
+        retired_rows = [dict(row, model_id=retired) for row in self.rows()]
+        result = module.evaluate(
+            self.rows() + retired_rows,
+            self.spec,
+            self.games,
+            self.range_fn,
+            {"qwen/qwen-2.5-7b-instruct": 7.6, retired: 1.2},
+            2.57,
+            order_sensitivity=[
+                {
+                    "model_id": retired,
+                    "condition": "none",
+                    "mean_deficit_pp": 0.0,
+                    "deficit_95_lo_pp": 0.0,
+                    "deficit_95_hi_pp": 0.0,
+                    "plays": 200,
+                }
+            ],
+        )
+        self.assertNotIn(retired, {row["model_id"] for row in result["summaries"]})
+        self.assertNotIn(
+            retired,
+            {
+                row["model_id"]
+                for row in result["action_order_sensitivity"]["rows"]
+            },
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

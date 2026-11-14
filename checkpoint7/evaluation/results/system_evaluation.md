@@ -10,9 +10,6 @@ This report applies mechanical gates only. A system cannot receive an overall pa
 
 | Model | Condition | Valid | Valid-reply deficit (95% range) | Strict deficit | Best-action share | Repeat agreement | Response gate | Beats fixed baseline | Numeric-use gate |
 |---|---|---:|---:|---:|---:|---:|---|---|---|
-| llama-3.2-1b-instruct | Game situation plus actions' success probabilities | 488/600 (81.3%) | 2.36 (1.93 to 2.81) | 3.59 | 39.2% | 63.3% | fail | fail | not applicable |
-| llama-3.2-1b-instruct | Game situation plus actions' win probabilities | 570/600 (95.0%) | 2.67 (2.20 to 3.20) | 3.13 | 41.5% | 65.2% | pass | fail | fail |
-| llama-3.2-1b-instruct | Game situation only | 430/600 (71.7%) | 2.59 (2.13 to 3.14) | 3.95 | 33.3% | 39.0% | fail | fail | not applicable |
 | llama-3.2-3b-instruct | Game situation plus actions' success probabilities | 598/600 (99.7%) | 2.46 (1.92 to 3.05) | 2.46 | 51.8% | 78.2% | pass | pass | not applicable |
 | llama-3.2-3b-instruct | Game situation plus actions' win probabilities | 600/600 (100.0%) | 2.15 (1.70 to 2.63) | 2.15 | 48.3% | 96.0% | pass | pass | fail |
 | llama-3.2-3b-instruct | Game situation only | 600/600 (100.0%) | 2.58 (2.05 to 3.13) | 2.58 | 43.8% | 91.7% | pass | fail | not applicable |
@@ -79,8 +76,6 @@ These results use the repository's pre-specified balanced-order analysis: each p
 
 | Model | Condition | Balanced-order deficit (95% range) | Primary gate | Changes conclusion |
 |---|---|---:|---|---|
-| llama-3.2-1b-instruct | Game situation only | 2.66 (2.23 to 3.21) | fail | no |
-| llama-3.2-1b-instruct | Game situation plus actions' success probabilities | 2.58 (2.19 to 3.05) | fail | no |
 | llama-3.2-3b-instruct | Game situation only | 2.35 (1.89 to 2.83) | fail | no |
 | llama-3.2-3b-instruct | Game situation plus actions' success probabilities | 2.02 (1.65 to 2.42) | fail | no |
 | gemma-3-4b-it | Game situation only | 1.68 (1.28 to 2.09) | fail | no |

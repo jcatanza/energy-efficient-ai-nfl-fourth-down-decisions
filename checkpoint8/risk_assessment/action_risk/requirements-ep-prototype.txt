@@ -1,0 +1,8 @@
+# Versions used for the validated prototype; macOS also requires libomp.
+numpy==2.3.2
+pandas==2.3.2
+pyarrow==21.0.0
+pyreadr==0.5.9
+narwhals==2.28.0
+scipy==1.18.1
+xgboost==2.1.4

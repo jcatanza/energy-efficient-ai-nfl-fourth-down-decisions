@@ -46,8 +46,14 @@ arbitrarily.
    sheet could not test whether the judge catches a reason that does not.
 2. **Sheet 2** (`labels_sheet_2.csv`) holds 29 reasons the judge said do not argue for the
    choice and 21 it said do, in shuffled order. `python judge/score_judge.py --write-sheet-2` writes it.
+3. **Sheet 3** (`labels_sheet_3.csv`) checks the smaller judge, gpt-oss-20b. It holds the 9
+   reasons that gpt-oss-20b alone says do not argue for the choice and 41 that both judges pass,
+   in shuffled order. `python judge/weaker_judge_sheet.py --sheet` writes it, and `--score`
+   writes `../results/weaker_judge_sheet_3_scores.md`. Sheets 2 and 3 together hold every reason
+   where the two judges give different yes/no answers. The scores leave out Llama 3.2 1B, which
+   left the study (study log entries 16 and 27); its reasons hold 43 of the 150 hand labels.
 
-Joseph Catanzarite made the hand labels on both sheets. `hand_labels.json` in the study folder
+Joseph Catanzarite made the hand labels on all three sheets. `hand_labels.json` in the study folder
 records who labeled every hand-labeled set, and a test fails when a labeled file is missing there.
 Louis Pierre independently labeled the second copy of sheet 2 in
 `labels_sheet_2_second.csv` on 13 November 2026.
@@ -79,11 +85,14 @@ The page shows only the reason and the offered actions, which is what the judge 
 | `own_numbers.py` | The cited-figures check. |
 | `score_judge.py` | Writes `../results/judge_scores.md` and `../results/judged_replies.csv`. |
 | `make_label_page.py` | Builds the labeling page from `labels_sheet.csv`; the facts check uses it too. |
-| `labels_sheet.csv`, `labels_sheet_2.csv` | The two sheets of 50 reasons, with the hand labels. |
-| `labels_page.html`, `labels_page_2.html` | The labeling pages, built by `make_label_page.py`. |
+| `labels_sheet.csv`, `labels_sheet_2.csv`, `labels_sheet_3.csv` | The three sheets of 50 reasons, with the hand labels. |
+| `labels_page.html`, `labels_page_2.html`, `labels_page_3.html` | The labeling pages, built by `make_label_page.py`. |
 | `../results/judge.jsonl` | One record per judge call: 6,136 calls, two runs over 3,068 reasons. |
 | `weaker_judge.py` | Runs the smaller gpt-oss-20b on the 100 hand-labeled reasons and writes `../results/weaker_judge_scores.md`. |
 | `../results/weaker_judge.jsonl` | One record per gpt-oss-20b call: 200 calls, two runs over the 100 reasons. |
+| `weaker_judge_sheet.py` | Runs gpt-oss-20b on all 3,068 reasons, writes sheet 3 (`--sheet`) and scores it (`--score`). |
+| `../results/weaker_judge_all.jsonl` | One record per gpt-oss-20b call: 3,068 calls, run 1 only. |
+| `../results/weaker_judge_sheet_3_scores.md` | Both judges against the hand labels, for the models still in the study, and every reason where the judges disagree. |
 
 ## Rerunning
 

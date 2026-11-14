@@ -1,0 +1,49 @@
+# Every model reply of the study, by run
+
+Written by `all_replies/build_all_replies.py`. `results/all_replies.csv` holds one row per call; `all_replies/README.md` says what each column holds.
+A valid reply is one whose outcome is `ok`.
+
+| Plays | Run | Run file | Models | Plays asked | Rows (calls) | Valid replies |
+|---|---|---|---|---|---|---|
+| 50 study plays | Reason before choice | `trial_reason_first.jsonl` | 7 | 50 | 3,150 | 2,998 |
+| 50 study plays | Large models, pilot | `trial_large_pilot.jsonl` | 2 | 5 | 20 | 20 |
+| 200 test plays | Small models | `trial_200.jsonl` | 6 | 200 | 10,800 | 10,458 |
+| 200 test plays | Qwen 2.5 7B on OpenRouter, replaced by the Colab run | `trial_200.jsonl` | 1 | 200 | 1,800 | 1,259 |
+| 200 test plays | Qwen 2.5 7B on Colab | `trial_200_qwen_colab.jsonl` | 1 | 200 | 1,800 | 1,800 |
+| 200 test plays | Reasoning models, pilot | `trial_reasoning_pilot.jsonl` | 6 | 5 | 60 | 60 |
+| 200 test plays | Reasoning models | `trial_reasoning_200_qwen.jsonl` | 1 | 200 | 1,800 | 1,799 |
+| 200 test plays | Reasoning models | `trial_reasoning_200_rest.jsonl` | 5 | 200 | 9,000 | 8,957 |
+| 200 test plays | Large models | `trial_large_200.jsonl` | 2 | 200 | 2,400 | 2,400 |
+| 200 test plays | System D, actions in reverse order | `trial_200_position.jsonl` | 6 | 200 | 3,600 | 3,506 |
+| 200 test plays | Systems B and C, actions in reverse order | `trial_200_position_bc.jsonl` | 6 | 200 | 7,200 | 6,960 |
+| 200 test plays | Systems B and C, actions in reverse order | `trial_200_position_bc_gemma4.jsonl` | 1 | 200 | 1,200 | 1,200 |
+| 200 test plays | Systems B and C, actions in rotation 2 | `trial_200_rotation2_bc.jsonl` | 6 | 102 | 3,672 | 3,657 |
+| 200 test plays | Systems B and C, actions in rotation 3 | `trial_200_rotation3_bc.jsonl` | 6 | 102 | 3,672 | 3,451 |
+| 200 test plays | Systems B and C, usual order, asked again on 11 November | `trial_200_usual_rerun_bc.jsonl` | 6 | 200 | 7,200 | 6,897 |
+| 200 test plays | Gemma 4 26B A4B on Colab, 4-bit, pilot | `colab_gemma4/trial_200_gemma4_colab_awq-4bit_pilot.jsonl` | 1 | 10 | 30 | 30 |
+| 200 test plays | Gemma 4 26B A4B on Colab, 4-bit | `colab_gemma4/trial_200_gemma4_colab_awq-4bit_full.jsonl` | 1 | 200 | 1,800 | 1,800 |
+| 100 between plays | Usual order | `trial_between_usual.jsonl` | 3 | 100 | 2,700 | 2,686 |
+| 100 between plays | Usual order | `trial_between_usual_gemma4.jsonl` | 1 | 100 | 900 | 900 |
+| 100 between plays | Actions in reverse order | `trial_between_reordered.jsonl` | 3 | 50 | 1,350 | 1,343 |
+| 100 between plays | Actions in reverse order | `trial_between_reordered_gemma4.jsonl` | 1 | 50 | 450 | 450 |
+| 100 between plays | Actions in rotation 2 | `trial_between_rotation2.jsonl` | 3 | 50 | 1,350 | 1,331 |
+| 100 between plays | Actions in rotation 2 | `trial_between_rotation2_gemma4.jsonl` | 1 | 50 | 450 | 450 |
+| 100 between plays | Actions in rotation 3 | `trial_between_rotation3.jsonl` | 3 | 50 | 1,350 | 1,344 |
+| 100 between plays | Actions in rotation 3 | `trial_between_rotation3_gemma4.jsonl` | 1 | 50 | 450 | 450 |
+| 200 test plays | Nimble and its base model on Colab, pilot | `colab_nimble/pilot/nimble_200_usual.jsonl` | 2 | 5 | 30 | 30 |
+| 200 test plays | Nimble and its base model on Colab, usual order | `colab_nimble/full/nimble_200_usual.jsonl` | 2 | 200 | 1,200 | 1,200 |
+| 200 test plays | Nimble and its base model on Colab, actions in reverse order | `colab_nimble/full/nimble_200_reversed.jsonl` | 2 | 98 | 588 | 588 |
+| 200 test plays | Nimble and its base model on Colab, actions in rotation 2 | `colab_nimble/full/nimble_200_rotation2.jsonl` | 2 | 102 | 612 | 612 |
+| 200 test plays | Nimble and its base model on Colab, actions in rotation 3 | `colab_nimble/full/nimble_200_rotation3.jsonl` | 2 | 102 | 612 | 612 |
+| 100 between plays | Nimble and its base model on Colab, usual order | `colab_nimble/full/nimble_between_usual.jsonl` | 2 | 100 | 600 | 600 |
+| 100 between plays | Nimble and its base model on Colab, actions in reverse order | `colab_nimble/full/nimble_between_reversed.jsonl` | 2 | 50 | 300 | 300 |
+| 100 between plays | Nimble and its base model on Colab, actions in rotation 2 | `colab_nimble/full/nimble_between_rotation2.jsonl` | 2 | 50 | 300 | 300 |
+| 100 between plays | Nimble and its base model on Colab, actions in rotation 3 | `colab_nimble/full/nimble_between_rotation3.jsonl` | 2 | 50 | 300 | 300 |
+
+In all: 72,746 rows from 33 run files, 70,748 of them valid replies, from 17 model names.
+
+Outcomes: `bad_action` 1,062, `call_error` 542, `empty` 5, `missing_field` 11, `not_json` 378, `ok` 70,748.
+
+A repeated call leaves its earlier failed attempt in the run file. These earlier records are not rows: 502 in all, in `trial_reasoning_200_rest.jsonl` (162), `trial_large_200.jsonl` (1), `trial_200_position.jsonl` (11), `trial_200_position_bc.jsonl` (136), `trial_200_rotation2_bc.jsonl` (48), `trial_200_rotation3_bc.jsonl` (144).
+
+Two run files are not read, because each of their calls is already a row: `trial.jsonl` holds the same calls as the rows of `trial_200.jsonl` on c01 to c50; `trial_large.jsonl` holds the same calls as the rows of `trial_large_200.jsonl` on c01 to c50.

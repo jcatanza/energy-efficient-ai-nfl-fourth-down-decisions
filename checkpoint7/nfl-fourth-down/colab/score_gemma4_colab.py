@@ -30,6 +30,7 @@ import run_trial as rt  # noqa: E402
 import score_200 as sc  # noqa: E402
 import score_trial as st  # noqa: E402
 from ml_baseline import game_p_at_least, game_range  # noqa: E402
+import table_csvs  # noqa: E402
 
 RESULTS = STUDY / "results"
 RUN_DIR = RESULTS / "colab_gemma4"
@@ -279,6 +280,7 @@ def main():
     cost = sum(r.get("cost_usd") or 0 for r in orr_recs if r["model_id"] == MODEL)
     text = report(decision_table(colab, orr, games), gains, info, summary, cost)
     OUT_MD.write_text(text, encoding="utf-8")
+    table_csvs.write(OUT_MD, __file__)
     print(f"wrote {OUT_MD}")
 
 

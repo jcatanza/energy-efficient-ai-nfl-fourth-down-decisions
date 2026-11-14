@@ -24,6 +24,17 @@ stopped run loses nothing, and --resume sends only the calls that have no record
 A repeated call leaves its failed record in the file, so score with latest_records(), which
 keeps the last record of each call.
 
+From 14 November 2026 (study log entry 40) a record also keeps generation_id, the ID the server
+gave the reply. After the last call of a run on OpenRouter, the runner reads OpenRouter's own
+record of every call in the file that has an ID and no times yet, so a stopped run gets its
+times on the next run. It adds two of OpenRouter's times, in milliseconds, to the call's record:
+
+    openrouter_latency_ms          the wait until the model wrote its first piece, thinking included
+    openrouter_generation_time_ms  OpenRouter's time for the whole call; it overlaps the latency,
+                                   so the two are never added
+
+A record OpenRouter has not returned after the last wait keeps generation_id and gets no times.
+
     export OPENROUTER_API_KEY=...        # or: --key-file PATH to a JSON file holding it
     python run_trial.py --dry-run                      # count the calls, send nothing
     python run_trial.py --limit 1 --output /tmp/t.jsonl     # one test call
@@ -52,6 +63,15 @@ HERE = Path(__file__).resolve().parent
 CASES_JSON = HERE / "cases" / "cases.json"
 DEFAULT_OUTPUT = HERE / "results" / "trial.jsonl"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+GENERATION_URL = "https://openrouter.ai/api/v1/generation"
+# OpenRouter writes its record of a call a few seconds after the call ends, so the runner waits
+# before each pass over the calls whose record has not come back yet.
+GENERATION_WAITS_S = (3, 5, 10, 20)
+# OpenRouter's field -> the name it gets in our record (milliseconds).
+OPENROUTER_TIMES = {
+    "latency": "openrouter_latency_ms",
+    "generation_time": "openrouter_generation_time_ms",
+}
 
 # The decoding settings of the oil work's run of these seven models (temperature 0.7, seeds 1 to 3).
 # The scope does not state them. Joseph Catanzarite confirmed them on 8 November 2026.
@@ -385,6 +405,7 @@ def run_job(job, post, code_version=None, sleep=time.sleep, server=OPENROUTER_UR
             "reasoning_tokens"
         ),
         cost_usd=usage.get("cost"),
+        generation_id=body.get("id"),
         # vLLM renamed reasoning_content to reasoning; OpenRouter uses reasoning.
         reasoning_text=message.get("reasoning") or message.get("reasoning_content"),
         elapsed_s=round(time.monotonic() - started, 2),
@@ -421,11 +442,105 @@ def code_version():
         return None
 
 
+def get_generation(generation_id, api_key):
+    """OpenRouter's record of one call, or None while OpenRouter has not written it yet."""
+    import requests
+
+    resp = requests.get(
+        GENERATION_URL,
+        params={"id": generation_id},
+        headers={"Authorization": f"Bearer {api_key}"},
+        timeout=30,
+    )
+    if resp.status_code == 404:
+        return None
+    if not resp.ok:
+        raise RetryableError(f"HTTP {resp.status_code}: {redact(resp.text[:300])}")
+    return resp.json().get("data")
+
+
+def fetch_times(ids, get, workers=DEFAULT_WORKERS, sleep=time.sleep):
+    """({generation ID: {our field: milliseconds}}, {error: count}) for the calls OpenRouter returns.
+
+    get(generation_id) returns OpenRouter's record, or None while it is not ready. Each wait in
+    GENERATION_WAITS_S comes before one pass over the IDs still missing.
+    """
+    found, errors = {}, Counter()
+    left = list(dict.fromkeys(i for i in ids if i))
+
+    def one(generation_id):
+        try:
+            return generation_id, get(generation_id), None
+        except Exception as e:
+            return generation_id, None, f"{type(e).__name__}: {redact(str(e))[:200]}"
+
+    for wait in GENERATION_WAITS_S:
+        if not left:
+            break
+        sleep(wait)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            for generation_id, data, error in pool.map(one, left):
+                if data:
+                    found[generation_id] = {
+                        ours: data.get(theirs)
+                        for theirs, ours in OPENROUTER_TIMES.items()
+                    }
+                elif error and wait == GENERATION_WAITS_S[-1]:
+                    errors[error] += 1
+        left = [i for i in left if i not in found]
+    return found, errors
+
+
+def records_without_times(output):
+    """Generation IDs of the OpenRouter records in output that have no OpenRouter times yet.
+
+    A record from before 10 November 2026 has no "server" field and came from OpenRouter, but
+    it has no generation ID either, so it is never looked up.
+    """
+    ids = []
+    for line in Path(output).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            rec = json.loads(line)
+            if (
+                rec.get("generation_id")
+                and rec.get("server", OPENROUTER_URL) == OPENROUTER_URL
+                and any(k not in rec for k in OPENROUTER_TIMES.values())
+            ):
+                ids.append(rec["generation_id"])
+    return ids
+
+
+def add_times(output, times):
+    """Write OpenRouter's times into the records of those calls; return how many got them.
+
+    The file is written to a temporary copy and then swapped in, so a stop midway leaves the old
+    file whole. A line that gets no times is copied unchanged, byte for byte.
+    """
+    if not times:
+        return 0
+    path = Path(output)
+    added, lines = 0, []
+    for line in path.read_text(encoding="utf-8").splitlines(keepends=True):
+        if line.strip():
+            rec = json.loads(line)
+            new = times.get(rec.get("generation_id"))
+            if new and any(k not in rec for k in new):
+                rec.update(new)
+                line = json.dumps(rec, ensure_ascii=False) + "\n"
+                added += 1
+        lines.append(line)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text("".join(lines), encoding="utf-8")
+    os.replace(temporary, path)
+    return added
+
+
 def run(jobs, output, api_key, workers=DEFAULT_WORKERS, url=OPENROUTER_URL):
     """Send the jobs on several threads and append each record to output as it arrives.
 
     Each record notes the server it came from, so replies from OpenRouter and from a
-    Colab copy of a model are never mixed up.
+    Colab copy of a model are never mixed up. After the last call on OpenRouter, OpenRouter's
+    own times for each call are added to its record (add_times).
     """
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -458,7 +573,29 @@ def run(jobs, output, api_key, workers=DEFAULT_WORKERS, url=OPENROUTER_URL):
         print(
             "Stopped early: the key was refused or the credits ran out (HTTP 401 or 402)."
         )
+    elif url == OPENROUTER_URL and output.exists():
+        try:
+            add_openrouter_times(output, api_key, workers)
+        except (
+            Exception
+        ) as e:  # every call is already saved; a lookup must not fail the run
+            print(
+                f"OpenRouter's times not added: {type(e).__name__}: {redact(str(e))[:200]}"
+            )
     return seen
+
+
+def add_openrouter_times(output, api_key, workers=DEFAULT_WORKERS):
+    """Look up OpenRouter's times for every record in output that lacks them, and add them."""
+    ids = records_without_times(output)
+    if not ids:
+        return 0
+    times, errors = fetch_times(ids, lambda i: get_generation(i, api_key), workers)
+    added = add_times(output, times)
+    print(f"OpenRouter's times added to {added} of {len(ids)} records")
+    for error, n in errors.most_common():
+        print(f"  {n} records not read: {error}")
+    return added
 
 
 def main():

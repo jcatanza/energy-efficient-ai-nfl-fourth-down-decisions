@@ -1,0 +1,98 @@
+# NFL fourth-down study: the results at a glance
+
+Joseph Catanzarite, with Claude Sonnet as research partner, for the team. The results are as of study log entry 37, 13 November 2026. `exec_summary/build_at_a_glance.py` writes this page from the study's scorers.
+
+nfl4th is a public fourth-down model, and its win probabilities are the study's answer key. Each figure is the win probability a choice gives up against nfl4th's best action, in percentage points per play. Lower is better, and 0 means nfl4th's best action every time. A bold figure is reliable: its whole 95% range lies under 1 point.
+
+## Close, between and clear plays
+
+nfl4th gives each action a play offers a chance to win. A play's gap is the difference between the chances of its two best actions, in percentage points. For example, on play c01 nfl4th gives trying for a first down a 56.1% chance to win and a field goal 56.9%. The gap is 0.84 points, so the play is close.
+
+- A close play has a gap under 2 points.
+- A between play has a gap of 2 points or more, but under 5.
+- A clear play has a gap of 5 points or more.
+
+The study leaves out fourth downs that come when the game is nearly decided. On such a play, nfl4th gives its best action under a 5% or over a 95% chance to win. In 2026, 1,542 fourth downs remain: 851 close, 538 between and 153 clear. The 200 test plays hold 100 close plays and 100 clear ones. The 100 between plays add the kind they lack. Tables 1 and 2 use the 200 test plays, and Tables 3 and 4 use the 100 between plays.
+
+## What the tables show
+
+1. When the prompt holds nfl4th's win probability after each action (system D), 9 of the 14 small models are reliable. All 5 that are not reliable answer at once, and Command R7B gives up the most, 2.53 points.
+2. With only the game situation, 3 of the 16 language models are reliable. They are Gemma 4 26B A4B, Claude Opus 5.5 and GPT-5.6 Sol.
+3. The heuristics extracted from nfl4th are six rules of thumb in plain words. One says, "On 4th and 2 or 3, try for the first down." We wrote them from nfl4th's best actions in the 2025 season. A program that follows them exactly uses no language model and gives up 0.26 points. With only the game situation, Claude Opus 5.5 gives up fewer.
+4. System C adds the chances of making the first down and the field goal. Those chances help all 6 small models that answer at once. Their average falls from 2.28 points to 1.38.
+5. Nimble (Bespoke-Nimble-9B), from Bespoke Labs, is a fine-tuned version of Qwen3.5-9B, adapted to make decisions using LoRA (low-rank adaptation). LoRA trains about 165 MiB of added weights, while Qwen3.5-9B's own weights stay unchanged. Nimble writes no reply: in one pass it gives each offered action a probability and picks the most probable. Switching the added weights off gives back plain Qwen3.5-9B, so the comparison isolates the fine-tuning. With only the game situation Nimble gives up 2.26 points, against 2.95 for Qwen3.5-9B without the added weights. With the success chances it gives up 1.14, against 0.58.
+6. The small models that answer at once take 0.6 to 3.3 seconds per call. Those that reason first take 2.4 to 139.3 seconds. Claude Opus 5.5 costs $7.76 per 1,000 calls, and the heuristics extracted from nfl4th cost nothing to run.
+7. Only the Colab runs measured the card's energy, with a monitor that read its power once a second. Per 1,000 decisions, the card used 51.2 Wh for Gemma 4 26B A4B with 4-bit weights. It used 4.4 Wh for Nimble and 4.3 Wh for Nimble's base model. Different cards ran these runs, so the figures compare only roughly.
+8. Of the 6 language models that answered the 100 between plays, 1 is reliable with only the game situation. Gemma 4 26B A4B gives up the least there, 0.25 points, against 0.21 for the heuristics extracted from nfl4th.
+
+## Table 1. Language models
+
+System B gives the game situation only. C adds the chances of making the first down and the field goal, and D adds nfl4th's win probability after each action. The large models answered B and C, which the study calls E and F for them. The rows run from the fewest percentage points lost in system C to the most.
+
+| Model | Kind | B: situation only, percentage points lost | C: plus success chances, percentage points lost | D: plus win probabilities, percentage points lost | Seconds per call | Cost per 1,000 calls | Energy per 1,000 decisions, Wh | Energy above idle per 1,000 decisions, Wh |
+|---|---|---|---|---|---|---|---|---|
+| Claude Opus 5.5 | Large | **0.16** | **0.21** | not run | 5.0 | $7.76 | not measured | not measured |
+| Gemma 4 26B A4B | Small, reasons first | **0.33** | **0.23** | **0.00** | 9.3 | $0.28 | not measured | not measured |
+| GPT-5.6 Sol | Large | **0.28** | **0.27** | not run | 3.5 | $2.98 | not measured | not measured |
+| Gemma 4 26B A4B, 4-bit weights on Colab | Small, reasons first | **0.35** | **0.31** | **0.00** | 7.6 | Colab, no bill | 51.2 | 41.0 |
+| Qwen3.5-9B, scoring the actions without Nimble | Small, scores the actions | 2.95 | **0.58** | **0.00** | 0.2 | Colab, no bill | 4.3 | 2.0 |
+| Ministral 8B | Small, answers at once | 2.54 | **0.58** | **0.23** | 1.4 | $0.04 | not measured | not measured |
+| Qwen3.5-9B, reasoning on | Small, reasons first | 0.99 | 0.73 | **0.00** | 139.3 | $0.80 | not measured | not measured |
+| Qwen3.5-9B, reasoning off (control) | Small, reasoning switched off | 1.67 | 0.74 | **0.07** | 4.2 | $0.04 | not measured | not measured |
+| Llama 3.1 8B | Small, answers at once | 1.84 | 0.85 | 2.09 | 3.3 | $0.01 | not measured | not measured |
+| gpt-oss-20b | Small, reasons first | 1.91 | 0.99 | **0.00** | 5.9 | $0.10 | not measured | not measured |
+| Qwen 2.5 7B | Small, answers at once | 2.60 | 1.00 | 1.64 | 0.6 | Colab, no bill | not measured | not measured |
+| Granite 4.2 8B | Small, reasons first | 2.08 | 1.01 | **0.00** | 14.8 | $0.26 | not measured | not measured |
+| Nimble (Bespoke-Nimble-9B) | Small, scores the actions | 2.26 | 1.14 | **0.00** | 0.2 | Colab, no bill | 4.4 | 2.3 |
+| Nemotron 3 Nano 30B A3B | Small, reasons first | 0.99 | 1.36 | **0.00** | 2.4 | $0.13 | not measured | not measured |
+| Gemma 3 4B | Small, answers at once | 1.57 | 1.51 | 1.09 | 1.2 | $0.02 | not measured | not measured |
+| Command R7B | Small, answers at once | 2.53 | 1.87 | 2.53 | 1.3 | $0.02 | not measured | not measured |
+| Llama 3.2 3B | Small, answers at once | 2.58 | 2.46 | 2.15 | 1.7 | $0.04 | not measured | not measured |
+
+## Table 2. Choosers that use no language model
+
+| Chooser | Percentage points lost | Plays |
+|---|---|---|
+| nfl4th's best action (system A) | 0.00 | 200 |
+| Gradient-boosted trees trained on 2025, game situation only | 0.09 | 200 |
+| Heuristics extracted from nfl4th | 0.26 | 200 |
+| The coaches' actual choices | 0.38 | 186 |
+| Simplest heuristics: try for 1st down only on 4th and 1, else attempt a field goal at the opponent's 40 or closer, else punt | 0.75 | 200 |
+| Always try for a first down | 2.57 | 200 |
+| A random choice among the offered actions, on average | 3.34 | 200 |
+
+## Table 3. Language models on the 100 between plays
+
+Only these models answered the between plays, in the usual order of the actions. The rows run from the fewest percentage points lost in system C to the most.
+
+| Model | B: situation only, percentage points lost | C: plus success chances, percentage points lost | D: plus win probabilities, percentage points lost |
+|---|---|---|---|
+| Gemma 4 26B A4B | **0.25** | **0.29** | **0.00** |
+| Ministral 8B | 1.86 | **0.53** | **0.35** |
+| Qwen3.5-9B, scoring the actions without Nimble | 2.46 | 0.71 | **0.00** |
+| Llama 3.1 8B | 1.66 | **0.71** | 1.69 |
+| Nimble (Bespoke-Nimble-9B) | 2.33 | 0.76 | **0.00** |
+| Gemma 3 4B | 1.32 | 1.31 | 1.40 |
+
+## Table 4. Choosers that use no language model, on the 100 between plays
+
+| Chooser | Percentage points lost | Plays |
+|---|---|---|
+| Heuristics extracted from nfl4th | 0.21 | 100 |
+| The coaches' actual choices | 0.50 | 91 |
+| Simplest heuristics: try for 1st down only on 4th and 1, else attempt a field goal at the opponent's 40 or closer, else punt | 0.74 | 100 |
+| Always try for a first down | 1.84 | 100 |
+| A random choice among the offered actions, on average | 2.64 | 100 |
+
+## Notes
+
+- A valid reply names an offered action in the requested form. A model's figure averages its valid replies over three runs with different random seeds. Nimble and its base model score each prompt once, so their figures have one value per play.
+- The reliable check here comes before the Holm adjustment, a correction for running many tests at once. Which results that adjustment counts together is still open (study log, open item 11).
+- Every prompt here lists trying for a first down first. Ministral 8B in system C is reliable here. It is not reliable after the Holm adjustment, or with the order of the actions balanced (study log entries 19 and 26).
+- Seconds per call are wall-clock times on different servers, so they compare only roughly.
+- A monitor read the card's power once a second, so energy exists only for the Colab runs. Gemma 4 26B A4B with 4-bit weights ran on an A100 card, and Nimble and its base model on an L4. OpenRouter reports no energy. Idle is the power the card draws while it holds the model in memory but makes no decisions. Energy above idle leaves that out, so it is the extra energy the decisions themselves cost.
+- The Colab row of Gemma 4 26B A4B runs the same model with 4-bit weights, so the findings count Gemma 4 26B A4B once.
+- Qwen 2.5 7B's figures come from its run on Colab, because OpenRouter answered too few of its calls. Nimble's Colab time cost about $0.012 per 1,000 decisions.
+- The coaches' figure covers only the plays where the coach's real choice was one of the offered actions.
+- Llama 3.2 1B left the study, because its choices follow its random seed rather than the play.
+- The full figures, with their 95% ranges, are in `results/scores_200.md`, `results/nimble_scores.md` and `results/rules_2026_score.md`. Every model reply is a row of `results/all_replies.csv`.

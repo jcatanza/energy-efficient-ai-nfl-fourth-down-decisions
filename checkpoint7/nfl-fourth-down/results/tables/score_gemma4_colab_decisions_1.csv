@@ -1,0 +1,4 @@
+System,"OpenRouter, 16-bit (figure)","OpenRouter, 16-bit (range low)","OpenRouter, 16-bit (range high)","Colab, 4-bit (figure)","Colab, 4-bit (range low)","Colab, 4-bit (range high)",Colab reliable,Colab minus OpenRouter (figure),Colab minus OpenRouter (range low),Colab minus OpenRouter (range high),Same choice
+B,0.33,0.18,0.58,0.35,0.18,0.60,yes (Holm-adjusted p < 0.001),"0.01 (-0.05 to 0.09), p = 0.681, Holm-adjusted p = 1.000",,,547 of 599
+C,0.23,0.12,0.39,0.31,0.20,0.44,yes (Holm-adjusted p < 0.001),"0.08 (-0.12 to 0.25), p = 0.372, Holm-adjusted p = 1.000",,,534 of 600
+D,0.00,0.00,0.00,0.00,0.00,0.00,yes (Holm-adjusted p < 0.001),"0.00 (0.00 to 0.00), p = 1.000, Holm-adjusted p = 1.000",,,599 of 599

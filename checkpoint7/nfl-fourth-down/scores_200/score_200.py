@@ -55,6 +55,7 @@ sys.path.insert(0, str(STUDY))
 sys.path.insert(0, str(STUDY / "ml_baseline"))
 
 import score_trial as st  # noqa: E402
+import table_csvs  # noqa: E402
 from ml_baseline import game_p, game_p_at_least, game_range  # noqa: E402
 
 RESULTS = STUDY / "results"
@@ -675,6 +676,7 @@ def main():
         *check_lines(found),
     ]
     OUT_MD.write_text("\n".join(lines), encoding="utf-8")
+    table_csvs.write(OUT_MD, __file__)
     with open(OUT_CSV, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(

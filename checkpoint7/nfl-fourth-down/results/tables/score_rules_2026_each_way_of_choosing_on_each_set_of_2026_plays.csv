@@ -1,0 +1,10 @@
+Plays,Way of choosing,Plays: close / between / clear,Points given up (figure),Points given up (range low),Points given up (range high),Best action picked,Points given up: close / between / clear plays
+The 200 test plays,The approved rules,100 / 0 / 100,0.26,0.09,0.51,86%,0.24 / - / 0.28
+The 200 test plays,"Try only on 4th and 1, else a field goal at the opponent's 40 or closer, else punt",100 / 0 / 100,0.75,0.45,1.12,74%,0.40 / - / 1.10
+The 200 test plays,Always try for the first down,100 / 0 / 100,2.57,1.98,3.18,42%,0.41 / - / 4.73
+The 100 between plays,The approved rules,0 / 100 / 0,0.21,0.09,0.35,91%,- / 0.21 / -
+The 100 between plays,"Try only on 4th and 1, else a field goal at the opponent's 40 or closer, else punt",0 / 100 / 0,0.74,0.46,1.04,77%,- / 0.74 / -
+The 100 between plays,Always try for the first down,0 / 100 / 0,1.84,1.49,2.19,38%,- / 1.84 / -
+All 300 plays of 2026,The approved rules,100 / 100 / 100,0.24,0.13,0.41,88%,0.24 / 0.21 / 0.28
+All 300 plays of 2026,"Try only on 4th and 1, else a field goal at the opponent's 40 or closer, else punt",100 / 100 / 100,0.75,0.53,0.99,75%,0.40 / 0.74 / 1.10
+All 300 plays of 2026,Always try for the first down,100 / 100 / 100,2.33,1.94,2.75,41%,0.41 / 1.84 / 4.73

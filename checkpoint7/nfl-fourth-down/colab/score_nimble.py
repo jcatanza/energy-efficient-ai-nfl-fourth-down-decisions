@@ -47,6 +47,7 @@ import score_balanced as sb  # noqa: E402
 import score_gemma4_colab as g4  # noqa: E402
 import score_real_mix as rm  # noqa: E402
 import score_trial as st  # noqa: E402
+import table_csvs  # noqa: E402
 
 RESULTS = STUDY / "results"
 RUN_DIR = RESULTS / "colab_nimble" / "full"
@@ -381,6 +382,7 @@ def build_report():
 
 def main():
     OUT_MD.write_text(build_report(), encoding="utf-8")
+    table_csvs.write(OUT_MD, __file__)
     print(f"wrote {OUT_MD}")
 
 

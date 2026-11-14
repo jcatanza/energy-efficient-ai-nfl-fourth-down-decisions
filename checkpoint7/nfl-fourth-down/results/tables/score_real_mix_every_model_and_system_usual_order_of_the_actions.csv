@@ -1,0 +1,41 @@
+Model,System,"Plain, 200 plays (figure)","Plain, 200 plays (range low)","Plain, 200 plays (range high)","Plain, 200 plays (reliable)","Close and clear, re-averaged (figure)","Close and clear, re-averaged (range low)","Close and clear, re-averaged (range high)","Close and clear, re-averaged (reliable)",By kind alone,"With between plays, re-averaged (figure)","With between plays, re-averaged (range low)","With between plays, re-averaged (range high)","With between plays, re-averaged (reliable)",By kind alone
+Llama 3.2 3B,B,2.58,2.05,3.13,no,1.17,0.98,1.35,no,1.09,-,,,,-
+Llama 3.2 3B,C,2.46,1.92,3.05,no,1.27,1.02,1.54,no,1.12,-,,,,-
+Llama 3.2 3B,D,2.15,1.70,2.63,no,1.04,0.87,1.20,no,0.93,-,,,,-
+Gemma 3 4B,B,1.57,1.18,1.97,no,0.74,0.60,0.90,yes,0.77,0.95,0.79,1.10,no,0.97
+Gemma 3 4B,C,1.51,1.14,1.91,no,0.75,0.59,0.92,yes,0.79,0.96,0.80,1.14,no,0.97
+Gemma 3 4B,D,1.09,0.80,1.40,no,0.65,0.51,0.79,yes,0.62,0.95,0.78,1.13,no,0.89
+Qwen 2.5 7B,B,2.60,1.91,3.39,no,1.27,1.03,1.52,no,1.11,-,,,,-
+Qwen 2.5 7B,C,1.00,0.65,1.40,no,0.63,0.42,0.85,yes,0.64,-,,,,-
+Qwen 2.5 7B,D,1.64,1.23,2.08,no,0.90,0.74,1.06,no,0.74,-,,,,-
+Command R7B,B,2.53,1.94,3.14,no,1.13,0.95,1.32,no,1.05,-,,,,-
+Command R7B,C,1.87,1.39,2.39,no,0.96,0.78,1.14,no,0.85,-,,,,-
+Command R7B,D,2.53,1.95,3.13,no,1.13,0.95,1.31,no,1.06,-,,,,-
+Llama 3.1 8B,B,1.84,1.41,2.29,no,1.01,0.82,1.19,no,0.92,1.32,1.11,1.53,no,1.18
+Llama 3.1 8B,C,0.85,0.56,1.19,no,0.46,0.34,0.60,yes,0.47,0.59,0.47,0.72,yes,0.55
+Llama 3.1 8B,D,2.09,1.61,2.61,no,0.99,0.82,1.16,no,0.91,1.30,1.13,1.47,no,1.18
+Ministral 8B,B,2.54,1.94,3.16,no,1.13,0.95,1.31,no,1.07,1.47,1.28,1.65,no,1.34
+Ministral 8B,C,0.58,0.32,0.92,yes,0.40,0.28,0.54,yes,0.42,0.45,0.35,0.56,yes,0.46
+Ministral 8B,D,0.23,0.14,0.35,yes,0.27,0.18,0.37,yes,0.23,0.34,0.25,0.43,yes,0.27
+"Qwen3.5-9B, reasoning on",B,0.99,0.72,1.29,no,0.53,0.41,0.66,yes,0.52,-,,,,-
+"Qwen3.5-9B, reasoning on",C,0.73,0.50,1.00,no,0.47,0.34,0.62,yes,0.49,-,,,,-
+"Qwen3.5-9B, reasoning on",D,0.00,0.00,0.00,yes,0.00,0.00,0.00,yes,0.00,-,,,,-
+Granite 4.2 8B,B,2.08,1.59,2.61,no,1.01,0.83,1.20,no,0.94,-,,,,-
+Granite 4.2 8B,C,1.01,0.70,1.38,no,0.63,0.49,0.80,yes,0.61,-,,,,-
+Granite 4.2 8B,D,0.00,0.00,0.00,yes,0.00,0.00,0.00,yes,0.00,-,,,,-
+gpt-oss-20b,B,1.91,1.46,2.41,no,1.28,0.93,1.66,no,1.07,-,,,,-
+gpt-oss-20b,C,0.99,0.73,1.27,no,0.56,0.45,0.68,yes,0.62,-,,,,-
+gpt-oss-20b,D,0.00,0.00,0.00,yes,0.00,0.00,0.00,yes,0.00,-,,,,-
+Gemma 4 26B A4B,B,0.33,0.18,0.58,yes,0.33,0.21,0.46,yes,0.30,0.30,0.21,0.39,yes,0.28
+Gemma 4 26B A4B,C,0.23,0.12,0.39,yes,0.22,0.15,0.31,yes,0.26,0.23,0.16,0.30,yes,0.27
+Gemma 4 26B A4B,D,0.00,0.00,0.00,yes,0.00,0.00,0.00,yes,0.00,0.00,0.00,0.00,yes,0.00
+Nemotron 3 Nano 30B A3B,B,0.99,0.74,1.26,no,0.65,0.50,0.81,yes,0.59,-,,,,-
+Nemotron 3 Nano 30B A3B,C,1.36,1.05,1.71,no,0.78,0.63,0.93,yes,0.71,-,,,,-
+Nemotron 3 Nano 30B A3B,D,0.00,0.00,0.00,yes,0.00,0.00,0.00,yes,0.00,-,,,,-
+"Qwen3.5-9B, reasoning off (control)",B,1.67,1.13,2.29,no,1.28,0.88,1.70,no,1.04,-,,,,-
+"Qwen3.5-9B, reasoning off (control)",C,0.74,0.50,1.04,no,0.40,0.29,0.51,yes,0.48,-,,,,-
+"Qwen3.5-9B, reasoning off (control)",D,0.07,0.01,0.15,yes,0.03,0.01,0.06,yes,0.04,-,,,,-
+Claude Opus 5.5,E,0.16,0.09,0.24,yes,0.18,0.10,0.27,yes,0.21,-,,,,-
+Claude Opus 5.5,F,0.21,0.12,0.31,yes,0.20,0.12,0.29,yes,0.25,-,,,,-
+GPT-5.6 Sol,E,0.28,0.17,0.41,yes,0.30,0.20,0.41,yes,0.29,-,,,,-
+GPT-5.6 Sol,F,0.27,0.17,0.39,yes,0.32,0.21,0.44,yes,0.32,-,,,,-

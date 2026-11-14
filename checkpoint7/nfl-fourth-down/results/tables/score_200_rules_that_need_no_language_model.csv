@@ -1,0 +1,10 @@
+Rule,Given up per play (figure),Given up per play (range low),Given up per play (range high),Plays
+Random pick among the offered actions,3.34,,,200
+Always try for a first down,2.57,,,200
+Always kick the field goal,5.44,,,200
+Always punt (plays offering a punt),1.93,,,102
+Coach's real choice (plays where it was an offered action),0.38,,,186
+"Logistic regression, B inputs (ml_baseline)",0.42,0.16,0.76,200
+"Gradient-boosted trees, B inputs (ml_baseline)",0.09,0.05,0.13,200
+"Logistic regression, C inputs (ml_baseline)",0.34,0.08,0.66,200
+"Gradient-boosted trees, C inputs (ml_baseline)",0.08,0.05,0.12,200

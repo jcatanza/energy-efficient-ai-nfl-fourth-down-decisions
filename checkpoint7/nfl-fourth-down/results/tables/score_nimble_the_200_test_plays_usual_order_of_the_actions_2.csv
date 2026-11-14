@@ -1,0 +1,7 @@
+Model,System,Valid replies,Given up (figure),Given up (range low),Given up (range high)
+"Qwen3.5-9B on OpenRouter, reasoning on",B,600,0.99,0.72,1.29
+"Qwen3.5-9B on OpenRouter, reasoning on",C,599,0.73,0.50,1.00
+"Qwen3.5-9B on OpenRouter, reasoning on",D,600,0.00,0.00,0.00
+"Qwen3.5-9B on OpenRouter, reasoning off",B,591,1.67,1.13,2.29
+"Qwen3.5-9B on OpenRouter, reasoning off",C,592,0.74,0.50,1.04
+"Qwen3.5-9B on OpenRouter, reasoning off",D,583,0.07,0.01,0.15

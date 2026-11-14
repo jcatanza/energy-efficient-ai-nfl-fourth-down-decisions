@@ -1,0 +1,3 @@
+Change from the success probabilities,C minus B (figure),C minus B (range low),C minus B (range high)
+"OpenRouter, 16-bit","-0.10 (-0.21 to -0.02) over 200 plays, p = 0.011",,
+"Colab, 4-bit","-0.04 (-0.31 to 0.15) over 200 plays, p = 0.801",,

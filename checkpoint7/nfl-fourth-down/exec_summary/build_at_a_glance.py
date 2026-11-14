@@ -39,6 +39,7 @@ import score_nimble as sn  # noqa: E402
 import score_real_mix as rm  # noqa: E402
 import score_rules_2026 as sr  # noqa: E402
 import score_trial as st  # noqa: E402
+import table_csvs  # noqa: E402
 
 OUT_MD = STUDY / "results" / "at_a_glance.md"
 AS_OF = "study log entry 37, 13 November 2026"
@@ -573,6 +574,7 @@ def build():
 
 def main():
     OUT_MD.write_text(build(), encoding="utf-8")
+    table_csvs.write(OUT_MD, __file__)
     print(f"wrote {OUT_MD}")
 
 

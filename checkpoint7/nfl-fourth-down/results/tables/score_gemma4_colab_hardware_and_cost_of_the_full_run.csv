@@ -1,0 +1,18 @@
+What it counts,Value
+Valid replies,"1,800 of 1,800"
+Tokens per call,"212 in, 876 out, of which 797 thinking (per valid reply)"
+"Seconds per call, 16 calls at a time","median 7.63, 90th percentile 21.26"
+Time for all the calls,20.5 minutes
+Time to first token,"mean 0.045 s, 90th percentile 0.058 s"
+"Tokens per second in each reply, after the first",80.7
+Energy during the calls,"92.24 Wh, 73.79 Wh above idle"
+Energy per valid decision,"0.051 Wh, 0.041 Wh above idle"
+Card power,"54.0 W idle, 270 W mean during the calls"
+Weights,"17.2 GB as Hugging Face counts it, 16.0 GiB"
+Peak card memory,"36.7 GiB of the card's 40 GiB; vLLM reserves about 90% of the card in advance, so this is the reservation, not the need"
+Peak system memory,11.4 GiB
+Session,"1.07 hours, pilot included"
+"Compute units at 16.73 per hour, the rate in step 1","17.98, $1.80"
+"Compute units at 6.73 per hour, the rate Joseph read in the panel","7.23, $0.72"
+"The calls alone, at the two rates",$0.57 and $0.23
+"OpenRouter's bill for the same 1,800 calls, 16-bit",$0.50

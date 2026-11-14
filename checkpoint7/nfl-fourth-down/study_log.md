@@ -35,6 +35,18 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | E | A large model | Nothing |
 | F | A large model | As in C |
 
+## 14 November 2026
+
+### 39. Every table of the results page and its five sources is now also a CSV file
+
+Lu Zhu asked on 14 November for every generated table as a CSV file, named after the script that makes it. Joseph Catanzarite agreed the names and the columns the same day. `table_csvs.py` reads each table of a registered results page and writes it to `results/tables/`. Each of the six scripts below calls it right after it writes its page.
+
+- **Each name starts with the script's name.** The table's heading follows, in lowercase words joined by underscores. Table 1 of the results page becomes `build_at_a_glance_language_models.csv`. The name leaves out a leading "Table N.", and several tables under one heading get numbers.
+- **A packed cell splits into four columns.** In "**0.58 (0.32 to 0.92)**", 0.58 is the figure, 0.32 to 0.92 its 95% range, and the bold marks it reliable. The CSV gives figure, range low, range high and reliable (yes or no). Bold means reliable on every page that uses it, and a table without bold gets no reliable column. Other cells keep their text, such as "430 of 600" or "yes (p < 0.001)".
+- **The CSV keeps the page's figures.** `table_csvs.py` makes it from the Markdown table, so the two cannot disagree, and its figures carry the page's rounding.
+- **Six pages now have CSV files, for 28 tables.** They are `at_a_glance.md`, `scores_200.md`, `nimble_scores.md`, `rules_2026_score.md`, `gemma4_colab_scores.md` and `real_mix_scores.md`. The other 31 pages of `results/` hold 96 tables and have no CSV yet (open item 22).
+- **A test guards the files.** `tests/test_table_csvs.py` fails when a registered page's CSV is missing, out of date or left over from an old table. It also fails when one of the six scripts stops writing its CSV files.
+
 ## 13 November 2026
 
 ### 38. A runner for Together AI's Tev1 decision models
@@ -502,6 +514,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 19. Done on 13 November: the Colab notebook compared Nimble with Qwen3.5-9B on an L4 card, and both are scored (entry 37).
 20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page.
 21. Run the Tev1 notebook on a Colab L4, the pilot and then the full run (Joseph), and score it as Nimble was scored (entry 38).
+22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 
 ## Where earlier decisions are recorded
 

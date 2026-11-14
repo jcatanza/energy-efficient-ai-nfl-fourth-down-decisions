@@ -56,6 +56,7 @@ import score_200 as sc  # noqa: E402
 import score_balanced as sb  # noqa: E402
 import score_trial as st  # noqa: E402
 from ml_baseline import N_BOOT, SEED, game_range  # noqa: E402
+import table_csvs  # noqa: E402
 
 RESULTS = STUDY / "results"
 KEY_BETWEEN = STUDY / "cases_between" / "key.json"
@@ -415,6 +416,7 @@ Gap of 2 points or more but under 5, from 100 plays. "Usual order" has one value
 
 def main():
     OUT_MD.write_text(report(), encoding="utf-8")
+    table_csvs.write(OUT_MD, __file__)
     print(f"wrote {OUT_MD}")
 
 

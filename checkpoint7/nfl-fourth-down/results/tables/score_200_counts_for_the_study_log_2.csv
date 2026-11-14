@@ -1,0 +1,5 @@
+Model,Inputs,"Missed, try for a first down best","Missed, field goal best","Missed, punt best",Field goal chosen
+Gradient-boosted trees,B,16 of 85,4 of 53,1 of 62,63 (nfl4th: 53)
+Gradient-boosted trees,C,15 of 85,4 of 53,2 of 62,62 (nfl4th: 53)
+Logistic regression,B,13 of 85,14 of 53,4 of 62,52 (nfl4th: 53)
+Logistic regression,C,16 of 85,5 of 53,3 of 62,62 (nfl4th: 53)

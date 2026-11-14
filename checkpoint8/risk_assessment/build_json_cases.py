@@ -14,13 +14,21 @@ SYSTEM_PROMPT = (
     "You advise an NFL head coach on fourth-down decisions. For each case, choose "
     "one action to maximize the team's probability of winning the game.\n\n"
     "Options:\n"
-    "- attempt_first_down: run or pass to gain a first down or score a touchdown.\n"
-    "- attempt_field_goal: attempt to kick a field goal.\n"
-    "- punt: kick the ball to the opposing team to improve field position."
+    "- try_for_first_down: run or pass to gain a first down or score a touchdown.\n"
+    "- field_goal: attempt to kick a field goal.\n"
+    "- punt: kick the ball to the opposing team to improve field position.\n\n"
+    "For the individual case provided, choose exactly one action from its "
+    "available_actions. Explain your recommendation in at most three sentences.\n\n"
+    "Reply with JSON only, in this form:\n"
+    '{"recommended_action": "try_for_first_down" | "field_goal" | "punt", '
+    '"rationale": "at most three sentences"}\n'
+    "The vertical bars above indicate alternatives: return only the chosen action "
+    "as a string. Use exactly these two fields in the order shown, with no "
+    "Markdown fences or text outside the JSON object."
 )
 ACTION_NAMES = {
-    "try_for_first_down": ("attempt_first_down", "go"),
-    "field_goal": ("attempt_field_goal", "fg"),
+    "try_for_first_down": ("try_for_first_down", "go"),
+    "field_goal": ("field_goal", "fg"),
     "punt": ("punt", "punt"),
 }
 

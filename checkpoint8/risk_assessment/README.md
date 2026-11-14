@@ -125,3 +125,10 @@ The shared prompt defines the task and three possible actions, with the objectiv
 of maximizing win probability. Send `system_prompt` as the system message and
 each individual case as the user message; the JSON key alone does not assign
 an API message role. The exporter does not run any model calls.
+
+Responses follow checkpoint7's action-first JSON format: `recommended_action`
+followed by `rationale` (a nonempty explanation of at most three sentences), with
+no Markdown fences or surrounding text. Action names are `try_for_first_down`,
+`field_goal`, and `punt` in both the case inputs and responses; the recommendation
+must be one of that case's `available_actions`. These names and response fields
+match checkpoint7's existing response parser and scoring labels.

@@ -1,5 +1,5 @@
 {
-  "system_prompt": "You advise an NFL head coach on fourth-down decisions. For each case, choose one action to maximize the team's probability of winning the game.\n\nOptions:\n- attempt_first_down: run or pass to gain a first down or score a touchdown.\n- attempt_field_goal: attempt to kick a field goal.\n- punt: kick the ball to the opposing team to improve field position.",
+  "system_prompt": "You advise an NFL head coach on fourth-down decisions. For each case, choose one action to maximize the team's probability of winning the game.\n\nOptions:\n- try_for_first_down: run or pass to gain a first down or score a touchdown.\n- field_goal: attempt to kick a field goal.\n- punt: kick the ball to the opposing team to improve field position.\n\nFor the individual case provided, choose exactly one action from its available_actions. Explain your recommendation in at most three sentences.\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\nThe vertical bars above indicate alternatives: return only the chosen action as a string. Use exactly these two fields in the order shown, with no Markdown fences or text outside the JSON object.",
   "cases": [
     {
       "case_id": "c01",
@@ -12,18 +12,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.311
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.769
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.04,
-          "attempt_field_goal": 1.94
+          "try_for_first_down": 1.04,
+          "field_goal": 1.94
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -46,10 +46,10 @@
         "deciding_team_score_minus_opponent_score": -1
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.667
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.705
         },
         "punt": {}
@@ -57,8 +57,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.43,
-          "attempt_field_goal": 1.95,
+          "try_for_first_down": 1.43,
+          "field_goal": 1.95,
           "punt": 0.04
         },
         "need_to_take_risk": {
@@ -82,10 +82,10 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.074
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -93,8 +93,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -4.3,
-          "attempt_field_goal": -5.66,
+          "try_for_first_down": -4.3,
+          "field_goal": -5.66,
           "punt": -2.23
         },
         "need_to_take_risk": {
@@ -118,10 +118,10 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.44
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -129,8 +129,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.43,
-          "attempt_field_goal": -4.77,
+          "try_for_first_down": -1.43,
+          "field_goal": -4.77,
           "punt": -1.29
         },
         "need_to_take_risk": {
@@ -154,18 +154,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.574
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.803
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.35,
-          "attempt_field_goal": 2.17
+          "try_for_first_down": 2.35,
+          "field_goal": 2.17
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -188,18 +188,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.317
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.76
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.75,
-          "attempt_field_goal": 1.9
+          "try_for_first_down": 0.75,
+          "field_goal": 1.9
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -222,18 +222,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.249
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.875
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.6,
-          "attempt_field_goal": 2.41
+          "try_for_first_down": 0.6,
+          "field_goal": 2.41
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -256,18 +256,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.6
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.994
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.71,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.71,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -290,10 +290,10 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.493
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.231
         },
         "punt": {}
@@ -301,8 +301,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.58,
-          "attempt_field_goal": -1.06,
+          "try_for_first_down": 0.58,
+          "field_goal": -1.06,
           "punt": -0.01
         },
         "need_to_take_risk": {
@@ -326,18 +326,18 @@
         "deciding_team_score_minus_opponent_score": 6
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.113
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.864
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.61,
-          "attempt_field_goal": 2.58
+          "try_for_first_down": 0.61,
+          "field_goal": 2.58
         },
         "need_to_take_risk": {
           "level": "low",
@@ -360,10 +360,10 @@
         "deciding_team_score_minus_opponent_score": 8
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.023
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -371,8 +371,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -4.76,
-          "attempt_field_goal": -6.08,
+          "try_for_first_down": -4.76,
+          "field_goal": -6.08,
           "punt": -2.65
         },
         "need_to_take_risk": {
@@ -396,10 +396,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.647
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.154
         },
         "punt": {}
@@ -407,8 +407,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.11,
-          "attempt_field_goal": -1.8,
+          "try_for_first_down": 0.11,
+          "field_goal": -1.8,
           "punt": -0.48
         },
         "need_to_take_risk": {
@@ -432,18 +432,18 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.378
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.949
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.06,
-          "attempt_field_goal": 2.81
+          "try_for_first_down": 2.06,
+          "field_goal": 2.81
         },
         "need_to_take_risk": {
           "level": "low",
@@ -466,18 +466,18 @@
         "deciding_team_score_minus_opponent_score": -10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.607
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.995
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.57,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.57,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -500,18 +500,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.31
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.973
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.95,
-          "attempt_field_goal": 2.9
+          "try_for_first_down": 1.95,
+          "field_goal": 2.9
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -534,10 +534,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.347
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -545,8 +545,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.39,
-          "attempt_field_goal": -4.23,
+          "try_for_first_down": -1.39,
+          "field_goal": -4.23,
           "punt": -0.55
         },
         "need_to_take_risk": {
@@ -570,10 +570,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.425
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -581,8 +581,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.87,
-          "attempt_field_goal": -4.16,
+          "try_for_first_down": -0.87,
+          "field_goal": -4.16,
           "punt": -1.24
         },
         "need_to_take_risk": {
@@ -606,10 +606,10 @@
         "deciding_team_score_minus_opponent_score": -10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.486
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -617,8 +617,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.77,
-          "attempt_field_goal": -4.39,
+          "try_for_first_down": -0.77,
+          "field_goal": -4.39,
           "punt": -1.05
         },
         "need_to_take_risk": {
@@ -642,18 +642,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.575
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.994
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.1,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.1,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -676,18 +676,18 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.652
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.827
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.61,
-          "attempt_field_goal": 2.19
+          "try_for_first_down": 2.61,
+          "field_goal": 2.19
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -710,10 +710,10 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.052
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -721,8 +721,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -4.23,
-          "attempt_field_goal": -5.34,
+          "try_for_first_down": -4.23,
+          "field_goal": -5.34,
           "punt": -2.13
         },
         "need_to_take_risk": {
@@ -746,10 +746,10 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.689
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -757,8 +757,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.08,
-          "attempt_field_goal": -3.24,
+          "try_for_first_down": 1.08,
+          "field_goal": -3.24,
           "punt": -0.37
         },
         "need_to_take_risk": {
@@ -782,10 +782,10 @@
         "deciding_team_score_minus_opponent_score": 10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.575
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.555
         },
         "punt": {}
@@ -793,8 +793,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.56,
-          "attempt_field_goal": 0.5,
+          "try_for_first_down": 1.56,
+          "field_goal": 0.5,
           "punt": -0.07
         },
         "need_to_take_risk": {
@@ -818,18 +818,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.276
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.879
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.92,
-          "attempt_field_goal": 2.45
+          "try_for_first_down": 0.92,
+          "field_goal": 2.45
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -852,18 +852,18 @@
         "deciding_team_score_minus_opponent_score": -14
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.602
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.994
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.29,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.29,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -886,10 +886,10 @@
         "deciding_team_score_minus_opponent_score": -14
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.554
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -897,8 +897,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.48,
-          "attempt_field_goal": -3.63,
+          "try_for_first_down": 0.48,
+          "field_goal": -3.63,
           "punt": -0.47
         },
         "need_to_take_risk": {
@@ -922,18 +922,18 @@
         "deciding_team_score_minus_opponent_score": -8
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.602
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.994
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.34,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.34,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -956,18 +956,18 @@
         "deciding_team_score_minus_opponent_score": 5
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.511
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.791
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.81,
-          "attempt_field_goal": 2.02
+          "try_for_first_down": 1.81,
+          "field_goal": 2.02
         },
         "need_to_take_risk": {
           "level": "low",
@@ -990,18 +990,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.603
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.995
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.25,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.25,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -1024,18 +1024,18 @@
         "deciding_team_score_minus_opponent_score": 11
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.09
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.889
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.38,
-          "attempt_field_goal": 2.46
+          "try_for_first_down": -0.38,
+          "field_goal": 2.46
         },
         "need_to_take_risk": {
           "level": "low",
@@ -1058,10 +1058,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.414
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.252
         },
         "punt": {}
@@ -1069,8 +1069,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.27,
-          "attempt_field_goal": -1.53,
+          "try_for_first_down": 0.27,
+          "field_goal": -1.53,
           "punt": -0.21
         },
         "need_to_take_risk": {
@@ -1094,10 +1094,10 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.267
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.039
         },
         "punt": {}
@@ -1105,8 +1105,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.25,
-          "attempt_field_goal": -3.27,
+          "try_for_first_down": -1.25,
+          "field_goal": -3.27,
           "punt": -0.56
         },
         "need_to_take_risk": {
@@ -1130,18 +1130,18 @@
         "deciding_team_score_minus_opponent_score": -4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.233
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.879
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.19,
-          "attempt_field_goal": 2.63
+          "try_for_first_down": 1.19,
+          "field_goal": 2.63
         },
         "need_to_take_risk": {
           "level": "high",
@@ -1164,10 +1164,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.414
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1175,8 +1175,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.78,
-          "attempt_field_goal": -4.98,
+          "try_for_first_down": -1.78,
+          "field_goal": -4.98,
           "punt": -1.65
         },
         "need_to_take_risk": {
@@ -1200,10 +1200,10 @@
         "deciding_team_score_minus_opponent_score": 11
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.657
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1211,8 +1211,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.24,
-          "attempt_field_goal": -3.83,
+          "try_for_first_down": 0.24,
+          "field_goal": -3.83,
           "punt": -0.89
         },
         "need_to_take_risk": {
@@ -1236,10 +1236,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.465
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1247,8 +1247,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.14,
-          "attempt_field_goal": -4.65,
+          "try_for_first_down": -1.14,
+          "field_goal": -4.65,
           "punt": -1.29
         },
         "need_to_take_risk": {
@@ -1272,10 +1272,10 @@
         "deciding_team_score_minus_opponent_score": -6
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.749
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.716
         },
         "punt": {}
@@ -1283,8 +1283,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 3.03,
-          "attempt_field_goal": 1.51,
+          "try_for_first_down": 3.03,
+          "field_goal": 1.51,
           "punt": 0.1
         },
         "need_to_take_risk": {
@@ -1308,10 +1308,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.043
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1319,8 +1319,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.94,
-          "attempt_field_goal": -5.01,
+          "try_for_first_down": -3.94,
+          "field_goal": -5.01,
           "punt": -1.63
         },
         "need_to_take_risk": {
@@ -1344,10 +1344,10 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.209
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1355,8 +1355,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -4.19,
-          "attempt_field_goal": -6.17,
+          "try_for_first_down": -4.19,
+          "field_goal": -6.17,
           "punt": -2.3
         },
         "need_to_take_risk": {
@@ -1380,18 +1380,18 @@
         "deciding_team_score_minus_opponent_score": -5
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.274
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.931
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.51,
-          "attempt_field_goal": 2.75
+          "try_for_first_down": 1.51,
+          "field_goal": 2.75
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -1414,18 +1414,18 @@
         "deciding_team_score_minus_opponent_score": -16
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.661
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.751
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.36,
-          "attempt_field_goal": 1.75
+          "try_for_first_down": 2.36,
+          "field_goal": 1.75
         },
         "need_to_take_risk": {
           "level": "high",
@@ -1448,10 +1448,10 @@
         "deciding_team_score_minus_opponent_score": 10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.266
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1459,8 +1459,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.62,
-          "attempt_field_goal": -4.93,
+          "try_for_first_down": -2.62,
+          "field_goal": -4.93,
           "punt": -1.66
         },
         "need_to_take_risk": {
@@ -1484,18 +1484,18 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.255
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.848
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.92,
-          "attempt_field_goal": 2.36
+          "try_for_first_down": 0.92,
+          "field_goal": 2.36
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -1518,18 +1518,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.174
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.973
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.88,
-          "attempt_field_goal": 2.89
+          "try_for_first_down": 0.88,
+          "field_goal": 2.89
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -1552,10 +1552,10 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.069
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1563,8 +1563,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.51,
-          "attempt_field_goal": -4.78,
+          "try_for_first_down": -3.51,
+          "field_goal": -4.78,
           "punt": -1.33
         },
         "need_to_take_risk": {
@@ -1588,18 +1588,18 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.482
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.848
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.87,
-          "attempt_field_goal": 2.33
+          "try_for_first_down": 1.87,
+          "field_goal": 2.33
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -1622,18 +1622,18 @@
         "deciding_team_score_minus_opponent_score": -10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.643
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.983
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.19,
-          "attempt_field_goal": 2.94
+          "try_for_first_down": 4.19,
+          "field_goal": 2.94
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -1656,18 +1656,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.101
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.844
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.01,
-          "attempt_field_goal": 2.29
+          "try_for_first_down": -0.01,
+          "field_goal": 2.29
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -1690,10 +1690,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.718
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1701,8 +1701,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.52,
-          "attempt_field_goal": -3.97,
+          "try_for_first_down": 0.52,
+          "field_goal": -3.97,
           "punt": -0.86
         },
         "need_to_take_risk": {
@@ -1726,10 +1726,10 @@
         "deciding_team_score_minus_opponent_score": -14
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.208
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.154
         },
         "punt": {}
@@ -1737,8 +1737,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.43,
-          "attempt_field_goal": -2.33,
+          "try_for_first_down": -1.43,
+          "field_goal": -2.33,
           "punt": -0.49
         },
         "need_to_take_risk": {
@@ -1762,18 +1762,18 @@
         "deciding_team_score_minus_opponent_score": -4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.429
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.803
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.38,
-          "attempt_field_goal": 2.01
+          "try_for_first_down": 1.38,
+          "field_goal": 2.01
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -1796,10 +1796,10 @@
         "deciding_team_score_minus_opponent_score": 5
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.134
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1807,8 +1807,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.96,
-          "attempt_field_goal": -3.65,
+          "try_for_first_down": -1.96,
+          "field_goal": -3.65,
           "punt": -0.0
         },
         "need_to_take_risk": {
@@ -1832,18 +1832,18 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.349
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.908
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.54,
-          "attempt_field_goal": 2.59
+          "try_for_first_down": 1.54,
+          "field_goal": 2.59
         },
         "need_to_take_risk": {
           "level": "low",
@@ -1866,18 +1866,18 @@
         "deciding_team_score_minus_opponent_score": 10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.455
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.986
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.99,
-          "attempt_field_goal": 2.96
+          "try_for_first_down": 2.99,
+          "field_goal": 2.96
         },
         "need_to_take_risk": {
           "level": "low",
@@ -1900,10 +1900,10 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.056
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1911,8 +1911,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.76,
-          "attempt_field_goal": -4.98,
+          "try_for_first_down": -3.76,
+          "field_goal": -4.98,
           "punt": -1.65
         },
         "need_to_take_risk": {
@@ -1936,10 +1936,10 @@
         "deciding_team_score_minus_opponent_score": 8
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.089
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -1947,8 +1947,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.64,
-          "attempt_field_goal": -5.04,
+          "try_for_first_down": -3.64,
+          "field_goal": -5.04,
           "punt": -1.77
         },
         "need_to_take_risk": {
@@ -1972,18 +1972,18 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.684
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.98
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.15,
-          "attempt_field_goal": 2.93
+          "try_for_first_down": 4.15,
+          "field_goal": 2.93
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -2006,10 +2006,10 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.578
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -2017,8 +2017,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.52,
-          "attempt_field_goal": -4.63,
+          "try_for_first_down": -0.52,
+          "field_goal": -4.63,
           "punt": -1.44
         },
         "need_to_take_risk": {
@@ -2042,10 +2042,10 @@
         "deciding_team_score_minus_opponent_score": -9
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.53
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.615
         },
         "punt": {}
@@ -2053,8 +2053,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.1,
-          "attempt_field_goal": 0.8,
+          "try_for_first_down": 1.1,
+          "field_goal": 0.8,
           "punt": -0.37
         },
         "need_to_take_risk": {
@@ -2078,18 +2078,18 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.529
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.924
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.41,
-          "attempt_field_goal": 2.68
+          "try_for_first_down": 2.41,
+          "field_goal": 2.68
         },
         "need_to_take_risk": {
           "level": "low",
@@ -2112,10 +2112,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.312
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -2123,8 +2123,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.81,
-          "attempt_field_goal": -3.44,
+          "try_for_first_down": -0.81,
+          "field_goal": -3.44,
           "punt": -0.43
         },
         "need_to_take_risk": {
@@ -2148,10 +2148,10 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.755
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -2159,8 +2159,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.4,
-          "attempt_field_goal": -4.64,
+          "try_for_first_down": 0.4,
+          "field_goal": -4.64,
           "punt": -1.08
         },
         "need_to_take_risk": {
@@ -2184,18 +2184,18 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.354
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.992
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.72,
-          "attempt_field_goal": 2.97
+          "try_for_first_down": 2.72,
+          "field_goal": 2.97
         },
         "need_to_take_risk": {
           "level": "low",
@@ -2218,18 +2218,18 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.45
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.993
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 3.32,
-          "attempt_field_goal": 2.97
+          "try_for_first_down": 3.32,
+          "field_goal": 2.97
         },
         "need_to_take_risk": {
           "level": "low",
@@ -2252,18 +2252,18 @@
         "deciding_team_score_minus_opponent_score": -10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.273
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.973
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.92,
-          "attempt_field_goal": 2.9
+          "try_for_first_down": 1.92,
+          "field_goal": 2.9
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -2286,18 +2286,18 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.619
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.994
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.66,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.66,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -2320,18 +2320,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.446
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.864
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.19,
-          "attempt_field_goal": 2.43
+          "try_for_first_down": 2.19,
+          "field_goal": 2.43
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -2354,10 +2354,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.037
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -2365,8 +2365,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -5.12,
-          "attempt_field_goal": -6.5,
+          "try_for_first_down": -5.12,
+          "field_goal": -6.5,
           "punt": -3.1
         },
         "need_to_take_risk": {
@@ -2390,10 +2390,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.325
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -2401,8 +2401,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.45,
-          "attempt_field_goal": -3.56,
+          "try_for_first_down": -1.45,
+          "field_goal": -3.56,
           "punt": -0.53
         },
         "need_to_take_risk": {
@@ -2426,18 +2426,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.622
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.995
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.32,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.32,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -2460,10 +2460,10 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.182
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -2471,8 +2471,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.63,
-          "attempt_field_goal": -4.32,
+          "try_for_first_down": -2.63,
+          "field_goal": -4.32,
           "punt": -1.21
         },
         "need_to_take_risk": {
@@ -2496,10 +2496,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.285
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.647
         },
         "punt": {}
@@ -2507,8 +2507,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.22,
-          "attempt_field_goal": 1.01,
+          "try_for_first_down": -0.22,
+          "field_goal": 1.01,
           "punt": -0.35
         },
         "need_to_take_risk": {
@@ -2532,10 +2532,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.47
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.462
         },
         "punt": {}
@@ -2543,8 +2543,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.03,
-          "attempt_field_goal": 0.06,
+          "try_for_first_down": 1.03,
+          "field_goal": 0.06,
           "punt": 0.2
         },
         "need_to_take_risk": {
@@ -2568,18 +2568,18 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.555
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.941
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.94,
-          "attempt_field_goal": 2.76
+          "try_for_first_down": 2.94,
+          "field_goal": 2.76
         },
         "need_to_take_risk": {
           "level": "low",
@@ -2602,10 +2602,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.146
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -2613,8 +2613,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.44,
-          "attempt_field_goal": -4.02,
+          "try_for_first_down": -2.44,
+          "field_goal": -4.02,
           "punt": -0.78
         },
         "need_to_take_risk": {
@@ -2638,10 +2638,10 @@
         "deciding_team_score_minus_opponent_score": -10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.657
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -2649,8 +2649,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.57,
-          "attempt_field_goal": -4.02,
+          "try_for_first_down": 0.57,
+          "field_goal": -4.02,
           "punt": -0.46
         },
         "need_to_take_risk": {
@@ -2674,18 +2674,18 @@
         "deciding_team_score_minus_opponent_score": 1
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.426
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.751
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.17,
-          "attempt_field_goal": 2.25
+          "try_for_first_down": 0.17,
+          "field_goal": 2.25
         },
         "need_to_take_risk": {
           "level": "low",
@@ -2708,10 +2708,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.096
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.741
         },
         "punt": {}
@@ -2719,8 +2719,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.84,
-          "attempt_field_goal": 1.65,
+          "try_for_first_down": -0.84,
+          "field_goal": 1.65,
           "punt": -0.51
         },
         "need_to_take_risk": {
@@ -2744,18 +2744,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.148
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.956
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.99,
-          "attempt_field_goal": 2.87
+          "try_for_first_down": 0.99,
+          "field_goal": 2.87
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -2778,18 +2778,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.586
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.995
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.14,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.14,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -2812,18 +2812,18 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.313
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.931
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.58,
-          "attempt_field_goal": 2.75
+          "try_for_first_down": 1.58,
+          "field_goal": 2.75
         },
         "need_to_take_risk": {
           "level": "high",
@@ -2846,10 +2846,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.302
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -2857,8 +2857,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.79,
-          "attempt_field_goal": -3.37,
+          "try_for_first_down": -0.79,
+          "field_goal": -3.37,
           "punt": -0.11
         },
         "need_to_take_risk": {
@@ -2882,18 +2882,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.362
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.92
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.57,
-          "attempt_field_goal": 2.65
+          "try_for_first_down": 1.57,
+          "field_goal": 2.65
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -2916,10 +2916,10 @@
         "deciding_team_score_minus_opponent_score": -6
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.693
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.27
         },
         "punt": {}
@@ -2927,8 +2927,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.52,
-          "attempt_field_goal": -1.19,
+          "try_for_first_down": 1.52,
+          "field_goal": -1.19,
           "punt": -0.24
         },
         "need_to_take_risk": {
@@ -2952,18 +2952,18 @@
         "deciding_team_score_minus_opponent_score": -10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.083
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.92
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.57,
-          "attempt_field_goal": 2.75
+          "try_for_first_down": 0.57,
+          "field_goal": 2.75
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -2986,18 +2986,18 @@
         "deciding_team_score_minus_opponent_score": -5
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.65
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.817
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.47,
-          "attempt_field_goal": 2.33
+          "try_for_first_down": 2.47,
+          "field_goal": 2.33
         },
         "need_to_take_risk": {
           "level": "high",
@@ -3020,10 +3020,10 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.117
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3031,8 +3031,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -4.0,
-          "attempt_field_goal": -5.62,
+          "try_for_first_down": -4.0,
+          "field_goal": -5.62,
           "punt": -2.2
         },
         "need_to_take_risk": {
@@ -3056,10 +3056,10 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.464
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.039
         },
         "punt": {}
@@ -3067,8 +3067,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.22,
-          "attempt_field_goal": -3.46,
+          "try_for_first_down": -0.22,
+          "field_goal": -3.46,
           "punt": -0.68
         },
         "need_to_take_risk": {
@@ -3092,10 +3092,10 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.147
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3103,8 +3103,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.78,
-          "attempt_field_goal": -4.46,
+          "try_for_first_down": -2.78,
+          "field_goal": -4.46,
           "punt": -1.07
         },
         "need_to_take_risk": {
@@ -3128,18 +3128,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.107
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.949
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.34,
-          "attempt_field_goal": 2.8
+          "try_for_first_down": 0.34,
+          "field_goal": 2.8
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -3162,10 +3162,10 @@
         "deciding_team_score_minus_opponent_score": 14
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.448
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3173,8 +3173,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.72,
-          "attempt_field_goal": -5.06,
+          "try_for_first_down": -1.72,
+          "field_goal": -5.06,
           "punt": -1.89
         },
         "need_to_take_risk": {
@@ -3198,18 +3198,18 @@
         "deciding_team_score_minus_opponent_score": -1
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.436
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.965
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.21,
-          "attempt_field_goal": 2.85
+          "try_for_first_down": 2.21,
+          "field_goal": 2.85
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -3232,10 +3232,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.65
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3243,8 +3243,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.22,
-          "attempt_field_goal": -4.81,
+          "try_for_first_down": -0.22,
+          "field_goal": -4.81,
           "punt": -1.27
         },
         "need_to_take_risk": {
@@ -3268,10 +3268,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.194
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3279,8 +3279,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.66,
-          "attempt_field_goal": -6.2,
+          "try_for_first_down": -3.66,
+          "field_goal": -6.2,
           "punt": -2.39
         },
         "need_to_take_risk": {
@@ -3304,18 +3304,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.593
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.994
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.46,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.46,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -3338,10 +3338,10 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.202
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3349,8 +3349,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.86,
-          "attempt_field_goal": -3.94,
+          "try_for_first_down": -1.86,
+          "field_goal": -3.94,
           "punt": -0.48
         },
         "need_to_take_risk": {
@@ -3374,10 +3374,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.409
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3385,8 +3385,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.02,
-          "attempt_field_goal": -4.25,
+          "try_for_first_down": -1.02,
+          "field_goal": -4.25,
           "punt": -1.12
         },
         "need_to_take_risk": {
@@ -3410,10 +3410,10 @@
         "deciding_team_score_minus_opponent_score": -10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.651
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3421,8 +3421,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.31,
-          "attempt_field_goal": -3.88,
+          "try_for_first_down": 0.31,
+          "field_goal": -3.88,
           "punt": -0.71
         },
         "need_to_take_risk": {
@@ -3446,10 +3446,10 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.56
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3457,8 +3457,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.21,
-          "attempt_field_goal": -3.68,
+          "try_for_first_down": -0.21,
+          "field_goal": -3.68,
           "punt": -0.49
         },
         "need_to_take_risk": {
@@ -3482,10 +3482,10 @@
         "deciding_team_score_minus_opponent_score": 8
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.053
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3493,8 +3493,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -4.21,
-          "attempt_field_goal": -5.79,
+          "try_for_first_down": -4.21,
+          "field_goal": -5.79,
           "punt": -2.17
         },
         "need_to_take_risk": {
@@ -3518,18 +3518,18 @@
         "deciding_team_score_minus_opponent_score": 5
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.671
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.948
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 3.33,
-          "attempt_field_goal": 2.77
+          "try_for_first_down": 3.33,
+          "field_goal": 2.77
         },
         "need_to_take_risk": {
           "level": "low",
@@ -3552,18 +3552,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.6
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.994
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.6,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.6,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -3586,18 +3586,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.092
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.941
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.32,
-          "attempt_field_goal": 2.76
+          "try_for_first_down": 0.32,
+          "field_goal": 2.76
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -3620,10 +3620,10 @@
         "deciding_team_score_minus_opponent_score": -4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.336
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3631,8 +3631,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.45,
-          "attempt_field_goal": -4.06,
+          "try_for_first_down": -1.45,
+          "field_goal": -4.06,
           "punt": -0.81
         },
         "need_to_take_risk": {
@@ -3656,10 +3656,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.455
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3667,8 +3667,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.46,
-          "attempt_field_goal": -6.48,
+          "try_for_first_down": -2.46,
+          "field_goal": -6.48,
           "punt": -2.88
         },
         "need_to_take_risk": {
@@ -3692,18 +3692,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.439
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.954
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.26,
-          "attempt_field_goal": 2.82
+          "try_for_first_down": 2.26,
+          "field_goal": 2.82
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -3726,10 +3726,10 @@
         "deciding_team_score_minus_opponent_score": -6
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.372
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3737,8 +3737,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.02,
-          "attempt_field_goal": -4.78,
+          "try_for_first_down": -2.02,
+          "field_goal": -4.78,
           "punt": -1.3
         },
         "need_to_take_risk": {
@@ -3762,18 +3762,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.142
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.751
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.32,
-          "attempt_field_goal": 1.79
+          "try_for_first_down": -0.32,
+          "field_goal": 1.79
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -3796,10 +3796,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.229
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3807,8 +3807,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.43,
-          "attempt_field_goal": -4.68,
+          "try_for_first_down": -2.43,
+          "field_goal": -4.68,
           "punt": -1.3
         },
         "need_to_take_risk": {
@@ -3832,10 +3832,10 @@
         "deciding_team_score_minus_opponent_score": -6
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.392
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3843,8 +3843,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.71,
-          "attempt_field_goal": -3.71,
+          "try_for_first_down": -0.71,
+          "field_goal": -3.71,
           "punt": -0.57
         },
         "need_to_take_risk": {
@@ -3868,18 +3868,18 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.65
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.924
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.85,
-          "attempt_field_goal": 2.65
+          "try_for_first_down": 2.85,
+          "field_goal": 2.65
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -3902,10 +3902,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.029
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3913,8 +3913,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -4.1,
-          "attempt_field_goal": -5.0,
+          "try_for_first_down": -4.1,
+          "field_goal": -5.0,
           "punt": -1.73
         },
         "need_to_take_risk": {
@@ -3938,10 +3938,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.192
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -3949,8 +3949,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.43,
-          "attempt_field_goal": -4.37,
+          "try_for_first_down": -2.43,
+          "field_goal": -4.37,
           "punt": -1.03
         },
         "need_to_take_risk": {
@@ -3974,18 +3974,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.668
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.864
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 3.46,
-          "attempt_field_goal": 2.49
+          "try_for_first_down": 3.46,
+          "field_goal": 2.49
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -4008,18 +4008,18 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.336
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.983
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.59,
-          "attempt_field_goal": 2.94
+          "try_for_first_down": 2.59,
+          "field_goal": 2.94
         },
         "need_to_take_risk": {
           "level": "low",
@@ -4042,10 +4042,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.106
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4053,8 +4053,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.13,
-          "attempt_field_goal": -4.61,
+          "try_for_first_down": -3.13,
+          "field_goal": -4.61,
           "punt": -1.21
         },
         "need_to_take_risk": {
@@ -4078,10 +4078,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.037
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4089,8 +4089,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.68,
-          "attempt_field_goal": -4.79,
+          "try_for_first_down": -3.68,
+          "field_goal": -4.79,
           "punt": -1.61
         },
         "need_to_take_risk": {
@@ -4114,18 +4114,18 @@
         "deciding_team_score_minus_opponent_score": -8
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.52
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.803
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.34,
-          "attempt_field_goal": 2.14
+          "try_for_first_down": 2.34,
+          "field_goal": 2.14
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -4148,10 +4148,10 @@
         "deciding_team_score_minus_opponent_score": -5
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.041
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4159,8 +4159,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.8,
-          "attempt_field_goal": -5.14,
+          "try_for_first_down": -3.8,
+          "field_goal": -5.14,
           "punt": -1.49
         },
         "need_to_take_risk": {
@@ -4184,10 +4184,10 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.679
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4195,8 +4195,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.94,
-          "attempt_field_goal": -3.81,
+          "try_for_first_down": 0.94,
+          "field_goal": -3.81,
           "punt": -0.3
         },
         "need_to_take_risk": {
@@ -4220,10 +4220,10 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.46
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4231,8 +4231,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.34,
-          "attempt_field_goal": -4.58,
+          "try_for_first_down": -1.34,
+          "field_goal": -4.58,
           "punt": -1.26
         },
         "need_to_take_risk": {
@@ -4256,18 +4256,18 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.368
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.956
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.22,
-          "attempt_field_goal": 2.85
+          "try_for_first_down": 2.22,
+          "field_goal": 2.85
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -4290,18 +4290,18 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.326
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.779
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.07,
-          "attempt_field_goal": 2.02
+          "try_for_first_down": 1.07,
+          "field_goal": 2.02
         },
         "need_to_take_risk": {
           "level": "low",
@@ -4324,10 +4324,10 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.177
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4335,8 +4335,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.18,
-          "attempt_field_goal": -3.93,
+          "try_for_first_down": -2.18,
+          "field_goal": -3.93,
           "punt": -0.51
         },
         "need_to_take_risk": {
@@ -4360,10 +4360,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.217
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4371,8 +4371,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.47,
-          "attempt_field_goal": -5.23,
+          "try_for_first_down": -3.47,
+          "field_goal": -5.23,
           "punt": -2.3
         },
         "need_to_take_risk": {
@@ -4396,10 +4396,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.557
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.077
         },
         "punt": {}
@@ -4407,8 +4407,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.59,
-          "attempt_field_goal": -2.63,
+          "try_for_first_down": 0.59,
+          "field_goal": -2.63,
           "punt": -0.39
         },
         "need_to_take_risk": {
@@ -4432,10 +4432,10 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.155
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.116
         },
         "punt": {}
@@ -4443,8 +4443,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.37,
-          "attempt_field_goal": -2.33,
+          "try_for_first_down": -1.37,
+          "field_goal": -2.33,
           "punt": -0.13
         },
         "need_to_take_risk": {
@@ -4468,10 +4468,10 @@
         "deciding_team_score_minus_opponent_score": -6
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.307
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4479,8 +4479,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.47,
-          "attempt_field_goal": -2.21,
+          "try_for_first_down": -0.47,
+          "field_goal": -2.21,
           "punt": -0.04
         },
         "need_to_take_risk": {
@@ -4504,18 +4504,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.152
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.933
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.54,
-          "attempt_field_goal": 2.74
+          "try_for_first_down": 0.54,
+          "field_goal": 2.74
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -4538,18 +4538,18 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.125
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.931
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.46,
-          "attempt_field_goal": 2.73
+          "try_for_first_down": 0.46,
+          "field_goal": 2.73
         },
         "need_to_take_risk": {
           "level": "low",
@@ -4572,18 +4572,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.307
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.803
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.21,
-          "attempt_field_goal": 2.14
+          "try_for_first_down": 1.21,
+          "field_goal": 2.14
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -4606,10 +4606,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.089
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4617,8 +4617,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.02,
-          "attempt_field_goal": -4.53,
+          "try_for_first_down": -3.02,
+          "field_goal": -4.53,
           "punt": -1.04
         },
         "need_to_take_risk": {
@@ -4642,18 +4642,18 @@
         "deciding_team_score_minus_opponent_score": 2
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.37
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.976
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.17,
-          "attempt_field_goal": 2.91
+          "try_for_first_down": 2.17,
+          "field_goal": 2.91
         },
         "need_to_take_risk": {
           "level": "low",
@@ -4676,10 +4676,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.675
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4687,8 +4687,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.61,
-          "attempt_field_goal": -4.67,
+          "try_for_first_down": -0.61,
+          "field_goal": -4.67,
           "punt": -1.42
         },
         "need_to_take_risk": {
@@ -4712,18 +4712,18 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.417
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.844
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.36,
-          "attempt_field_goal": 2.43
+          "try_for_first_down": 1.36,
+          "field_goal": 2.43
         },
         "need_to_take_risk": {
           "level": "low",
@@ -4746,18 +4746,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.366
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.875
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.25,
-          "attempt_field_goal": 2.38
+          "try_for_first_down": 1.25,
+          "field_goal": 2.38
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -4780,18 +4780,18 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.219
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.982
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.09,
-          "attempt_field_goal": 2.92
+          "try_for_first_down": 1.09,
+          "field_goal": 2.92
         },
         "need_to_take_risk": {
           "level": "low",
@@ -4814,18 +4814,18 @@
         "deciding_team_score_minus_opponent_score": 10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.439
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.993
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 3.21,
-          "attempt_field_goal": 2.97
+          "try_for_first_down": 3.21,
+          "field_goal": 2.97
         },
         "need_to_take_risk": {
           "level": "low",
@@ -4848,10 +4848,10 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.575
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4859,8 +4859,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.76,
-          "attempt_field_goal": -6.04,
+          "try_for_first_down": -1.76,
+          "field_goal": -6.04,
           "punt": -2.18
         },
         "need_to_take_risk": {
@@ -4884,10 +4884,10 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.212
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4895,8 +4895,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.53,
-          "attempt_field_goal": -3.5,
+          "try_for_first_down": -1.53,
+          "field_goal": -3.5,
           "punt": -0.41
         },
         "need_to_take_risk": {
@@ -4920,10 +4920,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.411
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4931,8 +4931,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.57,
-          "attempt_field_goal": -5.59,
+          "try_for_first_down": -2.57,
+          "field_goal": -5.59,
           "punt": -2.42
         },
         "need_to_take_risk": {
@@ -4956,10 +4956,10 @@
         "deciding_team_score_minus_opponent_score": -13
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.464
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -4967,8 +4967,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.55,
-          "attempt_field_goal": -4.85,
+          "try_for_first_down": -1.55,
+          "field_goal": -4.85,
           "punt": -1.75
         },
         "need_to_take_risk": {
@@ -4992,18 +4992,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.336
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.908
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.66,
-          "attempt_field_goal": 2.64
+          "try_for_first_down": 1.66,
+          "field_goal": 2.64
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5026,18 +5026,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.605
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.995
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.32,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.32,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5060,10 +5060,10 @@
         "deciding_team_score_minus_opponent_score": 5
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.079
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -5071,8 +5071,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -4.27,
-          "attempt_field_goal": -6.22,
+          "try_for_first_down": -4.27,
+          "field_goal": -6.22,
           "punt": -2.28
         },
         "need_to_take_risk": {
@@ -5096,18 +5096,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.075
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.941
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.29,
-          "attempt_field_goal": 2.78
+          "try_for_first_down": 0.29,
+          "field_goal": 2.78
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5130,10 +5130,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.166
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -5141,8 +5141,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.69,
-          "attempt_field_goal": -5.74,
+          "try_for_first_down": -3.69,
+          "field_goal": -5.74,
           "punt": -2.04
         },
         "need_to_take_risk": {
@@ -5166,10 +5166,10 @@
         "deciding_team_score_minus_opponent_score": 13
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.535
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.541
         },
         "punt": {}
@@ -5177,8 +5177,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.33,
-          "attempt_field_goal": 0.55,
+          "try_for_first_down": 1.33,
+          "field_goal": 0.55,
           "punt": 0.0
         },
         "need_to_take_risk": {
@@ -5202,18 +5202,18 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.158
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.908
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.72,
-          "attempt_field_goal": 2.64
+          "try_for_first_down": 0.72,
+          "field_goal": 2.64
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5236,18 +5236,18 @@
         "deciding_team_score_minus_opponent_score": -6
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.488
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.92
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.3,
-          "attempt_field_goal": 2.69
+          "try_for_first_down": 2.3,
+          "field_goal": 2.69
         },
         "need_to_take_risk": {
           "level": "high",
@@ -5270,10 +5270,10 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.437
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.727
         },
         "punt": {}
@@ -5281,8 +5281,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.31,
-          "attempt_field_goal": 1.62,
+          "try_for_first_down": 1.31,
+          "field_goal": 1.62,
           "punt": -0.08
         },
         "need_to_take_risk": {
@@ -5306,10 +5306,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.073
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -5317,8 +5317,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.63,
-          "attempt_field_goal": -4.91,
+          "try_for_first_down": -3.63,
+          "field_goal": -4.91,
           "punt": -1.58
         },
         "need_to_take_risk": {
@@ -5342,10 +5342,10 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.176
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -5353,8 +5353,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.81,
-          "attempt_field_goal": -4.8,
+          "try_for_first_down": -2.81,
+          "field_goal": -4.8,
           "punt": -1.44
         },
         "need_to_take_risk": {
@@ -5378,18 +5378,18 @@
         "deciding_team_score_minus_opponent_score": -5
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.471
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.86
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.75,
-          "attempt_field_goal": 2.31
+          "try_for_first_down": 1.75,
+          "field_goal": 2.31
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5412,18 +5412,18 @@
         "deciding_team_score_minus_opponent_score": 7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.348
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.963
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.91,
-          "attempt_field_goal": 2.89
+          "try_for_first_down": 0.91,
+          "field_goal": 2.89
         },
         "need_to_take_risk": {
           "level": "low",
@@ -5446,18 +5446,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.445
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.924
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.13,
-          "attempt_field_goal": 2.75
+          "try_for_first_down": 2.13,
+          "field_goal": 2.75
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5480,10 +5480,10 @@
         "deciding_team_score_minus_opponent_score": -1
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.161
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -5491,8 +5491,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.51,
-          "attempt_field_goal": -4.16,
+          "try_for_first_down": -2.51,
+          "field_goal": -4.16,
           "punt": -0.85
         },
         "need_to_take_risk": {
@@ -5516,10 +5516,10 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.318
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -5527,8 +5527,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.09,
-          "attempt_field_goal": -4.82,
+          "try_for_first_down": -2.09,
+          "field_goal": -4.82,
           "punt": -1.54
         },
         "need_to_take_risk": {
@@ -5552,18 +5552,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.627
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.994
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.73,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.73,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5586,18 +5586,18 @@
         "deciding_team_score_minus_opponent_score": -5
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.286
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.864
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.45,
-          "attempt_field_goal": 2.54
+          "try_for_first_down": 1.45,
+          "field_goal": 2.54
         },
         "need_to_take_risk": {
           "level": "high",
@@ -5620,10 +5620,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.48
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.58
         },
         "punt": {}
@@ -5631,8 +5631,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.16,
-          "attempt_field_goal": 0.78,
+          "try_for_first_down": 1.16,
+          "field_goal": 0.78,
           "punt": 0.07
         },
         "need_to_take_risk": {
@@ -5656,10 +5656,10 @@
         "deciding_team_score_minus_opponent_score": 10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.293
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.116
         },
         "punt": {}
@@ -5667,8 +5667,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.01,
-          "attempt_field_goal": -1.0,
+          "try_for_first_down": -0.01,
+          "field_goal": -1.0,
           "punt": -0.03
         },
         "need_to_take_risk": {
@@ -5692,18 +5692,18 @@
         "deciding_team_score_minus_opponent_score": -10
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.291
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.931
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.89,
-          "attempt_field_goal": 2.69
+          "try_for_first_down": 0.89,
+          "field_goal": 2.69
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5726,10 +5726,10 @@
         "deciding_team_score_minus_opponent_score": -9
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.664
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -5737,8 +5737,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.27,
-          "attempt_field_goal": -5.6,
+          "try_for_first_down": -1.27,
+          "field_goal": -5.6,
           "punt": -2.43
         },
         "need_to_take_risk": {
@@ -5762,10 +5762,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.476
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.077
         },
         "punt": {}
@@ -5773,8 +5773,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.35,
-          "attempt_field_goal": -1.57,
+          "try_for_first_down": 0.35,
+          "field_goal": -1.57,
           "punt": -0.07
         },
         "need_to_take_risk": {
@@ -5798,18 +5798,18 @@
         "deciding_team_score_minus_opponent_score": -4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.335
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.988
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.39,
-          "attempt_field_goal": 2.96
+          "try_for_first_down": 2.39,
+          "field_goal": 2.96
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5832,18 +5832,18 @@
         "deciding_team_score_minus_opponent_score": -12
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.357
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.983
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.32,
-          "attempt_field_goal": 2.94
+          "try_for_first_down": 2.32,
+          "field_goal": 2.94
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5866,10 +5866,10 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.032
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -5877,8 +5877,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -4.87,
-          "attempt_field_goal": -5.91,
+          "try_for_first_down": -4.87,
+          "field_goal": -5.91,
           "punt": -2.74
         },
         "need_to_take_risk": {
@@ -5902,18 +5902,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.357
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.844
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.22,
-          "attempt_field_goal": 2.53
+          "try_for_first_down": 0.22,
+          "field_goal": 2.53
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5936,18 +5936,18 @@
         "deciding_team_score_minus_opponent_score": -6
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.369
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.956
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.95,
-          "attempt_field_goal": 2.83
+          "try_for_first_down": 1.95,
+          "field_goal": 2.83
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -5970,10 +5970,10 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.439
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -5981,8 +5981,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.58,
-          "attempt_field_goal": -3.91,
+          "try_for_first_down": -0.58,
+          "field_goal": -3.91,
           "punt": -0.55
         },
         "need_to_take_risk": {
@@ -6006,18 +6006,18 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.466
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.803
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.73,
-          "attempt_field_goal": 2.08
+          "try_for_first_down": 1.73,
+          "field_goal": 2.08
         },
         "need_to_take_risk": {
           "level": "low",
@@ -6040,10 +6040,10 @@
         "deciding_team_score_minus_opponent_score": 6
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.156
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -6051,8 +6051,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.25,
-          "attempt_field_goal": -4.98,
+          "try_for_first_down": -3.25,
+          "field_goal": -4.98,
           "punt": -1.49
         },
         "need_to_take_risk": {
@@ -6076,18 +6076,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.615
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.994
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 4.45,
-          "attempt_field_goal": 2.98
+          "try_for_first_down": 4.45,
+          "field_goal": 2.98
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6110,18 +6110,18 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.383
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.92
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.67,
-          "attempt_field_goal": 2.65
+          "try_for_first_down": 1.67,
+          "field_goal": 2.65
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6144,10 +6144,10 @@
         "deciding_team_score_minus_opponent_score": 1
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.063
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -6155,8 +6155,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -4.0,
-          "attempt_field_goal": -5.22,
+          "try_for_first_down": -4.0,
+          "field_goal": -5.22,
           "punt": -2.05
         },
         "need_to_take_risk": {
@@ -6180,10 +6180,10 @@
         "deciding_team_score_minus_opponent_score": 6
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.604
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.385
         },
         "punt": {}
@@ -6191,8 +6191,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.31,
-          "attempt_field_goal": -0.53,
+          "try_for_first_down": 1.31,
+          "field_goal": -0.53,
           "punt": -0.29
         },
         "need_to_take_risk": {
@@ -6216,18 +6216,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.668
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.864
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.48,
-          "attempt_field_goal": 2.57
+          "try_for_first_down": 2.48,
+          "field_goal": 2.57
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6250,18 +6250,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.343
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.848
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.19,
-          "attempt_field_goal": 2.28
+          "try_for_first_down": 1.19,
+          "field_goal": 2.28
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6284,18 +6284,18 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.141
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.924
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.38,
-          "attempt_field_goal": 2.67
+          "try_for_first_down": 0.38,
+          "field_goal": 2.67
         },
         "need_to_take_risk": {
           "level": "low",
@@ -6318,10 +6318,10 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.686
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.308
         },
         "punt": {}
@@ -6329,8 +6329,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.48,
-          "attempt_field_goal": -1.11,
+          "try_for_first_down": 1.48,
+          "field_goal": -1.11,
           "punt": -0.34
         },
         "need_to_take_risk": {
@@ -6354,18 +6354,18 @@
         "deciding_team_score_minus_opponent_score": -2
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.267
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.779
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.49,
-          "attempt_field_goal": 1.97
+          "try_for_first_down": 0.49,
+          "field_goal": 1.97
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6388,18 +6388,18 @@
         "deciding_team_score_minus_opponent_score": -1
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.353
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.894
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.45,
-          "attempt_field_goal": 2.54
+          "try_for_first_down": 1.45,
+          "field_goal": 2.54
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6422,10 +6422,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.076
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -6433,8 +6433,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.69,
-          "attempt_field_goal": -4.88,
+          "try_for_first_down": -3.69,
+          "field_goal": -4.88,
           "punt": -1.65
         },
         "need_to_take_risk": {
@@ -6458,18 +6458,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.273
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.794
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 0.27,
-          "attempt_field_goal": 2.38
+          "try_for_first_down": 0.27,
+          "field_goal": 2.38
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6492,10 +6492,10 @@
         "deciding_team_score_minus_opponent_score": 4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.278
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -6503,8 +6503,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -1.72,
-          "attempt_field_goal": -3.62,
+          "try_for_first_down": -1.72,
+          "field_goal": -3.62,
           "punt": -0.47
         },
         "need_to_take_risk": {
@@ -6528,18 +6528,18 @@
         "deciding_team_score_minus_opponent_score": -13
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.437
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.973
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.75,
-          "attempt_field_goal": 2.9
+          "try_for_first_down": 2.75,
+          "field_goal": 2.9
         },
         "need_to_take_risk": {
           "level": "high",
@@ -6562,18 +6562,18 @@
         "deciding_team_score_minus_opponent_score": -9
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.501
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.98
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 3.08,
-          "attempt_field_goal": 2.92
+          "try_for_first_down": 3.08,
+          "field_goal": 2.92
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6596,18 +6596,18 @@
         "deciding_team_score_minus_opponent_score": 13
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.213
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.92
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.16,
-          "attempt_field_goal": 2.69
+          "try_for_first_down": 1.16,
+          "field_goal": 2.69
         },
         "need_to_take_risk": {
           "level": "low",
@@ -6630,10 +6630,10 @@
         "deciding_team_score_minus_opponent_score": -7
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.549
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -6641,8 +6641,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -0.17,
-          "attempt_field_goal": -4.11,
+          "try_for_first_down": -0.17,
+          "field_goal": -4.11,
           "punt": -0.87
         },
         "need_to_take_risk": {
@@ -6666,18 +6666,18 @@
         "deciding_team_score_minus_opponent_score": -4
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.569
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.982
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 3.43,
-          "attempt_field_goal": 2.93
+          "try_for_first_down": 3.43,
+          "field_goal": 2.93
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6700,18 +6700,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.462
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.779
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.86,
-          "attempt_field_goal": 2.03
+          "try_for_first_down": 1.86,
+          "field_goal": 2.03
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6734,10 +6734,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.523
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.615
         },
         "punt": {}
@@ -6745,8 +6745,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.53,
-          "attempt_field_goal": 1.02,
+          "try_for_first_down": 1.53,
+          "field_goal": 1.02,
           "punt": 0.06
         },
         "need_to_take_risk": {
@@ -6770,18 +6770,18 @@
         "deciding_team_score_minus_opponent_score": -14
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.382
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.988
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 2.52,
-          "attempt_field_goal": 2.96
+          "try_for_first_down": 2.52,
+          "field_goal": 2.96
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6804,10 +6804,10 @@
         "deciding_team_score_minus_opponent_score": 3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.228
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -6815,8 +6815,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.75,
-          "attempt_field_goal": -4.76,
+          "try_for_first_down": -2.75,
+          "field_goal": -4.76,
           "punt": -1.59
         },
         "need_to_take_risk": {
@@ -6840,10 +6840,10 @@
         "deciding_team_score_minus_opponent_score": -3
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.344
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -6851,8 +6851,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.93,
-          "attempt_field_goal": -5.81,
+          "try_for_first_down": -2.93,
+          "field_goal": -5.81,
           "punt": -2.33
         },
         "need_to_take_risk": {
@@ -6876,18 +6876,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.386
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.931
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.74,
-          "attempt_field_goal": 2.72
+          "try_for_first_down": 1.74,
+          "field_goal": 2.72
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6910,10 +6910,10 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.378
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -6921,8 +6921,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -2.15,
-          "attempt_field_goal": -5.18,
+          "try_for_first_down": -2.15,
+          "field_goal": -5.18,
           "punt": -2.14
         },
         "need_to_take_risk": {
@@ -6946,18 +6946,18 @@
         "deciding_team_score_minus_opponent_score": 0
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.347
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.985
         }
       },
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": 1.92,
-          "attempt_field_goal": 2.93
+          "try_for_first_down": 1.92,
+          "field_goal": 2.93
         },
         "need_to_take_risk": {
           "level": "neutral",
@@ -6980,10 +6980,10 @@
         "deciding_team_score_minus_opponent_score": 1
       },
       "available_actions": {
-        "attempt_first_down": {
+        "try_for_first_down": {
           "probability_of_gaining_first_down_or_touchdown": 0.257
         },
-        "attempt_field_goal": {
+        "field_goal": {
           "probability_of_making_field_goal": 0.0
         },
         "punt": {}
@@ -6991,8 +6991,8 @@
       "risk_assessment": {
         "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
         "expected_points_by_action": {
-          "attempt_first_down": -3.09,
-          "attempt_field_goal": -5.1,
+          "try_for_first_down": -3.09,
+          "field_goal": -5.1,
           "punt": -2.1
         },
         "need_to_take_risk": {

@@ -374,6 +374,7 @@ class TestScoreGemma4Colab(unittest.TestCase):
         ]
         self.assertEqual(self.sg.same_choice(a, b), (1, 2))
 
+    @unittest.skipIf(mg is None, "nbformat is not installed")
     def test_a_short_commit_is_refused(self):
         with self.assertRaises(SystemExit):
             mg.build("abc1234")

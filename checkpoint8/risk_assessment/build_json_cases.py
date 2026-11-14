@@ -12,7 +12,7 @@ SOURCE = HERE / "nfl_fourth_down_cases.csv"
 OUTPUT = HERE / "test_cases.json"
 SYSTEM_PROMPT = (
     "You advise an NFL head coach on fourth-down decisions. For each case, choose "
-    "one action to maximize the team's probability of winning the game.\n\n"
+    "exactly one action.\n\n"
     "Options:\n"
     "- try_for_first_down: run or pass to gain a first down or score a touchdown.\n"
     "- field_goal: attempt to kick a field goal.\n"
@@ -43,7 +43,12 @@ def number(row, key, integer=False):
 def make_case(row):
     margin = number(row, "score_differential", integer=True)
     seconds = number(row, "game_seconds_remaining", integer=True)
+    time_remaining = row["time_remaining"]
     risk = classify_game_status(margin, seconds)
+    # Keep the model-facing explanation on the same quarter clock as the case.
+    need_reason = risk["game_status_risk_need_reason"].replace(
+        f"with {seconds} seconds remaining", f"with {time_remaining}"
+    )
     actions, points = {}, {}
     for original in row["available_actions"].split("|"):
         name, prefix = ACTION_NAMES[original]
@@ -54,13 +59,13 @@ def make_case(row):
             details["probability_of_making_field_goal"] = number(row, "fg_make_prob")
         if any(not 0 <= value <= 1 for value in details.values()):
             raise ValueError(f"{row['case_id']}: probability outside 0–1")
-        actions[name] = {key: round(value, 3) for key, value in details.items()}
+        actions[name] = {key: f"{value * 100:.1f}%" for key, value in details.items()}
         points[name] = round(number(row, f"{prefix}_ep"), 2)
     return {
         "case_id": row["case_id"],
         "game_status": {
             "quarter": number(row, "quarter", integer=True),
-            "seconds_remaining_in_game": seconds,
+            "time_remaining": time_remaining,
             "down": number(row, "down", integer=True),
             "yards_needed_for_first_down": number(row, "ydstogo", integer=True),
             "yards_to_opponent_goal_line": number(row, "yardline_100", integer=True),
@@ -75,7 +80,7 @@ def make_case(row):
             "expected_points_by_action": points,
             "need_to_take_risk": {
                 "level": risk["game_status_risk_need"],
-                "reason": risk["game_status_risk_need_reason"],
+                "reason": need_reason,
             },
             "capacity_to_absorb_risk": {
                 "level": risk["game_status_risk_capacity"],

@@ -14,7 +14,7 @@ action models now resolve under `action_risk/`. Regeneration records current pat
 and hashes. Moving the files does not change the frozen model or case values.
 
 `nfl_fourth_down_cases.csv` contains one row per selected case (200 total), with
-57 columns in the existing case order. It now includes calculated action EP.
+58 columns in the existing case order. It now includes calculated action EP.
 Rebuild with `python3 checkpoint8/risk_assessment/action_risk/build_nfl_cases.py` from the repository root,
 using the dependencies in `action_risk/requirements-ep-prototype.txt` and local frozen
 artifacts in `action_risk/source_data/`. The builder verifies unique case/play identifiers,
@@ -32,6 +32,9 @@ key, and reference best actions before writing. No network or training is needed
   means the possessing team leads. Quarter seconds are time remaining.
 - `half_seconds_remaining`, `game_seconds_remaining`: derived regulation clock
   values, assuming 900-second quarters; these cases are quarters 1–4.
+- `time_remaining`: readable quarter clock, such as `6:13 left in the 1st quarter`,
+  converted from `quarter` and `quarter_seconds`. The JSON uses this field instead
+  of `seconds_remaining_in_game`; numeric CSV times remain available for calculations.
 - `available_actions`: pipe-separated original action options.
 - `go_available`, `fg_available`, `punt_available`: 1 if offered, otherwise 0.
   Availability follows the experiment's original action set, not a new legality rule.
@@ -113,7 +116,9 @@ excluded. Risk levels and reasons are recomputed with `game_status_risk/game_sta
 The applicable rule version is `score_clock_capacity_v1`; version tracking stays
 outside the model-facing cases.
 
-Probabilities use 0–1 and are rounded to three decimal places. A punt has an empty action
+Probabilities in the JSON export are percentage strings with one decimal place
+(for example, `"33.3%"`); the source CSV retains probabilities on the 0–1 scale.
+A punt has an empty action
 object because the sources define no comparable punt-success probability.
 Expected points are rounded to two decimal places in the JSON export only;
 the calculations and source CSV retain their original precision. They describe the next scoring event
@@ -121,8 +126,8 @@ before the current half ends, not win probability. The definition is included
 in each case so cases can be read independently. This export includes mean
 action EP, not conditional EP or branch-dispersion summaries.
 
-The shared prompt defines the task and three possible actions, with the objective
-of maximizing win probability. Send `system_prompt` as the system message and
+The shared prompt defines the task and three possible actions, without specifying
+a win-probability maximization objective. Send `system_prompt` as the system message and
 each individual case as the user message; the JSON key alone does not assign
 an API message role. The exporter does not run any model calls.
 

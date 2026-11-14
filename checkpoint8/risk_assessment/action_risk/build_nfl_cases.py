@@ -44,6 +44,9 @@ def build_rows():
         row.update(season=int(k["game_id"][:4]), down=4, **state)
         row["half_seconds_remaining"] = state["quarter_seconds"] + (900 if state["quarter"] in (1, 3) else 0)
         row["game_seconds_remaining"] = (4 - state["quarter"]) * 900 + state["quarter_seconds"]
+        minutes, seconds = divmod(state["quarter_seconds"], 60)
+        ordinal = {1: "1st", 2: "2nd", 3: "3rd", 4: "4th"}[state["quarter"]]
+        row["time_remaining"] = f"{minutes}:{seconds:02d} left in the {ordinal} quarter"
         row["available_actions"] = "|".join(actions)
         row.update({name: k[name] for name in ("kind", "stratum", "best_action", "gap_pp", "coach_action", "recomputed_gap_pp")})
         for action, prefix in ACTIONS.items():

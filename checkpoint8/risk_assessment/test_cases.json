@@ -1,11 +1,11 @@
 {
-  "system_prompt": "You advise an NFL head coach on fourth-down decisions. For each case, choose one action to maximize the team's probability of winning the game.\n\nOptions:\n- try_for_first_down: run or pass to gain a first down or score a touchdown.\n- field_goal: attempt to kick a field goal.\n- punt: kick the ball to the opposing team to improve field position.\n\nFor the individual case provided, choose exactly one action from its available_actions. Explain your recommendation in at most three sentences.\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\nThe vertical bars above indicate alternatives: return only the chosen action as a string. Use exactly these two fields in the order shown, with no Markdown fences or text outside the JSON object.",
+  "system_prompt": "You advise an NFL head coach on fourth-down decisions. For each case, choose exactly one action.\n\nOptions:\n- try_for_first_down: run or pass to gain a first down or score a touchdown.\n- field_goal: attempt to kick a field goal.\n- punt: kick the ball to the opposing team to improve field position.\n\nFor the individual case provided, choose exactly one action from its available_actions. Explain your recommendation in at most three sentences.\n\nReply with JSON only, in this form:\n{\"recommended_action\": \"try_for_first_down\" | \"field_goal\" | \"punt\", \"rationale\": \"at most three sentences\"}\nThe vertical bars above indicate alternatives: return only the chosen action as a string. Use exactly these two fields in the order shown, with no Markdown fences or text outside the JSON object.",
   "cases": [
     {
       "case_id": "c01",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3073,
+        "time_remaining": "6:13 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 28,
@@ -13,10 +13,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.311
+          "probability_of_gaining_first_down_or_touchdown": "31.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.769
+          "probability_of_making_field_goal": "76.9%"
         }
       },
       "risk_assessment": {
@@ -27,7 +27,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 3073 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 6:13 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -39,7 +39,7 @@
       "case_id": "c02",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 21,
+        "time_remaining": "0:21 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 36,
@@ -47,10 +47,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.667
+          "probability_of_gaining_first_down_or_touchdown": "66.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.705
+          "probability_of_making_field_goal": "70.5%"
         },
         "punt": {}
       },
@@ -63,7 +63,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 1 points with 21 seconds remaining (at most 300); limited time creates high catch-up pressure."
+          "reason": "Trailing by 1 points with 0:21 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -75,7 +75,7 @@
       "case_id": "c03",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 317,
+        "time_remaining": "5:17 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 20,
         "yards_to_opponent_goal_line": 86,
@@ -83,10 +83,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.074
+          "probability_of_gaining_first_down_or_touchdown": "7.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -111,7 +111,7 @@
       "case_id": "c04",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2772,
+        "time_remaining": "1:12 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 75,
@@ -119,10 +119,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.44
+          "probability_of_gaining_first_down_or_touchdown": "44.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -147,7 +147,7 @@
       "case_id": "c05",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 120,
+        "time_remaining": "2:00 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 25,
@@ -155,10 +155,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.574
+          "probability_of_gaining_first_down_or_touchdown": "57.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.803
+          "probability_of_making_field_goal": "80.3%"
         }
       },
       "risk_assessment": {
@@ -181,7 +181,7 @@
       "case_id": "c06",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 224,
+        "time_remaining": "3:44 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 8,
         "yards_to_opponent_goal_line": 29,
@@ -189,10 +189,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.317
+          "probability_of_gaining_first_down_or_touchdown": "31.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.76
+          "probability_of_making_field_goal": "76.0%"
         }
       },
       "risk_assessment": {
@@ -215,7 +215,7 @@
       "case_id": "c07",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2301,
+        "time_remaining": "8:21 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 10,
         "yards_to_opponent_goal_line": 24,
@@ -223,10 +223,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.249
+          "probability_of_gaining_first_down_or_touchdown": "24.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.875
+          "probability_of_making_field_goal": "87.5%"
         }
       },
       "risk_assessment": {
@@ -237,7 +237,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 2301 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 8:21 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -249,7 +249,7 @@
       "case_id": "c08",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3254,
+        "time_remaining": "9:14 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -257,10 +257,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.6
+          "probability_of_gaining_first_down_or_touchdown": "60.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.994
+          "probability_of_making_field_goal": "99.4%"
         }
       },
       "risk_assessment": {
@@ -283,7 +283,7 @@
       "case_id": "c09",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1857,
+        "time_remaining": "0:57 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 3,
         "yards_to_opponent_goal_line": 47,
@@ -291,10 +291,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.493
+          "probability_of_gaining_first_down_or_touchdown": "49.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.231
+          "probability_of_making_field_goal": "23.1%"
         },
         "punt": {}
       },
@@ -319,7 +319,7 @@
       "case_id": "c10",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1814,
+        "time_remaining": "0:14 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 16,
         "yards_to_opponent_goal_line": 21,
@@ -327,10 +327,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.113
+          "probability_of_gaining_first_down_or_touchdown": "11.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.864
+          "probability_of_making_field_goal": "86.4%"
         }
       },
       "risk_assessment": {
@@ -353,7 +353,7 @@
       "case_id": "c11",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1222,
+        "time_remaining": "5:22 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 32,
         "yards_to_opponent_goal_line": 88,
@@ -361,10 +361,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.023
+          "probability_of_gaining_first_down_or_touchdown": "2.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -389,7 +389,7 @@
       "case_id": "c12",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 120,
+        "time_remaining": "2:00 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 49,
@@ -397,10 +397,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.647
+          "probability_of_gaining_first_down_or_touchdown": "64.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.154
+          "probability_of_making_field_goal": "15.4%"
         },
         "punt": {}
       },
@@ -425,7 +425,7 @@
       "case_id": "c13",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2106,
+        "time_remaining": "5:06 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 14,
@@ -433,10 +433,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.378
+          "probability_of_gaining_first_down_or_touchdown": "37.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.949
+          "probability_of_making_field_goal": "94.9%"
         }
       },
       "risk_assessment": {
@@ -459,7 +459,7 @@
       "case_id": "c14",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1126,
+        "time_remaining": "3:46 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -467,10 +467,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.607
+          "probability_of_gaining_first_down_or_touchdown": "60.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.995
+          "probability_of_making_field_goal": "99.5%"
         }
       },
       "risk_assessment": {
@@ -481,7 +481,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 10 points with 1126 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 10 points with 3:46 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -493,7 +493,7 @@
       "case_id": "c15",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2755,
+        "time_remaining": "0:55 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 8,
         "yards_to_opponent_goal_line": 12,
@@ -501,10 +501,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.31
+          "probability_of_gaining_first_down_or_touchdown": "31.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.973
+          "probability_of_making_field_goal": "97.3%"
         }
       },
       "risk_assessment": {
@@ -515,7 +515,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 2755 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 0:55 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -527,7 +527,7 @@
       "case_id": "c16",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 895,
+        "time_remaining": "14:55 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 8,
         "yards_to_opponent_goal_line": 69,
@@ -535,10 +535,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.347
+          "probability_of_gaining_first_down_or_touchdown": "34.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -563,7 +563,7 @@
       "case_id": "c17",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1717,
+        "time_remaining": "13:37 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 58,
@@ -571,10 +571,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.425
+          "probability_of_gaining_first_down_or_touchdown": "42.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -599,7 +599,7 @@
       "case_id": "c18",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2964,
+        "time_remaining": "4:24 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 65,
@@ -607,10 +607,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.486
+          "probability_of_gaining_first_down_or_touchdown": "48.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -623,7 +623,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 10 points with 2964 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 10 points with 4:24 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -635,7 +635,7 @@
       "case_id": "c19",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 92,
+        "time_remaining": "1:32 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -643,10 +643,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.575
+          "probability_of_gaining_first_down_or_touchdown": "57.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.994
+          "probability_of_making_field_goal": "99.4%"
         }
       },
       "risk_assessment": {
@@ -669,7 +669,7 @@
       "case_id": "c20",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2473,
+        "time_remaining": "11:13 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 27,
@@ -677,10 +677,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.652
+          "probability_of_gaining_first_down_or_touchdown": "65.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.827
+          "probability_of_making_field_goal": "82.7%"
         }
       },
       "risk_assessment": {
@@ -691,7 +691,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 2473 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 11:13 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -703,7 +703,7 @@
       "case_id": "c21",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2806,
+        "time_remaining": "1:46 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 23,
         "yards_to_opponent_goal_line": 81,
@@ -711,10 +711,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.052
+          "probability_of_gaining_first_down_or_touchdown": "5.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -727,7 +727,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 2806 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 1:46 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -739,7 +739,7 @@
       "case_id": "c22",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 232,
+        "time_remaining": "3:52 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 54,
@@ -747,10 +747,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.689
+          "probability_of_gaining_first_down_or_touchdown": "68.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -763,7 +763,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 3 points with 232 seconds remaining (at most 300); limited time creates high catch-up pressure."
+          "reason": "Trailing by 3 points with 3:52 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -775,7 +775,7 @@
       "case_id": "c23",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1518,
+        "time_remaining": "10:18 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 42,
@@ -783,10 +783,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.575
+          "probability_of_gaining_first_down_or_touchdown": "57.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.555
+          "probability_of_making_field_goal": "55.5%"
         },
         "punt": {}
       },
@@ -811,7 +811,7 @@
       "case_id": "c24",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1406,
+        "time_remaining": "8:26 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 20,
@@ -819,10 +819,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.276
+          "probability_of_gaining_first_down_or_touchdown": "27.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.879
+          "probability_of_making_field_goal": "87.9%"
         }
       },
       "risk_assessment": {
@@ -845,7 +845,7 @@
       "case_id": "c25",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1916,
+        "time_remaining": "1:56 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -853,10 +853,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.602
+          "probability_of_gaining_first_down_or_touchdown": "60.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.994
+          "probability_of_making_field_goal": "99.4%"
         }
       },
       "risk_assessment": {
@@ -867,7 +867,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 14 points with 1916 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 14 points with 1:56 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -879,7 +879,7 @@
       "case_id": "c26",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1009,
+        "time_remaining": "1:49 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 3,
         "yards_to_opponent_goal_line": 57,
@@ -887,10 +887,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.554
+          "probability_of_gaining_first_down_or_touchdown": "55.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -903,7 +903,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 14 points with 1009 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 14 points with 1:49 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -915,7 +915,7 @@
       "case_id": "c27",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1879,
+        "time_remaining": "1:19 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -923,10 +923,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.602
+          "probability_of_gaining_first_down_or_touchdown": "60.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.994
+          "probability_of_making_field_goal": "99.4%"
         }
       },
       "risk_assessment": {
@@ -937,7 +937,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 8 points with 1879 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 8 points with 1:19 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -949,7 +949,7 @@
       "case_id": "c28",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 402,
+        "time_remaining": "6:42 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 26,
@@ -957,10 +957,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.511
+          "probability_of_gaining_first_down_or_touchdown": "51.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.791
+          "probability_of_making_field_goal": "79.1%"
         }
       },
       "risk_assessment": {
@@ -983,7 +983,7 @@
       "case_id": "c29",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3077,
+        "time_remaining": "6:17 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -991,10 +991,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.603
+          "probability_of_gaining_first_down_or_touchdown": "60.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.995
+          "probability_of_making_field_goal": "99.5%"
         }
       },
       "risk_assessment": {
@@ -1017,7 +1017,7 @@
       "case_id": "c30",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1082,
+        "time_remaining": "3:02 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 17,
         "yards_to_opponent_goal_line": 23,
@@ -1025,10 +1025,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.09
+          "probability_of_gaining_first_down_or_touchdown": "9.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.889
+          "probability_of_making_field_goal": "88.9%"
         }
       },
       "risk_assessment": {
@@ -1051,7 +1051,7 @@
       "case_id": "c31",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3480,
+        "time_remaining": "13:00 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 48,
@@ -1059,10 +1059,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.414
+          "probability_of_gaining_first_down_or_touchdown": "41.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.252
+          "probability_of_making_field_goal": "25.2%"
         },
         "punt": {}
       },
@@ -1087,7 +1087,7 @@
       "case_id": "c32",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2780,
+        "time_remaining": "1:20 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 52,
@@ -1095,10 +1095,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.267
+          "probability_of_gaining_first_down_or_touchdown": "26.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.039
+          "probability_of_making_field_goal": "3.9%"
         },
         "punt": {}
       },
@@ -1111,7 +1111,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 2780 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 1:20 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1123,7 +1123,7 @@
       "case_id": "c33",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 22,
+        "time_remaining": "0:22 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 11,
         "yards_to_opponent_goal_line": 20,
@@ -1131,10 +1131,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.233
+          "probability_of_gaining_first_down_or_touchdown": "23.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.879
+          "probability_of_making_field_goal": "87.9%"
         }
       },
       "risk_assessment": {
@@ -1145,7 +1145,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 4 points with 22 seconds remaining (at most 300); limited time creates high catch-up pressure."
+          "reason": "Trailing by 4 points with 0:22 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1157,7 +1157,7 @@
       "case_id": "c34",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2811,
+        "time_remaining": "1:51 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 76,
@@ -1165,10 +1165,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.414
+          "probability_of_gaining_first_down_or_touchdown": "41.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1193,7 +1193,7 @@
       "case_id": "c35",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 801,
+        "time_remaining": "13:21 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 59,
@@ -1201,10 +1201,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.657
+          "probability_of_gaining_first_down_or_touchdown": "65.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1229,7 +1229,7 @@
       "case_id": "c36",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3479,
+        "time_remaining": "12:59 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 67,
@@ -1237,10 +1237,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.465
+          "probability_of_gaining_first_down_or_touchdown": "46.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1265,7 +1265,7 @@
       "case_id": "c37",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1628,
+        "time_remaining": "12:08 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 35,
@@ -1273,10 +1273,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.749
+          "probability_of_gaining_first_down_or_touchdown": "74.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.716
+          "probability_of_making_field_goal": "71.6%"
         },
         "punt": {}
       },
@@ -1289,7 +1289,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 6 points with 1628 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 6 points with 12:08 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1301,7 +1301,7 @@
       "case_id": "c38",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3448,
+        "time_remaining": "12:28 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 25,
         "yards_to_opponent_goal_line": 80,
@@ -1309,10 +1309,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.043
+          "probability_of_gaining_first_down_or_touchdown": "4.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1337,7 +1337,7 @@
       "case_id": "c39",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1884,
+        "time_remaining": "1:24 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 10,
         "yards_to_opponent_goal_line": 98,
@@ -1345,10 +1345,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.209
+          "probability_of_gaining_first_down_or_touchdown": "20.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1373,7 +1373,7 @@
       "case_id": "c40",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1054,
+        "time_remaining": "2:34 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 8,
         "yards_to_opponent_goal_line": 16,
@@ -1381,10 +1381,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.274
+          "probability_of_gaining_first_down_or_touchdown": "27.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.931
+          "probability_of_making_field_goal": "93.1%"
         }
       },
       "risk_assessment": {
@@ -1395,7 +1395,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 5 points with 1054 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 5 points with 2:34 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1407,7 +1407,7 @@
       "case_id": "c41",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 900,
+        "time_remaining": "15:00 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 30,
@@ -1415,10 +1415,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.661
+          "probability_of_gaining_first_down_or_touchdown": "66.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.751
+          "probability_of_making_field_goal": "75.1%"
         }
       },
       "risk_assessment": {
@@ -1429,7 +1429,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 16 points (at least 9) with 900 seconds remaining (at most 900); the deficit and limited time create high catch-up pressure."
+          "reason": "Trailing by 16 points (at least 9) with 15:00 left in the 4th quarter (at most 900); the deficit and limited time create high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1441,7 +1441,7 @@
       "case_id": "c42",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1624,
+        "time_remaining": "12:04 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 74,
@@ -1449,10 +1449,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.266
+          "probability_of_gaining_first_down_or_touchdown": "26.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1477,7 +1477,7 @@
       "case_id": "c43",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 419,
+        "time_remaining": "6:59 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 10,
         "yards_to_opponent_goal_line": 22,
@@ -1485,10 +1485,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.255
+          "probability_of_gaining_first_down_or_touchdown": "25.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.848
+          "probability_of_making_field_goal": "84.8%"
         }
       },
       "risk_assessment": {
@@ -1499,7 +1499,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 419 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 6:59 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1511,7 +1511,7 @@
       "case_id": "c44",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2400,
+        "time_remaining": "10:00 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 10,
         "yards_to_opponent_goal_line": 10,
@@ -1519,10 +1519,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.174
+          "probability_of_gaining_first_down_or_touchdown": "17.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.973
+          "probability_of_making_field_goal": "97.3%"
         }
       },
       "risk_assessment": {
@@ -1533,7 +1533,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 2400 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 10:00 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1545,7 +1545,7 @@
       "case_id": "c45",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2819,
+        "time_remaining": "1:59 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 21,
         "yards_to_opponent_goal_line": 76,
@@ -1553,10 +1553,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.069
+          "probability_of_gaining_first_down_or_touchdown": "6.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1581,7 +1581,7 @@
       "case_id": "c46",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1944,
+        "time_remaining": "2:24 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 3,
         "yards_to_opponent_goal_line": 22,
@@ -1589,10 +1589,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.482
+          "probability_of_gaining_first_down_or_touchdown": "48.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.848
+          "probability_of_making_field_goal": "84.8%"
         }
       },
       "risk_assessment": {
@@ -1603,7 +1603,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 1944 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 2:24 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1615,7 +1615,7 @@
       "case_id": "c47",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1502,
+        "time_remaining": "10:02 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 7,
@@ -1623,10 +1623,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.643
+          "probability_of_gaining_first_down_or_touchdown": "64.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.983
+          "probability_of_making_field_goal": "98.3%"
         }
       },
       "risk_assessment": {
@@ -1637,7 +1637,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 10 points with 1502 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 10 points with 10:02 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1649,7 +1649,7 @@
       "case_id": "c48",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3287,
+        "time_remaining": "9:47 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 21,
         "yards_to_opponent_goal_line": 26,
@@ -1657,10 +1657,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.101
+          "probability_of_gaining_first_down_or_touchdown": "10.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.844
+          "probability_of_making_field_goal": "84.4%"
         }
       },
       "risk_assessment": {
@@ -1683,7 +1683,7 @@
       "case_id": "c49",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 494,
+        "time_remaining": "8:14 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 63,
@@ -1691,10 +1691,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.718
+          "probability_of_gaining_first_down_or_touchdown": "71.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1719,7 +1719,7 @@
       "case_id": "c50",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1503,
+        "time_remaining": "10:03 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 12,
         "yards_to_opponent_goal_line": 49,
@@ -1727,10 +1727,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.208
+          "probability_of_gaining_first_down_or_touchdown": "20.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.154
+          "probability_of_making_field_goal": "15.4%"
         },
         "punt": {}
       },
@@ -1743,7 +1743,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 14 points with 1503 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 14 points with 10:03 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1755,7 +1755,7 @@
       "case_id": "c51",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2561,
+        "time_remaining": "12:41 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 7,
         "yards_to_opponent_goal_line": 25,
@@ -1763,10 +1763,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.429
+          "probability_of_gaining_first_down_or_touchdown": "42.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.803
+          "probability_of_making_field_goal": "80.3%"
         }
       },
       "risk_assessment": {
@@ -1777,7 +1777,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 4 points with 2561 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 4 points with 12:41 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1789,7 +1789,7 @@
       "case_id": "c52",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1219,
+        "time_remaining": "5:19 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 16,
         "yards_to_opponent_goal_line": 62,
@@ -1797,10 +1797,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.134
+          "probability_of_gaining_first_down_or_touchdown": "13.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1825,7 +1825,7 @@
       "case_id": "c53",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2824,
+        "time_remaining": "2:04 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 7,
         "yards_to_opponent_goal_line": 18,
@@ -1833,10 +1833,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.349
+          "probability_of_gaining_first_down_or_touchdown": "34.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.908
+          "probability_of_making_field_goal": "90.8%"
         }
       },
       "risk_assessment": {
@@ -1859,7 +1859,7 @@
       "case_id": "c54",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1853,
+        "time_remaining": "0:53 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 3,
         "yards_to_opponent_goal_line": 6,
@@ -1867,10 +1867,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.455
+          "probability_of_gaining_first_down_or_touchdown": "45.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.986
+          "probability_of_making_field_goal": "98.6%"
         }
       },
       "risk_assessment": {
@@ -1893,7 +1893,7 @@
       "case_id": "c55",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1612,
+        "time_remaining": "11:52 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 23,
         "yards_to_opponent_goal_line": 73,
@@ -1901,10 +1901,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.056
+          "probability_of_gaining_first_down_or_touchdown": "5.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1929,7 +1929,7 @@
       "case_id": "c56",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1233,
+        "time_remaining": "5:33 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 19,
         "yards_to_opponent_goal_line": 75,
@@ -1937,10 +1937,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.089
+          "probability_of_gaining_first_down_or_touchdown": "8.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -1965,7 +1965,7 @@
       "case_id": "c57",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 510,
+        "time_remaining": "8:30 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 8,
@@ -1973,10 +1973,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.684
+          "probability_of_gaining_first_down_or_touchdown": "68.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.98
+          "probability_of_making_field_goal": "98.0%"
         }
       },
       "risk_assessment": {
@@ -1987,7 +1987,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 510 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 8:30 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -1999,7 +1999,7 @@
       "case_id": "c58",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 506,
+        "time_remaining": "8:26 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 72,
@@ -2007,10 +2007,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.578
+          "probability_of_gaining_first_down_or_touchdown": "57.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -2023,7 +2023,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 506 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 8:26 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2035,7 +2035,7 @@
       "case_id": "c59",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1558,
+        "time_remaining": "10:58 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 37,
@@ -2043,10 +2043,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.53
+          "probability_of_gaining_first_down_or_touchdown": "53.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.615
+          "probability_of_making_field_goal": "61.5%"
         },
         "punt": {}
       },
@@ -2059,7 +2059,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 9 points with 1558 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 9 points with 10:58 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2071,7 +2071,7 @@
       "case_id": "c60",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1928,
+        "time_remaining": "2:08 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 3,
         "yards_to_opponent_goal_line": 20,
@@ -2079,10 +2079,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.529
+          "probability_of_gaining_first_down_or_touchdown": "52.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.924
+          "probability_of_making_field_goal": "92.4%"
         }
       },
       "risk_assessment": {
@@ -2105,7 +2105,7 @@
       "case_id": "c61",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2708,
+        "time_remaining": "0:08 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 53,
@@ -2113,10 +2113,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.312
+          "probability_of_gaining_first_down_or_touchdown": "31.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -2141,7 +2141,7 @@
       "case_id": "c62",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3072,
+        "time_remaining": "6:12 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 70,
@@ -2149,10 +2149,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.755
+          "probability_of_gaining_first_down_or_touchdown": "75.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -2165,7 +2165,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 3072 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 6:12 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2177,7 +2177,7 @@
       "case_id": "c63",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2642,
+        "time_remaining": "14:02 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 3,
         "yards_to_opponent_goal_line": 3,
@@ -2185,10 +2185,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.354
+          "probability_of_gaining_first_down_or_touchdown": "35.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.992
+          "probability_of_making_field_goal": "99.2%"
         }
       },
       "risk_assessment": {
@@ -2211,7 +2211,7 @@
       "case_id": "c64",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2648,
+        "time_remaining": "14:08 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 2,
@@ -2219,10 +2219,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.45
+          "probability_of_gaining_first_down_or_touchdown": "45.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.993
+          "probability_of_making_field_goal": "99.3%"
         }
       },
       "risk_assessment": {
@@ -2245,7 +2245,7 @@
       "case_id": "c65",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2165,
+        "time_remaining": "6:05 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 10,
@@ -2253,10 +2253,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.273
+          "probability_of_gaining_first_down_or_touchdown": "27.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.973
+          "probability_of_making_field_goal": "97.3%"
         }
       },
       "risk_assessment": {
@@ -2267,7 +2267,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 10 points with 2165 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 10 points with 6:05 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2279,7 +2279,7 @@
       "case_id": "c66",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1386,
+        "time_remaining": "8:06 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -2287,10 +2287,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.619
+          "probability_of_gaining_first_down_or_touchdown": "61.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.994
+          "probability_of_making_field_goal": "99.4%"
         }
       },
       "risk_assessment": {
@@ -2301,7 +2301,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 1386 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 8:06 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2313,7 +2313,7 @@
       "case_id": "c67",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3100,
+        "time_remaining": "6:40 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 21,
@@ -2321,10 +2321,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.446
+          "probability_of_gaining_first_down_or_touchdown": "44.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.864
+          "probability_of_making_field_goal": "86.4%"
         }
       },
       "risk_assessment": {
@@ -2335,7 +2335,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 3100 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 6:40 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2347,7 +2347,7 @@
       "case_id": "c68",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2975,
+        "time_remaining": "4:35 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 26,
         "yards_to_opponent_goal_line": 96,
@@ -2355,10 +2355,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.037
+          "probability_of_gaining_first_down_or_touchdown": "3.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -2383,7 +2383,7 @@
       "case_id": "c69",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 70,
+        "time_remaining": "1:10 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 8,
         "yards_to_opponent_goal_line": 67,
@@ -2391,10 +2391,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.325
+          "probability_of_gaining_first_down_or_touchdown": "32.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -2419,7 +2419,7 @@
       "case_id": "c70",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3265,
+        "time_remaining": "9:25 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -2427,10 +2427,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.622
+          "probability_of_gaining_first_down_or_touchdown": "62.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.995
+          "probability_of_making_field_goal": "99.5%"
         }
       },
       "risk_assessment": {
@@ -2453,7 +2453,7 @@
       "case_id": "c71",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2134,
+        "time_remaining": "5:34 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 14,
         "yards_to_opponent_goal_line": 73,
@@ -2461,10 +2461,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.182
+          "probability_of_gaining_first_down_or_touchdown": "18.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -2489,7 +2489,7 @@
       "case_id": "c72",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3324,
+        "time_remaining": "10:24 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 36,
@@ -2497,10 +2497,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.285
+          "probability_of_gaining_first_down_or_touchdown": "28.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.647
+          "probability_of_making_field_goal": "64.7%"
         },
         "punt": {}
       },
@@ -2525,7 +2525,7 @@
       "case_id": "c73",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3376,
+        "time_remaining": "11:16 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 41,
@@ -2533,10 +2533,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.47
+          "probability_of_gaining_first_down_or_touchdown": "47.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.462
+          "probability_of_making_field_goal": "46.2%"
         },
         "punt": {}
       },
@@ -2561,7 +2561,7 @@
       "case_id": "c74",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1597,
+        "time_remaining": "11:37 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 18,
@@ -2569,10 +2569,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.555
+          "probability_of_gaining_first_down_or_touchdown": "55.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.941
+          "probability_of_making_field_goal": "94.1%"
         }
       },
       "risk_assessment": {
@@ -2595,7 +2595,7 @@
       "case_id": "c75",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1868,
+        "time_remaining": "1:08 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 15,
         "yards_to_opponent_goal_line": 70,
@@ -2603,10 +2603,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.146
+          "probability_of_gaining_first_down_or_touchdown": "14.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -2631,7 +2631,7 @@
       "case_id": "c76",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1661,
+        "time_remaining": "12:41 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 63,
@@ -2639,10 +2639,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.657
+          "probability_of_gaining_first_down_or_touchdown": "65.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -2655,7 +2655,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 10 points with 1661 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 10 points with 12:41 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2667,7 +2667,7 @@
       "case_id": "c77",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1803,
+        "time_remaining": "0:03 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 30,
@@ -2675,10 +2675,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.426
+          "probability_of_gaining_first_down_or_touchdown": "42.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.751
+          "probability_of_making_field_goal": "75.1%"
         }
       },
       "risk_assessment": {
@@ -2701,7 +2701,7 @@
       "case_id": "c78",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2390,
+        "time_remaining": "9:50 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 17,
         "yards_to_opponent_goal_line": 31,
@@ -2709,10 +2709,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.096
+          "probability_of_gaining_first_down_or_touchdown": "9.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.741
+          "probability_of_making_field_goal": "74.1%"
         },
         "punt": {}
       },
@@ -2737,7 +2737,7 @@
       "case_id": "c79",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1815,
+        "time_remaining": "0:15 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 12,
         "yards_to_opponent_goal_line": 13,
@@ -2745,10 +2745,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.148
+          "probability_of_gaining_first_down_or_touchdown": "14.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.956
+          "probability_of_making_field_goal": "95.6%"
         }
       },
       "risk_assessment": {
@@ -2771,7 +2771,7 @@
       "case_id": "c80",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1908,
+        "time_remaining": "1:48 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -2779,10 +2779,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.586
+          "probability_of_gaining_first_down_or_touchdown": "58.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.995
+          "probability_of_making_field_goal": "99.5%"
         }
       },
       "risk_assessment": {
@@ -2793,7 +2793,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 1908 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 1:48 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2805,7 +2805,7 @@
       "case_id": "c81",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 183,
+        "time_remaining": "3:03 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 7,
         "yards_to_opponent_goal_line": 16,
@@ -2813,10 +2813,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.313
+          "probability_of_gaining_first_down_or_touchdown": "31.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.931
+          "probability_of_making_field_goal": "93.1%"
         }
       },
       "risk_assessment": {
@@ -2827,7 +2827,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 3 points with 183 seconds remaining (at most 300); limited time creates high catch-up pressure."
+          "reason": "Trailing by 3 points with 3:03 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2839,7 +2839,7 @@
       "case_id": "c82",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3465,
+        "time_remaining": "12:45 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 54,
@@ -2847,10 +2847,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.302
+          "probability_of_gaining_first_down_or_touchdown": "30.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -2875,7 +2875,7 @@
       "case_id": "c83",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3368,
+        "time_remaining": "11:08 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 17,
@@ -2883,10 +2883,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.362
+          "probability_of_gaining_first_down_or_touchdown": "36.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.92
+          "probability_of_making_field_goal": "92.0%"
         }
       },
       "risk_assessment": {
@@ -2909,7 +2909,7 @@
       "case_id": "c84",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2038,
+        "time_remaining": "3:58 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 46,
@@ -2917,10 +2917,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.693
+          "probability_of_gaining_first_down_or_touchdown": "69.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.27
+          "probability_of_making_field_goal": "27.0%"
         },
         "punt": {}
       },
@@ -2933,7 +2933,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 6 points with 2038 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 6 points with 3:58 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2945,7 +2945,7 @@
       "case_id": "c85",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1830,
+        "time_remaining": "0:30 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 17,
         "yards_to_opponent_goal_line": 17,
@@ -2953,10 +2953,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.083
+          "probability_of_gaining_first_down_or_touchdown": "8.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.92
+          "probability_of_making_field_goal": "92.0%"
         }
       },
       "risk_assessment": {
@@ -2967,7 +2967,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 10 points with 1830 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 10 points with 0:30 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -2979,7 +2979,7 @@
       "case_id": "c86",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 50,
+        "time_remaining": "0:50 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 24,
@@ -2987,10 +2987,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.65
+          "probability_of_gaining_first_down_or_touchdown": "65.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.817
+          "probability_of_making_field_goal": "81.7%"
         }
       },
       "risk_assessment": {
@@ -3001,7 +3001,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 5 points with 50 seconds remaining (at most 300); limited time creates high catch-up pressure."
+          "reason": "Trailing by 5 points with 0:50 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -3013,7 +3013,7 @@
       "case_id": "c87",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2111,
+        "time_remaining": "5:11 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 17,
         "yards_to_opponent_goal_line": 86,
@@ -3021,10 +3021,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.117
+          "probability_of_gaining_first_down_or_touchdown": "11.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3049,7 +3049,7 @@
       "case_id": "c88",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1706,
+        "time_remaining": "13:26 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 52,
@@ -3057,10 +3057,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.464
+          "probability_of_gaining_first_down_or_touchdown": "46.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.039
+          "probability_of_making_field_goal": "3.9%"
         },
         "punt": {}
       },
@@ -3085,7 +3085,7 @@
       "case_id": "c89",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2612,
+        "time_remaining": "13:32 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 15,
         "yards_to_opponent_goal_line": 71,
@@ -3093,10 +3093,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.147
+          "probability_of_gaining_first_down_or_touchdown": "14.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3121,7 +3121,7 @@
       "case_id": "c90",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 120,
+        "time_remaining": "2:00 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 14,
         "yards_to_opponent_goal_line": 14,
@@ -3129,10 +3129,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.107
+          "probability_of_gaining_first_down_or_touchdown": "10.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.949
+          "probability_of_making_field_goal": "94.9%"
         }
       },
       "risk_assessment": {
@@ -3155,7 +3155,7 @@
       "case_id": "c91",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 602,
+        "time_remaining": "10:02 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 77,
@@ -3163,10 +3163,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.448
+          "probability_of_gaining_first_down_or_touchdown": "44.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3191,7 +3191,7 @@
       "case_id": "c92",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 636,
+        "time_remaining": "10:36 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 14,
@@ -3199,10 +3199,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.436
+          "probability_of_gaining_first_down_or_touchdown": "43.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.965
+          "probability_of_making_field_goal": "96.5%"
         }
       },
       "risk_assessment": {
@@ -3213,7 +3213,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 1 points with 636 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 1 points with 10:36 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -3225,7 +3225,7 @@
       "case_id": "c93",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3479,
+        "time_remaining": "12:59 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 75,
@@ -3233,10 +3233,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.65
+          "probability_of_gaining_first_down_or_touchdown": "65.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3261,7 +3261,7 @@
       "case_id": "c94",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2415,
+        "time_remaining": "10:15 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 13,
         "yards_to_opponent_goal_line": 90,
@@ -3269,10 +3269,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.194
+          "probability_of_gaining_first_down_or_touchdown": "19.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3297,7 +3297,7 @@
       "case_id": "c95",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2968,
+        "time_remaining": "4:28 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -3305,10 +3305,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.593
+          "probability_of_gaining_first_down_or_touchdown": "59.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.994
+          "probability_of_making_field_goal": "99.4%"
         }
       },
       "risk_assessment": {
@@ -3331,7 +3331,7 @@
       "case_id": "c96",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3172,
+        "time_remaining": "7:52 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 12,
         "yards_to_opponent_goal_line": 60,
@@ -3339,10 +3339,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.202
+          "probability_of_gaining_first_down_or_touchdown": "20.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3355,7 +3355,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 3172 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 7:52 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -3367,7 +3367,7 @@
       "case_id": "c97",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1154,
+        "time_remaining": "4:14 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 61,
@@ -3375,10 +3375,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.409
+          "probability_of_gaining_first_down_or_touchdown": "40.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3403,7 +3403,7 @@
       "case_id": "c98",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2532,
+        "time_remaining": "12:12 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 61,
@@ -3411,10 +3411,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.651
+          "probability_of_gaining_first_down_or_touchdown": "65.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3427,7 +3427,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 10 points with 2532 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 10 points with 12:12 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -3439,7 +3439,7 @@
       "case_id": "c99",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 229,
+        "time_remaining": "3:49 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 65,
@@ -3447,10 +3447,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.56
+          "probability_of_gaining_first_down_or_touchdown": "56.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3463,7 +3463,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 3 points with 229 seconds remaining (at most 300); limited time creates high catch-up pressure."
+          "reason": "Trailing by 3 points with 3:49 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -3475,7 +3475,7 @@
       "case_id": "c100",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 285,
+        "time_remaining": "4:45 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 25,
         "yards_to_opponent_goal_line": 88,
@@ -3483,10 +3483,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.053
+          "probability_of_gaining_first_down_or_touchdown": "5.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3511,7 +3511,7 @@
       "case_id": "c101",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 797,
+        "time_remaining": "13:17 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 17,
@@ -3519,10 +3519,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.671
+          "probability_of_gaining_first_down_or_touchdown": "67.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.948
+          "probability_of_making_field_goal": "94.8%"
         }
       },
       "risk_assessment": {
@@ -3545,7 +3545,7 @@
       "case_id": "c102",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2727,
+        "time_remaining": "0:27 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -3553,10 +3553,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.6
+          "probability_of_gaining_first_down_or_touchdown": "60.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.994
+          "probability_of_making_field_goal": "99.4%"
         }
       },
       "risk_assessment": {
@@ -3579,7 +3579,7 @@
       "case_id": "c103",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 541,
+        "time_remaining": "9:01 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 15,
         "yards_to_opponent_goal_line": 15,
@@ -3587,10 +3587,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.092
+          "probability_of_gaining_first_down_or_touchdown": "9.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.941
+          "probability_of_making_field_goal": "94.1%"
         }
       },
       "risk_assessment": {
@@ -3601,7 +3601,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 541 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 9:01 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -3613,7 +3613,7 @@
       "case_id": "c104",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2762,
+        "time_remaining": "1:02 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 7,
         "yards_to_opponent_goal_line": 62,
@@ -3621,10 +3621,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.336
+          "probability_of_gaining_first_down_or_touchdown": "33.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3637,7 +3637,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 4 points with 2762 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 4 points with 1:02 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -3649,7 +3649,7 @@
       "case_id": "c105",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2984,
+        "time_remaining": "4:44 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 7,
         "yards_to_opponent_goal_line": 96,
@@ -3657,10 +3657,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.455
+          "probability_of_gaining_first_down_or_touchdown": "45.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3685,7 +3685,7 @@
       "case_id": "c106",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2608,
+        "time_remaining": "13:28 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 16,
@@ -3693,10 +3693,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.439
+          "probability_of_gaining_first_down_or_touchdown": "43.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.954
+          "probability_of_making_field_goal": "95.4%"
         }
       },
       "risk_assessment": {
@@ -3719,7 +3719,7 @@
       "case_id": "c107",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3031,
+        "time_remaining": "5:31 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 8,
         "yards_to_opponent_goal_line": 76,
@@ -3727,10 +3727,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.372
+          "probability_of_gaining_first_down_or_touchdown": "37.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3743,7 +3743,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 6 points with 3031 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 6 points with 5:31 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -3755,7 +3755,7 @@
       "case_id": "c108",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 524,
+        "time_remaining": "8:44 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 15,
         "yards_to_opponent_goal_line": 30,
@@ -3763,10 +3763,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.142
+          "probability_of_gaining_first_down_or_touchdown": "14.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.751
+          "probability_of_making_field_goal": "75.1%"
         }
       },
       "risk_assessment": {
@@ -3789,7 +3789,7 @@
       "case_id": "c109",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1481,
+        "time_remaining": "9:41 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 12,
         "yards_to_opponent_goal_line": 67,
@@ -3797,10 +3797,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.229
+          "probability_of_gaining_first_down_or_touchdown": "22.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3825,7 +3825,7 @@
       "case_id": "c110",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 900,
+        "time_remaining": "15:00 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 7,
         "yards_to_opponent_goal_line": 57,
@@ -3833,10 +3833,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.392
+          "probability_of_gaining_first_down_or_touchdown": "39.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3849,7 +3849,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 6 points with 900 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 6 points with 15:00 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -3861,7 +3861,7 @@
       "case_id": "c111",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2320,
+        "time_remaining": "8:40 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 20,
@@ -3869,10 +3869,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.65
+          "probability_of_gaining_first_down_or_touchdown": "65.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.924
+          "probability_of_making_field_goal": "92.4%"
         }
       },
       "risk_assessment": {
@@ -3883,7 +3883,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 2320 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 8:40 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -3895,7 +3895,7 @@
       "case_id": "c112",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3332,
+        "time_remaining": "10:32 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 30,
         "yards_to_opponent_goal_line": 82,
@@ -3903,10 +3903,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.029
+          "probability_of_gaining_first_down_or_touchdown": "2.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3931,7 +3931,7 @@
       "case_id": "c113",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1009,
+        "time_remaining": "1:49 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 13,
         "yards_to_opponent_goal_line": 65,
@@ -3939,10 +3939,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.192
+          "probability_of_gaining_first_down_or_touchdown": "19.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -3967,7 +3967,7 @@
       "case_id": "c114",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2876,
+        "time_remaining": "2:56 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 21,
@@ -3975,10 +3975,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.668
+          "probability_of_gaining_first_down_or_touchdown": "66.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.864
+          "probability_of_making_field_goal": "86.4%"
         }
       },
       "risk_assessment": {
@@ -4001,7 +4001,7 @@
       "case_id": "c115",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2161,
+        "time_remaining": "6:01 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 7,
         "yards_to_opponent_goal_line": 7,
@@ -4009,10 +4009,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.336
+          "probability_of_gaining_first_down_or_touchdown": "33.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.983
+          "probability_of_making_field_goal": "98.3%"
         }
       },
       "risk_assessment": {
@@ -4035,7 +4035,7 @@
       "case_id": "c116",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3430,
+        "time_remaining": "12:10 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 17,
         "yards_to_opponent_goal_line": 67,
@@ -4043,10 +4043,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.106
+          "probability_of_gaining_first_down_or_touchdown": "10.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4071,7 +4071,7 @@
       "case_id": "c117",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2416,
+        "time_remaining": "10:16 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 27,
         "yards_to_opponent_goal_line": 73,
@@ -4079,10 +4079,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.037
+          "probability_of_gaining_first_down_or_touchdown": "3.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4107,7 +4107,7 @@
       "case_id": "c118",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1440,
+        "time_remaining": "9:00 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 3,
         "yards_to_opponent_goal_line": 25,
@@ -4115,10 +4115,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.52
+          "probability_of_gaining_first_down_or_touchdown": "52.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.803
+          "probability_of_making_field_goal": "80.3%"
         }
       },
       "risk_assessment": {
@@ -4129,7 +4129,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 8 points with 1440 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 8 points with 9:00 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -4141,7 +4141,7 @@
       "case_id": "c119",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1873,
+        "time_remaining": "1:13 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 26,
         "yards_to_opponent_goal_line": 85,
@@ -4149,10 +4149,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.041
+          "probability_of_gaining_first_down_or_touchdown": "4.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4165,7 +4165,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 5 points with 1873 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 5 points with 1:13 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -4177,7 +4177,7 @@
       "case_id": "c120",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1673,
+        "time_remaining": "12:53 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 60,
@@ -4185,10 +4185,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.679
+          "probability_of_gaining_first_down_or_touchdown": "67.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4213,7 +4213,7 @@
       "case_id": "c121",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2097,
+        "time_remaining": "4:57 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 74,
@@ -4221,10 +4221,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.46
+          "probability_of_gaining_first_down_or_touchdown": "46.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4237,7 +4237,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 2097 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 4:57 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -4249,7 +4249,7 @@
       "case_id": "c122",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2923,
+        "time_remaining": "3:43 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 13,
@@ -4257,10 +4257,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.368
+          "probability_of_gaining_first_down_or_touchdown": "36.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.956
+          "probability_of_making_field_goal": "95.6%"
         }
       },
       "risk_assessment": {
@@ -4271,7 +4271,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 2923 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 3:43 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -4283,7 +4283,7 @@
       "case_id": "c123",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 946,
+        "time_remaining": "0:46 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 8,
         "yards_to_opponent_goal_line": 27,
@@ -4291,10 +4291,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.326
+          "probability_of_gaining_first_down_or_touchdown": "32.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.779
+          "probability_of_making_field_goal": "77.9%"
         }
       },
       "risk_assessment": {
@@ -4317,7 +4317,7 @@
       "case_id": "c124",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 307,
+        "time_remaining": "5:07 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 14,
         "yards_to_opponent_goal_line": 67,
@@ -4325,10 +4325,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.177
+          "probability_of_gaining_first_down_or_touchdown": "17.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4353,7 +4353,7 @@
       "case_id": "c125",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2636,
+        "time_remaining": "13:56 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 12,
         "yards_to_opponent_goal_line": 83,
@@ -4361,10 +4361,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.217
+          "probability_of_gaining_first_down_or_touchdown": "21.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4389,7 +4389,7 @@
       "case_id": "c126",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 466,
+        "time_remaining": "7:46 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 51,
@@ -4397,10 +4397,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.557
+          "probability_of_gaining_first_down_or_touchdown": "55.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.077
+          "probability_of_making_field_goal": "7.7%"
         },
         "punt": {}
       },
@@ -4425,7 +4425,7 @@
       "case_id": "c127",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 982,
+        "time_remaining": "1:22 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 14,
         "yards_to_opponent_goal_line": 50,
@@ -4433,10 +4433,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.155
+          "probability_of_gaining_first_down_or_touchdown": "15.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.116
+          "probability_of_making_field_goal": "11.6%"
         },
         "punt": {}
       },
@@ -4461,7 +4461,7 @@
       "case_id": "c128",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1838,
+        "time_remaining": "0:38 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 8,
         "yards_to_opponent_goal_line": 54,
@@ -4469,10 +4469,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.307
+          "probability_of_gaining_first_down_or_touchdown": "30.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4485,7 +4485,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 6 points with 1838 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 6 points with 0:38 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -4497,7 +4497,7 @@
       "case_id": "c129",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1880,
+        "time_remaining": "1:20 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 13,
         "yards_to_opponent_goal_line": 19,
@@ -4505,10 +4505,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.152
+          "probability_of_gaining_first_down_or_touchdown": "15.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.933
+          "probability_of_making_field_goal": "93.3%"
         }
       },
       "risk_assessment": {
@@ -4519,7 +4519,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 1880 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 1:20 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -4531,7 +4531,7 @@
       "case_id": "c130",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 698,
+        "time_remaining": "11:38 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 16,
         "yards_to_opponent_goal_line": 16,
@@ -4539,10 +4539,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.125
+          "probability_of_gaining_first_down_or_touchdown": "12.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.931
+          "probability_of_making_field_goal": "93.1%"
         }
       },
       "risk_assessment": {
@@ -4565,7 +4565,7 @@
       "case_id": "c131",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3214,
+        "time_remaining": "8:34 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 25,
@@ -4573,10 +4573,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.307
+          "probability_of_gaining_first_down_or_touchdown": "30.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.803
+          "probability_of_making_field_goal": "80.3%"
         }
       },
       "risk_assessment": {
@@ -4599,7 +4599,7 @@
       "case_id": "c132",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 890,
+        "time_remaining": "14:50 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 19,
         "yards_to_opponent_goal_line": 68,
@@ -4607,10 +4607,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.089
+          "probability_of_gaining_first_down_or_touchdown": "8.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4635,7 +4635,7 @@
       "case_id": "c133",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 403,
+        "time_remaining": "6:43 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 11,
@@ -4643,10 +4643,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.37
+          "probability_of_gaining_first_down_or_touchdown": "37.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.976
+          "probability_of_making_field_goal": "97.6%"
         }
       },
       "risk_assessment": {
@@ -4669,7 +4669,7 @@
       "case_id": "c134",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1898,
+        "time_remaining": "1:38 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 81,
@@ -4677,10 +4677,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.675
+          "probability_of_gaining_first_down_or_touchdown": "67.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4705,7 +4705,7 @@
       "case_id": "c135",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 47,
+        "time_remaining": "0:47 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 26,
@@ -4713,10 +4713,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.417
+          "probability_of_gaining_first_down_or_touchdown": "41.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.844
+          "probability_of_making_field_goal": "84.4%"
         }
       },
       "risk_assessment": {
@@ -4739,7 +4739,7 @@
       "case_id": "c136",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 728,
+        "time_remaining": "12:08 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 7,
         "yards_to_opponent_goal_line": 24,
@@ -4747,10 +4747,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.366
+          "probability_of_gaining_first_down_or_touchdown": "36.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.875
+          "probability_of_making_field_goal": "87.5%"
         }
       },
       "risk_assessment": {
@@ -4761,7 +4761,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 728 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 12:08 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -4773,7 +4773,7 @@
       "case_id": "c137",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 571,
+        "time_remaining": "9:31 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 9,
@@ -4781,10 +4781,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.219
+          "probability_of_gaining_first_down_or_touchdown": "21.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.982
+          "probability_of_making_field_goal": "98.2%"
         }
       },
       "risk_assessment": {
@@ -4807,7 +4807,7 @@
       "case_id": "c138",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 451,
+        "time_remaining": "7:31 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 2,
@@ -4815,10 +4815,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.439
+          "probability_of_gaining_first_down_or_touchdown": "43.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.993
+          "probability_of_making_field_goal": "99.3%"
         }
       },
       "risk_assessment": {
@@ -4841,7 +4841,7 @@
       "case_id": "c139",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 293,
+        "time_remaining": "4:53 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 89,
@@ -4849,10 +4849,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.575
+          "probability_of_gaining_first_down_or_touchdown": "57.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4865,7 +4865,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 3 points with 293 seconds remaining (at most 300); limited time creates high catch-up pressure."
+          "reason": "Trailing by 3 points with 4:53 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -4877,7 +4877,7 @@
       "case_id": "c140",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2382,
+        "time_remaining": "9:42 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 11,
         "yards_to_opponent_goal_line": 57,
@@ -4885,10 +4885,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.212
+          "probability_of_gaining_first_down_or_touchdown": "21.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4901,7 +4901,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 2382 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 9:42 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -4913,7 +4913,7 @@
       "case_id": "c141",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3359,
+        "time_remaining": "10:59 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 84,
@@ -4921,10 +4921,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.411
+          "probability_of_gaining_first_down_or_touchdown": "41.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4949,7 +4949,7 @@
       "case_id": "c142",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 968,
+        "time_remaining": "1:08 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 73,
@@ -4957,10 +4957,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.464
+          "probability_of_gaining_first_down_or_touchdown": "46.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -4973,7 +4973,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 13 points with 968 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 13 points with 1:08 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -4985,7 +4985,7 @@
       "case_id": "c143",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 279,
+        "time_remaining": "4:39 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 18,
@@ -4993,10 +4993,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.336
+          "probability_of_gaining_first_down_or_touchdown": "33.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.908
+          "probability_of_making_field_goal": "90.8%"
         }
       },
       "risk_assessment": {
@@ -5019,7 +5019,7 @@
       "case_id": "c144",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 310,
+        "time_remaining": "5:10 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -5027,10 +5027,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.605
+          "probability_of_gaining_first_down_or_touchdown": "60.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.995
+          "probability_of_making_field_goal": "99.5%"
         }
       },
       "risk_assessment": {
@@ -5053,7 +5053,7 @@
       "case_id": "c145",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 983,
+        "time_remaining": "1:23 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 20,
         "yards_to_opponent_goal_line": 90,
@@ -5061,10 +5061,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.079
+          "probability_of_gaining_first_down_or_touchdown": "7.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -5089,7 +5089,7 @@
       "case_id": "c146",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 138,
+        "time_remaining": "2:18 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 15,
         "yards_to_opponent_goal_line": 15,
@@ -5097,10 +5097,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.075
+          "probability_of_gaining_first_down_or_touchdown": "7.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.941
+          "probability_of_making_field_goal": "94.1%"
         }
       },
       "risk_assessment": {
@@ -5123,7 +5123,7 @@
       "case_id": "c147",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2904,
+        "time_remaining": "3:24 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 15,
         "yards_to_opponent_goal_line": 87,
@@ -5131,10 +5131,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.166
+          "probability_of_gaining_first_down_or_touchdown": "16.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -5159,7 +5159,7 @@
       "case_id": "c148",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 768,
+        "time_remaining": "12:48 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 39,
@@ -5167,10 +5167,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.535
+          "probability_of_gaining_first_down_or_touchdown": "53.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.541
+          "probability_of_making_field_goal": "54.1%"
         },
         "punt": {}
       },
@@ -5195,7 +5195,7 @@
       "case_id": "c149",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 528,
+        "time_remaining": "8:48 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 14,
         "yards_to_opponent_goal_line": 18,
@@ -5203,10 +5203,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.158
+          "probability_of_gaining_first_down_or_touchdown": "15.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.908
+          "probability_of_making_field_goal": "90.8%"
         }
       },
       "risk_assessment": {
@@ -5217,7 +5217,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 528 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 8:48 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5229,7 +5229,7 @@
       "case_id": "c150",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 120,
+        "time_remaining": "2:00 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 3,
         "yards_to_opponent_goal_line": 17,
@@ -5237,10 +5237,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.488
+          "probability_of_gaining_first_down_or_touchdown": "48.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.92
+          "probability_of_making_field_goal": "92.0%"
         }
       },
       "risk_assessment": {
@@ -5251,7 +5251,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 6 points with 120 seconds remaining (at most 300); limited time creates high catch-up pressure."
+          "reason": "Trailing by 6 points with 2:00 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5263,7 +5263,7 @@
       "case_id": "c151",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3008,
+        "time_remaining": "5:08 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 34,
@@ -5271,10 +5271,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.437
+          "probability_of_gaining_first_down_or_touchdown": "43.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.727
+          "probability_of_making_field_goal": "72.7%"
         },
         "punt": {}
       },
@@ -5287,7 +5287,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 3008 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 5:08 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5299,7 +5299,7 @@
       "case_id": "c152",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1423,
+        "time_remaining": "8:43 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 20,
         "yards_to_opponent_goal_line": 75,
@@ -5307,10 +5307,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.073
+          "probability_of_gaining_first_down_or_touchdown": "7.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -5335,7 +5335,7 @@
       "case_id": "c153",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3136,
+        "time_remaining": "7:16 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 15,
         "yards_to_opponent_goal_line": 70,
@@ -5343,10 +5343,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.176
+          "probability_of_gaining_first_down_or_touchdown": "17.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -5359,7 +5359,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 3136 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 7:16 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5371,7 +5371,7 @@
       "case_id": "c154",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 874,
+        "time_remaining": "14:34 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 25,
@@ -5379,10 +5379,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.471
+          "probability_of_gaining_first_down_or_touchdown": "47.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.86
+          "probability_of_making_field_goal": "86.0%"
         }
       },
       "risk_assessment": {
@@ -5393,7 +5393,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 5 points with 874 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 5 points with 14:34 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5405,7 +5405,7 @@
       "case_id": "c155",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1802,
+        "time_remaining": "0:02 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 12,
@@ -5413,10 +5413,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.348
+          "probability_of_gaining_first_down_or_touchdown": "34.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.963
+          "probability_of_making_field_goal": "96.3%"
         }
       },
       "risk_assessment": {
@@ -5439,7 +5439,7 @@
       "case_id": "c156",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1823,
+        "time_remaining": "0:23 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 20,
@@ -5447,10 +5447,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.445
+          "probability_of_gaining_first_down_or_touchdown": "44.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.924
+          "probability_of_making_field_goal": "92.4%"
         }
       },
       "risk_assessment": {
@@ -5461,7 +5461,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 1823 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 0:23 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5473,7 +5473,7 @@
       "case_id": "c157",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2184,
+        "time_remaining": "6:24 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 14,
         "yards_to_opponent_goal_line": 67,
@@ -5481,10 +5481,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.161
+          "probability_of_gaining_first_down_or_touchdown": "16.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -5497,7 +5497,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 1 points with 2184 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 1 points with 6:24 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5509,7 +5509,7 @@
       "case_id": "c158",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3222,
+        "time_remaining": "8:42 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 10,
         "yards_to_opponent_goal_line": 71,
@@ -5517,10 +5517,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.318
+          "probability_of_gaining_first_down_or_touchdown": "31.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -5533,7 +5533,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 3222 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 8:42 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5545,7 +5545,7 @@
       "case_id": "c159",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3312,
+        "time_remaining": "10:12 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -5553,10 +5553,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.627
+          "probability_of_gaining_first_down_or_touchdown": "62.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.994
+          "probability_of_making_field_goal": "99.4%"
         }
       },
       "risk_assessment": {
@@ -5579,7 +5579,7 @@
       "case_id": "c160",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 56,
+        "time_remaining": "0:56 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 10,
         "yards_to_opponent_goal_line": 21,
@@ -5587,10 +5587,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.286
+          "probability_of_gaining_first_down_or_touchdown": "28.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.864
+          "probability_of_making_field_goal": "86.4%"
         }
       },
       "risk_assessment": {
@@ -5601,7 +5601,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 5 points with 56 seconds remaining (at most 300); limited time creates high catch-up pressure."
+          "reason": "Trailing by 5 points with 0:56 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5613,7 +5613,7 @@
       "case_id": "c161",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2700,
+        "time_remaining": "15:00 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 3,
         "yards_to_opponent_goal_line": 38,
@@ -5621,10 +5621,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.48
+          "probability_of_gaining_first_down_or_touchdown": "48.0%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.58
+          "probability_of_making_field_goal": "58.0%"
         },
         "punt": {}
       },
@@ -5649,7 +5649,7 @@
       "case_id": "c162",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1839,
+        "time_remaining": "0:39 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 10,
         "yards_to_opponent_goal_line": 50,
@@ -5657,10 +5657,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.293
+          "probability_of_gaining_first_down_or_touchdown": "29.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.116
+          "probability_of_making_field_goal": "11.6%"
         },
         "punt": {}
       },
@@ -5685,7 +5685,7 @@
       "case_id": "c163",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1128,
+        "time_remaining": "3:48 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 16,
@@ -5693,10 +5693,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.291
+          "probability_of_gaining_first_down_or_touchdown": "29.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.931
+          "probability_of_making_field_goal": "93.1%"
         }
       },
       "risk_assessment": {
@@ -5707,7 +5707,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 10 points with 1128 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 10 points with 3:48 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5719,7 +5719,7 @@
       "case_id": "c164",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1584,
+        "time_remaining": "11:24 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 84,
@@ -5727,10 +5727,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.664
+          "probability_of_gaining_first_down_or_touchdown": "66.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -5743,7 +5743,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 9 points with 1584 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 9 points with 11:24 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5755,7 +5755,7 @@
       "case_id": "c165",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 34,
+        "time_remaining": "0:34 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 51,
@@ -5763,10 +5763,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.476
+          "probability_of_gaining_first_down_or_touchdown": "47.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.077
+          "probability_of_making_field_goal": "7.7%"
         },
         "punt": {}
       },
@@ -5791,7 +5791,7 @@
       "case_id": "c166",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 400,
+        "time_remaining": "6:40 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 5,
@@ -5799,10 +5799,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.335
+          "probability_of_gaining_first_down_or_touchdown": "33.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.988
+          "probability_of_making_field_goal": "98.8%"
         }
       },
       "risk_assessment": {
@@ -5813,7 +5813,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 4 points with 400 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 4 points with 6:40 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5825,7 +5825,7 @@
       "case_id": "c167",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 971,
+        "time_remaining": "1:11 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 7,
@@ -5833,10 +5833,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.357
+          "probability_of_gaining_first_down_or_touchdown": "35.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.983
+          "probability_of_making_field_goal": "98.3%"
         }
       },
       "risk_assessment": {
@@ -5847,7 +5847,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 12 points with 971 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 12 points with 1:11 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5859,7 +5859,7 @@
       "case_id": "c168",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1596,
+        "time_remaining": "11:36 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 28,
         "yards_to_opponent_goal_line": 86,
@@ -5867,10 +5867,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.032
+          "probability_of_gaining_first_down_or_touchdown": "3.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -5895,7 +5895,7 @@
       "case_id": "c169",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1803,
+        "time_remaining": "0:03 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 26,
@@ -5903,10 +5903,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.357
+          "probability_of_gaining_first_down_or_touchdown": "35.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.844
+          "probability_of_making_field_goal": "84.4%"
         }
       },
       "risk_assessment": {
@@ -5929,7 +5929,7 @@
       "case_id": "c170",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 544,
+        "time_remaining": "9:04 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 13,
@@ -5937,10 +5937,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.369
+          "probability_of_gaining_first_down_or_touchdown": "36.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.956
+          "probability_of_making_field_goal": "95.6%"
         }
       },
       "risk_assessment": {
@@ -5951,7 +5951,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 6 points with 544 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 6 points with 9:04 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5963,7 +5963,7 @@
       "case_id": "c171",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2905,
+        "time_remaining": "3:25 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 60,
@@ -5971,10 +5971,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.439
+          "probability_of_gaining_first_down_or_touchdown": "43.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -5987,7 +5987,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 2905 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 3:25 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -5999,7 +5999,7 @@
       "case_id": "c172",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 849,
+        "time_remaining": "14:09 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 25,
@@ -6007,10 +6007,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.466
+          "probability_of_gaining_first_down_or_touchdown": "46.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.803
+          "probability_of_making_field_goal": "80.3%"
         }
       },
       "risk_assessment": {
@@ -6033,7 +6033,7 @@
       "case_id": "c173",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1346,
+        "time_remaining": "7:26 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 15,
         "yards_to_opponent_goal_line": 79,
@@ -6041,10 +6041,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.156
+          "probability_of_gaining_first_down_or_touchdown": "15.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -6069,7 +6069,7 @@
       "case_id": "c174",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 83,
+        "time_remaining": "1:23 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 1,
@@ -6077,10 +6077,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.615
+          "probability_of_gaining_first_down_or_touchdown": "61.5%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.994
+          "probability_of_making_field_goal": "99.4%"
         }
       },
       "risk_assessment": {
@@ -6103,7 +6103,7 @@
       "case_id": "c175",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2352,
+        "time_remaining": "9:12 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 17,
@@ -6111,10 +6111,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.383
+          "probability_of_gaining_first_down_or_touchdown": "38.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.92
+          "probability_of_making_field_goal": "92.0%"
         }
       },
       "risk_assessment": {
@@ -6125,7 +6125,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 2352 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 9:12 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -6137,7 +6137,7 @@
       "case_id": "c176",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1360,
+        "time_remaining": "7:40 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 22,
         "yards_to_opponent_goal_line": 76,
@@ -6145,10 +6145,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.063
+          "probability_of_gaining_first_down_or_touchdown": "6.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -6173,7 +6173,7 @@
       "case_id": "c177",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 580,
+        "time_remaining": "9:40 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 43,
@@ -6181,10 +6181,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.604
+          "probability_of_gaining_first_down_or_touchdown": "60.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.385
+          "probability_of_making_field_goal": "38.5%"
         },
         "punt": {}
       },
@@ -6209,7 +6209,7 @@
       "case_id": "c178",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1823,
+        "time_remaining": "0:23 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 21,
@@ -6217,10 +6217,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.668
+          "probability_of_gaining_first_down_or_touchdown": "66.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.864
+          "probability_of_making_field_goal": "86.4%"
         }
       },
       "risk_assessment": {
@@ -6243,7 +6243,7 @@
       "case_id": "c179",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3074,
+        "time_remaining": "6:14 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 22,
@@ -6251,10 +6251,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.343
+          "probability_of_gaining_first_down_or_touchdown": "34.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.848
+          "probability_of_making_field_goal": "84.8%"
         }
       },
       "risk_assessment": {
@@ -6277,7 +6277,7 @@
       "case_id": "c180",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 918,
+        "time_remaining": "0:18 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 16,
         "yards_to_opponent_goal_line": 20,
@@ -6285,10 +6285,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.141
+          "probability_of_gaining_first_down_or_touchdown": "14.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.924
+          "probability_of_making_field_goal": "92.4%"
         }
       },
       "risk_assessment": {
@@ -6311,7 +6311,7 @@
       "case_id": "c181",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 698,
+        "time_remaining": "11:38 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 1,
         "yards_to_opponent_goal_line": 45,
@@ -6319,10 +6319,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.686
+          "probability_of_gaining_first_down_or_touchdown": "68.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.308
+          "probability_of_making_field_goal": "30.8%"
         },
         "punt": {}
       },
@@ -6335,7 +6335,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 698 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 11:38 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -6347,7 +6347,7 @@
       "case_id": "c182",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 454,
+        "time_remaining": "7:34 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 9,
         "yards_to_opponent_goal_line": 27,
@@ -6355,10 +6355,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.267
+          "probability_of_gaining_first_down_or_touchdown": "26.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.779
+          "probability_of_making_field_goal": "77.9%"
         }
       },
       "risk_assessment": {
@@ -6369,7 +6369,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 2 points with 454 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 2 points with 7:34 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -6381,7 +6381,7 @@
       "case_id": "c183",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 705,
+        "time_remaining": "11:45 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 6,
         "yards_to_opponent_goal_line": 19,
@@ -6389,10 +6389,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.353
+          "probability_of_gaining_first_down_or_touchdown": "35.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.894
+          "probability_of_making_field_goal": "89.4%"
         }
       },
       "risk_assessment": {
@@ -6403,7 +6403,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 1 points with 705 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 1 points with 11:45 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -6415,7 +6415,7 @@
       "case_id": "c184",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 211,
+        "time_remaining": "3:31 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 20,
         "yards_to_opponent_goal_line": 82,
@@ -6423,10 +6423,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.076
+          "probability_of_gaining_first_down_or_touchdown": "7.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -6451,7 +6451,7 @@
       "case_id": "c185",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1803,
+        "time_remaining": "0:03 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 10,
         "yards_to_opponent_goal_line": 29,
@@ -6459,10 +6459,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.273
+          "probability_of_gaining_first_down_or_touchdown": "27.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.794
+          "probability_of_making_field_goal": "79.4%"
         }
       },
       "risk_assessment": {
@@ -6485,7 +6485,7 @@
       "case_id": "c186",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1831,
+        "time_remaining": "0:31 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 10,
         "yards_to_opponent_goal_line": 72,
@@ -6493,10 +6493,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.278
+          "probability_of_gaining_first_down_or_touchdown": "27.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -6521,7 +6521,7 @@
       "case_id": "c187",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 245,
+        "time_remaining": "4:05 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 10,
@@ -6529,10 +6529,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.437
+          "probability_of_gaining_first_down_or_touchdown": "43.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.973
+          "probability_of_making_field_goal": "97.3%"
         }
       },
       "risk_assessment": {
@@ -6543,7 +6543,7 @@
         },
         "need_to_take_risk": {
           "level": "high",
-          "reason": "Trailing by 13 points with 245 seconds remaining (at most 300); limited time creates high catch-up pressure."
+          "reason": "Trailing by 13 points with 4:05 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -6555,7 +6555,7 @@
       "case_id": "c188",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1591,
+        "time_remaining": "11:31 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 8,
@@ -6563,10 +6563,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.501
+          "probability_of_gaining_first_down_or_touchdown": "50.1%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.98
+          "probability_of_making_field_goal": "98.0%"
         }
       },
       "risk_assessment": {
@@ -6577,7 +6577,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 9 points with 1591 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 9 points with 11:31 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -6589,7 +6589,7 @@
       "case_id": "c189",
       "game_status": {
         "quarter": 3,
-        "seconds_remaining_in_game": 1022,
+        "time_remaining": "2:02 left in the 3rd quarter",
         "down": 4,
         "yards_needed_for_first_down": 11,
         "yards_to_opponent_goal_line": 17,
@@ -6597,10 +6597,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.213
+          "probability_of_gaining_first_down_or_touchdown": "21.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.92
+          "probability_of_making_field_goal": "92.0%"
         }
       },
       "risk_assessment": {
@@ -6623,7 +6623,7 @@
       "case_id": "c190",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2316,
+        "time_remaining": "8:36 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 3,
         "yards_to_opponent_goal_line": 64,
@@ -6631,10 +6631,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.549
+          "probability_of_gaining_first_down_or_touchdown": "54.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -6647,7 +6647,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 7 points with 2316 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 7 points with 8:36 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -6659,7 +6659,7 @@
       "case_id": "c191",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1907,
+        "time_remaining": "1:47 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 2,
         "yards_to_opponent_goal_line": 9,
@@ -6667,10 +6667,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.569
+          "probability_of_gaining_first_down_or_touchdown": "56.9%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.982
+          "probability_of_making_field_goal": "98.2%"
         }
       },
       "risk_assessment": {
@@ -6681,7 +6681,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 4 points with 1907 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 4 points with 1:47 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -6693,7 +6693,7 @@
       "case_id": "c192",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 2946,
+        "time_remaining": "4:06 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 27,
@@ -6701,10 +6701,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.462
+          "probability_of_gaining_first_down_or_touchdown": "46.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.779
+          "probability_of_making_field_goal": "77.9%"
         }
       },
       "risk_assessment": {
@@ -6727,7 +6727,7 @@
       "case_id": "c193",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2700,
+        "time_remaining": "15:00 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 4,
         "yards_to_opponent_goal_line": 37,
@@ -6735,10 +6735,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.523
+          "probability_of_gaining_first_down_or_touchdown": "52.3%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.615
+          "probability_of_making_field_goal": "61.5%"
         },
         "punt": {}
       },
@@ -6763,7 +6763,7 @@
       "case_id": "c194",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 1829,
+        "time_remaining": "0:29 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 6,
@@ -6771,10 +6771,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.382
+          "probability_of_gaining_first_down_or_touchdown": "38.2%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.988
+          "probability_of_making_field_goal": "98.8%"
         }
       },
       "risk_assessment": {
@@ -6785,7 +6785,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 14 points with 1829 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 14 points with 0:29 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -6797,7 +6797,7 @@
       "case_id": "c195",
       "game_status": {
         "quarter": 4,
-        "seconds_remaining_in_game": 430,
+        "time_remaining": "7:10 left in the 4th quarter",
         "down": 4,
         "yards_needed_for_first_down": 11,
         "yards_to_opponent_goal_line": 75,
@@ -6805,10 +6805,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.228
+          "probability_of_gaining_first_down_or_touchdown": "22.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -6833,7 +6833,7 @@
       "case_id": "c196",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2528,
+        "time_remaining": "12:08 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 7,
         "yards_to_opponent_goal_line": 87,
@@ -6841,10 +6841,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.344
+          "probability_of_gaining_first_down_or_touchdown": "34.4%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -6857,7 +6857,7 @@
         },
         "need_to_take_risk": {
           "level": "neutral",
-          "reason": "Trailing by 3 points with 2528 seconds remaining; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+          "reason": "Trailing by 3 points with 12:08 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
         },
         "capacity_to_absorb_risk": {
           "level": "low",
@@ -6869,7 +6869,7 @@
       "case_id": "c197",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3254,
+        "time_remaining": "9:14 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 5,
         "yards_to_opponent_goal_line": 16,
@@ -6877,10 +6877,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.386
+          "probability_of_gaining_first_down_or_touchdown": "38.6%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.931
+          "probability_of_making_field_goal": "93.1%"
         }
       },
       "risk_assessment": {
@@ -6903,7 +6903,7 @@
       "case_id": "c198",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3544,
+        "time_remaining": "14:04 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 7,
         "yards_to_opponent_goal_line": 74,
@@ -6911,10 +6911,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.378
+          "probability_of_gaining_first_down_or_touchdown": "37.8%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },
@@ -6939,7 +6939,7 @@
       "case_id": "c199",
       "game_status": {
         "quarter": 1,
-        "seconds_remaining_in_game": 3326,
+        "time_remaining": "10:26 left in the 1st quarter",
         "down": 4,
         "yards_needed_for_first_down": 8,
         "yards_to_opponent_goal_line": 8,
@@ -6947,10 +6947,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.347
+          "probability_of_gaining_first_down_or_touchdown": "34.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.985
+          "probability_of_making_field_goal": "98.5%"
         }
       },
       "risk_assessment": {
@@ -6973,7 +6973,7 @@
       "case_id": "c200",
       "game_status": {
         "quarter": 2,
-        "seconds_remaining_in_game": 2639,
+        "time_remaining": "13:59 left in the 2nd quarter",
         "down": 4,
         "yards_needed_for_first_down": 10,
         "yards_to_opponent_goal_line": 80,
@@ -6981,10 +6981,10 @@
       },
       "available_actions": {
         "try_for_first_down": {
-          "probability_of_gaining_first_down_or_touchdown": 0.257
+          "probability_of_gaining_first_down_or_touchdown": "25.7%"
         },
         "field_goal": {
-          "probability_of_making_field_goal": 0.0
+          "probability_of_making_field_goal": "0.0%"
         },
         "punt": {}
       },

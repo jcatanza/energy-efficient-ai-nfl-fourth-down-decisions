@@ -1,7 +1,7 @@
 {
   "rows": 200,
   "probability_scale": "0 to 1",
-  "columns": 57,
+  "columns": 58,
   "expected_points": "Pretrained-model probability-weighted next-score EP, original possessing team's perspective; provisional specification v0.1 in EP_SPEC.md.",
   "validation": {
     "max_ordinary_current_ep_abs_error": 2.0908191800117493e-07,
@@ -24,5 +24,9 @@
     "ep_prototype.py": "7597534dd8b37e77554cae0ce5a14a959769f06efbfa089cd5d5f01fbf4df2c6",
     "EP_SPEC.md": "c0e54343a6a4874367e83ad8e97f76c1183ff5ad082ed38b6b10839e26efed10"
   },
-  "csv_sha256": "9f4376427834ef7b06b95c18b00661edc701fe1e55e8e477a953d63b3cde3861"
+  "csv_sha256": "bb3cc820b5930965ef0d0ca4efe4aae14818d0168577cde21e63258dc349db92",
+  "presentation_updates": {
+    "time_remaining": "Added from quarter and quarter_seconds; original numeric values and model calculations preserved.",
+    "clock_builder_sha256": "2d94b9bdba1ac028677b399c89d9808d8582a99a5c7809a725b6bcd727147998"
+  }
 }

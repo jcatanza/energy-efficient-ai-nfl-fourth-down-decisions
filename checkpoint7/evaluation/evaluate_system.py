@@ -182,28 +182,32 @@ def summarize_group(
     attempts = len(rows)
     valid = sum(row["outcome"] == "ok" for row in rows)
     valid_rate = valid / attempts
-    strict_deficit = mean(_strict_deficit(row) for row in rows)
+    strict_values = [_strict_deficit(row) for row in rows]
     valid_rows = [row for row in rows if row["outcome"] == "ok"]
     try:
-        game_ids = [games[row["case_id"]] for row in valid_rows]
+        valid_game_ids = [games[row["case_id"]] for row in valid_rows]
+        strict_game_ids = [games[row["case_id"]] for row in rows]
     except KeyError as error:
         raise ValueError(f"no game mapping for case {error.args[0]}") from error
-    deficit_range = range_fn(
-        [row["deficit_pp"] for row in valid_rows], game_ids
+    valid_range = range_fn(
+        [row["deficit_pp"] for row in valid_rows], valid_game_ids
     )
+    strict_range = range_fn(strict_values, strict_game_ids)
     return {
         "attempts": attempts,
         "valid": valid,
         "valid_rate": valid_rate,
-        "mean_deficit_pp_valid": deficit_range[0],
-        "deficit_95_lo_pp": deficit_range[1],
-        "deficit_95_hi_pp": deficit_range[2],
-        "mean_deficit_pp_strict": strict_deficit,
+        "mean_deficit_pp_valid": valid_range[0],
+        "valid_deficit_95_lo_pp": valid_range[1],
+        "valid_deficit_95_hi_pp": valid_range[2],
+        "mean_deficit_pp_strict": strict_range[0],
+        "strict_deficit_95_lo_pp": strict_range[1],
+        "strict_deficit_95_hi_pp": strict_range[2],
         "best_action_share_strict": mean(_strict_match(row) for row in rows),
         "mean_repeat_agreement": repeat_agreement(rows),
         "response_reliability_gate": valid_rate >= minimum_valid_rate,
-        "beats_fixed_baseline": strict_deficit < baseline_pp,
-        "below_primary_critical_value": deficit_range[2] < primary_pp,
+        "beats_fixed_baseline": strict_range[0] < baseline_pp,
+        "below_primary_critical_value": strict_range[2] < primary_pp,
     }
 
 
@@ -251,7 +255,8 @@ def evaluate(
         )
         numeric = spec["numeric_use_check"]
         summary["numeric_use_gate"] = (
-            summary["deficit_95_hi_pp"] <= numeric["maximum_mean_deficit_pp"]
+            summary["strict_deficit_95_hi_pp"]
+            <= numeric["maximum_mean_deficit_pp"]
             if condition == numeric["condition"]
             else None
         )
@@ -265,7 +270,7 @@ def evaluate(
                 s
                 for s in candidates
                 if s["response_reliability_gate"]
-                and s["deficit_95_hi_pp"] < threshold
+                and s["strict_deficit_95_hi_pp"] < threshold
                 and s["model_size_billions"] is not None
             ]
             passing.sort(key=lambda s: (s["model_size_billions"], s["model_id"]))
@@ -309,10 +314,13 @@ def evaluate(
         },
         "model_size_source": repository_path(model_facts_source),
         "summaries": summaries,
+        "primary_gate_basis": "strict_invalid_policy_before_adjustment_usual_order",
         "threshold_sensitivity": sensitivity,
+        "threshold_sensitivity_basis": "strict_invalid_policy_before_adjustment_usual_order",
         "action_order_sensitivity": {
             "source": repository_path(order_report_source),
             "method": "per-play mean across every applicable action position",
+            "adjustment_status": "before_adjustment",
             "rows": balanced_order,
         },
         "manual_gates": [
@@ -344,7 +352,7 @@ def render_markdown(result, spec):
         "",
         "## Component results",
         "",
-        "| Model | Condition | Valid | Valid-reply deficit (95% range) | Strict deficit | Best-action share | Repeat agreement | Response gate | Beats fixed baseline | Numeric-use gate |",
+        "| Model | Condition | Valid | Valid-reply deficit (95% range) | Strict deficit (95% range) | Best-action share | Repeat agreement | Response gate | Beats fixed baseline | Numeric-use gate (strict; before adjustment, usual order) |",
         "|---|---|---:|---:|---:|---:|---:|---|---|---|",
     ]
     condition_names = spec["conditions"]
@@ -354,7 +362,7 @@ def render_markdown(result, spec):
     )
     for row in ordered:
         lines.append(
-            "| {model} | {condition} | {valid}/{attempts} ({rate:.1%}) | {valid_deficit:.2f} ({lo:.2f} to {hi:.2f}) | {deficit:.2f} | "
+            "| {model} | {condition} | {valid}/{attempts} ({rate:.1%}) | {valid_deficit:.2f} ({lo:.2f} to {hi:.2f}) | {deficit} | "
             "{best:.1%} | {agreement:.1%} | {response} | {baseline} | {numeric} |".format(
                 model=_short(row["model_id"]),
                 condition=condition_names.get(row["condition"], row["condition"]),
@@ -362,9 +370,13 @@ def render_markdown(result, spec):
                 attempts=row["attempts"],
                 rate=row["valid_rate"],
                 valid_deficit=row["mean_deficit_pp_valid"],
-                lo=row["deficit_95_lo_pp"],
-                hi=row["deficit_95_hi_pp"],
-                deficit=row["mean_deficit_pp_strict"],
+                lo=row["valid_deficit_95_lo_pp"],
+                hi=row["valid_deficit_95_hi_pp"],
+                deficit="{:.2f} ({:.2f} to {:.2f})".format(
+                    row["mean_deficit_pp_strict"],
+                    row["strict_deficit_95_lo_pp"],
+                    row["strict_deficit_95_hi_pp"],
+                ),
                 best=row["best_action_share_strict"],
                 agreement=row["mean_repeat_agreement"],
                 response=_yes_no(row["response_reliability_gate"]),
@@ -376,9 +388,9 @@ def render_markdown(result, spec):
     lines.extend(
         [
             "",
-            "## Threshold sensitivity",
+            "## Threshold sensitivity (before adjustment, usual order)",
             "",
-            "A blank result means no tested model passes both the response-reliability gate and the stated critical value.",
+            "These provisional results use the strict invalid-reply policy and are not Holm-adjusted. A blank result means no tested model passes both the response-reliability gate and the stated critical value.",
             "",
             "| Condition | Critical value | Smallest passing model | Size (billions) |",
             "|---|---:|---|---:|",
@@ -396,9 +408,9 @@ def render_markdown(result, spec):
             "",
             "## Action-order sensitivity",
             "",
-            "These results use the repository's pre-specified balanced-order analysis: each play is averaged across every applicable action position. A change means that balancing positions reverses the pass/fail conclusion at the primary critical value.",
+            "These results use the repository's pre-specified balanced-order analysis before a Holm adjustment: each play is averaged across every applicable action position. A change means that balancing positions reverses the provisional pass/fail conclusion at the primary critical value.",
             "",
-            "| Model | Condition | Balanced-order deficit (95% range) | Primary gate | Changes conclusion |",
+            "| Model | Condition | Balanced-order valid-reply deficit (95% range) | Primary gate (before adjustment) | Changes usual-order conclusion |",
             "|---|---|---:|---|---|",
         ]
     )

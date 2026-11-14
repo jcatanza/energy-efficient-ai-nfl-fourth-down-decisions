@@ -71,7 +71,8 @@ class WorkflowEvaluationTests(unittest.TestCase):
         self.assertAlmostEqual(summary["valid_rate"], 2 / 3)
         self.assertFalse(summary["response_reliability_gate"])
         self.assertTrue(summary["numeric_use_gate"])
-        self.assertAlmostEqual(summary["deficit_95_hi_pp"], 0.1)
+        self.assertAlmostEqual(summary["valid_deficit_95_hi_pp"], 0.1)
+        self.assertAlmostEqual(summary["strict_deficit_95_hi_pp"], 0.8 / 3 + 0.1)
 
     def test_repeat_agreement_treats_invalid_as_an_outcome(self):
         self.assertAlmostEqual(module.repeat_agreement(self.rows()), 0.75)
@@ -115,6 +116,27 @@ class WorkflowEvaluationTests(unittest.TestCase):
             if row["condition"] == "full" and row["critical_value_pp"] == 1.0
         )
         self.assertIsNone(full_at_one["smallest_passing_model"])
+
+    def test_threshold_gate_uses_strict_range_for_invalid_replies(self):
+        def range_from_values(values, games):
+            value = sum(values) / len(values)
+            return value, value, value
+
+        rows = self.rows()
+        rows[1]["worst_pp"] = 6.0
+        result = module.evaluate(
+            rows, self.spec, self.games, range_from_values,
+            {"qwen/qwen-2.5-7b-instruct": 7.6}, 2.57,
+            order_sensitivity=[],
+        )
+        summary = result["summaries"][0]
+        self.assertEqual(summary["mean_deficit_pp_valid"], 0.0)
+        self.assertEqual(summary["mean_deficit_pp_strict"], 2.0)
+        self.assertFalse(summary["below_primary_critical_value"])
+        self.assertEqual(
+            result["threshold_sensitivity_basis"],
+            "strict_invalid_policy_before_adjustment_usual_order",
+        )
 
     def test_repository_baseline_and_model_sizes_are_loaded(self):
         self.assertAlmostEqual(module.always_try_baseline(), 2.57, places=2)

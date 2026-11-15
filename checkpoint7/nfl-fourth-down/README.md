@@ -20,7 +20,7 @@ This folder holds the scope for National Football League (NFL) fourth-down decis
 | `scores_200/` | The scorer for every system on the 200 plays. It writes `results/scores_200.md`. |
 | `cases_between/` | The 100 between plays (a gap of 2 points or more but under 5), IDs b01 to b100, built by `cases/build_cases.py --plays between`, with their actions in every order from `position/make_reordered.py`. |
 | `real_mix/` | Re-averages each model's score so each group of plays counts as often as in real 2026 games. It writes `results/real_mix_scores.md`. |
-| `rules_page/` | Holds the rules page Joseph approved on 13 November 2026. It checks the six rules on the 2014 to 2025 seasons and writes `results/rules_evidence.md`. It scores the program that follows the rules once on the 2026 plays and writes `results/rules_2026_score.md`. `note_to_lu_2026-11-15.md` is the note that shows Lu Zhu the plan before any model reads the rules page. |
+| `rules_page/` | Holds the rules page Joseph approved on 13 November 2026. It checks the six rules on the 2014 to 2025 seasons and writes `results/rules_evidence.md`. It scores the program that follows the rules once on the 2026 plays and writes `results/rules_2026_score.md`. `system_h_2026-11-15.md` is the team note that introduces System H, the program that follows the six rules. |
 | `all_replies/` | Gathers every model reply of the study into `results/all_replies.csv`, one row per call. Its README says what each column holds. |
 | `ml_baseline/` | The trained-model baseline, with its own README. |
 | `colab/` | The Colab notebook for Qwen 2.5 7B, its generator, and the comparison of the two servers. |

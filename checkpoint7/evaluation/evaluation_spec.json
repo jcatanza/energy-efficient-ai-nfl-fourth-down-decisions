@@ -1,0 +1,31 @@
+{
+  "spec_version": "0.1-draft",
+  "status": "proposed_pending_team_approval",
+  "invalid_reply_policy": "worst_offered_action",
+  "minimum_schema_valid_rate": 0.95,
+  "primary_critical_value_pp": 1.0,
+  "critical_value_sensitivity_pp": [0.5, 1.0, 1.5, 2.0],
+  "meaningful_fixed_baseline": {
+    "name": "always_try_for_first_down"
+  },
+  "numeric_use_check": {
+    "condition": "full",
+    "maximum_mean_deficit_pp": 1.0,
+    "note": "Proposed diagnostic threshold; team approval required before confirmatory use."
+  },
+  "conditions": {
+    "none": "Game situation only",
+    "components": "Game situation plus actions' success probabilities",
+    "full": "Game situation plus actions' win probabilities"
+  },
+  "repository_sources": {
+    "case_key": "checkpoint7/nfl-fourth-down/cases_200/key.json",
+    "model_facts": "checkpoint7/nfl-fourth-down/models/model_facts.json"
+  },
+  "manual_gates": [
+    "evidence_fidelity",
+    "missing_information_recall",
+    "rationale_supports_selected_action",
+    "reference_answer_validation"
+  ]
+}

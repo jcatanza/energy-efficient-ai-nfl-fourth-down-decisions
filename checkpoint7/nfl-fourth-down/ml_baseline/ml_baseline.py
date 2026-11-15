@@ -286,7 +286,7 @@ def game_p(values, games, n_boot=N_BOOT, seed=SEED):
 def game_p_at_least(values, games, bound, n_boot=N_BOOT, seed=SEED):
     """One-sided p-value that the mean is at or above bound, from the same game redraws.
 
-    It is the share of redrawn means at or above bound. The reliable test uses it with the
+    It is the share of redrawn means at or above bound. The reliability test uses it with the
     critical value as the bound: a 95% range whose upper end lies under the bound has a value
     of at most 0.025. With no values it is NaN.
     """

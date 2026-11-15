@@ -45,8 +45,8 @@ class TestPieces(unittest.TestCase):
         self.assertEqual(means, {"c01": 2.0})
 
     def test_labels(self):
-        self.assertEqual(sc.reliable((0.5, 0.2, 0.99)), "yes")
-        self.assertEqual(sc.reliable((0.5, 0.2, 1.0)), "no")
+        self.assertEqual(sc.range_under_bar((0.5, 0.2, 0.99)), "yes")
+        self.assertEqual(sc.range_under_bar((0.5, 0.2, 1.0)), "no")
         self.assertEqual(sc.excludes_zero((-0.1, -0.2, -0.01)), "yes")
         self.assertEqual(sc.excludes_zero((0.1, -0.2, 0.3)), "no")
         self.assertEqual(sc.f2(-0.001), "0.00")
@@ -87,10 +87,13 @@ class TestHolm(unittest.TestCase):
 
     def test_committed_scores_carry_the_holm_columns(self):
         text = (STUDY / "results" / "scores_200.md").read_text(encoding="utf-8")
-        self.assertIn(
-            "The C-minus-B column holds 15 tests and the D-minus-B column 13.", text
-        )
-        self.assertIn("adjusts it by Holm over all 43 model-and-system cells", text)
+        # Holm counts only the models still in the study (Joseph, 15 November 2026): 34 of the 43
+        # model+systems; 12 of the 15 C-minus-B tests and 10 of the 13 D-minus-B tests.
+        self.assertIn("12 tests in the C-minus-B column and 10 in the D-minus-B column", text)
+        self.assertIn("adjusted by Holm over the 34 model+systems of models still in the study", text)
+        self.assertIn("reliable if, and only if", text)
+        # 3 retired models: 3 rows each in the model table, 2 cells each in the difference table
+        self.assertEqual(text.count("outside the count (retired)"), 3 * 3 + 3 * 2)
         self.assertNotIn("do not allow for making many comparisons", sc.__doc__)
 
 

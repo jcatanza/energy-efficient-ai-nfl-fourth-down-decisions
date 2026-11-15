@@ -8,7 +8,7 @@ Every one of the 9,024 prompts gave a valid choice, and on every prompt each mod
 
 ## Table 1. The 200 test plays, usual order of the actions
 
-One value per play: each prompt runs once. The p-value of the reliable check is Holm-adjusted over these 12 results.
+One value per play: each prompt runs once. The p-value of the reliability test is Holm-adjusted over these 12 results.
 
 | Model | System | Valid | Given up (95% range) | Reliable (Holm-adjusted p) | Best action picked |
 |---|---|---|---|---|---|

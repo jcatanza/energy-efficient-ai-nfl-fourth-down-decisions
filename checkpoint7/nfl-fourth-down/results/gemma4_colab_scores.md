@@ -4,7 +4,7 @@ Written by `colab/score_gemma4_colab.py`; the method is in its opening comment. 
 
 ## Decisions
 
-Each given-up cell is the win probability given up per valid reply, in percentage points, with its 95% range from 10,000 redraws of whole games. The reliable check is one-sided (the share of redraws at or above 1.0); the difference is paired by play and two-sided. Both are Holm adjusted over the three systems. Same choice counts the calls, paired by play and seed, whose valid replies chose the same action; at temperature 0.7 two runs on one server also differ on some calls.
+Each given-up cell is the win probability given up per valid reply, in percentage points, with its 95% range from 10,000 redraws of whole games. The reliability test is one-sided (the share of redraws at or above 1.0); the difference is paired by play and two-sided. Both are Holm adjusted over the three systems. Same choice counts the calls, paired by play and seed, whose valid replies chose the same action; at temperature 0.7 two runs on one server also differ on some calls.
 
 | System | OpenRouter, 16-bit | Colab, 4-bit | Colab reliable | Colab minus OpenRouter | Same choice |
 |---|---|---|---|---|---|

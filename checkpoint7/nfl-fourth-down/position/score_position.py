@@ -241,7 +241,8 @@ def report_bc(orig, reord, games, first_o, first_r):
         "## Each model in each order",
         "",
         "Each cell is the win probability given up per valid reply, with its 95% range "
-        f"redrawing games. A bold cell is reliable: its whole range lies under the critical "
+        f"redrawing games. A bold cell passes the reliability test before the Holm adjustment: "
+        f"its whole range lies under the critical "
         f"value of {st.CRITICAL_VALUE_PP:.1f}.",
         "",
         "| Model | B, usual | B, reversed | C, usual | C, reversed |",

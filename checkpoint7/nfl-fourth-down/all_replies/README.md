@@ -41,6 +41,9 @@ The build checks itself against the scorers' own files. The small models' rows o
 | `server` | The address the runner sent the call to. |
 | `finish_reason` | Why the reply ended, as the server reported it: `stop` at its natural end, `length` at the token limit. |
 | `timestamp` | When the runner wrote the record, in UTC. |
+| `generation_id` | The ID the server gave the call. Records from 14 November 2026 on hold it; earlier ones leave it empty. |
+| `openrouter_latency_ms` | OpenRouter's wait until the model wrote its first piece, thinking included, in milliseconds. OpenRouter calls only. |
+| `openrouter_generation_time_ms` | OpenRouter's time for the whole call, in milliseconds. It overlaps the latency, so never add the two. |
 
 An empty cell means the record has no value. The run "Reason before choice" and the small models' rows on c01 to c50 have no `cost_usd` and no `reasoning_tokens`. The Colab runs have no `cost_usd`, because OpenRouter did not serve them, and Qwen 2.5 7B on Colab also has no `reasoning_tokens`. A failed call has no tokens and no provider. Nimble's rows have input tokens and time only, because Nimble writes no text and runs without a server.
 

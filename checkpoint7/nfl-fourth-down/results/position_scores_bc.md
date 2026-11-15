@@ -63,7 +63,7 @@ The two tables below were added after the results were seen, to read each model'
 
 ## Each model in each order
 
-Each cell is the win probability given up per valid reply, with its 95% range redrawing games. A bold cell is reliable: its whole range lies under the critical value of 1.0.
+Each cell is the win probability given up per valid reply, with its 95% range redrawing games. A bold cell passes the reliability test before the Holm adjustment: its whole range lies under the critical value of 1.0.
 
 | Model | B, usual | B, reversed | C, usual | C, reversed |
 |---|---|---|---|---|

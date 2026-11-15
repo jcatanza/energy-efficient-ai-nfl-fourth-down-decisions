@@ -7,11 +7,13 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 ## Terms
 
 - **Win probability given up:** the best action's chance of winning minus the chosen action's, in percentage points. 0 means the model chose nfl4th's best action.
-- **Critical value:** 1.0 percentage point. A model is reliable when its whole 95% range lies under it.
+- **Critical value:** 1.0 percentage point. Before the Holm adjustment, a model+system passes the reliability test when its whole 95% range lies under it. That is necessary for reliability, not sufficient (see the Holm adjustment below).
+- **Model+system:** one model answering in one system, such as Ministral 8B in system C. Joseph Catanzarite named it on 15 November 2026. Entry 19 calls it a model-and-system cell.
+- **Reliability test:** a statistical test. Its one-sided p-value is the share of game redraws at or above the critical value. Joseph named it on 15 November 2026; earlier entries call it the reliable check or the reliable test.
 - **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
 - **Hand labels (a standing rule):** every hand-labeled set names who labeled it in `hand_labels.json`. A test fails when a file holds filled hand labels and is missing there.
-- **Retired models (a standing rule):** a model that leaves the study's figures also leaves every new sample, hand-label sheet and judge check. Joseph Catanzarite set this rule on 12 November 2026, after 43 of his 150 hand labels turned out to be Llama 3.2 1B's reasons (entry 30). Sheets already drawn stay as drawn, and their scores leave the model out. `run_trial.py` lists the retired models in `RETIRED`.
-- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model is reliable after Holm when its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The Phase 2 report set this rule for differences; entry 19 extends it to the reliable test.
+- **Retired models (a standing rule):** a model that leaves the study's figures also leaves every new sample, hand-label sheet and judge check. Joseph Catanzarite set this rule on 12 November 2026, after 43 of his 150 hand labels turned out to be Llama 3.2 1B's reasons (entry 30). Sheets already drawn stay as drawn, and their scores leave the model out. `run_trial.py` lists the retired models in `RETIRED`. Llama 3.2 1B was retired on 12 November. Joseph took Llama 3.2 3B and Command R7B out of the study on 15 November 2026 (entry 43).
+- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model+system is reliable if, and only if, its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The adjustment counts the 34 model+systems of models still in the study (Joseph, 15 November 2026; entry 43). The Phase 2 report set this rule for differences; entry 19 extends it to the reliability test.
 - **Colab runs (a standing rule):** from 12 November 2026, every Colab run records each of these where the runtime allows, and its results file says which it could not record. Joseph set the list, and he added its last three items later the same day.
   - tokens in and out per call
   - latency: the time from sending a request to receiving the whole reply, per call
@@ -36,6 +38,29 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | F | A large model | As in C |
 
 - **System H:** the program that follows the six rules of the rules page, with no language model. Joseph Catanzarite named it on 15 November 2026. Earlier entries and the results pages call it "the rules page" or "heuristics extracted from nfl4th". `rules_page/system_h_2026-11-15.md` describes it.
+
+## 15 November 2026
+
+### 43. Between plays and every order for the models still in the study; the Holm adjustment counts 34
+
+Joseph Catanzarite ruled on the Holm question of open item 11 on 15 November 2026. He also asked for the runs that give every model+system the same test. The figures are in `results/real_mix_scores.md`, `results/scores_200.md` and `results/fixed_split_ranges.md`.
+
+- **The between plays now cover every model still in the study.** On OpenRouter, the two large models, the five other reasoning models and the control answered them in the usual order. That made 5,700 calls for $7.33. Qwen 2.5 7B answered on a Colab L4 card. The runs used text prompts, as these models' 200-play runs did. Lu Zhu's JSON format is for the new runs of system G.
+- **Qwen3.5-9B with reasoning on returned 54 empty replies on the 900 between-play calls.** 41 fell in system B, 9 in C and 4 in D. Each spent the whole limit of 16,000 output tokens, about 12,500 of them on reasoning. On the 200 test plays this model gave 600 valid replies of 600 in B. Its figures here average valid replies only.
+- **The every-order runs added the orders that the test needs.** Two-action plays are asked with the actions reversed, and three-action plays in rotations 2 and 3, each with seeds 1 to 3. On OpenRouter, 20,238 calls cost $2.74. They covered Granite 4.2 8B, Nemotron 3 Nano 30B A3B, gpt-oss-20b and the control in B, C and D on both play sets. They also covered Gemma 4 26B A4B's missing orders on the 200 plays, and Gemma 3 4B, Llama 3.1 8B and Ministral 8B in D. 97 replies were invalid, and one failed call succeeded when retried.
+- **Qwen 2.5 7B ran its 4,968 calls on Colab.** The notebook's new run set covers the between plays and every order on both sets. The run used 1.12 compute units, about $0.11, and a monitor read the card's power once a second (`results/monitor_every_order_qwen_colab.csv`). Two replies were invalid.
+- **Joseph left three models out of the every-order runs.** Claude Opus 5.5 and GPT-5.6 Sol would have cost $28.56. Qwen3.5-9B with reasoning on would have taken about 22 hours.
+- **The records of the every-order runs say their working copy had changes.** Untracked result files and an edit to the Colab notebook's generator set that flag. `run_trial.py` and every cases file were identical to commit e821c4e, which the records name.
+- **Llama 3.2 3B and Command R7B are out of the study.** Joseph ruled this on 15 November, so `run_trial.RETIRED` lists them with Llama 3.2 1B. Four small non-reasoning models remain: Gemma 3 4B, Qwen 2.5 7B, Llama 3.1 8B and Ministral 8B. The judge's sheet-2 counts now cover 16 reasons, not 27 (`results/judge_scores.md`). The figures of entry 41 are therefore out of date.
+- **The Holm adjustment counts the 34 model+systems of the models still in the study.** Each table prints every result's p-value before the adjustment beside its adjusted value. A model+system is reliable if, and only if, its adjusted p-value is under 0.025. A range under the critical value is necessary for that, but not sufficient.
+- **The test that counts is the one balanced for order and re-averaged with the between plays.** Joseph ruled that it best approximates reality. The study recorded the usual-order, reversed and balanced-only tests for completeness, and no claim of reliability rests on them. The study chose the re-averaging after it knew the 200-play results (entry 31).
+- **27 of the 34 model+systems have that test.** By Joseph's decision, the other 7 take the usual-order figure re-averaged with the between plays. They are Claude Opus 5.5 and GPT-5.6 Sol in E and F, and Qwen3.5-9B with reasoning on in B, C and D.
+- **21 of the 34 are reliable after the Holm adjustment.** 22 pass before it; Llama 3.1 8B in C passes, at 0.84 (0.73 to 0.95), but its adjusted p-value is 0.036. In system C, two of the four small non-reasoning models are reliable. Ministral 8B gives up 0.55 (0.47 to 0.63), and Gemma 3 4B 0.79 (0.67 to 0.92). None is reliable in system B.
+- **On the plain 200-play figures, Ministral 8B in C is still not reliable.** Its adjusted p-value over the 34 is 0.208, against 0.267 over 40.
+- **Holding the split of close and clear plays fixed changes no verdict.** `ranges/fixed_split_check.py` reproduces the check of 14 November. The width with the split fixed by kind has a median of 0.985 of the plain width, and by the four groups 0.947.
+- **The table of all replies now has 112,736 rows.** Three new columns hold OpenRouter's call ID and its two times, which runs record from 14 November (entry 40). A call's ID now also tells two calls apart, because two of these runs wrote calls at the same microsecond.
+- **The System H note is on Teams.** Joseph posted its permalink on 15 November, so the whole team, Lu Zhu included, has the rules-page plan (open item 20).
+- **The terms changed.** "Reliability test" replaces "reliable check", and "model+system" names one model in one system. Every legend now says that a bold figure passes the reliability test before the Holm adjustment.
 
 ## 14 November 2026
 
@@ -550,7 +575,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26).
 10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.
-11. Decide the set of tests for the reliable check under the Holm adjustment: the 43 results, or a smaller set (entry 22). Joseph decides. Under the retired-models rule in Terms, the set without Llama 3.2 1B holds 40 results. That set changes no verdict: Ministral 8B in system C gets 0.267 over the 40 instead of 0.297 over the 43. The re-averaged figures of entry 31 wait for the same choice.
+11. Done on 15 November: the Holm adjustment counts the 34 model+systems of the models still in the study, and every table prints the p-value before the adjustment beside the adjusted one. The test that counts is balanced for order and re-averaged with the between plays (entry 43).
 12. Done on 12 November: the two extra orders ran, and the figures are balanced for order (entry 26).
 13. Report latency. The figures are in `results/latency_200.md` (entry 26). Joseph decided on 12 November that they go into the next report rather than to Lu Zhu alone. On 13 November he decided that the next report is the paper, due 26 November.
 14. Done on 12 November: the split by best action is in `position/score_position.py` (entry 26).
@@ -559,7 +584,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 17. Done on 13 November: Joseph kept the critical value at 1.0 point for re-averaged figures. Reports give the plain and the re-averaged figures side by side. Over close and clear plays, 26 of the 40 results pass it, against 14 on the equal split (entry 31).
 18. Done on 13 November: the draft rules page is checked on 2014 to 2025 (entry 32), and Joseph approved a revised text the same day (entry 34).
 19. Done on 13 November: the Colab notebook compared Nimble with Qwen3.5-9B on an L4 card, and both are scored (entry 37).
-20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page. The team note `rules_page/system_h_2026-11-15.md`, written on 15 November 2026, describes the rules and the planned trial. It replaces the note to Lu Zhu of the same day.
+20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page. The team note `rules_page/system_h_2026-11-15.md`, written on 15 November 2026, describes the rules and the planned trial. It replaces the note to Lu Zhu of the same day. Joseph posted its permalink on Teams on 15 November (entry 43).
 21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and `colab/score_tev1.py` scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 

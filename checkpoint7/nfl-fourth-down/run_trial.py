@@ -2,7 +2,7 @@
 
 The first trial's plan was 50 cases x 3 conditions x 7 models x 3 seeds = 3,150 calls. From
 12 November 2026 a run leaves out the retired models (RETIRED below) unless --models names
-them, so the default plan has 6 models and 2,700 calls on the 50 cases. The script sends
+them, so since 15 November the default plan has 4 models and 1,800 calls on the 50 cases. The script sends
 only `prompts[condition]` from cases/cases.json. It never reads key.json, so the answer key
 cannot leak into a prompt.
 
@@ -126,8 +126,13 @@ ALL_MODELS = MODELS + LARGE_MODELS + REASONING_MODELS
 # Models that get no new calls. Joseph Catanzarite retired Llama 3.2 1B on 12 November 2026
 # (study log entry 27): its choices follow its random seed rather than the play. A retired model
 # stays in MODELS, so its earlier replies are still read and scored. A run sends it calls only
-# when --models names it.
-RETIRED = {"meta-llama/llama-3.2-1b-instruct"}
+# when --models names it. On 15 November 2026 he took Llama 3.2 3B and Command R7B out of the
+# study as well; neither is reliable in any system.
+RETIRED = {
+    "meta-llama/llama-3.2-1b-instruct",
+    "meta-llama/llama-3.2-3b-instruct",
+    "cohere/command-r7b-12-2024",
+}
 ACTIVE_MODELS = tuple(m for m in MODELS if m[0] not in RETIRED)
 
 # HTTP statuses that stop the whole run: the key is wrong or the credits are gone.

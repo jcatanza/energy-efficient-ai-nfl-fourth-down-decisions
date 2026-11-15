@@ -249,7 +249,10 @@ def given(fig):
 
 
 def is_reliable(fig):
-    return fig is not None and sc.reliable(fig["given"]) == "yes"
+    """True when the figure passes the reliability test before the Holm adjustment: its whole
+    range lies under the critical value. This page reports no verdict after Holm; for that, see
+    results/real_mix_scores.md, Table 4 (study log entry 43)."""
+    return fig is not None and sc.range_under_bar(fig["given"]) == "yes"
 
 
 def cell(fig):
@@ -297,15 +300,16 @@ def findings(all_rows, chooser_rows, between, between_rows):
     d_not = [r for r in with_d if not is_reliable(r["figs"]["full"])]
     sentences = [
         "When the prompt holds nfl4th's win probability after each action (system D), "
-        f"{len(with_d) - len(d_not)} of the {len(with_d)} small models are reliable."
+        f"{len(with_d) - len(d_not)} of the {len(with_d)} small models pass the reliability "
+        "test before the Holm adjustment."
     ]
     if d_not:
         worst = max(d_not, key=lambda r: given(r["figs"]["full"]))
         kinds = {r["kind"] for r in d_not}
         who = (
-            f"All {len(d_not)} that are not reliable answer at once"
+            f"All {len(d_not)} that do not pass answer at once"
             if kinds == {SMALL_AT_ONCE}
-            else f"The {len(d_not)} that are not reliable are "
+            else f"The {len(d_not)} that do not pass are "
             f"{names(r['name'] for r in d_not)}"
         )
         sentences.append(
@@ -318,7 +322,7 @@ def findings(all_rows, chooser_rows, between, between_rows):
     out.append(
         [
             f"With only the game situation, {len(b_ok)} of the {len(rows)} language models "
-            "are reliable.",
+            "pass it.",
             *([f"They are {names(b_ok)}."] if b_ok else []),
         ]
     )
@@ -456,8 +460,8 @@ def findings(all_rows, chooser_rows, between, between_rows):
     out.append(
         [
             f"Of the {len(between)} language models that answered the 100 between plays, "
-            f"{len(b_ok)} {'is' if len(b_ok) == 1 else 'are'} reliable with only the "
-            "game situation.",
+            f"{len(b_ok)} {'passes' if len(b_ok) == 1 else 'pass'} the reliability test before "
+            "the Holm adjustment with only the game situation.",
             f"{least[0]} gives up the least there, {sc.f2(least[1])} points, against "
             f"{sc.f2(heuristics)} for the heuristics extracted from nfl4th.",
         ]
@@ -534,7 +538,8 @@ def report(rows, chooser_rows, between, between_rows):
         "answer key. "
         "Each figure is the win probability a choice gives up against nfl4th's best action, "
         "in percentage points per play. Lower is better, and 0 means nfl4th's best action "
-        "every time. A bold figure is reliable: its whole 95% range lies under 1 point.",
+        "every time. A bold figure passes the reliability test before the Holm adjustment: "
+        "its whole 95% range lies under 1 point.",
         "",
         *plays_section(),
         "## What the tables show",
@@ -609,12 +614,14 @@ def report(rows, chooser_rows, between, between_rows):
         "averages its valid replies over three runs with different random seeds. "
         "Nimble, the Tev1 models and their base models score each prompt once, so their "
         "figures have one value per play.",
-        "- The reliable check here comes before the Holm adjustment, a correction for "
-        "running many tests at once. Which "
-        "results that adjustment counts together is still open (study log, open item 11).",
+        "- The reliability test here comes before the Holm adjustment, a correction for "
+        "running many tests at once. A model+system is reliable if, and only if, its p-value "
+        "after the adjustment is under 0.025; a bold figure is necessary for that, not "
+        "sufficient. The verdicts after the adjustment, over the 34 model+systems still in the "
+        "study, are in `results/real_mix_scores.md`, Table 4 (study log entry 43).",
         "- Every prompt here lists trying for a first down first. Ministral 8B in system C "
-        "is reliable here. It is not reliable after the Holm adjustment, or with the order of "
-        "the actions balanced (study log entries 19 and 26).",
+        "passes here. It fails after the Holm adjustment over the plain figures, and with the "
+        "order of the actions balanced before re-averaging (study log entries 19 and 26).",
         "- Seconds per call are wall-clock times on different servers, so they compare only "
         "roughly.",
         "- A monitor read the card's power once a second, so energy exists only for the "

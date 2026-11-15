@@ -130,6 +130,48 @@ RUNS = (
     ("trial_between_rotation2_gemma4.jsonl", BETWEEN_100, "Actions in rotation 2"),
     ("trial_between_rotation3.jsonl", BETWEEN_100, "Actions in rotation 3"),
     ("trial_between_rotation3_gemma4.jsonl", BETWEEN_100, "Actions in rotation 3"),
+    # 15 November 2026: the between plays for every model still in the study, and the orders of
+    # the every-order test that the models lacked (study log entry 43).
+    ("trial_between_usual_large.jsonl", BETWEEN_100, "Usual order"),
+    ("trial_between_usual_reasoning_rest.jsonl", BETWEEN_100, "Usual order"),
+    ("trial_between_usual_reasoning_qwen.jsonl", BETWEEN_100, "Usual order"),
+    ("trial_between_usual_qwen_colab.jsonl", BETWEEN_100, "Usual order, Qwen 2.5 7B on Colab"),
+    ("trial_between_reordered_more_models.jsonl", BETWEEN_100, "Actions in reverse order"),
+    ("trial_between_rotation2_more_models.jsonl", BETWEEN_100, "Actions in rotation 2"),
+    ("trial_between_rotation3_more_models.jsonl", BETWEEN_100, "Actions in rotation 3"),
+    (
+        "trial_between_reordered_qwen_colab.jsonl",
+        BETWEEN_100,
+        "Actions in reverse order, Qwen 2.5 7B on Colab",
+    ),
+    (
+        "trial_between_rotation2_qwen_colab.jsonl",
+        BETWEEN_100,
+        "Actions in rotation 2, Qwen 2.5 7B on Colab",
+    ),
+    (
+        "trial_between_rotation3_qwen_colab.jsonl",
+        BETWEEN_100,
+        "Actions in rotation 3, Qwen 2.5 7B on Colab",
+    ),
+    ("trial_200_reversed_more_models.jsonl", TEST_200, "Actions in reverse order"),
+    ("trial_200_rotation2_more_models.jsonl", TEST_200, "Actions in rotation 2"),
+    ("trial_200_rotation3_more_models.jsonl", TEST_200, "Actions in rotation 3"),
+    (
+        "trial_200_reversed_qwen_colab.jsonl",
+        TEST_200,
+        "Actions in reverse order, Qwen 2.5 7B on Colab",
+    ),
+    (
+        "trial_200_rotation2_qwen_colab.jsonl",
+        TEST_200,
+        "Actions in rotation 2, Qwen 2.5 7B on Colab",
+    ),
+    (
+        "trial_200_rotation3_qwen_colab.jsonl",
+        TEST_200,
+        "Actions in rotation 3, Qwen 2.5 7B on Colab",
+    ),
     # Nimble and its base model score each prompt once on Colab, with no text and no seeds
     # (colab/run_nimble.py; study log entry 37).
     (
@@ -203,8 +245,13 @@ FIELDS = (
     "server",
     "finish_reason",
     "timestamp",
+    "generation_id",
+    "openrouter_latency_ms",
+    "openrouter_generation_time_ms",
 )
-# The record fields copied as they are; a record without one leaves the cell empty.
+# The record fields copied as they are; a record without one leaves the cell empty. The last
+# three are OpenRouter's call ID and its two times, which runs record from 14 November 2026
+# (run_trial.py, study log entry 40); earlier records leave them empty.
 FROM_RECORD = (
     "input_tokens",
     "output_tokens",
@@ -216,6 +263,9 @@ FROM_RECORD = (
     "server",
     "finish_reason",
     "timestamp",
+    "generation_id",
+    "openrouter_latency_ms",
+    "openrouter_generation_time_ms",
 )
 # The columns score_trial.score_calls gives, renamed here to the study's words.
 SCORED = {
@@ -300,10 +350,13 @@ def build():
 
 
 def call_of(row):
-    """What makes a call itself: its model, play, condition, seed and the time it was written."""
+    """What makes a call itself: its model, play, condition, seed, the time it was written and,
+    from 14 November 2026, the call ID its server gave it. A copied record keeps its ID, so a
+    copy is still caught; two separate calls can share a timestamp to the microsecond, as two
+    runs of 15 November did (Nemotron 3 Nano on play c09, rotations 2 and 3)."""
     return tuple(
-        as_text(row[k])
-        for k in ("model_id", "case_id", "condition", "seed", "timestamp")
+        as_text(row.get(k))
+        for k in ("model_id", "case_id", "condition", "seed", "timestamp", "generation_id")
     )
 
 

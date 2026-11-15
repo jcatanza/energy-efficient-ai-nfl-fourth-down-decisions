@@ -93,7 +93,8 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
 
     def test_every_language_model_figure_and_bold_matches(self):
         letters = {"B": ("B", "E"), "C": ("C", "F"), "D": ("D",)}
-        self.assertEqual(len(self.models), 21)
+        # 19 since 15 November 2026: Llama 3.2 3B and Command R7B left the study.
+        self.assertEqual(len(self.models), 19)
         for name, _kind, b, c, d, secs, cost, _energy, _above in self.models:
             for col, cell in zip("BCD", (b, c, d)):
                 if name in NIMBLE_NAMES:
@@ -182,7 +183,9 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
         self.assertEqual(set(others), {("not measured", "not measured")})
 
     def test_between_plays_match_the_re_averaging_report_and_the_csv(self):
-        self.assertEqual(len(self.between), 10)
+        # 18 since 15 November 2026: every language model still in the study answered the
+        # between plays (12), with Nimble, its base model, the two Tev1 models and their bases.
+        self.assertEqual(len(self.between), 18)
         runs = (
             "Nimble and its base model on Colab, usual order",
             "Tev1 and its base models on Colab, usual order",
@@ -210,7 +213,13 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
                         first_number(cell), f"{sum(vals) / len(vals):.2f}", (name, col)
                     )
                     continue
-                src = self.between_pub[(name, col)][3]
+                # The large models' systems are E and F, shown in the B and C columns.
+                letters = {"B": ("B", "E"), "C": ("C", "F"), "D": ("D",)}[col]
+                found = [self.between_pub[(name, s)] for s in letters if (name, s) in self.between_pub]
+                if not found:
+                    self.assertEqual(cell, "not run", (name, col))
+                    continue
+                src = found[0][3]
                 self.assertEqual(first_number(cell), first_number(src), (name, col))
                 self.assertEqual(
                     cell.startswith("**"), range_top(src) < 1.0, (name, col)

@@ -4,8 +4,10 @@ The 200 test plays hold 100 close and 100 clear plays, an equal split chosen to 
 Real 2026 games that are not nearly decided hold 1,542 fourth downs: 851 close, 538 between and
 153 clear. So a plain average over the 200 gives clear plays, where a wrong choice costs the most,
 far more than their real share, and it leaves the between plays out. The between set
-(cases_between/, study log entry 31) adds 100 between plays, which four models answered:
-Gemma 3 4B, Llama 3.1 8B, Ministral 8B and Gemma 4 26B A4B.
+(cases_between/, study log entry 31) adds 100 between plays. Every model still in the study has
+answered them in the usual order (BETWEEN_MODELS): four on 13 November 2026, and on 15 November
+the two large models, the five other reasoning models and the control on OpenRouter, and
+Qwen 2.5 7B on Colab.
 
 A group is one kind of play (close, between or clear) with two or three actions offered. Each
 group's real count comes from the builders' records (the "groups" in the provenance of
@@ -22,19 +24,25 @@ Each table gives, for every model and system:
     plain                     the mean over valid replies on the 200 plays, as in scores_200.md
     close and clear           re-averaged over the four groups of the 200 (the figure every model
                               has, so the one to compare models by); beside it, by kind alone
-    with between plays        re-averaged over all six groups, for the four models that answered
-                              the between plays; beside it, by kind alone
+    with between plays        re-averaged over all six groups; beside it, by kind alone
 
 Each 95% range redraws whole games 10,000 times, with the seed of ml_baseline/. The games of both
 sets are redrawn together, because 55 games give plays to both. Each redraw recomputes every
 group's mean from the drawn games' plays and re-averages them; a redraw that leaves a group with
-no play is dropped and counted. A bold cell is reliable: its whole range lies under 1.0 point.
-The Holm adjustment waits for Joseph's choice of the set of results (study log, open item 11).
+no play is dropped and counted. A bold cell passes the reliability test before the Holm
+adjustment: its whole range lies under 1.0 point.
 
 The first table uses the usual order of the actions, which every model answered. The second
 balances for order, as in entry 23: each play's value is the mean of its per-order means, so
-group means are over plays. It covers systems B and C of the three small models, the only ones
-that answered every order on both sets. The third gives the between plays alone.
+group means are over plays. It covers every model+system that answered every order on both
+sets. The third gives the between plays alone.
+
+The fourth is the reliability test that counts (Joseph Catanzarite, 15 November 2026): for each
+model+system still in the study, the figure balanced for order and re-averaged with the between
+plays, or, where a model did not answer every order, the usual-order figure re-averaged with
+the between plays. Its one-sided p-value is the share of redraws at or above the critical
+value. The Holm adjustment runs over all the model+systems of that table, and a model+system is
+reliable if, and only if, its adjusted p-value is under 0.025 (study log, open item 11).
 
     python real_mix/score_real_mix.py
 """
@@ -61,27 +69,71 @@ import table_csvs  # noqa: E402
 RESULTS = STUDY / "results"
 KEY_BETWEEN = STUDY / "cases_between" / "key.json"
 OUT_MD = RESULTS / "real_mix_scores.md"
+# The models that answered the between plays in the usual order: the first four on
+# 13 November 2026, the rest on 15 November.
 BETWEEN_MODELS = {
     "google/gemma-3-4b-it",
     "meta-llama/llama-3.1-8b-instruct",
     "mistralai/ministral-8b-2512",
     "google/gemma-4-26b-a4b-it",
+    "qwen/qwen-2.5-7b-instruct",
+    "qwen/qwen3.5-9b",
+    "ibm-granite/granite-4.2-8b",
+    "openai/gpt-oss-20b",
+    "nvidia/nemotron-3-nano-30b-a3b",
+    "qwen/qwen3.5-9b#reasoning-off",
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-5.6-sol",
 }
-BALANCED_MODELS = sorted(BETWEEN_MODELS - {sb.GEMMA})
-# Each order's between-play replies: the three small models' file, then Gemma 4's.
+# Each order's between-play replies, file by file. A model+system appears in one file per order.
 BETWEEN_FILES = {
-    "usual": ("trial_between_usual.jsonl", "trial_between_usual_gemma4.jsonl"),
+    "usual": (
+        "trial_between_usual.jsonl",
+        "trial_between_usual_gemma4.jsonl",
+        "trial_between_usual_large.jsonl",
+        "trial_between_usual_reasoning_rest.jsonl",
+        "trial_between_usual_reasoning_qwen.jsonl",
+        "trial_between_usual_qwen_colab.jsonl",
+    ),
     "reversed": (
         "trial_between_reordered.jsonl",
         "trial_between_reordered_gemma4.jsonl",
+        "trial_between_reordered_more_models.jsonl",
+        "trial_between_reordered_qwen_colab.jsonl",
     ),
     "rotation 2": (
         "trial_between_rotation2.jsonl",
         "trial_between_rotation2_gemma4.jsonl",
+        "trial_between_rotation2_more_models.jsonl",
+        "trial_between_rotation2_qwen_colab.jsonl",
     ),
     "rotation 3": (
         "trial_between_rotation3.jsonl",
         "trial_between_rotation3_gemma4.jsonl",
+        "trial_between_rotation3_more_models.jsonl",
+        "trial_between_rotation3_qwen_colab.jsonl",
+    ),
+}
+# The 200 test plays in the orders other than the usual one (the usual order comes from
+# score_200's own files). Reversed files may hold three-action plays too; the balanced value
+# uses the reversed order only for two-action plays (score_balanced.orders_of).
+ORDERS_200 = {
+    "reversed": (
+        "trial_200_position_bc.jsonl",
+        "trial_200_position_bc_gemma4.jsonl",
+        "trial_200_position.jsonl",
+        "trial_200_reversed_more_models.jsonl",
+        "trial_200_reversed_qwen_colab.jsonl",
+    ),
+    "rotation 2": (
+        "trial_200_rotation2_bc.jsonl",
+        "trial_200_rotation2_more_models.jsonl",
+        "trial_200_rotation2_qwen_colab.jsonl",
+    ),
+    "rotation 3": (
+        "trial_200_rotation3_bc.jsonl",
+        "trial_200_rotation3_more_models.jsonl",
+        "trial_200_rotation3_qwen_colab.jsonl",
     ),
 }
 CLOSE_CLEAR = ("close_2", "close_3", "clear_2", "clear_3")
@@ -174,13 +226,44 @@ def scored(records, key, retired=rt.RETIRED):
     return [r for r in st.score_calls(records, key) if r["model_id"] not in retired]
 
 
-def load_between(order, key, results=RESULTS):
+def load_files(names, key, results=RESULTS):
+    """The scored rows of models still in the study, from every file of the list that exists."""
     recs = []
-    for name in BETWEEN_FILES[order]:
+    for name in names:
         path = results / name
         if path.exists():
             recs += st.load_latest(path)
     return scored(recs, key)
+
+
+def load_between(order, key, results=RESULTS):
+    return load_files(BETWEEN_FILES[order], key, results)
+
+
+def model_systems():
+    """(group, model, condition, system) for every model+system still in the study, in table order."""
+    return [
+        (group, model, cond, system)
+        for group in ("small", "reasoning", "large")
+        for model in sc.LISTED[group]
+        if model not in rt.RETIRED
+        for cond, system in sc.SYSTEM[group].items()
+    ]
+
+
+def has_every_order(rows_by_order, model, cond, n_actions, sets=("c", "b")):
+    """True when the model+system was asked every play of the given sets ("c" for the 200 test
+    plays, "b" for the between plays) in every order that play needs (score_balanced.orders_of).
+    A record of any outcome counts as asked, so an invalid reply leaves a play out of the
+    balanced figure without taking the model+system out of the table."""
+    asked = {
+        o: {r["case_id"] for r in rows if r["model_id"] == model and r["condition"] == cond}
+        for o, rows in rows_by_order.items()
+    }
+    for case, n in n_actions.items():
+        if case[0] in sets and any(case not in asked.get(o, ()) for o in sb.orders_of(n)):
+            return False
+    return True
 
 
 def group_of(case_id, n_actions, kinds):
@@ -230,7 +313,7 @@ def usual_table(rows_200, rows_between, info, counts):
         "| By kind alone | With between plays, re-averaged | By kind alone |\n"
         "|---|---|---|---|---|---|---|"
     )
-    lines, dropped = [head], 0
+    lines, dropped, six_figs = [head], 0, {}
     ids_200 = info_200_ids(n_actions)
     valid = defaultdict(list)
     for r in rows_200 + rows_between:
@@ -254,6 +337,8 @@ def usual_table(rows_200, rows_between, info, counts):
                 ids = [games[r["case_id"]] for r in ok]
                 f = figures_for(vals, grps, ids, counts)
                 dropped += f["cc"][4] + (f["six"][4] if "six" in f else 0)
+                if "six" in f:
+                    six_figs[(model, cond)] = (f["six"], "-")
                 six = (
                     (cell(f["six"]), f"{f['six_kind']:.2f}")
                     if "six" in f
@@ -263,7 +348,7 @@ def usual_table(rows_200, rows_between, info, counts):
                     f"| {sc.NAMES[model]} | {system} | {cell(plain)} | {cell(f['cc'])} "
                     f"| {f['cc_kind']:.2f} | {six[0]} | {six[1]} |"
                 )
-    return "\n".join(lines), dropped
+    return "\n".join(lines), dropped, six_figs
 
 
 def info_200_ids(n_actions):
@@ -281,35 +366,41 @@ def balanced_values(rows_by_order, model, cond, n_actions, cases):
 
 
 def balanced_table(rows_by_order, info, counts):
-    """Table 2: systems B and C of the three small models, balanced for order, per play."""
+    """Table 2: every model+system that answered every order on both sets, per play.
+
+    Also returns each such model+system's re-averaged figure with the between plays, for Table 4.
+    """
     n_actions, kinds, games = info
     head = (
         "| Model | System | Plain, 200 plays | Close and clear, re-averaged "
         "| By kind alone | With between plays, re-averaged | By kind alone | Plays left out |\n"
         "|---|---|---|---|---|---|---|---|"
     )
-    lines, dropped = [head], 0
-    for model in BALANCED_MODELS:
-        for cond in ("none", "components"):
-            values, missing = balanced_values(
-                rows_by_order, model, cond, n_actions, sorted(n_actions)
-            )
-            c200 = sorted(c for c in values if c.startswith("c"))
-            plain = game_range([values[c] for c in c200], [games[c] for c in c200])
-            cases = sorted(values)
-            f = figures_for(
-                [values[c] for c in cases],
-                [group_of(c, n_actions, kinds) for c in cases],
-                [games[c] for c in cases],
-                counts,
-            )
-            dropped += f["cc"][4] + (f["six"][4] if "six" in f else 0)
-            six = (cell(f["six"]), f"{f['six_kind']:.2f}") if "six" in f else ("-", "-")
-            lines.append(
-                f"| {sc.NAMES[model]} | {sc.SYSTEM['small'][cond]} | {cell(plain)} "
-                f"| {cell(f['cc'])} | {f['cc_kind']:.2f} | {six[0]} | {six[1]} | {len(missing)} |"
-            )
-    return "\n".join(lines), dropped
+    lines, dropped, six_figs = [head], 0, {}
+    for group, model, cond, system in model_systems():
+        if not has_every_order(rows_by_order, model, cond, n_actions):
+            continue
+        values, missing = balanced_values(
+            rows_by_order, model, cond, n_actions, sorted(n_actions)
+        )
+        c200 = sorted(c for c in values if c.startswith("c"))
+        plain = game_range([values[c] for c in c200], [games[c] for c in c200])
+        cases = sorted(values)
+        f = figures_for(
+            [values[c] for c in cases],
+            [group_of(c, n_actions, kinds) for c in cases],
+            [games[c] for c in cases],
+            counts,
+        )
+        dropped += f["cc"][4] + (f["six"][4] if "six" in f else 0)
+        six = (cell(f["six"]), f"{f['six_kind']:.2f}") if "six" in f else ("-", "-")
+        if "six" in f:
+            six_figs[(model, cond)] = (f["six"], str(len(missing)))
+        lines.append(
+            f"| {sc.NAMES[model]} | {system} | {cell(plain)} "
+            f"| {cell(f['cc'])} | {f['cc_kind']:.2f} | {six[0]} | {six[1]} | {len(missing)} |"
+        )
+    return "\n".join(lines), dropped, six_figs
 
 
 def between_alone_table(rows_by_order, info):
@@ -321,33 +412,66 @@ def between_alone_table(rows_by_order, info):
         "| Balanced for order | Plays left out |\n|---|---|---|---|---|---|"
     )
     lines = [head]
-    for model in sorted(BETWEEN_MODELS, key=lambda m: list(sc.NAMES).index(m)):
-        group = "reasoning" if model == sb.GEMMA else "small"
-        for cond, system in sc.SYSTEM[group].items():
-            usual = [
-                r
-                for r in rows_by_order["usual"]
-                if r["model_id"] == model
-                and r["condition"] == cond
-                and r["case_id"] in cases
-            ]
-            ok = [r for r in usual if r["outcome"] == "ok"]
-            if not usual:
-                continue
-            plain = game_range(
-                [r["deficit_pp"] for r in ok], [games[r["case_id"]] for r in ok]
-            )
+    for group, model, cond, system in model_systems():
+        if model not in BETWEEN_MODELS:
+            continue
+        usual = [
+            r
+            for r in rows_by_order["usual"]
+            if r["model_id"] == model
+            and r["condition"] == cond
+            and r["case_id"] in cases
+        ]
+        ok = [r for r in usual if r["outcome"] == "ok"]
+        if not usual:
+            continue
+        plain = game_range(
+            [r["deficit_pp"] for r in ok], [games[r["case_id"]] for r in ok]
+        )
+        if has_every_order(rows_by_order, model, cond, n_actions, sets=("b",)):
             values, missing = balanced_values(
                 rows_by_order, model, cond, n_actions, cases
             )
-            bal = game_range(
+            bal = cell(game_range(
                 [values[c] for c in sorted(values)], [games[c] for c in sorted(values)]
-            )
-            lines.append(
-                f"| {sc.NAMES[model]} | {system} | {len(ok)} of {len(usual)} | {cell(plain)} "
-                f"| {cell(bal)} | {len(missing)} |"
-            )
+            ))
+            left = str(len(missing))
+        else:
+            bal, left = "not every order", "-"
+        lines.append(
+            f"| {sc.NAMES[model]} | {system} | {len(ok)} of {len(usual)} | {cell(plain)} "
+            f"| {bal} | {left} |"
+        )
     return "\n".join(lines)
+
+
+def reliability_table(balanced_six, usual_six):
+    """Table 4: the reliability test that counts, with the Holm adjustment over its rows.
+
+    Each model+system still in the study takes its figure balanced for order and re-averaged
+    with the between plays when it has one, and otherwise its usual-order figure re-averaged
+    with the between plays. Returns the table and its rows, for the tests.
+    """
+    rows = []
+    for group, model, cond, system in model_systems():
+        if (model, cond) in balanced_six:
+            rows.append((model, system, "every order", *balanced_six[(model, cond)]))
+        elif (model, cond) in usual_six:
+            rows.append((model, system, "usual order only", *usual_six[(model, cond)]))
+    adjusted = st.holm([fig[3] for _, _, _, fig, _ in rows])
+    head = (
+        "| Model | System | Orders asked | Re-averaged with between plays (95% range) "
+        "| Plays left out | Passes before Holm (p) | Reliable after Holm (adjusted p) |\n"
+        "|---|---|---|---|---|---|---|"
+    )
+    lines = [head]
+    for (model, system, orders, fig, left), q in zip(rows, adjusted):
+        before = f"{'yes' if fig[3] < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(fig[3])})"
+        after = f"{'yes' if q < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(q)})"
+        lines.append(
+            f"| {sc.NAMES[model]} | {system} | {orders} | {cell(fig)} | {left} | {before} | {after} |"
+        )
+    return "\n".join(lines), [(m, s, o, f, q) for (m, s, o, f, _), q in zip(rows, adjusted)]
 
 
 # ---------------------------------------------------------------- main
@@ -370,11 +494,14 @@ def report(results=RESULTS):
         for r in scored(sc.load_group(g, results), key)
     ]
     between = {o: load_between(o, key, results) for o in BETWEEN_FILES}
-    orders_200 = {o: scored(st.load_latest(p), key) for o, p in sb.ORDERS.items()}
+    orders_200 = {"usual": rows_200}
+    orders_200.update({o: load_files(names, key, results) for o, names in ORDERS_200.items()})
     both_orders = {o: orders_200[o] + between[o] for o in BETWEEN_FILES}
-    t1, d1 = usual_table(rows_200, between["usual"], info, counts)
-    t2, d2 = balanced_table(both_orders, info, counts)
+    t1, d1, usual_six = usual_table(rows_200, between["usual"], info, counts)
+    t2, d2, balanced_six = balanced_table(both_orders, info, counts)
     t3 = between_alone_table(between, info)
+    t4, t4_rows = reliability_table(balanced_six, usual_six)
+    n_every = sum(1 for r in t4_rows if r[2] == "every order")
     kind_cc, kind_all = by_kind(counts, CLOSE_CLEAR), by_kind(counts, ALL_SIX)
     total = sum(counts[g] for g in ALL_SIX)
     group_line = ", ".join(
@@ -386,13 +513,13 @@ def report(results=RESULTS):
     real_share = counts["close_2"] / (counts["close_2"] + counts["close_3"])
     return f"""# Each model's score re-averaged to the real mix of 2026 plays
 
-Written by `real_mix/score_real_mix.py`; the method is in its opening comment. Each cell is the win probability given up, in percentage points; lower is better. A bold cell is reliable: its whole 95% range lies under {st.CRITICAL_VALUE_PP} point. Ranges redraw whole games of both sets together, {N_BOOT:,} times; {d1 + d2} redraws were dropped because they left a group empty.
+Written by `real_mix/score_real_mix.py`; the method is in its opening comment. Each cell is the win probability given up, in percentage points; lower is better. A bold cell passes the reliability test before the Holm adjustment: its whole 95% range lies under {st.CRITICAL_VALUE_PP} point. Ranges redraw whole games of both sets together, {N_BOOT:,} times; {d1 + d2} redraws were dropped because they left a group empty.
 
 Real 2026 plays in games not nearly decided: {total:,}. By kind: close {kind_all["close"]:,}, between {kind_all["between"]:,}, clear {kind_all["clear"]:,}. By kind and number of actions: {group_line}. The 200 test plays hold {taken} plays in the four close and clear groups, in that order, and the between set {take["between_2"]} and {take["between_3"]}. So among close plays, two-action plays make up {set_share:.0%} of the test set but {real_share:.0%} of real plays: {set_share / real_share:.1f} times their real share.
 
-"Close and clear, re-averaged" weights the four close and clear groups by their real counts ({", ".join(f"{counts[g]:,}" for g in CLOSE_CLEAR)}); "by kind alone" weights close and clear {kind_cc["close"]:,} to {kind_cc["clear"]:,}. Every model has this figure, so it is the one to compare models by. "With between plays" adds the two between groups and needs the between plays, which only four models answered; Llama 3.2 3B and Command R7B were left out of them (Joseph Catanzarite, 13 November 2026), and so were the models with no figure in that column.
+"Close and clear, re-averaged" weights the four close and clear groups by their real counts ({", ".join(f"{counts[g]:,}" for g in CLOSE_CLEAR)}); "by kind alone" weights close and clear {kind_cc["close"]:,} to {kind_cc["clear"]:,}. Every model has this figure, so it is the one to compare models by. "With between plays" adds the two between groups; every model still in the study answered the between plays. The retired models (Llama 3.2 1B, Llama 3.2 3B and Command R7B) are left out of every table.
 
-The Holm adjustment is not applied yet: it waits for the choice of which results it counts together (study log, open item 11).
+Tables 1 to 3 come before the Holm adjustment. Table 4 holds the reliability test that counts, adjusted by Holm over its {len(t4_rows)} model+systems.
 
 ## Table 1. Every model and system, usual order of the actions
 
@@ -400,9 +527,9 @@ One value per valid reply.
 
 {t1}
 
-## Table 2. Balanced for the order of the actions, systems B and C
+## Table 2. Balanced for the order of the actions
 
-One value per play: the mean of its per-order means. Only these three models answered every order on both sets.
+One value per play: the mean of its per-order means. The table lists every model+system that answered every order on both sets.
 
 {t2}
 
@@ -411,6 +538,12 @@ One value per play: the mean of its per-order means. Only these three models ans
 Gap of 2 points or more but under 5, from 100 plays. "Usual order" has one value per valid reply; "balanced for order" one value per play.
 
 {t3}
+
+## Table 4. The reliability test that counts
+
+For each model+system still in the study: the figure balanced for order and re-averaged with the between plays ({n_every} of {len(t4_rows)}), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The one-sided p-value is the share of redraws at or above {st.CRITICAL_VALUE_PP} point. The Holm adjustment counts all {len(t4_rows)} rows, and a model+system is reliable if, and only if, its adjusted p-value is under {sc.RELIABLE_ALPHA} (Joseph Catanzarite, 15 November 2026).
+
+{t4}
 """
 
 

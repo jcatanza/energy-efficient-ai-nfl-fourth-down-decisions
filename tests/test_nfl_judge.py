@@ -610,12 +610,14 @@ class SecondLabelerTests(unittest.TestCase):
         self.assertEqual(sj.labeler_of(jr.SHEET2), "Joseph Catanzarite")
         self.assertEqual(sj.labeler_of(sj.SHEET2_SECOND), "Louis Pierre")
 
-    def test_the_committed_report_scores_louis_on_the_27_reasons(self):
+    def test_the_committed_report_scores_louis_on_the_16_reasons(self):
+        # 16 since 15 November 2026, when Llama 3.2 3B and Command R7B left the study with
+        # Llama 3.2 1B (27 before; study log entry 43).
         text = sj.OUT_MD.read_text(encoding="utf-8")
-        self.assertIn("so they cover 27 reasons", text)
-        self.assertIn("| Louis Pierre and the judge | 20 of 27 | 15 of 27 |", text)
+        self.assertIn("so they cover 16 reasons", text)
+        self.assertIn("| Louis Pierre and the judge | 11 of 16 | 8 of 16 |", text)
         self.assertIn(
-            "| Joseph Catanzarite and Louis Pierre | 21 of 27 | 18 of 27 |", text
+            "| Joseph Catanzarite and Louis Pierre | 12 of 16 | 10 of 16 |", text
         )
 
 

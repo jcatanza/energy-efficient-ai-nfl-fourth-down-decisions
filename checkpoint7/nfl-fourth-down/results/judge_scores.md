@@ -45,24 +45,22 @@ The judge gives the exact same label (an action or "unclear") on 36 of 50.
 
 ### Second sheet, labeled a second time
 
-Louis Pierre labeled sheet 2 independently. The counts below leave out the 23 reasons from retired models, so they cover 27 reasons. The pass mark of 45 applies to a whole sheet of 50, so these counts get no verdict.
+Louis Pierre labeled sheet 2 independently. The counts below leave out the 34 reasons from retired models, so they cover 16 reasons. The pass mark of 45 applies to a whole sheet of 50, so these counts get no verdict.
 
 | Pair | Yes/no answer agrees | Exact label agrees |
 |---|---|---|
-| Joseph Catanzarite and the judge | 24 of 27 | 21 of 27 |
-| Louis Pierre and the judge | 20 of 27 | 15 of 27 |
-| Joseph Catanzarite and Louis Pierre | 21 of 27 | 18 of 27 |
+| Joseph Catanzarite and the judge | 15 of 16 | 13 of 16 |
+| Louis Pierre and the judge | 11 of 16 | 8 of 16 |
+| Joseph Catanzarite and Louis Pierre | 12 of 16 | 10 of 16 |
 
-On the 7 reasons where Louis Pierre and the judge give different yes/no answers, Joseph Catanzarite gives the judge's answer on 5.
+On the 5 reasons where Louis Pierre and the judge give different yes/no answers, Joseph Catanzarite gives the judge's answer on 4.
 
 | Label | Model | Model's choice | Louis Pierre | Judge | Joseph Catanzarite |
 |---|---|---|---|---|---|
 | M08 | Llama 3.1 8B | punt | punt | unclear | punt |
 | M11 | Ministral 8B | try_for_first_down | field_goal | try_for_first_down | try_for_first_down |
-| M21 | Command R7B | try_for_first_down | try_for_first_down | unclear | unclear |
 | M39 | Ministral 8B | try_for_first_down | unclear | try_for_first_down | try_for_first_down |
 | M40 | Llama 3.1 8B | try_for_first_down | try_for_first_down | field_goal | unclear |
-| M45 | Command R7B | try_for_first_down | unclear | try_for_first_down | unclear |
 | M50 | Ministral 8B | try_for_first_down | unclear | try_for_first_down | try_for_first_down |
 
 ## The judge against itself

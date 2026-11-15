@@ -1,6 +1,6 @@
 # Systems B and C balanced for the order of the actions
 
-Written by `position/score_balanced.py`; the method is in its opening comment. Each cell is the win probability given up per play, in percentage points: the mean over plays of each play's mean over its orders, with a 95% range redrawing whole games. A bold cell is reliable: its whole range lies under 1.0.
+Written by `position/score_balanced.py`; the method is in its opening comment. Each cell is the win probability given up per play, in percentage points: the mean over plays of each play's mean over its orders, with a 95% range redrawing whole games. A bold cell passes the reliability test before the Holm adjustment: its whole range lies under 1.0.
 
 | Model | System B | System C | C minus B | Plays |
 |---|---|---|---|---|
@@ -15,9 +15,9 @@ Written by `position/score_balanced.py`; the method is in its opening comment. E
 
 # Gemma 4 26B A4B in systems B and C with the actions reversed
 
-Each given-up cell is the win probability given up per valid reply, with its 95% range redrawing games, and the one-sided p-value of the reliable check (the share of redraws at or above the critical value). Each difference is paired by play.
+Each given-up cell is the win probability given up per valid reply, with its 95% range redrawing games, and the one-sided p-value of the reliability test (the share of redraws at or above the critical value). Each difference is paired by play.
 
-| System | Order | Valid replies | Given up | Reliable |
+| System | Order | Valid replies | Given up | Passes before Holm |
 |---|---|---|---|---|
 | B | usual | 599 of 600 | 0.33 (0.18 to 0.58) | yes (p < 0.001) |
 | B | reversed | 600 of 600 | 0.24 (0.15 to 0.34) | yes (p < 0.001) |

@@ -14,7 +14,7 @@ action it gives the highest probability, and the script stops if a record names 
 
 The report, results/tev1_scores.md, gives:
   1. the win probability given up on the 200 test plays in the usual order, scored as
-     results/scores_200.md scores every model; the reliable check is Holm-adjusted over the
+     results/scores_200.md scores every model; the reliability test is Holm-adjusted over the
      table's 12 results;
   2. how often each model picks each action there, beside the rule "always try for a first
      down";
@@ -162,7 +162,7 @@ def report(cells, choices, always_try, diffs, balanced, agree, info, rebuilt, ti
         "",
         "## Table 1. The 200 test plays, usual order of the actions",
         "",
-        "One value per play: each prompt runs once. The p-value of the reliable check is "
+        "One value per play: each prompt runs once. The p-value of the reliability test is "
         f"Holm-adjusted over these {len(cells)} results.",
         "",
         "| Model | System | Valid | Given up (95% range) | Reliable (Holm-adjusted p) "

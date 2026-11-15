@@ -134,7 +134,7 @@ def scored(recs, key):
 
 
 def given_up(rows, games):
-    """((mean, low, high), one-sided p of the reliable check, valid replies)."""
+    """((mean, low, high), one-sided p of the reliability test, valid replies)."""
     ok = [r for r in rows if r["outcome"] == "ok"]
     vals, ids = [r["deficit_pp"] for r in ok], [games[r["case_id"]] for r in ok]
     return (
@@ -195,7 +195,7 @@ def report(rows, gains, info, summary, openrouter_cost):
         "## Decisions",
         "",
         "Each given-up cell is the win probability given up per valid reply, in percentage points, "
-        "with its 95% range from 10,000 redraws of whole games. The reliable check is one-sided "
+        "with its 95% range from 10,000 redraws of whole games. The reliability test is one-sided "
         f"(the share of redraws at or above {st.CRITICAL_VALUE_PP:.1f}); the difference is paired "
         "by play and two-sided. Both are Holm adjusted over the three systems. Same choice counts "
         "the calls, paired by play and seed, whose valid replies chose the same action; at "

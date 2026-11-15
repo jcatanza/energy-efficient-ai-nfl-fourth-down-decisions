@@ -181,13 +181,21 @@ class Payload(unittest.TestCase):
         self.assertEqual(p["reasoning"], {"enabled": False})
 
     def test_retired_model_gets_no_calls_by_default(self):
-        (llama_1b,) = rt.RETIRED
-        self.assertEqual(llama_1b, "meta-llama/llama-3.2-1b-instruct")
-        self.assertIn(llama_1b, {m for m, _ in rt.MODELS})
-        self.assertNotIn(llama_1b, {m for m, _ in rt.ACTIVE_MODELS})
-        self.assertEqual(len(rt.ACTIVE_MODELS), len(rt.MODELS) - 1)
+        # Llama 3.2 1B since 12 November 2026; Llama 3.2 3B and Command R7B since 15 November.
+        self.assertEqual(
+            rt.RETIRED,
+            {
+                "meta-llama/llama-3.2-1b-instruct",
+                "meta-llama/llama-3.2-3b-instruct",
+                "cohere/command-r7b-12-2024",
+            },
+        )
+        models = {m for m, _ in rt.MODELS}
+        self.assertLessEqual(rt.RETIRED, models)
+        self.assertFalse(rt.RETIRED & {m for m, _ in rt.ACTIVE_MODELS})
+        self.assertEqual(len(rt.ACTIVE_MODELS), len(rt.MODELS) - len(rt.RETIRED))
         jobs = rt.plan(rt.load_cases())
-        self.assertNotIn(llama_1b, {j["model_id"] for j in jobs})
+        self.assertFalse(rt.RETIRED & {j["model_id"] for j in jobs})
         self.assertEqual(len(jobs), 450 * len(rt.ACTIVE_MODELS))
 
     def test_small_models_send_no_reasoning_field(self):

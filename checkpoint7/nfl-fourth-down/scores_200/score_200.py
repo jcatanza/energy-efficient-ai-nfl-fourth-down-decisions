@@ -27,12 +27,16 @@ each play gives the mean of its valid replies in one system minus the mean in th
 the range redraws games over those per-play differences.
 
 A result counts only after the Holm adjustment for many comparisons, as in the Phase 2 report.
-Each p-value comes from the same game redraws as the ranges. A difference is beyond luck when
-its two-sided p-value, adjusted within its set, is under 0.05; the C-minus-B set holds the 15
-models (F minus E for the large models), and the D-minus-B set the 13 small and reasoning
-models. A model is reliable after Holm when the share of redraws at or above the critical
-value, adjusted over all model-and-system cells, is under 0.025, the tail the range's upper
-end uses. Phase 2 did not adjust the reliable test; that column is new on 11 November 2026.
+Each p-value comes from the same game redraws as the ranges. The Holm adjustment counts only
+the models still in the study; the retired models (run_trial.RETIRED: Llama 3.2 1B, Llama 3.2
+3B and Command R7B) keep their rows, outside the count. A difference is beyond luck when its
+two-sided p-value, adjusted within its set, is under 0.05; the C-minus-B set holds the models
+still in the study (F minus E for the large models), and the D-minus-B set the small and
+reasoning ones. The reliability test is a statistical test: its one-sided p-value is the share
+of redraws at or above the critical value. Before the Holm adjustment a model+system passes
+when that p-value is under 0.025, the tail the range's upper end uses. After it, a model+system
+is reliable if, and only if, its adjusted p-value, over all model+systems still in the study,
+is under 0.025 (Joseph Catanzarite, 15 November 2026; study log open item 11).
 
 A check recomputes Table 1 of the Phase 2 report from these files, on the 50 study plays
 (c01 to c50), with Qwen 2.5 7B's OpenRouter replies as that report used them.
@@ -54,6 +58,7 @@ STUDY = HERE.parent
 sys.path.insert(0, str(STUDY))
 sys.path.insert(0, str(STUDY / "ml_baseline"))
 
+import run_trial as rt  # noqa: E402
 import score_trial as st  # noqa: E402
 import table_csvs  # noqa: E402
 from ml_baseline import game_p, game_p_at_least, game_range  # noqa: E402
@@ -113,7 +118,7 @@ SYSTEM = {
     "large": {"none": "E", "components": "F"},
 }
 GROUP_NAMES = {
-    "small": "Seven small non-reasoning models",
+    "small": "All seven small non-reasoning models, the three retired ones included",
     "reasoning": "Five small reasoning models",
     "large": "Claude Opus 5.5, GPT-5.6 Sol",
 }
@@ -123,7 +128,7 @@ GROUP_NAMES = {
 LLAMA_1B = "meta-llama/llama-3.2-1b-instruct"
 DIFF_ALPHA = 0.05  # a Holm-adjusted two-sided p under this is beyond luck
 RELIABLE_ALPHA = 0.025  # the one-sided tail the 95% range's upper end uses
-WITHOUT_1B = "Six small non-reasoning models, without Llama 3.2 1B"
+IN_STUDY_SMALL = "Small non-reasoning models still in the study"
 INPUTS = {
     "none": "Nothing",
     "components": "The probability of making the first down and of making the field goal",
@@ -317,7 +322,9 @@ def share(pair):
     return f"{100 * same / n:.0f}%" if n else "-"
 
 
-def reliable(t):
+def range_under_bar(t):
+    """"yes" when the whole 95% range lies under the critical value: the reliability test passed
+    before the Holm adjustment (study log Terms). It is necessary for reliability, not sufficient."""
     return "yes" if t[2] < st.CRITICAL_VALUE_PP else "no"
 
 
@@ -350,11 +357,10 @@ def summary_lines(tables, key, ml):
             )
         if group == "small":
             for cond, system in SYSTEM[group].items():
-                avg, lo, hi = group_figure(
-                    tables[group], [m for m in models if m != LLAMA_1B], cond
-                )
+                kept = [m for m in models if m not in rt.RETIRED]
+                avg, lo, hi = group_figure(tables[group], kept, cond)
                 lines.append(
-                    f"| {system} | {WITHOUT_1B} | {INPUTS[cond]} | {f2(avg)} ({f2(lo)} to {f2(hi)}) |"
+                    f"| {system} | {IN_STUDY_SMALL} ({len(kept)}) | {INPUTS[cond]} | {f2(avg)} ({f2(lo)} to {f2(hi)}) |"
                 )
     for cond, system in SYSTEM["large"].items():
         figs = ", ".join(f2(tables["large"][m][cond]["given"][0]) for m in LARGE)
@@ -365,9 +371,10 @@ def summary_lines(tables, key, ml):
         "",
         "For B, C and D the figure is the average of the group's models; for E and F it is each "
         "large model's own figure. The reasoning group leaves out the Qwen3.5-9B control with its "
-        "reasoning switched off; its rows are in the next table. The rows without Llama 3.2 1B "
-        "leave it out of the average, because its choices follow its random seed rather than the "
-        "play; from 11 November 2026 the paper uses them.",
+        "reasoning switched off; its rows are in the next table. The rows of the small "
+        "non-reasoning models still in the study leave out the retired ones: Llama 3.2 1B since "
+        "11 November 2026, because its choices follow its random seed rather than the play, and "
+        "Llama 3.2 3B and Command R7B since 15 November. The paper uses these rows.",
         "",
     ]
     return lines
@@ -381,24 +388,33 @@ def model_lines(tables):
         for cond, system in SYSTEM[group].items()
         if tables[group][m].get(cond) is not None
     ]
-    adjusted = st.holm([s["p_over"] for *_, s in cells])
+    adjusted = holm_in_study([(s["p_over"],) for *_, s in cells], [m for m, *_ in cells])
+    counted = [q for q in adjusted if q is not None]
     lines = [
         "## Each model",
         "",
-        "Given up is the mean over valid replies, with its 95% range. Reliable means the whole "
-        f"range lies under the critical value of {st.CRITICAL_VALUE_PP:.1f}. Reliable after Holm "
-        "takes the share of game redraws at or above the critical value as a one-sided p-value, "
-        f"adjusts it by Holm over all {len(cells)} model-and-system cells below, and passes a cell "
-        f"whose adjusted value is under {RELIABLE_ALPHA}. Phase 2 did not adjust the reliable test.",
+        "Given up is the mean over valid replies, with its 95% range. The reliability test is a "
+        "statistical test: its one-sided p-value is the share of game redraws at or above the "
+        f"critical value of {st.CRITICAL_VALUE_PP:.1f}. Before Holm, a model+system passes when "
+        f"that p-value is under {RELIABLE_ALPHA}; its range then lies under the critical value. "
+        "After Holm, a model+system is reliable if, and only if, its p-value, adjusted by Holm "
+        f"over the {len(counted)} model+systems of models still in the study, is under "
+        f"{RELIABLE_ALPHA}. A range under the critical value is necessary for reliability, but not "
+        "sufficient. The retired models (Llama 3.2 1B, Llama 3.2 3B and Command R7B) keep their "
+        "rows, outside the count.",
         "",
-        "| Model | System | Valid replies | Given up (95% range) | Reliable | Reliable after Holm (adjusted p) | Invalid counted as worst | Best action chosen | Tries for a first down | Close / clear plays | Same decision in two runs |",
+        "| Model | System | Valid replies | Given up (95% range) | Passes before Holm (p) | Reliable after Holm (adjusted p) | Invalid counted as worst | Best action chosen | Tries for a first down | Close / clear plays | Same decision in two runs |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for (m, system, s), q in zip(cells, adjusted):
-        after = f"{'yes' if q < RELIABLE_ALPHA else 'no'} ({p_text(q)})"
+        before = f"{'yes' if s['p_over'] < RELIABLE_ALPHA else 'no'} ({p_text(s['p_over'])})"
+        if q is None:
+            after = "outside the count (retired)"
+        else:
+            after = f"{'yes' if q < RELIABLE_ALPHA else 'no'} ({p_text(q)})"
         lines.append(
             f"| {NAMES[m]} | {system} | {s['valid']:,} of {s['calls']:,} | {rng(s['given'])} "
-            f"| {reliable(s['given'])} | {after} | {f2(s['worst'])} | {st.pc(s['best'])} "
+            f"| {before} | {after} | {f2(s['worst'])} | {st.pc(s['best'])} "
             f"| {st.pc(s['tries'])} | {f2(s['close'])} / {f2(s['clear'])} | {share(s['runs_same'])} |"
         )
     lines.append("")
@@ -406,14 +422,28 @@ def model_lines(tables):
 
 
 def beyond_luck(q):
-    """A Holm-adjusted two-sided p-value as a table cell."""
+    """A Holm-adjusted two-sided p-value as a table cell; None marks a retired model."""
+    if q is None:
+        return "outside the count (retired)"
     return f"{'yes' if q < DIFF_ALPHA else 'no'} ({p_text(q)})"
 
 
+def holm_in_study(tests, models):
+    """Holm-adjusted p-values for the tests of models still in the study; None for a retired one."""
+    keep = [i for i, m in enumerate(models) if m not in rt.RETIRED]
+    adj = st.holm([tests[i][-1] for i in keep])
+    out = [None] * len(tests)
+    for i, q in zip(keep, adj):
+        out[i] = q
+    return out
+
+
 def difference_lines(split_rows, games):
-    c_tests, d_tests = [], []
+    c_tests, d_tests, c_models, d_models = [], [], [], []
     for group in ("small", "reasoning"):
         for m in LISTED[group]:
+            c_models.append(m)
+            d_models.append(m)
             by = split_rows[group][m]
             c_tests.append(
                 (NAMES[m], *paired_game_test(by["components"], by["none"], games))
@@ -422,9 +452,12 @@ def difference_lines(split_rows, games):
     for m in LARGE:
         by = split_rows["large"][m]
         name = f"{NAMES[m]} (F minus E)"
+        c_models.append(m)
         c_tests.append((name, *paired_game_test(by["components"], by["none"], games)))
-    c_adj = st.holm([p for *_, p in c_tests])
-    d_adj = st.holm([p for *_, p in d_tests])
+    c_adj = holm_in_study(c_tests, c_models)
+    d_adj = holm_in_study(d_tests, d_models)
+    c_n = sum(q is not None for q in c_adj)
+    d_n = sum(q is not None for q in d_adj)
     lines = [
         "## What the extra numbers change, model by model",
         "",
@@ -432,8 +465,9 @@ def difference_lines(split_rows, games):
         "means the model gives up less with the extra numbers. Excludes zero is the check before "
         "allowing for many comparisons. A difference is beyond luck when its two-sided p-value, "
         "from the same game redraws as the range and adjusted by Holm within its column, is under "
-        f"{DIFF_ALPHA}. The C-minus-B column holds {len(c_tests)} tests and the D-minus-B column "
-        f"{len(d_tests)}.",
+        f"{DIFF_ALPHA}. The Holm adjustment counts the models still in the study: {c_n} tests in "
+        f"the C-minus-B column and {d_n} in the D-minus-B column. The retired models keep their "
+        "rows, outside the count.",
         "",
         "| Model | C minus B (95% range) | Excludes zero | Beyond luck after Holm (adjusted p) | D minus B (95% range) | Excludes zero | Beyond luck after Holm (adjusted p) | Plays compared (C, D) |",
         "|---|---|---|---|---|---|---|---|",

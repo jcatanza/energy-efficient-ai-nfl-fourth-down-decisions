@@ -95,7 +95,8 @@ def report_balanced(rows, n_actions, games):
         "Written by `position/score_balanced.py`; the method is in its opening comment. Each "
         "cell is the win probability given up per play, in percentage points: the mean over "
         "plays of each play's mean over its orders, with a 95% range redrawing whole games. A "
-        f"bold cell is reliable: its whole range lies under {st.CRITICAL_VALUE_PP:.1f}.",
+        f"bold cell passes the reliability test before the Holm adjustment: its whole range lies "
+        f"under {st.CRITICAL_VALUE_PP:.1f}.",
         "",
         "| Model | System B | System C | C minus B | Plays |",
         "|---|---|---|---|---|",
@@ -139,10 +140,10 @@ def report_gemma(usual, reversed_, games):
         "# Gemma 4 26B A4B in systems B and C with the actions reversed",
         "",
         "Each given-up cell is the win probability given up per valid reply, with its 95% range "
-        "redrawing games, and the one-sided p-value of the reliable check (the share of "
+        "redrawing games, and the one-sided p-value of the reliability test (the share of "
         "redraws at or above the critical value). Each difference is paired by play.",
         "",
-        "| System | Order | Valid replies | Given up | Reliable |",
+        "| System | Order | Valid replies | Given up | Passes before Holm |",
         "|---|---|---|---|---|",
     ]
     for cond, system in sp.SYSTEMS_BC.items():

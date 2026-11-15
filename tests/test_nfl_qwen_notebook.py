@@ -43,7 +43,35 @@ class QwenNotebookTests(unittest.TestCase):
         run = self.code[5]
         self.assertIn('"--server", SERVER_URL', run)
         self.assertIn('"--resume"', run)
-        self.assertIn("cases_200/cases.json", run)
+        self.assertIn("cases_200/cases.json", self.code[0])
+
+    def run_sets(self):
+        scope = {}
+        exec(self.code[0].replace('"%s"' % COMMIT, '"x"'), scope)  # the settings cell is plain Python
+        return scope["RUN_SETS"]
+
+    def test_the_usual_run_set_is_the_200_plays(self):
+        self.assertEqual(self.run_sets()["200 plays, usual order"],
+                         [("cases_200/cases.json", False, "trial_200_qwen_colab.jsonl", 1800)])
+
+    def test_the_every_order_run_set_matches_the_case_files(self):
+        import json
+
+        parts = self.run_sets()["every order and between plays"]
+        total = 0
+        for cases_file, two_only, name, expected in parts:
+            data = json.loads((NFL / cases_file).read_text())
+            cases = data if isinstance(data, list) else data["cases"]
+            n = sum(1 for c in cases if len(c["actions"]) == 2) if two_only else len(cases)
+            self.assertEqual(n * 3 * 3, expected, name)  # 3 systems x 3 seeds
+            total += expected
+        self.assertEqual(total, 4968)
+        self.assertEqual(len({p[2] for p in parts}), len(parts))  # one file per part
+
+    def test_the_run_starts_and_stops_the_card_monitor(self):
+        run = self.code[5]
+        self.assertIn("colab/gpu_monitor.py", run)
+        self.assertIn("finally:", run)
 
     def test_the_server_ignores_the_model_download_defaults(self):
         self.assertIn('"--generation-config", "vllm"', self.code[3])

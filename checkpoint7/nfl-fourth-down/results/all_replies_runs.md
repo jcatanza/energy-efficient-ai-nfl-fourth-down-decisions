@@ -30,6 +30,22 @@ A valid reply is one whose outcome is `ok`.
 | 100 between plays | Actions in rotation 2 | `trial_between_rotation2_gemma4.jsonl` | 1 | 50 | 450 | 450 |
 | 100 between plays | Actions in rotation 3 | `trial_between_rotation3.jsonl` | 3 | 50 | 1,350 | 1,344 |
 | 100 between plays | Actions in rotation 3 | `trial_between_rotation3_gemma4.jsonl` | 1 | 50 | 450 | 450 |
+| 100 between plays | Usual order | `trial_between_usual_large.jsonl` | 2 | 100 | 1,200 | 1,200 |
+| 100 between plays | Usual order | `trial_between_usual_reasoning_rest.jsonl` | 4 | 100 | 3,600 | 3,576 |
+| 100 between plays | Usual order | `trial_between_usual_reasoning_qwen.jsonl` | 1 | 100 | 900 | 845 |
+| 100 between plays | Usual order, Qwen 2.5 7B on Colab | `trial_between_usual_qwen_colab.jsonl` | 1 | 100 | 900 | 900 |
+| 100 between plays | Actions in reverse order | `trial_between_reordered_more_models.jsonl` | 4 | 50 | 1,800 | 1,783 |
+| 100 between plays | Actions in rotation 2 | `trial_between_rotation2_more_models.jsonl` | 4 | 50 | 1,800 | 1,788 |
+| 100 between plays | Actions in rotation 3 | `trial_between_rotation3_more_models.jsonl` | 4 | 50 | 1,800 | 1,793 |
+| 100 between plays | Actions in reverse order, Qwen 2.5 7B on Colab | `trial_between_reordered_qwen_colab.jsonl` | 1 | 50 | 450 | 450 |
+| 100 between plays | Actions in rotation 2, Qwen 2.5 7B on Colab | `trial_between_rotation2_qwen_colab.jsonl` | 1 | 50 | 450 | 450 |
+| 100 between plays | Actions in rotation 3, Qwen 2.5 7B on Colab | `trial_between_rotation3_qwen_colab.jsonl` | 1 | 50 | 450 | 449 |
+| 200 test plays | Actions in reverse order | `trial_200_reversed_more_models.jsonl` | 5 | 98 | 3,822 | 3,800 |
+| 200 test plays | Actions in rotation 2 | `trial_200_rotation2_more_models.jsonl` | 8 | 102 | 5,508 | 5,480 |
+| 200 test plays | Actions in rotation 3 | `trial_200_rotation3_more_models.jsonl` | 8 | 102 | 5,508 | 5,497 |
+| 200 test plays | Actions in reverse order, Qwen 2.5 7B on Colab | `trial_200_reversed_qwen_colab.jsonl` | 1 | 98 | 882 | 882 |
+| 200 test plays | Actions in rotation 2, Qwen 2.5 7B on Colab | `trial_200_rotation2_qwen_colab.jsonl` | 1 | 102 | 918 | 917 |
+| 200 test plays | Actions in rotation 3, Qwen 2.5 7B on Colab | `trial_200_rotation3_qwen_colab.jsonl` | 1 | 102 | 918 | 918 |
 | 200 test plays | Nimble and its base model on Colab, pilot | `colab_nimble/pilot/nimble_200_usual.jsonl` | 2 | 5 | 30 | 30 |
 | 200 test plays | Nimble and its base model on Colab, usual order | `colab_nimble/full/nimble_200_usual.jsonl` | 2 | 200 | 1,200 | 1,200 |
 | 200 test plays | Nimble and its base model on Colab, actions in reverse order | `colab_nimble/full/nimble_200_reversed.jsonl` | 2 | 98 | 588 | 588 |
@@ -49,10 +65,10 @@ A valid reply is one whose outcome is `ok`.
 | 100 between plays | Tev1 and its base models on Colab, actions in rotation 2 | `colab_tev1/full/tev1_between_rotation2.jsonl` | 4 | 50 | 600 | 600 |
 | 100 between plays | Tev1 and its base models on Colab, actions in rotation 3 | `colab_tev1/full/tev1_between_rotation3.jsonl` | 4 | 50 | 600 | 600 |
 
-In all: 81,830 rows from 42 run files, 79,832 of them valid replies, from 21 model names.
+In all: 112,736 rows from 58 run files, 110,560 of them valid replies, from 21 model names.
 
-Outcomes: `bad_action` 1,062, `call_error` 542, `empty` 5, `missing_field` 11, `not_json` 378, `ok` 79,832.
+Outcomes: `bad_action` 1,062, `call_error` 542, `empty` 60, `missing_field` 11, `not_json` 501, `ok` 110,560.
 
-A repeated call leaves its earlier failed attempt in the run file. These earlier records are not rows: 502 in all, in `trial_reasoning_200_rest.jsonl` (162), `trial_large_200.jsonl` (1), `trial_200_position.jsonl` (11), `trial_200_position_bc.jsonl` (136), `trial_200_rotation2_bc.jsonl` (48), `trial_200_rotation3_bc.jsonl` (144).
+A repeated call leaves its earlier failed attempt in the run file. These earlier records are not rows: 503 in all, in `trial_reasoning_200_rest.jsonl` (162), `trial_large_200.jsonl` (1), `trial_200_position.jsonl` (11), `trial_200_position_bc.jsonl` (136), `trial_200_rotation2_bc.jsonl` (48), `trial_200_rotation3_bc.jsonl` (144), `trial_200_rotation3_more_models.jsonl` (1).
 
 Two run files are not read, because each of their calls is already a row: `trial.jsonl` holds the same calls as the rows of `trial_200.jsonl` on c01 to c50; `trial_large.jsonl` holds the same calls as the rows of `trial_large_200.jsonl` on c01 to c50.

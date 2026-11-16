@@ -9,6 +9,7 @@ Run from the repo root:
 import contextlib
 import io
 import json
+import math
 import sys
 import unittest
 from collections import Counter
@@ -187,8 +188,8 @@ class SystemHTests(unittest.TestCase):
         self.assertAlmostEqual(adj[other], 0.03)
 
     def test_it_passes_and_no_redraw_reaches_the_critical_value(self):
-        """Re-averaged with the between plays: 0.22 (0.13 to 0.32). Its p-value is 0, so it
-        sorts first in the Holm order and moves no other row's multiplier."""
+        """Re-averaged with the between plays: 0.22 (0.13 to 0.32). No redraw reaches 1.0,
+        so the count gives p = 0; the p-value itself is under 1 in 10,000."""
         _, info = rm.load_info()
         point, lo, hi, p, dropped = rm.system_h_figure(info, rm.real_counts())
         self.assertEqual(
@@ -196,6 +197,43 @@ class SystemHTests(unittest.TestCase):
         )
         self.assertEqual(p, 0.0)
         self.assertEqual(dropped, 0)
+
+
+class AdjustedBoundTests(unittest.TestCase):
+    """A count of 0 gives only an upper bound for the p-value, before and after Holm."""
+
+    def test_a_count_of_zero_has_one_over_the_redraws_kept_as_its_bound(self):
+        self.assertEqual(rm.p_upper((0.2, 0.1, 0.3, 0.0, 0)), 1 / 10_000)
+        self.assertEqual(rm.p_upper((0.2, 0.1, 0.3, 0.0, 10)), 1 / 9_990)
+        self.assertEqual(rm.p_upper((0.8, 0.7, 0.9, 0.0028, 0)), 0.0028)
+        self.assertTrue(math.isnan(rm.p_upper((0.8, 0.7, 0.9, float("nan"), 0))))
+
+    def test_table_4_prints_the_bound_where_a_count_of_zero_enters_holm(self):
+        """Three rows: two with a count of 0 and one with p = 0.0028. Holm over the bounds:
+        3 x 0.0001 = 0.0003 for both zero rows; 1 x 0.0028 = 0.0028 for the third."""
+        rows = {
+            ("mistralai/ministral-8b-2512", "components"): (
+                (0.5, 0.4, 0.6, 0.0, 0),
+                "0",
+            ),
+            ("google/gemma-3-4b-it", "components"): ((0.5, 0.4, 0.6, 0.0, 0), "0"),
+            ("meta-llama/llama-3.1-8b-instruct", "components"): (
+                (0.8, 0.7, 0.9, 0.0028, 0),
+                "0",
+            ),
+        }
+        table, out = rm.reliability_table(rows, {})
+        self.assertEqual(table.count("| yes (p < 0.001) | yes (p < 0.001) |"), 2)
+        self.assertIn("| yes (p = 0.003) | yes (p = 0.003) |", table)
+        adj = {row[0]: row[4] for row in out}
+        self.assertAlmostEqual(adj["mistralai/ministral-8b-2512"], 0.0003)
+        self.assertAlmostEqual(adj["meta-llama/llama-3.1-8b-instruct"], 0.0028)
+
+    def test_a_bound_over_0_001_prints_rounded_up(self):
+        self.assertEqual(rm.adjusted_text(0.0, 35 * 0.0001), "p < 0.004")
+        self.assertEqual(rm.adjusted_text(0.0, 40 * 0.0001), "p < 0.004")
+        self.assertEqual(rm.adjusted_text(0.0, 0.0003), "p < 0.001")
+        self.assertEqual(rm.adjusted_text(0.036, 0.036), "p = 0.036")
 
 
 class ReorderGuardTests(unittest.TestCase):

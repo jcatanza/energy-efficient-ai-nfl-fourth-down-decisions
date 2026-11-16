@@ -55,6 +55,7 @@ gives up exactly 0 on every play, so it needs no test and is not a row.
 """
 
 import json
+import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -487,13 +488,39 @@ def system_h_figure(info, counts, values=None):
     )["six"]
 
 
+def p_upper(fig, n_boot=N_BOOT):
+    """A figure's p-value, or its upper bound when no redraw reaches the critical value.
+
+    A count of 0 gives p = 0, but the p-value is only known to be under 1 over the redraws
+    kept: under 0.0001 for 10,000.
+    """
+    p, kept = fig[3], n_boot - fig[4]
+    if math.isnan(p) or p > 0 or kept == 0:
+        return p
+    return 1 / kept
+
+
+def adjusted_text(q, bound):
+    """An adjusted p-value as Table 4 prints it.
+
+    Where a count of 0 enters the Holm adjustment, only an upper bound is known, so the table
+    prints that bound, rounded up to three decimals: 35 x 0.0001 = 0.0035 prints "p < 0.004".
+    """
+    if math.isnan(q) or q == bound:
+        return sc.p_text(q)
+    if bound < 0.001:
+        return "p < 0.001"
+    return f"p < {math.ceil(round(bound * 1000, 6)) / 1000:.3f}"
+
+
 def reliability_table(balanced_six, usual_six, system_h=None):
     """Table 4: the reliability test that counts, with the Holm adjustment over its rows.
 
     Each model+system still in the study takes its figure balanced for order and re-averaged
     with the between plays when it has one, and otherwise its usual-order figure re-averaged
     with the between plays. System H, when given, joins as the last row and counts toward
-    Holm. Returns the table and its rows, for the tests.
+    Holm. Returns the table and its rows, for the tests. Each row ends with its adjusted
+    p-value, or that value's upper bound where a count of 0 enters the adjustment.
     """
     rows = []
     for group, model, cond, system in model_systems():
@@ -504,20 +531,26 @@ def reliability_table(balanced_six, usual_six, system_h=None):
     if system_h is not None:
         rows.append((SYSTEM_H, "H", "no model: one value per play", system_h, "-"))
     adjusted = st.holm([fig[3] for _, _, _, fig, _ in rows])
+    # Holm over the upper bounds gives each adjusted value's upper bound; the verdict uses it.
+    bounds = st.holm([p_upper(fig) for _, _, _, fig, _ in rows])
     head = (
         "| Model | System | Orders asked | Re-averaged with between plays (95% range) "
         "| Plays left out | Passes before Holm (p) | Reliable after Holm (adjusted p) |\n"
         "|---|---|---|---|---|---|---|"
     )
     lines = [head]
-    for (model, system, orders, fig, left), q in zip(rows, adjusted):
-        before = f"{'yes' if fig[3] < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(fig[3])})"
-        after = f"{'yes' if q < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(q)})"
+    for (model, system, orders, fig, left), q, qb in zip(rows, adjusted, bounds):
+        before = (
+            f"{'yes' if fig[3] < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(fig[3])})"
+        )
+        after = f"{'yes' if qb < sc.RELIABLE_ALPHA else 'no'} ({adjusted_text(q, qb)})"
         name = SYSTEM_H if model == SYSTEM_H else sc.NAMES[model]
         lines.append(
             f"| {name} | {system} | {orders} | {cell(fig)} | {left} | {before} | {after} |"
         )
-    return "\n".join(lines), [(m, s, o, f, q) for (m, s, o, f, _), q in zip(rows, adjusted)]
+    return "\n".join(lines), [
+        (m, s, o, f, q) for (m, s, o, f, _), q in zip(rows, bounds)
+    ]
 
 
 # ---------------------------------------------------------------- main
@@ -599,7 +632,7 @@ Gap of 2 points or more but under 5, from 100 plays. "Usual order" has one value
 
 ## Table 4. The reliability test that counts
 
-For each model+system still in the study: the figure balanced for order and re-averaged with the between plays ({n_every} of {n_models}), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six rules of the rules page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above {st.CRITICAL_VALUE_PP} point. The Holm adjustment counts all {len(t4_rows)} rows, and a row is reliable if, and only if, its adjusted p-value is under {sc.RELIABLE_ALPHA} (Joseph Catanzarite, 15 November 2026).
+For each model+system still in the study: the figure balanced for order and re-averaged with the between plays ({n_every} of {n_models}), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six rules of the rules page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above {st.CRITICAL_VALUE_PP} point. When no redraw reaches it, the p-value is not 0 but under 1 over the redraws kept, so an adjusted value that rests on such a row is known only as an upper bound: {len(t4_rows)} x {1 / N_BOOT:g} = {len(t4_rows) / N_BOOT:g} prints as "{adjusted_text(0.0, len(t4_rows) / N_BOOT)}". The Holm adjustment counts all {len(t4_rows)} rows, and a row is reliable if, and only if, its adjusted p-value is under {sc.RELIABLE_ALPHA} (Joseph Catanzarite, 15 November 2026).
 
 {t4}
 """

@@ -239,6 +239,13 @@ class Table4ChecksTests(unittest.TestCase):
             t4c.redraws_at_or_above((1.0, 0.9, 1.1, 0.5, 10)), (4_995, 9_990)
         )
 
+    def test_a_count_of_zero_prints_under_one_over_the_redraws_kept(self):
+        self.assertEqual(t4c.p_value_cell(0, 10_000, 0.0), "under 0.0001")
+        self.assertEqual(t4c.p_value_cell(0, 9_990, 0.0), "under 0.0001001")
+        self.assertEqual(t4c.p_value_cell(28, 10_000, 0.0028), "0.0028")
+        self.assertEqual(t4c.p_value_cell(0, 100_000, 0.0), "under 0.00001")
+        self.assertEqual(t4c.p_value_cell(0, 0, float("nan")), "-")
+
     def test_a_change_that_rounds_to_zero_has_no_sign(self):
         self.assertEqual(t4c.signed(-0.004), "0.00")
         self.assertEqual(t4c.signed(0.001), "0.00")
@@ -271,6 +278,8 @@ class Table4ChecksTests(unittest.TestCase):
             "for a figure with a value in every game | 106 |",
             "The games in all are 93 + 68 - 55 = 106",
             "| Llama 3.1 8B | C | every order | **0.84 (0.73 to 0.95)** | 28 of 10,000 | 0.0028 |",
+            "| System H | H | no model: one value per play | **0.22 (0.13 to 0.32)** | 0 of 10,000 "
+            "| under 0.0001 |",
             "| Smallest change | -0.64 |",
             "| Median change | 0.00 |",
             "| Largest change | +1.03 |",
@@ -280,6 +289,8 @@ class Table4ChecksTests(unittest.TestCase):
         ):
             self.assertIn(line, text)
         self.assertEqual(text.count(" * |"), 4)
+        self.assertEqual(text.count("| 0 of 10,000 | under 0.0001 |"), 20)
+        self.assertNotIn("| 0.0000 |", text)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,8 @@ figure here equals the one in Table 4 or in its Table 1. It writes three parts:
    size of a redraw is the number of games that give plays to either set.
 2. The redraws behind each row of Table 4: how many redraws fall at or above the critical value
    of 1.0 point. That count over the redraws kept is the one-sided p-value before the Holm
-   adjustment. For example, 28 redraws of 10,000 give p = 0.0028.
+   adjustment. For example, 28 redraws of 10,000 give p = 0.0028. When no redraw reaches it, the
+   p-value is not 0 but under 1 over the redraws kept, so 0 of 10,000 prints as "under 0.0001".
 3. How much balancing for order changes each figure. For every model+system that answered
    every order, it gives the balanced figure (Table 4's) minus the usual-order figure (Table 1's),
    both re-averaged with the between plays. A verdict before the Holm adjustment differs when
@@ -19,6 +20,7 @@ These figures came first from two read-only scripts of 15 November 2026 (study l
     python real_mix/table4_checks.py     # writes results/table4_checks.md
 """
 
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -103,13 +105,25 @@ def games_part(counts):
     )
 
 
+def p_value_cell(n, kept, p):
+    """The p-value before Holm as the page prints it: under 1 over the redraws kept when n is 0."""
+    if kept == 0:
+        return "-"
+    if n == 0:
+        bound = 1 / kept
+        places = max(4, 3 - math.floor(math.log10(bound)))  # four significant figures
+        return "under " + f"{bound:.{places}f}".rstrip("0").rstrip(".")
+    return f"{p:.4f}"
+
+
 def redraws_part(t4_rows):
     lines = [
         "## 2. The redraws behind each row of Table 4",
         "",
         f"Each row gives Table 4's figure and how many redraws fall at or above "
         f"{st.CRITICAL_VALUE_PP} point. That count over the redraws kept is the p-value "
-        "before the Holm adjustment; Table 4 gives the adjusted value.",
+        "before the Holm adjustment; Table 4 gives the adjusted value. When no redraw reaches it, "
+        "the p-value is not 0 but under 1 over the redraws kept.",
         "",
         "| Model | System | Orders asked | Figure (95% range) | Redraws at or above "
         f"{st.CRITICAL_VALUE_PP} | p-value before Holm |",
@@ -120,7 +134,7 @@ def redraws_part(t4_rows):
         n, kept = redraws_at_or_above(fig)
         lines.append(
             f"| {name} | {system} | {orders} | {rm.cell(fig)} | {n:,} of {kept:,} "
-            f"| {fig[3]:.4f} |"
+            f"| {p_value_cell(n, kept, fig[3])} |"
         )
     return "\n".join(lines)
 

@@ -8,7 +8,9 @@ valid replies on the play. The six small non-reasoning models that OpenRouter st
 every order (results/trial_200.jsonl, trial_200_position_bc.jsonl, trial_200_rotation2_bc.jsonl and
 trial_200_rotation3_bc.jsonl). Entry 23 set the question before the run: what do B and C give up,
 and what is C minus B, when the order is balanced? The single-model rows are read after the
-results, with the Holm adjustment over the six model tests. A pooled per-order mean averages
+results, with the Holm adjustment over the tests of the three models still in the study; the
+tests of the three retired models (run_trial.RETIRED) stay outside the count, and the pooled row
+of models still in the study leaves them out (study log entry 43). A pooled per-order mean averages
 the valid replies of all its models, so a model that often fails in one order weighs less in
 that order; in rotation 3, Llama 3.2 1B gave 204 invalid replies.
 
@@ -87,8 +89,8 @@ def paired(a, b, games):
 
 def report_balanced(rows, n_actions, games):
     """rows[order][condition] holds the six models' scored rows."""
-    # The group without Llama 3.2 1B comes before the group with it (study log entry 16).
-    groups = [*sp.MODELS, "five", None]
+    # The group of models still in the study comes before the group of all six (entries 16, 43).
+    groups = [*sp.MODELS, "kept", None]
     lines = [
         "# Systems B and C balanced for the order of the actions",
         "",
@@ -120,11 +122,13 @@ def report_balanced(rows, n_actions, games):
         n, diff, p = paired(vals["components"], vals["none"], games)
         tests[m] = p
         out_rows.append((m, cells, n, diff, p, len(left_out)))
-    adjusted = dict(zip(sp.MODELS, st.holm([tests[m] for m in sp.MODELS])))
+    adjusted = dict(zip(sp.KEPT, st.holm([tests[m] for m in sp.KEPT])))
     for m, cells, n, diff, p, left in out_rows:
         cell = f"{sc.rng(diff)}, {sc.p_text(p)}"
         if m in adjusted:
             cell += f", Holm-adjusted {sc.p_text(adjusted[m])}"
+        elif m in sp.rt.RETIRED:
+            cell += f", {sp.OUTSIDE}"
         lines.append(
             f"| {sp.group_name(m)} | {cells[0]} | {cells[1]} | {cell} | {n} of 200"
             + (f", {left} left out for a missing order" if left else "")

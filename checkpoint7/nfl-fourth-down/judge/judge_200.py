@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(STUDY / "scores_200"))
 
 import judge_reasons as jr  # noqa: E402
+import run_trial as rt  # noqa: E402
 import score_200 as sc  # noqa: E402
 import score_judge as sj  # noqa: E402
 import score_trial as st  # noqa: E402
@@ -50,11 +51,13 @@ def pct(x):
 
 def choice_groups():
     """(label, model IDs) for the table split by wrong and best choices. The control stands apart
-    from the reasoning models, and the group without Llama 3.2 1B comes first (study log entry 16).
+    from the reasoning models. The group of small models still in the study comes first: it
+    leaves out the three retired models (run_trial.RETIRED; study log entries 16, 27 and 43).
     """
     small = set(sc.LISTED["small"])
+    kept = small - rt.RETIRED
     return (
-        ("Six small non-reasoning models, without Llama 3.2 1B", small - {sc.LLAMA_1B}),
+        (f"{sc.IN_STUDY_SMALL} ({len(kept)})", kept),
         (sc.GROUP_NAMES["small"], small),
         (sc.GROUP_NAMES["reasoning"], set(sc.LISTED["reasoning"]) - set(sc.CONTROL)),
         *((name, {m}) for m, name in sc.CONTROL.items()),
@@ -102,7 +105,9 @@ def report(replies, verdicts, key):
         "Written by `judge/judge_200.py`; the method is in its opening comment. The judge is "
         "gpt-oss-120b. Each share is over the model's valid replies in the system, from run 1. "
         '"Does not argue for its choice" joins "argues for another" and "unclear". Same in '
-        "both runs counts the replies whose two runs gave the same verdict.",
+        "both runs counts the replies whose two runs gave the same verdict. The three retired "
+        "models, Llama 3.2 1B, Llama 3.2 3B and Command R7B, keep their own rows; the group of "
+        "small models still in the study leaves them out.",
         "",
     ]
     for group in GROUPS:

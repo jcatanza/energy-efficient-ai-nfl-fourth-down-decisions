@@ -369,6 +369,36 @@ class TestScorePosition(unittest.TestCase):
         self.assertEqual({r["condition"] for r in recs}, set(sp.SYSTEMS_BC))
 
 
+class TestRetiredModelsInThePositionTest(unittest.TestCase):
+    """The pooled row of models still in the study, and the Holm count, leave out every retired
+    model (study log entry 43); the rows of all six stay, because the reading rules use them."""
+
+    def test_kept_holds_the_three_models_still_in_the_study(self):
+        self.assertEqual(
+            [sc.NAMES[m] for m in sp.KEPT],
+            ["Gemma 3 4B", "Llama 3.1 8B", "Ministral 8B"],
+        )
+        self.assertFalse(set(sp.KEPT) & sp.rt.RETIRED)
+        self.assertEqual(len(sp.MODELS), 6)
+
+    def test_in_group_reads_the_kept_group(self):
+        kept, retired = sp.KEPT[0], next(iter(sp.rt.RETIRED))
+        self.assertTrue(sp.in_group({"model_id": kept}, "kept"))
+        self.assertFalse(sp.in_group({"model_id": retired}, "kept"))
+        self.assertTrue(sp.in_group({"model_id": retired}, None))
+
+    def test_committed_pages_count_only_the_models_still_in_the_study(self):
+        bc = (STUDY / "results" / "position_scores_bc.md").read_text()
+        self.assertIn("allows for the 6 tests of those models", bc)
+        self.assertEqual(bc.count(sp.OUTSIDE), 6)  # three retired models, two systems
+        balanced = (STUDY / "results" / "order_balanced_bc.md").read_text()
+        self.assertEqual(balanced.count(sp.OUTSIDE), 3)
+        for page in ("position_scores", "position_scores_bc", "position_date_check"):
+            text = (STUDY / "results" / f"{page}.md").read_text()
+            self.assertIn("| Still in the study (3) |", text)
+            self.assertNotIn("without Llama 3.2 1B", text)
+
+
 class TestNoData(unittest.TestCase):
     """With no values the game redraws give NaN, never a number, and the tables say so."""
 

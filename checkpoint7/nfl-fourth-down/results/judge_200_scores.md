@@ -1,8 +1,8 @@
 # Does each 200-play rationale argue for the model's choice?
 
-Written by `judge/judge_200.py`; the method is in its opening comment. The judge is gpt-oss-120b. Each share is over the model's valid replies in the system, from run 1. "Does not argue for its choice" joins "argues for another" and "unclear". Same in both runs counts the replies whose two runs gave the same verdict.
+Written by `judge/judge_200.py`; the method is in its opening comment. The judge is gpt-oss-120b. Each share is over the model's valid replies in the system, from run 1. "Does not argue for its choice" joins "argues for another" and "unclear". Same in both runs counts the replies whose two runs gave the same verdict. The three retired models, Llama 3.2 1B, Llama 3.2 3B and Command R7B, keep their own rows; the group of small models still in the study leaves them out.
 
-## Seven small non-reasoning models
+## All seven small non-reasoning models, the three retired ones included
 
 | Model | System | Valid replies | Argues for its choice | Does not argue for its choice | Judge failed | Same in both runs |
 |---|---|---|---|---|---|---|
@@ -66,8 +66,8 @@ A wrong choice gave up win probability; a best choice gave up none. Each cell co
 
 | Group | Wrong choices: rationale argues for the choice | Best choices: rationale argues for the choice |
 |---|---|---|
-| Six small non-reasoning models, without Llama 3.2 1B | 4,580 of 4,610 (99.3%) | 6,139 of 6,160 (99.7%) |
-| Seven small non-reasoning models | 5,330 of 5,414 (98.4%) | 6,793 of 6,844 (99.3%) |
+| Small non-reasoning models still in the study (4) | 2,703 of 2,717 (99.5%) | 4,445 of 4,455 (99.8%) |
+| All seven small non-reasoning models, the three retired ones included | 5,330 of 5,414 (98.4%) | 6,793 of 6,844 (99.3%) |
 | Five small reasoning models | 1,871 of 1,874 (99.8%) | 7,115 of 7,116 (100.0%) |
 | Qwen3.5-9B, reasoning off (control) | 330 of 334 (98.8%) | 1,429 of 1,432 (99.8%) |
 | Claude Opus 5.5, GPT-5.6 Sol | 383 of 389 (98.5%) | 2,009 of 2,011 (99.9%) |

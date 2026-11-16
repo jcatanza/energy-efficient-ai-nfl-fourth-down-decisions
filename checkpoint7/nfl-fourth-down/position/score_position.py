@@ -19,6 +19,13 @@ again fixed before the results were seen: the order matters in a system when the
 difference for all six models, reversed minus usual, has a 95% range that excludes zero. The
 misses are read as in system D.
 
+Three of the six models are retired (run_trial.RETIRED: Llama 3.2 1B from 12 November 2026,
+Llama 3.2 3B and Command R7B from 15 November; study log entries 27 and 43). Each keeps its own
+rows, and the pooled rows of all six stay, because the reading rules above were fixed for them.
+A second pooled row holds the three models still in the study: Gemma 3 4B, Llama 3.1 8B and
+Ministral 8B. The Holm adjustment counts only their tests; a retired model's tests stay outside
+the count.
+
     python position/score_position.py     # writes results/position_scores.md, and
                                           # results/position_scores_bc.md once B and C have run
 """
@@ -33,6 +40,7 @@ sys.path.insert(0, str(STUDY))
 sys.path.insert(0, str(STUDY / "scores_200"))
 sys.path.insert(0, str(STUDY / "ml_baseline"))
 
+import run_trial as rt  # noqa: E402
 import score_200 as sc  # noqa: E402
 import score_trial as st  # noqa: E402
 
@@ -46,25 +54,26 @@ RERUN_BC = STUDY / "results" / "trial_200_usual_rerun_bc.jsonl"
 OUT_MD_DATE = STUDY / "results" / "position_date_check.md"
 MODELS = [m for m in sc.SMALL if m != sc.QWEN]
 SYSTEMS_BC = {"none": "B", "components": "C"}
-# From 11 November 2026 the pooled rows also appear without Llama 3.2 1B, whose choices
-# follow its random seed rather than the play (study log entry 11).
-FIVE = [m for m in MODELS if m != sc.LLAMA_1B]
+# The pooled rows also appear for the models still in the study. From 11 November 2026 that row
+# left out Llama 3.2 1B; from 15 November it leaves out all three retired models.
+KEPT = [m for m in MODELS if m not in rt.RETIRED]
+OUTSIDE = "outside the Holm count (retired)"
 
 
 def in_group(r, m):
-    """m is a model ID, None for all six models, or "five" for all but Llama 3.2 1B."""
+    """m is a model ID, None for all six models, or "kept" for the models still in the study."""
     if m is None:
         return r["model_id"] in MODELS
-    if m == "five":
-        return r["model_id"] in FIVE
+    if m == "kept":
+        return r["model_id"] in KEPT
     return r["model_id"] == m
 
 
 def group_name(m):
     if m is None:
-        return "All six"
-    if m == "five":
-        return "Five, without Llama 3.2 1B"
+        return "All six, the three retired ones included"
+    if m == "kept":
+        return f"Still in the study ({len(KEPT)})"
     return sc.NAMES[m]
 
 
@@ -138,7 +147,7 @@ def report(orig, reord, games, first_o, first_r):
         "| Model | Order | Valid replies | Misses | Misses that try for a first down | Misses that pick the first-listed action | Given up |",
         "|---|---|---|---|---|---|---|",
     ]
-    for m in [*MODELS, None, "five"]:
+    for m in [*MODELS, None, "kept"]:
         for label, rows, first in (
             ("usual", orig, first_o),
             ("reversed", reord, first_r),
@@ -160,14 +169,14 @@ def report(orig, reord, games, first_o, first_r):
         f"{sc.rng(diff)} percentage points (95% range redrawing games).",
         "",
     ]
-    n5, diff5 = sc.paired_difference(
-        [r for r in reord if in_group(r, "five")],
-        [r for r in orig if in_group(r, "five")],
+    n_kept, diff_kept = sc.paired_difference(
+        [r for r in reord if in_group(r, "kept")],
+        [r for r in orig if in_group(r, "kept")],
         games,
     )
     lines += [
-        f"The same without Llama 3.2 1B, five models over {n5} plays: "
-        f"{sc.rng(diff5)} percentage points.",
+        f"The same for the {len(KEPT)} models still in the study, over {n_kept} plays: "
+        f"{sc.rng(diff_kept)} percentage points.",
         "",
     ]
     return "\n".join(lines)
@@ -190,7 +199,7 @@ def report_bc(orig, reord, games, first_o, first_r):
             "| Model | Order | Valid replies | Misses | Misses that try for a first down | Misses that pick the first-listed action | Given up |",
             "|---|---|---|---|---|---|---|",
         ]
-        for m in [*MODELS, None, "five"]:
+        for m in [*MODELS, None, "kept"]:
             for label, rows, first in (
                 ("usual", orig[cond], first_o),
                 ("reversed", reord[cond], first_r),
@@ -210,27 +219,30 @@ def report_bc(orig, reord, games, first_o, first_r):
         "plays of the play's mean in reversed order minus its mean in the usual order, with a "
         "95% range redrawing games, and the two-sided p-value from the same redraws. A negative "
         "value means the model gives up less with trying for a first down listed last. For a "
-        "single model, the Holm adjustment "
-        "allows for the 12 model tests; the pooled rows are the tests fixed in advance.",
+        f"single model still in the study, the Holm adjustment allows for the {2 * len(KEPT)} "
+        "tests of those models; a retired model's tests stay outside the count. The pooled "
+        "rows of all six are the tests fixed in advance.",
         "",
         "| Model | System B | System C |",
         "|---|---|---|",
     ]
     tests = {}
-    for m in [*MODELS, None, "five"]:
+    for m in [*MODELS, None, "kept"]:
         for cond in SYSTEMS_BC:
             a = [r for r in reord[cond] if in_group(r, m)]
             b = [r for r in orig[cond] if in_group(r, m)]
             tests[(m, cond)] = sc.paired_game_test(a, b, games)
-    keys = [(m, c) for m in MODELS for c in SYSTEMS_BC]
+    keys = [(m, c) for m in KEPT for c in SYSTEMS_BC]
     adjusted = dict(zip(keys, st.holm([tests[k][2] for k in keys])))
-    for m in [*MODELS, None, "five"]:
+    for m in [*MODELS, None, "kept"]:
         cells = []
         for cond in SYSTEMS_BC:
             n, diff, p = tests[(m, cond)]
             cell = f"{sc.rng(diff)} over {n} plays, {sc.p_text(p)}"
             if (m, cond) in adjusted:
                 cell += f", Holm-adjusted {sc.p_text(adjusted[(m, cond)])}"
+            elif m in rt.RETIRED:
+                cell += f", {OUTSIDE}"
             cells.append(cell)
         lines.append(f"| {group_name(m)} | {cells[0]} | {cells[1]} |")
     lines += [
@@ -271,7 +283,7 @@ def report_bc(orig, reord, games, first_o, first_r):
         "| Model | Usual order | Reversed order |",
         "|---|---|---|",
     ]
-    for m in [*MODELS, None, "five"]:
+    for m in [*MODELS, None, "kept"]:
         cells = []
         for src in (orig, reord):
             c = [r for r in src["components"] if in_group(r, m)]
@@ -334,7 +346,7 @@ def report_date(old, new, rev, games):
             "| Model | System B | System C |",
             "|---|---|---|",
         ]
-        for m in [*MODELS, None, "five"]:
+        for m in [*MODELS, None, "kept"]:
             cells = []
             for cond in SYSTEMS_BC:
                 a = [r for r in a_src[cond] if in_group(r, m)]
@@ -349,7 +361,7 @@ def report_date(old, new, rev, games):
         "| Model | Earlier usual order | Today's usual order | Reversed order |",
         "|---|---|---|---|",
     ]
-    for m in [*MODELS, None, "five"]:
+    for m in [*MODELS, None, "kept"]:
         cells = []
         for src in (old, new, rev):
             c = [r for r in src["components"] if in_group(r, m)]

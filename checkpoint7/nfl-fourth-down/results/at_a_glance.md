@@ -1,6 +1,6 @@
 # NFL fourth-down study: the results at a glance
 
-Joseph Catanzarite, with Claude Sonnet as research partner, for the team. The results are as of study log entry 42, 14 November 2026. `exec_summary/build_at_a_glance.py` writes this page from the study's scorers.
+Joseph Catanzarite, with Claude Sonnet as research partner, for the team. The results are as of study log entry 44, 16 November 2026. `exec_summary/build_at_a_glance.py` writes this page from the study's scorers.
 
 nfl4th is a public fourth-down model, and its win probabilities are the study's answer key. Each figure is the win probability a choice gives up against nfl4th's best action, in percentage points per play. Lower is better, and 0 means nfl4th's best action every time. A bold figure passes the reliability test before the Holm adjustment: its whole 95% range lies under 1 point.
 
@@ -18,13 +18,13 @@ The study leaves out fourth downs that come when the game is nearly decided. On 
 
 1. When the prompt holds nfl4th's win probability after each action (system D), 12 of the 16 small models pass the reliability test before the Holm adjustment. The 4 that do not pass are Gemma 3 4B, Qwen 2.5 7B, Llama 3.1 8B and Qwen3.5-0.8B (Tev1 0.8B's base model), and Llama 3.1 8B gives up the most, 2.09 points.
 2. With only the game situation, 3 of the 18 language models pass it. They are Gemma 4 26B A4B, Claude Opus 5.5 and GPT-5.6 Sol.
-3. The heuristics extracted from nfl4th are six rules of thumb in plain words. One says, "On 4th and 2 or 3, try for the first down." We wrote them from nfl4th's best actions in the 2025 season. A program that follows them exactly uses no language model and gives up 0.26 points. With only the game situation, Claude Opus 5.5 gives up fewer.
+3. System H is a program that follows six rules of thumb, the heuristics extracted from nfl4th. One rule says, "On 4th and 2 or 3, try for the first down." The study wrote the rules from nfl4th's best actions in the 2025 season. System H follows them exactly, uses no language model and gives up 0.26 points. With only the game situation, Claude Opus 5.5 gives up fewer.
 4. System C adds the chances of making the first down and the field goal. Those chances help all 4 small models that answer at once. Their average falls from 2.14 points to 0.98.
 5. Nimble (Bespoke-Nimble-9B), from Bespoke Labs, is a fine-tuned version of Qwen3.5-9B, adapted to make decisions using LoRA (low-rank adaptation). LoRA trains about 165 MiB of added weights, while Qwen3.5-9B's own weights stay unchanged. Nimble writes no reply: in one pass it gives each offered action a probability and picks the most probable. Switching the added weights off gives back plain Qwen3.5-9B, so the comparison isolates the fine-tuning. With only the game situation Nimble gives up 2.26 points, against 2.95 for Qwen3.5-9B without the added weights. With the success chances it gives up 1.14, against 0.58.
 6. Tev1 4B and Tev1 0.8B, from Together AI, are Qwen3.5-4B and Qwen3.5-0.8B retrained in full to make decisions. They are scored the way Nimble is, beside the models they were retrained from. With only the game situation, Tev1 4B and Tev1 0.8B try for a first down on every play, so each gives up 2.57 points, as the rule of always trying does. With the success chances, Tev1 4B gives up 0.75 points, against 0.67 for Qwen3.5-4B. With the win probabilities, Tev1 0.8B gives up 0.49, against 1.24 for Qwen3.5-0.8B.
-7. The small models that answer at once take 0.6 to 3.3 seconds per call. Those that reason first take 2.4 to 139.3 seconds. Claude Opus 5.5 costs $7.76 per 1,000 calls, and the heuristics extracted from nfl4th cost nothing to run.
+7. The small models that answer at once take 0.6 to 3.3 seconds per call. Those that reason first take 2.4 to 139.3 seconds. Claude Opus 5.5 costs $7.76 per 1,000 calls, and System H costs nothing to run.
 8. Only the Colab runs measured the card's energy, with a monitor that read its power once a second. Per 1,000 decisions, the card used 51.2 Wh for Gemma 4 26B A4B with 4-bit weights. It used 4.4 Wh for Nimble, 4.3 Wh for Nimble's base model, 2.8 Wh for Tev1 4B, 2.8 Wh for Qwen3.5-4B, 1.5 Wh for Tev1 0.8B and 1.5 Wh for Qwen3.5-0.8B. Different cards ran these runs, so the figures compare only roughly.
-9. Of the 18 language models that answered the 100 between plays, 3 pass the reliability test before the Holm adjustment with only the game situation. Claude Opus 5.5 gives up the least there, 0.14 points, against 0.21 for the heuristics extracted from nfl4th.
+9. Of the 18 language models that answered the 100 between plays, 3 pass the reliability test before the Holm adjustment with only the game situation. Claude Opus 5.5 gives up the least there, 0.14 points, against 0.21 for System H.
 
 ## Table 1. Language models
 
@@ -58,7 +58,7 @@ System B gives the game situation only. C adds the chances of making the first d
 |---|---|---|
 | nfl4th's best action (system A) | 0.00 | 200 |
 | Gradient-boosted trees trained on 2025, game situation only | 0.09 | 200 |
-| Heuristics extracted from nfl4th | 0.26 | 200 |
+| System H | 0.26 | 200 |
 | The coaches' actual choices | 0.38 | 186 |
 | Simplest heuristics: try for 1st down only on 4th and 1, else attempt a field goal at the opponent's 40 or closer, else punt | 0.75 | 200 |
 | Always try for a first down | 2.57 | 200 |
@@ -93,7 +93,7 @@ Only these models answered the between plays, in the usual order of the actions.
 
 | Chooser | Percentage points lost | Plays |
 |---|---|---|
-| Heuristics extracted from nfl4th | 0.21 | 100 |
+| System H | 0.21 | 100 |
 | The coaches' actual choices | 0.50 | 91 |
 | Simplest heuristics: try for 1st down only on 4th and 1, else attempt a field goal at the opponent's 40 or closer, else punt | 0.74 | 100 |
 | Always try for a first down | 1.84 | 100 |
@@ -102,7 +102,7 @@ Only these models answered the between plays, in the usual order of the actions.
 ## Notes
 
 - A valid reply names an offered action in the requested form. A model's figure averages its valid replies over three runs with different random seeds. Nimble, the Tev1 models and their base models score each prompt once, so their figures have one value per play.
-- The reliability test here comes before the Holm adjustment, a correction for running many tests at once. A model+system is reliable if, and only if, its p-value after the adjustment is under 0.025; a bold figure is necessary for that, not sufficient. The verdicts after the adjustment, over the 34 model+systems still in the study, are in `results/real_mix_scores.md`, Table 4 (study log entry 43).
+- The reliability test here comes before the Holm adjustment, a correction for running many tests at once. A model+system is reliable if, and only if, its p-value after the adjustment is under 0.025; a bold figure is necessary for that, not sufficient. The verdicts after the adjustment, over the 34 model+systems still in the study and System H, are in `results/real_mix_scores.md`, Table 4 (study log entry 44).
 - Every prompt here lists trying for a first down first. Ministral 8B in system C passes here. It fails after the Holm adjustment over the plain figures, and with the order of the actions balanced before re-averaging (study log entries 19 and 26).
 - Seconds per call are wall-clock times on different servers, so they compare only roughly.
 - A monitor read the card's power once a second, so energy exists only for the Colab runs. Gemma 4 26B A4B with 4-bit weights ran on an A100 card, and Nimble, the Tev1 models and their base models on an L4. OpenRouter reports no energy. Idle is the power the card draws while it holds the model in memory but makes no decisions. Energy above idle leaves that out, so it is the extra energy the decisions themselves cost.

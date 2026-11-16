@@ -44,7 +44,7 @@ import score_trial as st  # noqa: E402
 import table_csvs  # noqa: E402
 
 OUT_MD = STUDY / "results" / "at_a_glance.md"
-AS_OF = "study log entry 42, 14 November 2026"
+AS_OF = "study log entry 44, 16 November 2026"
 CONDITIONS = ("none", "components", "full")
 SMALL_AT_ONCE = "Small, answers at once"
 SMALL_REASONS = "Small, reasons first"
@@ -63,7 +63,7 @@ TEV1_NAMES = {
     t1.QWEN_08B: "Qwen3.5-0.8B (Tev1 0.8B's base model)",
 }
 COACH = "Coach's real choice (plays where it was an offered action)"
-HEURISTICS = "Heuristics extracted from nfl4th"
+HEURISTICS = "System H"
 SIMPLEST = (
     "Simplest heuristics: try for 1st down only on 4th and 1, else attempt a field "
     "goal at the opponent's 40 or closer, else punt"
@@ -331,10 +331,11 @@ def findings(all_rows, chooser_rows, between, between_rows):
     better = [r["name"] for r in rows if given(r["figs"]["none"]) < rules]
     out.append(
         [
-            "The heuristics extracted from nfl4th are six rules of thumb in plain words.",
-            'One says, "On 4th and 2 or 3, try for the first down."',
-            "We wrote them from nfl4th's best actions in the 2025 season.",
-            "A program that follows them exactly uses no language model and gives up "
+            "System H is a program that follows six rules of thumb, the heuristics extracted "
+            "from nfl4th.",
+            'One rule says, "On 4th and 2 or 3, try for the first down."',
+            "The study wrote the rules from nfl4th's best actions in the 2025 season.",
+            "System H follows them exactly, uses no language model and gives up "
             f"{sc.f2(rules)} points.",
             f"With only the game situation, {names(better)} "
             f"{'gives' if len(better) == 1 else 'give'} up fewer."
@@ -424,8 +425,8 @@ def findings(all_rows, chooser_rows, between, between_rows):
             f" to {max(r['secs'] for r in at_once):.1f} seconds per call.",
             f"Those that reason first take {min(r['secs'] for r in reasons):.1f} to "
             f"{max(r['secs'] for r in reasons):.1f} seconds.",
-            f"Claude Opus 5.5 costs ${opus['dollars']:.2f} per 1,000 calls, and the "
-            "heuristics extracted from nfl4th cost nothing to run.",
+            f"Claude Opus 5.5 costs ${opus['dollars']:.2f} per 1,000 calls, and "
+            "System H costs nothing to run.",
         ]
     )
 
@@ -463,7 +464,7 @@ def findings(all_rows, chooser_rows, between, between_rows):
             f"{len(b_ok)} {'passes' if len(b_ok) == 1 else 'pass'} the reliability test before "
             "the Holm adjustment with only the game situation.",
             f"{least[0]} gives up the least there, {sc.f2(least[1])} points, against "
-            f"{sc.f2(heuristics)} for the heuristics extracted from nfl4th.",
+            f"{sc.f2(heuristics)} for System H.",
         ]
     )
     return out
@@ -617,8 +618,9 @@ def report(rows, chooser_rows, between, between_rows):
         "- The reliability test here comes before the Holm adjustment, a correction for "
         "running many tests at once. A model+system is reliable if, and only if, its p-value "
         "after the adjustment is under 0.025; a bold figure is necessary for that, not "
-        "sufficient. The verdicts after the adjustment, over the 34 model+systems still in the "
-        "study, are in `results/real_mix_scores.md`, Table 4 (study log entry 43).",
+        "sufficient. The verdicts after the adjustment, over the "
+        f"{len(rm.model_systems())} model+systems still in the "
+        "study and System H, are in `results/real_mix_scores.md`, Table 4 (study log entry 44).",
         "- Every prompt here lists trying for a first down first. Ministral 8B in system C "
         "passes here. It fails after the Holm adjustment over the plain figures, and with the "
         "order of the actions balanced before re-averaging (study log entries 19 and 26).",

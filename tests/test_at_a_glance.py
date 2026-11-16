@@ -141,7 +141,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
             row, src = self.choosers[mine], self.rules_200[theirs]
             self.assertEqual(row[1], first_number(src[1]), mine)
             self.assertEqual(row[2], src[2], mine)
-        rules = self.choosers["Heuristics extracted from nfl4th"]
+        rules = self.choosers["System H"]
         self.assertEqual(
             rules[1], first_number(self.rules_2026["The approved rules"][3])
         )
@@ -228,7 +228,7 @@ class PageMatchesPublishedFilesTest(unittest.TestCase):
     def test_between_choosers_match_the_rules_score_and_the_key(self):
         rows = self.between_choosers
         self.assertEqual(
-            rows["Heuristics extracted from nfl4th"][1],
+            rows["System H"][1],
             first_number(self.rules_between["The approved rules"][3]),
         )
         self.assertEqual(

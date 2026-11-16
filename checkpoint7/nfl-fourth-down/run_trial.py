@@ -79,6 +79,10 @@ TEMPERATURE = 0.7
 MAX_TOKENS = 1500
 SEEDS = (1, 2, 3)
 CONDITIONS = ("none", "components", "full")
+# System G (Joseph Catanzarite, 16 November 2026): system C's prompt plus Lu Zhu's expected
+# points and risk labels, built by system_g/build_g_inputs.py. It runs only when --conditions
+# names it, so a default run still sends systems B, C and D alone.
+EXTRA_CONDITIONS = ("risk",)
 REQUEST_TIMEOUT_S = 300
 RETRY_DELAYS_S = (2, 4, 8, 16, 32, 64)
 MAX_RETRY_AFTER_S = 60
@@ -160,13 +164,13 @@ def redact(text):
 # ---------------------------------------------------------------- the plan
 
 
-def load_cases(path=CASES_JSON):
+def load_cases(path=CASES_JSON, conditions=CONDITIONS):
     cases = json.loads(Path(path).read_text(encoding="utf-8"))["cases"]
     ids = [c["case_id"] for c in cases]
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate case IDs in " + str(path))
     for c in cases:
-        for cond in CONDITIONS:
+        for cond in conditions:
             if not isinstance(c["prompts"].get(cond), str) or not c["prompts"][cond]:
                 raise ValueError(f"{c['case_id']} has no {cond} prompt")
     return cases
@@ -610,7 +614,7 @@ def main():
         "--output", default=str(DEFAULT_OUTPUT), help="the JSON Lines results file"
     )
     ap.add_argument("--models", nargs="+", help="only these model IDs")
-    ap.add_argument("--conditions", nargs="+", choices=CONDITIONS)
+    ap.add_argument("--conditions", nargs="+", choices=CONDITIONS + EXTRA_CONDITIONS)
     ap.add_argument(
         "--case-ids", nargs="+", help="only these case IDs, such as c01 c02"
     )
@@ -632,7 +636,8 @@ def main():
     )
     args = ap.parse_args()
 
-    cases = load_cases(args.cases)
+    conditions = tuple(dict.fromkeys(args.conditions)) if args.conditions else CONDITIONS
+    cases = load_cases(args.cases, conditions)
     if args.case_ids:
         unknown = set(args.case_ids) - {c["case_id"] for c in cases}
         if unknown:
@@ -645,7 +650,7 @@ def main():
             ap.error(f"unknown model IDs: {sorted(unknown)}")
         models = tuple(m for m in ALL_MODELS if m[0] in args.models)
     seeds = tuple(dict.fromkeys(args.seeds)) if args.seeds else SEEDS
-    jobs = plan(cases, models, args.conditions or CONDITIONS, seeds)
+    jobs = plan(cases, models, conditions, seeds)
 
     out = Path(args.output)
     if out.exists() and out.stat().st_size and not args.resume and not args.dry_run:

@@ -47,9 +47,20 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | E | A large model | Nothing |
 | F | A large model | As in C |
 
+- **System G:** a small model with system C's prompt plus three things from Lu Zhu's code: each action's expected points, the need to take risk and the capacity to absorb risk, each label low, neutral or high (entry 45). Its condition is named `risk`.
 - **System H:** the program that follows the six rules of the rules page, with no language model. Joseph Catanzarite named it on 15 November 2026. Earlier entries and the results pages call it "the rules page" or "heuristics extracted from nfl4th". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 
 ## 16 November 2026
+
+### 45. System G's inputs and prompts are built for all 300 plays, in every order
+
+- **What G adds.** System G gives a small model system C's prompt plus three things from Lu Zhu's code in `checkpoint8/risk_assessment` ([its README](../../checkpoint8/risk_assessment/README.md)), as of her commit 63a3b3d of 14 November. They are each action's expected points, the need to take risk and the capacity to absorb risk. Each label is low, neutral or high and comes with her reason. Her rules are version `score_clock_capacity_v1`.
+- **Joseph Catanzarite's decisions of 16 November.** G runs on all 300 plays, in every order, with text prompts like those of B to D. Qwen 2.5 7B runs it on Colab, like its other runs. G's ten rows join Table 4, so its Holm count grows from 35 to 45. On OpenRouter, the nine other models cost about $4.60 in every order.
+- **The 200 test plays use Lu's inputs as she committed them.** [`system_g/build_g_inputs.py`](system_g/build_g_inputs.py) turns each row of her case CSV into her risk-assessment block with her own function. Every one of the 200 blocks equals the one in her [`test_cases.json`](../../checkpoint8/risk_assessment/test_cases.json).
+- **The 100 between plays use her calculation, run here.** Her case builder now takes another key and case file; its defaults are still the 200 test plays. With that change, it writes the 200-play CSV byte for byte as her unchanged code does. Both rebuilds differ from her committed CSV only from the seventh decimal on, by at most 0.0000002 points, which the prompt's two decimals hide. The between plays' figures are in [`system_g/between_cases_with_ep.csv`](system_g/between_cases_with_ep.csv), and all 300 blocks are in [`system_g/g_inputs.json`](system_g/g_inputs.json).
+- **Every case file holds a `risk` prompt, 854 in all.** Each is that file's system C prompt with G's lines added after the success chances. The expected-points lines follow the order of the actions, so the order files stay balanced. [`position/make_reordered.py`](position/make_reordered.py) now reorders only the prompts of B to D, so the G script must run after it.
+- **The runner sends G only when asked.** A run names it with `--conditions risk`; a run without `--conditions` still sends B, C and D alone.
+- **Next** come a pilot of 30 calls and then the full run, after the Qwen run ends (open item 24).
 
 ### 44. System H joins Table 4, the pooled rows leave out every retired model, and the decisions of 16 November
 
@@ -631,7 +642,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and [`colab/score_tev1.py`](colab/score_tev1.py) scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 23. Score the run of Qwen3.5-9B with reasoning on in every order once it ends, and add its files to [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 then rest on every order (entry 44).
-24. Run system G on all 300 plays with text prompts (entry 44). Who writes the rules for its risk labels is open.
+24. Run system G on all 300 plays, in every order (entries 44 and 45). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). A pilot of 30 calls comes next, then the full run.
 
 ## Where earlier decisions are recorded
 

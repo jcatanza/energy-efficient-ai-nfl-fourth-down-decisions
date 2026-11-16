@@ -13,8 +13,8 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Model+system:** one model answering in one system, such as Ministral 8B in system C. Joseph Catanzarite named it on 15 November 2026. Entry 19 calls it a model-and-system cell.
 - **Reliability test:** a statistical test. Its one-sided p-value is the share of game redraws at or above the critical value. Joseph named it on 15 November 2026; earlier entries call it the reliable check or the reliable test.
 - **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
-- **Hand labels (a standing rule):** every hand-labeled set names who labeled it in `hand_labels.json`. A test fails when a file holds filled hand labels and is missing there.
-- **Retired models (a standing rule):** a model that leaves the study's figures also leaves every new sample, hand-label sheet and judge check. Joseph Catanzarite set this rule on 12 November 2026, after 43 of his 150 hand labels turned out to be Llama 3.2 1B's reasons (entry 30). Sheets already drawn stay as drawn, and their scores leave the model out. `run_trial.py` lists the retired models in `RETIRED`. Llama 3.2 1B was retired on 12 November, because its choices follow its random seed rather than the play (entry 11). Joseph took Llama 3.2 3B and Command R7B out of the study on 15 November 2026 (entry 43).
+- **Hand labels (a standing rule):** every hand-labeled set names who labeled it in [`hand_labels.json`](hand_labels.json). A test fails when a file holds filled hand labels and is missing there.
+- **Retired models (a standing rule):** a model that leaves the study's figures also leaves every new sample, hand-label sheet and judge check. Joseph Catanzarite set this rule on 12 November 2026, after 43 of his 150 hand labels turned out to be Llama 3.2 1B's reasons (entry 30). Sheets already drawn stay as drawn, and their scores leave the model out. [`run_trial.py`](run_trial.py) lists the retired models in `RETIRED`. Llama 3.2 1B was retired on 12 November, because its choices follow its random seed rather than the play (entry 11). Joseph took Llama 3.2 3B and Command R7B out of the study on 15 November 2026 (entry 43).
 
   On 13 November he asked which models cost the most time or perform much worse. The comparison gave three reasons against these two, from the 200 test plays:
   - Command R7B tries for a first down on 98% of its replies in system B and 99% in system D. It gives up 2.52 points in B, balanced for order, and 2.53 in D. The fixed rule "always try for a first down" gives up 2.57. In D the model sees each action's win probability and still ignores it.
@@ -47,32 +47,32 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | E | A large model | Nothing |
 | F | A large model | As in C |
 
-- **System H:** the program that follows the six rules of the rules page, with no language model. Joseph Catanzarite named it on 15 November 2026. Earlier entries and the results pages call it "the rules page" or "heuristics extracted from nfl4th". `rules_page/system_h_2026-11-15.md` describes it.
+- **System H:** the program that follows the six rules of the rules page, with no language model. Joseph Catanzarite named it on 15 November 2026. Earlier entries and the results pages call it "the rules page" or "heuristics extracted from nfl4th". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 
 ## 16 November 2026
 
 ### 44. System H joins Table 4, the pooled rows leave out every retired model, and the decisions of 16 November
 
-The figures are in `results/real_mix_scores.md`, `results/table4_checks.md` and `results/repeated_reasons_between.md`. The judge and position figures are in `results/judge_200_scores.md`, `results/position_scores.md`, `results/position_scores_bc.md`, `results/position_date_check.md` and `results/order_balanced_bc.md`.
+The figures are in [`results/real_mix_scores.md`](results/real_mix_scores.md), [`results/table4_checks.md`](results/table4_checks.md) and [`results/repeated_reasons_between.md`](results/repeated_reasons_between.md). The judge and position figures are in [`results/judge_200_scores.md`](results/judge_200_scores.md), [`results/position_scores.md`](results/position_scores.md), [`results/position_scores_bc.md`](results/position_scores_bc.md), [`results/position_date_check.md`](results/position_date_check.md) and [`results/order_balanced_bc.md`](results/order_balanced_bc.md).
 
 - **System H is the 35th row of Table 4, and the Holm adjustment counts it.** Joseph Catanzarite ruled this on 16 November 2026. System H has no reply-to-reply chance, but its figure moves with the plays sampled, so the study tests it like the model+systems. It gives up 0.22 points (0.13 to 0.32), and none of the 10,000 redraws reaches the critical value.
 - **22 of the 35 rows are reliable after the Holm adjustment.** They are the 21 model+systems of entry 43 and System H. Llama 3.1 8B in system C still passes before the adjustment, at 0.84 (0.73 to 0.95), and its adjusted p-value stays 0.036. System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test.
-- **The results page calls the rules program System H.** The name replaces "heuristics extracted from nfl4th" (`exec_summary/build_at_a_glance.py`).
+- **The results page calls the rules program System H.** The name replaces "heuristics extracted from nfl4th" ([`exec_summary/build_at_a_glance.py`](exec_summary/build_at_a_glance.py)).
 - **The pooled rows of the judge page and the position test now leave out all three retired models.** Until now they left out only Llama 3.2 1B (entry 16). The group still in the study holds four small non-reasoning models on the judge page. On the position pages it holds three: Gemma 3 4B, Llama 3.1 8B and Ministral 8B. The rows of all six models stay, because the reading rules fixed in advance use them, and none of their figures changed.
 - **The Holm adjustment of the position pages counts only the tests of models still in the study.** The B and C reversal table now counts 6 tests instead of 12, and the balanced table 3 instead of 6. A retired model's cells say "outside the Holm count (retired)".
 - **Five verdicts changed.** Each pooled figure below is for the three models still in the study, against the old row of five models.
 
 | Page and comparison | Before: five models | After: three models | What changed |
 |---|---|---|---|
-| `position_scores.md`: system D, reversed minus usual | -0.26 (-0.47 to -0.06) | -0.14 (-0.41 to 0.12) | the range now includes zero |
-| `position_scores_bc.md`: system C, reversed minus usual | +0.20 (-0.08 to +0.47), p = 0.165 | +0.36 (0.05 to 0.68), p = 0.020 | the range now excludes zero |
-| `position_date_check.md`: system C, reversed minus same-day usual | 0.21 (-0.06 to 0.47), p = 0.130 | 0.36 (0.06 to 0.67), p = 0.017 | the range now excludes zero |
-| `position_scores_bc.md`: Ministral 8B, system C, reversed minus usual (+0.54) | adjusted p = 0.056 over 12 tests | adjusted p = 0.038 over 6 tests | now beyond luck |
-| `order_balanced_bc.md`: Command R7B, C minus B, balanced (-0.34) | passed after Holm | outside the Holm count | no longer counted |
+| [`position_scores.md`](results/position_scores.md): system D, reversed minus usual | -0.26 (-0.47 to -0.06) | -0.14 (-0.41 to 0.12) | the range now includes zero |
+| [`position_scores_bc.md`](results/position_scores_bc.md): system C, reversed minus usual | +0.20 (-0.08 to +0.47), p = 0.165 | +0.36 (0.05 to 0.68), p = 0.020 | the range now excludes zero |
+| [`position_date_check.md`](results/position_date_check.md): system C, reversed minus same-day usual | 0.21 (-0.06 to 0.47), p = 0.130 | 0.36 (0.06 to 0.67), p = 0.017 | the range now excludes zero |
+| [`position_scores_bc.md`](results/position_scores_bc.md): Ministral 8B, system C, reversed minus usual (+0.54) | adjusted p = 0.056 over 12 tests | adjusted p = 0.038 over 6 tests | now beyond luck |
+| [`order_balanced_bc.md`](results/order_balanced_bc.md): Command R7B, C minus B, balanced (-0.34) | passed after Holm | outside the Holm count | no longer counted |
 
 - **The posted Phase 3 addendum stays as written.** Its column "Five models, without Llama 3.2 1B" quotes four figures that changed. Reversed minus usual is now -0.44 (-0.80 to -0.09) in B and +0.36 (0.05 to 0.68) in C. C minus B is now -1.00 (-1.46 to -0.56) in the usual order and -0.20 (-0.54 to 0.14) reversed. Its main column, the six-model rule fixed in advance, did not change. Joseph decided on 16 November that the new figures go in this entry only.
 - **Entries 16 and 26 keep their figures as of their dates.** For the models still in the study, entry 26's pooled C minus B balanced is now -0.78 (-1.18 to -0.38), not -0.60. Of the four small non-reasoning models' 2,717 wrong choices, 99.5% have a reason that argues for the choice. For six models it was 99.3% of 4,610. Only Ministral 8B and Llama 3.1 8B pass after Holm in the balanced table.
-- **A committed script now writes the checks behind Table 4.** `real_mix/table4_checks.py` replaces two read-only scripts of 15 November, and its figures equal theirs. The two sets of plays come from 93 + 68 - 55 = 106 games, the size of every redraw. For Llama 3.1 8B in C, 28 of the 10,000 redraws reach the critical value. Balancing for order changes the 27 figures by -0.64 to +1.03 points, with a median of 0.00. It raises 8, lowers 13, and changes 4 verdicts before Holm.
+- **A committed script now writes the checks behind Table 4.** [`real_mix/table4_checks.py`](real_mix/table4_checks.py) replaces two read-only scripts of 15 November, and its figures equal theirs. The two sets of plays come from 93 + 68 - 55 = 106 games, the size of every redraw. For Llama 3.1 8B in C, 28 of the 10,000 redraws reach the critical value. Balancing for order changes the 27 figures by -0.64 to +1.03 points, with a median of 0.00. It raises 8, lowers 13, and changes 4 verdicts before Holm.
 - **The repeated-reason count now covers the between plays and all 300 plays.** `reasons/repeated.py --plays between` counts the usual-order replies and leaves out the retired models. Over all 300 plays, Qwen 2.5 7B repeats 400 of its 2,700 reasons word for word. Gemma 3 4B repeats 46 of 2,700, Qwen3.5-9B with reasoning off 15 of 2,646, and GPT-5.6 Sol 4 of 1,800. The other eight models repeat 2 or fewer.
 - **The paper reports the repeated-reason count.** Joseph decided on 16 November that the paper describes the count, justifies it and gives its results, with the retired models left out. It takes one column in the table of checks on the reasons, and its full table goes in an appendix.
 - **Terms now give the critical value's date and reason, the reasons two models left, and model size.** Joseph chose total parameters as model size on 16 November, with the parameters used per token beside them.
@@ -86,21 +86,21 @@ The figures are in `results/real_mix_scores.md`, `results/table4_checks.md` and 
 
 ### 43. Between plays and every order for the models still in the study; the Holm adjustment counts 34
 
-Joseph Catanzarite ruled on the Holm question of open item 11 on 15 November 2026. He also asked for the runs that give every model+system the same test. The figures are in `results/real_mix_scores.md`, `results/scores_200.md` and `results/fixed_split_ranges.md`.
+Joseph Catanzarite ruled on the Holm question of open item 11 on 15 November 2026. He also asked for the runs that give every model+system the same test. The figures are in [`results/real_mix_scores.md`](results/real_mix_scores.md), [`results/scores_200.md`](results/scores_200.md) and [`results/fixed_split_ranges.md`](results/fixed_split_ranges.md).
 
 - **The between plays now cover every model still in the study.** On OpenRouter, the two large models, the five other reasoning models and the control answered them in the usual order. That made 5,700 calls for $7.33. Qwen 2.5 7B answered on a Colab L4 card. The runs used text prompts, as these models' 200-play runs did. Lu Zhu's JSON format is for the new runs of system G.
 - **Qwen3.5-9B with reasoning on returned 54 empty replies on the 900 between-play calls.** 41 fell in system B, 9 in C and 4 in D. Each spent the whole limit of 16,000 output tokens, about 12,500 of them on reasoning. On the 200 test plays this model gave 600 valid replies of 600 in B. Its figures here average valid replies only.
 - **The every-order runs added the orders that the test needs.** Two-action plays are asked with the actions reversed, and three-action plays in rotations 2 and 3, each with seeds 1 to 3. On OpenRouter, 20,238 calls cost $2.74. They covered Granite 4.2 8B, Nemotron 3 Nano 30B A3B, gpt-oss-20b and the control in B, C and D on both play sets. They also covered Gemma 4 26B A4B's missing orders on the 200 plays, and Gemma 3 4B, Llama 3.1 8B and Ministral 8B in D. 97 replies were invalid, and one failed call succeeded when retried.
-- **Qwen 2.5 7B ran its 4,968 calls on Colab.** The notebook's new run set covers the between plays and every order on both sets. The run used 1.12 compute units, about $0.11, and a monitor read the card's power once a second (`results/monitor_every_order_qwen_colab.csv`). Two replies were invalid.
+- **Qwen 2.5 7B ran its 4,968 calls on Colab.** The notebook's new run set covers the between plays and every order on both sets. The run used 1.12 compute units, about $0.11, and a monitor read the card's power once a second ([`results/monitor_every_order_qwen_colab.csv`](results/monitor_every_order_qwen_colab.csv)). Two replies were invalid.
 - **Joseph left three models out of the every-order runs.** Claude Opus 5.5 and GPT-5.6 Sol would have cost $28.56. Qwen3.5-9B with reasoning on would have taken about 22 hours.
-- **The records of the every-order runs say their working copy had changes.** Untracked result files and an edit to the Colab notebook's generator set that flag. `run_trial.py` and every cases file were identical to commit e821c4e, which the records name.
-- **Llama 3.2 3B and Command R7B are out of the study.** Joseph ruled this on 15 November, so `run_trial.RETIRED` lists them with Llama 3.2 1B. Four small non-reasoning models remain: Gemma 3 4B, Qwen 2.5 7B, Llama 3.1 8B and Ministral 8B. The judge's sheet-2 counts now cover 16 reasons, not 27 (`results/judge_scores.md`). The figures of entry 41 are therefore out of date.
+- **The records of the every-order runs say their working copy had changes.** Untracked result files and an edit to the Colab notebook's generator set that flag. [`run_trial.py`](run_trial.py) and every cases file were identical to commit e821c4e, which the records name.
+- **Llama 3.2 3B and Command R7B are out of the study.** Joseph ruled this on 15 November, so `run_trial.RETIRED` lists them with Llama 3.2 1B. Four small non-reasoning models remain: Gemma 3 4B, Qwen 2.5 7B, Llama 3.1 8B and Ministral 8B. The judge's sheet-2 counts now cover 16 reasons, not 27 ([`results/judge_scores.md`](results/judge_scores.md)). The figures of entry 41 are therefore out of date.
 - **The Holm adjustment counts the 34 model+systems of the models still in the study.** Each table prints every result's p-value before the adjustment beside its adjusted value. A model+system is reliable if, and only if, its adjusted p-value is under 0.025. A range under the critical value is necessary for that, but not sufficient.
 - **The test that counts is the one balanced for order and re-averaged with the between plays.** Joseph ruled that it best approximates reality. The study recorded the usual-order, reversed and balanced-only tests for completeness, and no claim of reliability rests on them. The study chose the re-averaging after it knew the 200-play results (entry 31).
 - **27 of the 34 model+systems have that test.** By Joseph's decision, the other 7 take the usual-order figure re-averaged with the between plays. They are Claude Opus 5.5 and GPT-5.6 Sol in E and F, and Qwen3.5-9B with reasoning on in B, C and D.
 - **21 of the 34 are reliable after the Holm adjustment.** 22 pass before it; Llama 3.1 8B in C passes, at 0.84 (0.73 to 0.95), but its adjusted p-value is 0.036. In system C, two of the four small non-reasoning models are reliable. Ministral 8B gives up 0.55 (0.47 to 0.63), and Gemma 3 4B 0.79 (0.67 to 0.92). None is reliable in system B.
 - **On the plain 200-play figures, Ministral 8B in C is still not reliable.** Its adjusted p-value over the 34 is 0.208, against 0.267 over 40.
-- **Holding the split of close and clear plays fixed changes no verdict.** `ranges/fixed_split_check.py` reproduces the check of 14 November. The width with the split fixed by kind has a median of 0.985 of the plain width, and by the four groups 0.947.
+- **Holding the split of close and clear plays fixed changes no verdict.** [`ranges/fixed_split_check.py`](ranges/fixed_split_check.py) reproduces the check of 14 November. The width with the split fixed by kind has a median of 0.985 of the plain width, and by the four groups 0.947.
 - **The table of all replies now has 112,736 rows.** Three new columns hold OpenRouter's call ID and its two times, which runs record from 14 November (entry 40). A call's ID now also tells two calls apart, because two of these runs wrote calls at the same microsecond.
 - **The System H note is on Teams.** Joseph posted its permalink on 15 November, so the whole team, Lu Zhu included, has the rules-page plan (open item 20).
 - **The terms changed.** "Reliability test" replaces "reliable check", and "model+system" names one model in one system. Every legend now says that a bold figure passes the reliability test before the Holm adjustment.
@@ -109,20 +109,20 @@ Joseph Catanzarite ruled on the Holm question of open item 11 on 15 November 202
 
 ### 42. With only the game situation, both Tev1 models always try for a first down
 
-Joseph Catanzarite ran `colab/nfl_tev1_colab.ipynb` on a Colab L4 card on 14 November, at commit b31fdfd, after a pilot, a small trial run of 60 prompts. Four models each scored the same 2,256 prompts as Nimble. They are Tev1 4B and Tev1 0.8B, and Qwen3.5-4B and Qwen3.5-0.8B, the models Together AI retrained them from. `colab/score_tev1.py` writes `results/tev1_scores.md` from the run files in `results/colab_tev1/`, copied unchanged from the run's Drive folder.
+Joseph Catanzarite ran `colab/nfl_tev1_colab.ipynb` on a Colab L4 card on 14 November, at commit b31fdfd, after a pilot, a small trial run of 60 prompts. Four models each scored the same 2,256 prompts as Nimble. They are Tev1 4B and Tev1 0.8B, and Qwen3.5-4B and Qwen3.5-0.8B, the models Together AI retrained them from. [`colab/score_tev1.py`](colab/score_tev1.py) writes [`results/tev1_scores.md`](results/tev1_scores.md) from the run files in `results/colab_tev1/`, copied unchanged from the run's Drive folder.
 
 - **Every prompt gave a valid choice, in the models' own format.** All 9,024 prompts gave one, and on every prompt each model's most probable next token was an option letter. On 288 prompts two actions tied for the top probability, and every tie went to the action listed first.
 - **With only the game situation, both Tev1 models try for a first down on all 200 test plays.** So each gives up 2.57 points, exactly what the rule "always try for a first down" gives up. Their base models give up 2.58 (Qwen3.5-4B) and 2.65 (Qwen3.5-0.8B). None of the four is reliable in system B.
 - **With the success probabilities, Tev1 4B is no better than its base model.** In system C, Tev1 4B gives up 0.75 (95% range 0.47 to 1.11) and Qwen3.5-4B 0.67 (0.38 to 1.02), and neither is reliable. Tev1 0.8B still tries for a first down on 199 of the 200 plays and gives up 2.55.
 - **With the win probabilities, Tev1 0.8B beats its base model.** In system D, Tev1 0.8B gives up 0.49 and is reliable, while Qwen3.5-0.8B gives up 1.24 and is not. Paired by play, Tev1 0.8B minus its base model is -0.75 (-1.16 to -0.34), p < 0.001. The other five differences have p = 1.000. Both 4B models give up 0.00 in D.
 - **The retraining makes the choices depend far less on the order of the actions.** In system B, Tev1 4B picks the same action in every order on 217 of the 300 plays, against 51 for its base model. Tev1 0.8B does so on 296, against 140. Balanced for order and re-averaged to the real mix of 2026 plays, Tev1 4B gives up 1.65 in B. Its base model gives up 2.51, and neither is reliable. In C both are reliable, at 0.70 and 0.59.
-- **The Holm adjustment runs over each table's own results.** Table 1 adjusts the reliable check over its 12 results, and Table 3 adjusts the 6 differences, as `results/nimble_scores.md` adjusts its own tables.
+- **The Holm adjustment runs over each table's own results.** Table 1 adjusts the reliable check over its 12 results, and Table 3 adjusts the 6 differences, as [`results/nimble_scores.md`](results/nimble_scores.md) adjusts its own tables.
 - **Each Tev1 model runs at its base model's speed and energy.** The median prompt took 0.138 seconds for Tev1 4B, 0.137 for Qwen3.5-4B and 0.099 for both 0.8B models. Per 1,000 decisions, the card used 2.8 Wh for each 4B model and 1.5 Wh for each 0.8B model. The Colab session took 0.50 hours and cost $0.098.
-- **The results page and the table of all replies now include the run.** `results/at_a_glance.md` adds the four models, and `results/all_replies.csv` holds 81,830 rows from 42 run files.
+- **The results page and the table of all replies now include the run.** [`results/at_a_glance.md`](results/at_a_glance.md) adds the four models, and [`results/all_replies.csv`](results/all_replies.csv) holds 81,830 rows from 42 run files.
 
 ### 41. A second labeler agrees with the judge on 20 of 27 sheet-2 reasons, and with the first labeler on 21
 
-Louis Pierre labeled judge sheet 2 a second time on 13 November, independently, in `judge/labels_sheet_2_second.csv` (open item 6). Each label names the action a reason argues for, or "unclear". `judge/score_judge.py` now scores the second copy in `results/judge_scores.md`, and `hand_labels.json` names both labelers.
+Louis Pierre labeled judge sheet 2 a second time on 13 November, independently, in [`judge/labels_sheet_2_second.csv`](judge/labels_sheet_2_second.csv) (open item 6). Each label names the action a reason argues for, or "unclear". [`judge/score_judge.py`](judge/score_judge.py) now scores the second copy in [`results/judge_scores.md`](results/judge_scores.md), and [`hand_labels.json`](hand_labels.json) names both labelers.
 
 - **The counts cover the 27 reasons from models still in the study.** Llama 3.2 1B wrote the other 23 of the 50, and every check leaves out a retired model (Terms: retired models; entry 27). Its share is large because sheet 2 holds every reason the judge flagged as arguing for another action or as unclear. Llama 3.2 1B wrote 18 of those 29 flagged reasons, from only 374 of the 3,068 valid replies.
 
@@ -138,35 +138,35 @@ Louis Pierre labeled judge sheet 2 a second time on 13 November, independently, 
 
 ### 40. Each call now keeps its OpenRouter ID and two of OpenRouter's own times
 
-Lu Zhu asked on 13 November which latency figures to keep with our results, and left the choice to Joseph Catanzarite. OpenRouter keeps its own record of every call. Its documentation lists three times in milliseconds, `latency`, `generation_time` and `moderation_latency`, but does not say what each one measures. On 14 November `openrouter_times/latency_probe.py` sent three calls to find out, all on play c01 in system C with seed 1. Its results are in `openrouter_times/probe_2026-11-14.json`, and the three calls cost $0.0004. A streamed call sends the reply in pieces as the model writes it, so our clock can time the first piece.
+Lu Zhu asked on 13 November which latency figures to keep with our results, and left the choice to Joseph Catanzarite. OpenRouter keeps its own record of every call. Its documentation lists three times in milliseconds, `latency`, `generation_time` and `moderation_latency`, but does not say what each one measures. On 14 November [`openrouter_times/latency_probe.py`](openrouter_times/latency_probe.py) sent three calls to find out, all on play c01 in system C with seed 1. Its results are in [`openrouter_times/probe_2026-11-14.json`](openrouter_times/probe_2026-11-14.json), and the three calls cost $0.0004. A streamed call sends the reply in pieces as the model writes it, so our clock can time the first piece.
 
 | Call | Our clock | OpenRouter's latency | OpenRouter's generation_time |
 |---|---|---|---|
-| Ministral 8B, sent as `run_trial.py` sends it | whole wait 1.204 s | 348 ms | 854 ms |
+| Ministral 8B, sent as [`run_trial.py`](run_trial.py) sends it | whole wait 1.204 s | 348 ms | 854 ms |
 | Ministral 8B, streamed | first piece 0.499 s; whole wait 1.276 s | 334 ms | 1,021 ms |
 | Gemma 4 26B A4B, reasoning on, streamed | first thinking piece 0.567 s; first answer piece 30.226 s; whole wait 32.360 s | 240 ms | 29,943 ms |
 
 - **`latency` is the wait for the first piece of output, thinking included.** In the two streamed calls our clock saw the first piece 0.17 and 0.33 seconds later, about one trip between us and OpenRouter. For Gemma 4 the latency was 0.24 seconds, but the answer began 30.2 seconds in. So it does not give the time to the recommendation.
 - **`generation_time` covers OpenRouter's whole handling of the call, and it overlaps `latency`.** In the second call the two add up to 1.355 seconds, more than the 1.276 seconds our clock measured, so one cannot follow the other. Our clock read 0.35 and 0.26 seconds more than `generation_time` in the two Ministral calls. In the Gemma call the gap was 2.4 seconds, and three calls cannot explain it.
-- **The runner now saves the reply's ID and those two times.** `run_trial.py` keeps `generation_id` in each record. After the last call of a run on OpenRouter, it reads OpenRouter's record of each call and adds `openrouter_latency_ms` and `openrouter_generation_time_ms`. The lookups cost nothing and come after the run, so the run takes no longer. `moderation_latency` was empty on all three calls, and the runner does not save it. The judge and the date test call OpenRouter with their own code and save neither time.
+- **The runner now saves the reply's ID and those two times.** [`run_trial.py`](run_trial.py) keeps `generation_id` in each record. After the last call of a run on OpenRouter, it reads OpenRouter's record of each call and adds `openrouter_latency_ms` and `openrouter_generation_time_ms`. The lookups cost nothing and come after the run, so the run takes no longer. `moderation_latency` was empty on all three calls, and the runner does not save it. The judge and the date test call OpenRouter with their own code and save neither time.
 - **Records written before 14 November hold no ID.** So the runner cannot read OpenRouter's times for them, and their whole wait per call, `elapsed_s`, stays their latency figure.
 - **Reasoning tokens measure the thinking, and the runner already saved them.** The Gemma call wrote 853 reasoning tokens of its 930 output tokens, the same 853 that OpenRouter's record gives. The calls do not stream, so the study records neither the time to the recommendation nor the time the answer took to stream.
 
 ### 39. Every table of the results page and its five sources is now also a CSV file
 
-Lu Zhu asked on 14 November for every generated table as a CSV file, named after the script that makes it. Joseph Catanzarite agreed the names and the columns the same day. `table_csvs.py` reads each table of a registered results page and writes it to `results/tables/`. Each of the six scripts below calls it right after it writes its page.
+Lu Zhu asked on 14 November for every generated table as a CSV file, named after the script that makes it. Joseph Catanzarite agreed the names and the columns the same day. [`table_csvs.py`](table_csvs.py) reads each table of a registered results page and writes it to `results/tables/`. Each of the six scripts below calls it right after it writes its page.
 
-- **Each name starts with the script's name.** The table's heading follows, in lowercase words joined by underscores. Table 1 of the results page becomes `build_at_a_glance_language_models.csv`. The name leaves out a leading "Table N.", and several tables under one heading get numbers.
+- **Each name starts with the script's name.** The table's heading follows, in lowercase words joined by underscores. Table 1 of the results page becomes [`build_at_a_glance_language_models.csv`](results/tables/build_at_a_glance_language_models.csv). The name leaves out a leading "Table N.", and several tables under one heading get numbers.
 - **A packed cell splits into four columns.** In "**0.58 (0.32 to 0.92)**", 0.58 is the figure, 0.32 to 0.92 its 95% range, and the bold marks it reliable. The CSV gives figure, range low, range high and reliable (yes or no). Bold means reliable on every page that uses it, and a table without bold gets no reliable column. Other cells keep their text, such as "430 of 600" or "yes (p < 0.001)".
-- **The CSV keeps the page's figures.** `table_csvs.py` makes it from the Markdown table, so the two cannot disagree, and its figures carry the page's rounding.
-- **Six pages now have CSV files, for 28 tables.** They are `at_a_glance.md`, `scores_200.md`, `nimble_scores.md`, `rules_2026_score.md`, `gemma4_colab_scores.md` and `real_mix_scores.md`. The other 31 pages of `results/` hold 96 tables and have no CSV yet (open item 22).
-- **A test guards the files.** `tests/test_table_csvs.py` fails when a registered page's CSV is missing, out of date or left over from an old table. It also fails when one of the six scripts stops writing its CSV files.
+- **The CSV keeps the page's figures.** [`table_csvs.py`](table_csvs.py) makes it from the Markdown table, so the two cannot disagree, and its figures carry the page's rounding.
+- **Six pages now have CSV files, for 28 tables.** They are [`at_a_glance.md`](results/at_a_glance.md), [`scores_200.md`](results/scores_200.md), [`nimble_scores.md`](results/nimble_scores.md), [`rules_2026_score.md`](results/rules_2026_score.md), [`gemma4_colab_scores.md`](results/gemma4_colab_scores.md) and [`real_mix_scores.md`](results/real_mix_scores.md). The other 31 pages of `results/` hold 96 tables and have no CSV yet (open item 22).
+- **A test guards the files.** [`tests/test_table_csvs.py`](../../tests/test_table_csvs.py) fails when a registered page's CSV is missing, out of date or left over from an old table. It also fails when one of the six scripts stops writing its CSV files.
 
 ## 13 November 2026
 
 ### 38. A runner for Together AI's Tev1 decision models
 
-Joseph Catanzarite approved a Colab run of Together AI's two decision models, Tev1 4B and Tev1 0.8B, on 13 November. Beside them run the Qwen3.5 models that Together AI retrained them from. `colab/run_tev1.py` scores the prompts, and `colab/make_tev1_notebook.py` builds `colab/nfl_tev1_colab.ipynb`. Nothing has run yet.
+Joseph Catanzarite approved a Colab run of Together AI's two decision models, Tev1 4B and Tev1 0.8B, on 13 November. Beside them run the Qwen3.5 models that Together AI retrained them from. [`colab/run_tev1.py`](colab/run_tev1.py) scores the prompts, and [`colab/make_tev1_notebook.py`](colab/make_tev1_notebook.py) builds `colab/nfl_tev1_colab.ipynb`. Nothing has run yet.
 
 - **Tev1 is a full retraining, not an add-on.** The repositories `togethercomputer/Tev1-4B-experimental` and `togethercomputer/Tev1-0.8B-experimental` hold complete weights for Qwen3.5-4B and Qwen3.5-0.8B. They hold no helper code and no checksums. The Ollama page of 30 September 2026 calls them adapters, but the repositories' files show otherwise.
 - **One method scores all four models.** Each prompt is the chat the Tev1 model cards ask for. It holds their system instruction, then the play, the question and the actions under the letters A, B and C. The runner reads each letter's probability as the first word of the reply and takes the most probable, as Nimble's helper does. It also counts the prompts on which a model's most probable next word is not a letter.
@@ -176,7 +176,7 @@ Joseph Catanzarite approved a Colab run of Together AI's two decision models, Te
 
 ### 37. Nimble beats its base model on the game situation alone, and loses to it with the success probabilities
 
-Joseph Catanzarite ran the Nimble notebook on a Colab L4 card on 13 November. The run used commit 83381ad, and `colab/run_nimble.py` is the same file at 775f62a. `colab/score_nimble.py` writes `results/nimble_scores.md`. The run's files are in `results/colab_nimble/`, copied unchanged from its Drive folder. Nimble and its base model, Qwen3.5-9B with the adapter switched off, each scored 2,256 prompts once, and every prompt gave a valid choice.
+Joseph Catanzarite ran the Nimble notebook on a Colab L4 card on 13 November. The run used commit 83381ad, and [`colab/run_nimble.py`](colab/run_nimble.py) is the same file at 775f62a. [`colab/score_nimble.py`](colab/score_nimble.py) writes [`results/nimble_scores.md`](results/nimble_scores.md). The run's files are in `results/colab_nimble/`, copied unchanged from its Drive folder. Nimble and its base model, Qwen3.5-9B with the adapter switched off, each scored 2,256 prompts once, and every prompt gave a valid choice.
 
 - **With only the game situation, Nimble gives up less than its base model.** In system B, Nimble gives up 2.26 points (95% range 1.59 to 3.04) and its base model 2.95 (2.18 to 3.79). Paired by play, Nimble minus base is -0.68 (-1.13 to -0.26), with a Holm-adjusted p of 0.002 over the three systems. Neither is reliable in B.
 - **With the success probabilities, Nimble gives up more.** In system C, Nimble gives up 1.14 (0.76 to 1.55) and is not reliable. Its base model gives up 0.58 (0.35 to 0.84) and is reliable, with a Holm-adjusted p of 0.008 over the six results. Nimble minus base is +0.56 (0.25 to 0.91), p = 0.002. In system D both give up 0.00.
@@ -184,33 +184,33 @@ Joseph Catanzarite ran the Nimble notebook on a Colab L4 card on 13 November. Th
 - **Balanced for order, the picture holds.** Nimble gives up 2.32 in B and 1.30 in C, and its base model 2.53 and 1.04. Re-averaged to the real mix with the between plays, both are reliable in C, at 0.71 and 0.73. Neither is reliable in B, at 1.86 and 1.58.
 - **Nimble keeps its choice across orders more often.** It picks the same action in every order on 247 of the 300 plays in B and 233 in C. Its base model does so on 241 and 183. On 92 of the 4,512 prompts two actions tie for the top probability, and every tie goes to the action listed first.
 - **Each choice takes about a fifth of a second and very little energy.** The median prompt takes 0.214 seconds for Nimble and 0.230 for its base model. Each decision uses about 0.002 Wh above the card's idle power, against 0.041 Wh for Gemma 4 26B A4B on an A100 (entry 29). In all, the card used about 0.004 Wh per decision for each model, against 0.051 Wh for Gemma 4 26B A4B. The Colab session, model loading included, took 0.66 hours and cost $0.129 at the rate that `colab/nfl_nimble_colab.ipynb` read in its step 1. The card's memory peaked at 18,732 MiB of 23,034.
-- **Each prompt ran once, with no seeds.** Each figure has one value per play, where the OpenRouter runs average three seeds. The rows join `results/all_replies.csv` (entry 36), which now holds 72,746 rows from 33 run files.
+- **Each prompt ran once, with no seeds.** Each figure has one value per play, where the OpenRouter runs average three seeds. The rows join [`results/all_replies.csv`](results/all_replies.csv) (entry 36), which now holds 72,746 rows from 33 run files.
 
 ### 36. Every model reply of the study is now in one CSV file
 
-Lu Zhu asked on 13 November for the raw results of the experiments in one CSV file. `all_replies/build_all_replies.py` writes `results/all_replies.csv`, and `all_replies/README.md` says what each column holds. `results/all_replies_runs.md` counts each run's rows.
+Lu Zhu asked on 13 November for the raw results of the experiments in one CSV file. [`all_replies/build_all_replies.py`](all_replies/build_all_replies.py) writes [`results/all_replies.csv`](results/all_replies.csv), and [`all_replies/README.md`](all_replies/README.md) says what each column holds. [`results/all_replies_runs.md`](results/all_replies_runs.md) counts each run's rows.
 
 - **The file holds 68,204 rows, one per call, from 24 run files.** Of these, 66,206 are valid replies, from 15 model names. Each row gives the play, its game situation, the model's choice, the win probability it gives up, and the call's tokens, time and cost.
 - **Two run files are not read, because later files hold copies of their calls.** The 3,150 calls of `trial.jsonl` are the small models' rows of `trial_200.jsonl` on c01 to c50, with the same timestamps. The 600 calls of `trial_large.jsonl` are rows of `trial_large_200.jsonl` in the same way. Reading both would count 3,750 calls twice, so the build stops if any call appears twice.
-- **The build checks itself against the scorers.** The small models' rows on c01 to c50 equal `results/scored_calls.csv`, and the rows behind `results/scores_200.md` equal `results/scored_calls_200.csv`. Two more runs match their published figures by hand. On Colab, Gemma 4 26B A4B gives up 0.35, 0.31 and 0.00 in systems B, C and D. With the actions reversed on OpenRouter, it gives up 0.24 and 0.22 in B and C.
+- **The build checks itself against the scorers.** The small models' rows on c01 to c50 equal [`results/scored_calls.csv`](results/scored_calls.csv), and the rows behind [`results/scores_200.md`](results/scores_200.md) equal [`results/scored_calls_200.csv`](results/scored_calls_200.csv). Two more runs match their published figures by hand. On Colab, Gemma 4 26B A4B gives up 0.35, 0.31 and 0.00 in systems B, C and D. With the actions reversed on OpenRouter, it gives up 0.24 and 0.22 in B and C.
 - **The same model, play, condition and seed can appear in more than one run.** For example, the usual-order run of 11 November repeats calls of the small models' run. A figure must name its runs before it averages rows. Qwen 2.5 7B's OpenRouter rows keep their own run name, because the scores use its Colab run.
 - **The file leaves out each reply's reason and full text,** which stay in the run files. It also leaves out the date test, the baselines that use no language model, and Nimble, whose run is not yet scored.
 
 ### 35. The program that follows the rules page gives up 0.24 points on the 300 plays of 2026
 
-Joseph chose on 13 November to score the program once on both sets of 2026 plays. They are the 200 test plays and the 100 between plays. `rules_page/score_rules_2026.py` holds the scorer, and `results/rules_2026_score.md` holds the figures. The scorer went into the repository in commit 74d47fe, before it ran. The result followed in the next commit.
+Joseph chose on 13 November to score the program once on both sets of 2026 plays. They are the 200 test plays and the 100 between plays. [`rules_page/score_rules_2026.py`](rules_page/score_rules_2026.py) holds the scorer, and [`results/rules_2026_score.md`](results/rules_2026_score.md) holds the figures. The scorer went into the repository in commit 74d47fe, before it ran. The result followed in the next commit.
 
 - **On the 200 test plays, the program gives up 0.26 points (95% range 0.09 to 0.51).** It picks nfl4th's best action on 86% of them. On the 100 between plays it gives up 0.21 (0.09 to 0.35) and picks the best on 91%. On all 300 it gives up 0.24 (0.13 to 0.41).
 - **The rules held up on 2026.** The 2026 sets hold 100 close, 100 between and 100 clear plays, a different mix from a season's. Weighted to that mix, the 2025 figures predict 0.29 points, and the 2026 plays gave 0.24. On clear plays the program gave up 0.28 in 2026, against 0.46 in 2025.
 - **Among the language models scored so far with only the game situation, only Claude Opus 5.5 gives up fewer points on the 200 test plays.** It gives up 0.16, and GPT-5.6 Sol 0.28 (system E). The best small model in system B, Gemma 4 26B A4B, gives up 0.33. The six small non-reasoning models average 2.28. The coaches' real choices give up 0.38 on the 186 plays where their choice was offered, and the trained gradient-boosted trees 0.09. No test of chance compared these figures.
 - **Rules 4 and 1 cost the most points.** Rule 4 decides 93 of the 300 plays and gives up 0.31 per play. Rule 1 decides 53 and gives up 0.43 per play. Rules 2 and 5 give up 0.07 and 0.11.
 - **The figure shows what a model would score by following every rule exactly.** A model that reads the rules page may misread a rule or ignore one. The pilot, a small trial run with the rules page in the system B prompt, measures how close each model comes to the program's figures.
-- **The scorer reads the answer key as the model scorer does.** Always trying for the first down gives up 2.57 on the 200 test plays, the same figure as in `results/scores_200.md`.
+- **The scorer reads the answer key as the model scorer does.** Always trying for the first down gives up 2.57 on the 200 test plays, the same figure as in [`results/scores_200.md`](results/scores_200.md).
 - **No model has read the rules page yet.** Lu Zhu sees the plan first (open item 20).
 
 ### 34. Joseph approved a revised rules page, and a test freezes it
 
-`rules_page/rules_page.txt` holds the text, and `tests/test_nfl_rules_page.py` pins its SHA-256 hash, a fingerprint of the file's text. The same test pins the program that follows the rules, `rules_choice()` in `rules_page/rules_evidence.py`, so the two cannot drift apart. `results/rules_evidence.md` holds the figures.
+[`rules_page/rules_page.txt`](rules_page/rules_page.txt) holds the text, and [`tests/test_nfl_rules_page.py`](../../tests/test_nfl_rules_page.py) pins its SHA-256 hash, a fingerprint of the file's text. The same test pins the program that follows the rules, `rules_choice()` in [`rules_page/rules_evidence.py`](rules_page/rules_evidence.py), so the two cannot drift apart. [`results/rules_evidence.md`](results/rules_evidence.md) holds the figures.
 
 - **Joseph withdrew his approval of the first draft on 13 November.** Rule 4 said that trying was "a close second", which reported how often trying was best, not by how much. Rule 3 said a long field goal "usually misses". The 30% behind that claim was nfl4th's estimated chance that a kick would be good, averaged over plays where teams almost never kicked.
 - **Real kicks did better than that estimate.** In 2025, teams tried 48 kicks of 58 to 67 yards, and 28 were good.
@@ -222,16 +222,16 @@ Joseph chose on 13 November to score the program once on both sets of 2026 plays
 
 ### 33. Two ideas from Joseph, and where each went
 
-The evidence for the first idea is in `results/rules_evidence.md` (entry 32). The facts about the two models come from their model card and repository, which this repository does not copy. On 12 November Joseph Catanzarite proposed two ideas. The first was to give a small model text on fourth-down logic from before the 2026 season, to see whether its choices improve. The second was to try open-weights models built for decisions.
+The evidence for the first idea is in [`results/rules_evidence.md`](results/rules_evidence.md) (entry 32). The facts about the two models come from their model card and repository, which this repository does not copy. On 12 November Joseph Catanzarite proposed two ideas. The first was to give a small model text on fourth-down logic from before the 2026 season, to see whether its choices improve. The second was to try open-weights models built for decisions.
 
 - **The first idea became the rules page.** Joseph meant the rules to come from NFL play-by-play data, and entry 32 checks them on 2014 to 2025. Kaggle's NFL play-by-play sets, searched on 12 November, cover 2004 to the present, 2009 to 2016 and 2017 to 2024, and the Big Data Bowl adds player tracking. From 2014 on, they hold no play our files lack. Their earlier seasons do not help, because the rules need nfl4th's estimates, and those start in 2014.
 - **Nimble is a small add-on to Qwen3.5-9B.** Its model card, read on 12 November, describes Bespoke-Nimble-9B as a LoRA adapter: a small set of added weights trained on top of Qwen3.5-9B. It is under the Apache 2.0 licence and runs with transformers and PEFT. It scores the allowed answer tokens without reasoning, and it takes prompts of up to 8,192 tokens.
 - **OpenJev is a server that answers in Jev's format.** Its repository, read on 12 November, says it serves DiffusionGemma 26B-A4B by default. That model has 26 billion weights, of which 4 billion are active, and it runs through vLLM on a card of at least 24 GB.
-- **Joseph approved a Colab notebook on 13 November that compares Nimble with Qwen3.5-9B.** In system B, Qwen3.5-9B gives up 0.99 points with reasoning on, at a median of 200 seconds per call (entry 26). With reasoning off it gives up 1.67. Its median call then takes 4.2 seconds over systems B, C and D (`results/scores_200.md`).
+- **Joseph approved a Colab notebook on 13 November that compares Nimble with Qwen3.5-9B.** In system B, Qwen3.5-9B gives up 0.99 points with reasoning on, at a median of 200 seconds per call (entry 26). With reasoning off it gives up 1.67. Its median call then takes 4.2 seconds over systems B, C and D ([`results/scores_200.md`](results/scores_200.md)).
 
 ### 32. The draft rules page holds on the 11 seasons it was not written from
 
-`rules_page/rules_evidence.py` writes `results/rules_evidence.md`. The rules page is a pilot for system B, drafted on 12 November. It holds six fourth-down rules in words, written from nfl4th's best actions on the 3,355 plays of 2025 that the trained-model baseline learns from. Joseph Catanzarite asked for the rules to come from play-by-play data. On 13 November he chose our own files over Kaggle's play-by-play sets, which hold no play our files lack. So the check uses nfl4th's published estimates for 2014 to 2025 and each season's play-by-play file. No 2026 play is used.
+[`rules_page/rules_evidence.py`](rules_page/rules_evidence.py) writes [`results/rules_evidence.md`](results/rules_evidence.md). The rules page is a pilot for system B, drafted on 12 November. It holds six fourth-down rules in words, written from nfl4th's best actions on the 3,355 plays of 2025 that the trained-model baseline learns from. Joseph Catanzarite asked for the rules to come from play-by-play data. On 13 November he chose our own files over Kaggle's play-by-play sets, which hold no play our files lack. So the check uses nfl4th's published estimates for 2014 to 2025 and each season's play-by-play file. No 2026 play is used.
 
 - **The script reproduces the 2025 figures.** It counts the same 3,355 plays and the same plays under each rule. The program that follows the rules gives up 0.27 points, a fixed rule 0.63 and always trying 1.59, as the draft says. The fixed rule tries only on 4th and 1, kicks a field goal at the opponent's 40 or closer, and punts elsewhere.
 - **On 2014 to 2024, the program gives up 0.25 points.** Those 35,774 plays were not used to write the rules. Season by season, it gives up 0.22 to 0.29. The fixed rule gives up 0.56 and always trying 1.54. So the in-sample 0.27 overstates the rules only a little.
@@ -241,7 +241,7 @@ The evidence for the first idea is in `results/rules_evidence.md` (entry 32). Th
 
 ### 31. The between plays, and each model's score re-averaged to real 2026 games
 
-`cases_between/` holds 100 between plays, and `real_mix/score_real_mix.py` writes `results/real_mix_scores.md`. On 13 November Joseph Catanzarite concluded that the study design should not have left out the plays between close and clear. Real 2026 games not nearly decided hold 1,542 fourth downs: 851 close, 538 between and 153 clear. The 200 test plays hold 100 close and 100 clear. So a plain average gives clear plays half the weight, against 10% in real games, and gives between plays none.
+`cases_between/` holds 100 between plays, and [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py) writes [`results/real_mix_scores.md`](results/real_mix_scores.md). On 13 November Joseph Catanzarite concluded that the study design should not have left out the plays between close and clear. Real 2026 games not nearly decided hold 1,542 fourth downs: 851 close, 538 between and 153 clear. The 200 test plays hold 100 close and 100 clear. So a plain average gives clear plays half the weight, against 10% in real games, and gives between plays none.
 
 - **The between plays follow the rules of the 200.** `cases/build_cases.py --plays between` draws 50 plays with two actions and 50 with three, with IDs b01 to b100. Of the 538 between plays, 504 are eligible. The 100 come from 68 games, and 55 of those games also give plays to the 200. The 50-play and 200-play files rebuild byte for byte.
 - **Four models answered them.** Joseph chose Gemma 3 4B, Llama 3.1 8B, Ministral 8B and Gemma 4 26B A4B. He left out Llama 3.2 3B and Command R7B, which score close to always trying for a first down. Llama 3.2 3B's host had also refused most calls in 3 of 5 earlier runs. Their 200-play figures stay.
@@ -257,7 +257,7 @@ The evidence for the first idea is in `results/rules_evidence.md` (entry 32). Th
 
 ### 30. On the models still in the study, the larger judge is the more accurate
 
-Joseph Catanzarite labeled judge sheet 3 on 12 November (`hand_labels.json`). `judge/weaker_judge_sheet.py --score` writes `results/weaker_judge_sheet_3_scores.md`. Llama 3.2 1B left the study's figures (entries 16 and 27), so the scores leave its reasons out.
+Joseph Catanzarite labeled judge sheet 3 on 12 November ([`hand_labels.json`](hand_labels.json)). `judge/weaker_judge_sheet.py --score` writes [`results/weaker_judge_sheet_3_scores.md`](results/weaker_judge_sheet_3_scores.md). Llama 3.2 1B left the study's figures (entries 16 and 27), so the scores leave its reasons out.
 
 - **Llama 3.2 1B's reasons took 43 of the 150 hand labels.** Sheet 3 holds 13 of them, and 8 are among the 9 reasons that only gpt-oss-20b flags. The script that drew sheet 3 took replies from all seven models. Its commit came 11.5 hours after entry 16 took Llama 3.2 1B out of the group averages. Joseph ruled that labeling a cut model's reasons wastes effort, and Terms now holds that rule. He chose not to label replacements, because every unlabeled reason from the models still in the study is one that both judges accept.
 - **On the models still in the study, the hand labels side with gpt-oss-120b on 5 of the 6 disagreements.** Those models gave 2,694 valid 50-play replies. The two judges give different yes/no answers on 6 of them, and all 6 have hand labels. With Llama 3.2 1B's reasons, the 18 disagreements split 9 to 9.
@@ -267,7 +267,7 @@ Joseph Catanzarite labeled judge sheet 3 on 12 November (`hand_labels.json`). `j
 
 ### 29. Gemma 4 26B A4B with 4-bit weights stays reliable on Colab
 
-Joseph ran the notebook of entry 28 on 12 November, on a Colab A100 with 40 GB. He ran the 30-call pilot, then the 1,800 calls, with the community 4-bit weights. Every call gave a valid reply with thinking text. `colab/score_gemma4_colab.py` writes `results/gemma4_colab_scores.md`, and the run's files are in `results/colab_gemma4/`.
+Joseph ran the notebook of entry 28 on 12 November, on a Colab A100 with 40 GB. He ran the 30-call pilot, then the 1,800 calls, with the community 4-bit weights. Every call gave a valid reply with thinking text. [`colab/score_gemma4_colab.py`](colab/score_gemma4_colab.py) writes [`results/gemma4_colab_scores.md`](results/gemma4_colab_scores.md), and the run's files are in `results/colab_gemma4/`.
 
 - **The 4-bit model is reliable in all three systems, as the 16-bit model was.** It gives up 0.35 points (0.18 to 0.60) in B, 0.31 (0.20 to 0.44) in C and 0.00 in D. On OpenRouter the 16-bit model gave up 0.33, 0.23 and 0.00. After the Holm adjustment over the three systems, each reliable check has p < 0.001.
 - **The 4-bit weights change no result beyond luck.** Colab minus OpenRouter, paired by play, is +0.01 in B (p = 0.68) and +0.08 in C (p = 0.37). The two choose the same action on 547 of 599 calls in B, 534 of 600 in C and 599 of 599 in D. At temperature 0.7, two runs on one server also differ on some calls.
@@ -278,12 +278,12 @@ Joseph ran the notebook of entry 28 on 12 November, on a Colab A100 with 40 GB. 
 
 ### 28. The Colab notebook for Gemma 4 26B A4B
 
-Joseph approved the build on 12 November. `colab/make_gemma4_notebook.py` writes `colab/nfl_gemma4_colab.ipynb`. The notebook serves Gemma 4 26B A4B with vLLM, with thinking on, and runs `run_trial.py` against that server. Gemma 4 26B A4B is the only reasoning model reliable in both B and C, and finding A rests on it.
+Joseph approved the build on 12 November. [`colab/make_gemma4_notebook.py`](colab/make_gemma4_notebook.py) writes `colab/nfl_gemma4_colab.ipynb`. The notebook serves Gemma 4 26B A4B with vLLM, with thinking on, and runs [`run_trial.py`](run_trial.py) against that server. Gemma 4 26B A4B is the only reasoning model reliable in both B and C, and finding A rests on it.
 
 - **Each of two sets of weights writes its own results file.** The default is a community 4-bit build, `cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit`, at 17.2 GB. It fits the 24 GB limit for a 32 GB MacBook, but its page publishes no accuracy check against the 16-bit model. The other choice is Google's 16-bit weights, `google/gemma-4-26B-A4B-it`, at 51.6 GB. They match the OpenRouter replies but need an 80 GB card. Unsloth's documentation lists Google's quantization-aware 4-bit weights as GGUF files, the format of llama.cpp, and this notebook does not use them.
 - **The settings match the OpenRouter run.** The runner sends temperature 0.7, seeds 1 to 3 and at most 16,000 tokens, and the server adds none of the defaults in the download. Google recommends temperature 1.0 for Gemma 4, but the study keeps 0.7 so that the two runs compare.
-- **The runner switches thinking on in a new way for a local server.** vLLM does not read OpenRouter's reasoning field. So `run_trial.py` now sends `chat_template_kwargs` with `enable_thinking` to any server other than OpenRouter. Both sets of weights use Google's chat template. The preflight step stops when no reply carries thinking text.
-- **Every item of the Colab rule has a source.** `colab/gpu_monitor.py` samples the card's power and memory and the system memory once a second. `colab/colab_metrics.py` turns the samples, the records and the server's metrics page into the rule's figures. It subtracts idle power, measured for 60 seconds with the model loaded. The time to first token comes from the server's distribution, not from each call, and the results file says so.
+- **The runner switches thinking on in a new way for a local server.** vLLM does not read OpenRouter's reasoning field. So [`run_trial.py`](run_trial.py) now sends `chat_template_kwargs` with `enable_thinking` to any server other than OpenRouter. Both sets of weights use Google's chat template. The preflight step stops when no reply carries thinking text.
+- **Every item of the Colab rule has a source.** [`colab/gpu_monitor.py`](colab/gpu_monitor.py) samples the card's power and memory and the system memory once a second. [`colab/colab_metrics.py`](colab/colab_metrics.py) turns the samples, the records and the server's metrics page into the rule's figures. It subtracts idle power, measured for 60 seconds with the model loaded. The time to first token comes from the server's distribution, not from each call, and the results file says so.
 - **A pilot comes first.** Ten plays in the three systems with seed 1 make 30 calls. The full run makes 1,800.
 
 ### 27. Llama 3.2 1B gets no new calls
@@ -296,25 +296,25 @@ Joseph Catanzarite decided on 12 November 2026 to send Llama 3.2 1B no new calls
 
 Its earlier replies stay, and its own figures stay in every per-model table. On 12 November its calls cost about $0.09 of the day's $1.72. The order runs billed $0.02 for its 1,228 calls. The judging cost about $0.07 more, estimated from its share of the judge's tokens, 1.14 million of 19.3 million (5.9%).
 
-`run_trial.py` lists it in `RETIRED`, and a run sends a retired model calls only when `--models` names it. The date test skips it too. `results/order_balanced_bc.md` now gives the five-model row before the six-model row.
+[`run_trial.py`](run_trial.py) lists it in `RETIRED`, and a run sends a retired model calls only when `--models` names it. The date test skips it too. [`results/order_balanced_bc.md`](results/order_balanced_bc.md) now gives the five-model row before the six-model row.
 
 ### 26. The order test completed, and the 200-play rationales judged
 
-The evidence is in `results/order_balanced_bc.md`, which `position/score_balanced.py` writes; in `results/judge_200_scores.md`, from `judge/judge_200.py`; in `results/latency_200.md`, from `scores_200/latency_200.py`; and in `results/repeated_reasons_200.md`, from `reasons/repeated.py --plays 200`. The new runs are `results/trial_200_rotation2_bc.jsonl`, `results/trial_200_rotation3_bc.jsonl`, `results/trial_200_position_bc_gemma4.jsonl`, `results/judge_200.jsonl` and `results/weaker_judge_all.jsonl`. Joseph approved each run on 12 November. The runs of that day cost about $1.72 billed, by the key's usage before and after.
+The evidence is in [`results/order_balanced_bc.md`](results/order_balanced_bc.md), which [`position/score_balanced.py`](position/score_balanced.py) writes; in [`results/judge_200_scores.md`](results/judge_200_scores.md), from [`judge/judge_200.py`](judge/judge_200.py); in [`results/latency_200.md`](results/latency_200.md), from [`scores_200/latency_200.py`](scores_200/latency_200.py); and in [`results/repeated_reasons_200.md`](results/repeated_reasons_200.md), from `reasons/repeated.py --plays 200`. The new runs are `results/trial_200_rotation2_bc.jsonl`, `results/trial_200_rotation3_bc.jsonl`, `results/trial_200_position_bc_gemma4.jsonl`, `results/judge_200.jsonl` and `results/weaker_judge_all.jsonl`. Joseph approved each run on 12 November. The runs of that day cost about $1.72 billed, by the key's usage before and after.
 
 - **Balanced for order, the success probabilities still help the small models.** The six models answered B and C in rotations 2 and 3 of the three-action plays: 7,344 calls, $0.22 billed. Each play's figure is the mean of its per-order means (entry 23). C minus B is -0.60 points (95% range -0.90 to -0.30, p < 0.001) for the five models without Llama 3.2 1B. That is the group figure under entry 16; all six give -0.52 (-0.77 to -0.28). The usual order gave -0.68 and the reversed order -0.15, so the reversed test alone overstated the loss. Invalid replies leave the per-order means, so in an order where a model often fails, the other models weigh more.
 - **Ministral 8B is not reliable in C once the order is balanced.** It gives up 0.88 points (0.62 to 1.19). Finding B fails on a third check, after the Holm adjustment (entry 19) and the reversed order (entry 15). After Holm over the six models, the success probabilities' gain passes for Ministral 8B (-1.26), Llama 3.1 8B (-0.72) and Command R7B (-0.34).
 - **Llama 3.2 1B answers "kick" when the punt is listed first.** In rotation 3 it gave that invalid action on 204 calls: every play in both systems, all with seed 1. Llama 3.2 3B's host refused many calls with HTTP 429, and every refused call was sent again until it was answered.
 - **Gemma 4 26B A4B stays reliable in reverse order, so finding A stands.** It gives up 0.24 points (0.15 to 0.34) in B and 0.22 (0.15 to 0.32) in C reversed, against 0.33 and 0.23 in the usual order; all four one-sided p-values are under 0.001. Reversing changes it by -0.10 in B (p = 0.18) and 0.00 in C (p = 0.97). Its small gain from the success probabilities, -0.10 in the usual order, is -0.01 in reverse. The 1,200 calls cost $0.39.
 - **Nearly every 200-play rationale argues for the model's own choice.** gpt-oss-120b judged all 25,414 valid replies twice: 50,828 calls, of which 3 came back empty. Each model and system argues for its choice on 98% or more of valid replies, except Llama 3.2 1B in B at 90.5%. A wrong choice is one that gave up win probability, and in every group its rationale argues for it. The shares are 99.3% of 4,610 for the six small non-reasoning models without Llama 3.2 1B and 99.8% of 1,874 for the five reasoning models. The control gives 98.8% of 334, and the two large models 98.5% of 389. The judge reads only the visible rationale, so it does not see a reasoning model's hidden working.
-- **The smaller judge agrees with the larger on the 50 plays.** gpt-oss-20b judged all 3,068 valid 50-play replies once. The two judges give the same yes-or-no answer on 3,050. Each flags 29, and 9 are flagged by gpt-oss-20b alone. `judge/labels_sheet_3.csv` holds those 9 and 41 that both pass, for Joseph's hand labels (open item 2).
+- **The smaller judge agrees with the larger on the 50 plays.** gpt-oss-20b judged all 3,068 valid 50-play replies once. The two judges give the same yes-or-no answer on 3,050. Each flags 29, and 9 are flagged by gpt-oss-20b alone. [`judge/labels_sheet_3.csv`](judge/labels_sheet_3.csv) holds those 9 and 41 that both pass, for Joseph's hand labels (open item 2).
 - **Latency, over calls answered at the first attempt.** Ministral 8B in C takes a median of 1.38 seconds and a 90th percentile of 2.05. Qwen3.5-9B with reasoning on takes 200 and 457 seconds in B. Qwen 2.5 7B on Colab takes 0.64 seconds in C.
 - **Repeated rationales on the 200 plays.** Llama 3.2 1B repeats a rationale from another play on 32.9% of its valid replies, and on 59.8% with numbers masked. Qwen 2.5 7B does so on 11.4%, and the reasoning models almost never.
-- **The split by best action is now scripted.** `position/score_position.py` writes the table of entry 21 into `results/position_scores_bc.md`, and the numbers match.
+- **The split by best action is now scripted.** [`position/score_position.py`](position/score_position.py) writes the table of entry 21 into [`results/position_scores_bc.md`](results/position_scores_bc.md), and the numbers match.
 
 ### 25. Risk and reward labels for system G: what the 2025 data say
 
-The evidence is in `results/risk_label_tables.md`, which `risk_labels/risk_label_tables.py` writes from the 2025 season only. The 200 test plays are all from 2026, so none of them is used. Lu Zhu's system G adds a label of low, medium or high risk for each action to system C, and it is hers to build (entry 24). By 12 November Joseph had suggested a first rule to her: a field goal's risk follows the field position around 40 yards, and a try's risk follows it around 25 yards. On 12 November Joseph sent her this entry's tables in a note. The note also gave his rule for a try's reward and the option of three bins.
+The evidence is in [`results/risk_label_tables.md`](results/risk_label_tables.md), which [`risk_labels/risk_label_tables.py`](risk_labels/risk_label_tables.py) writes from the 2025 season only. The 200 test plays are all from 2026, so none of them is used. Lu Zhu's system G adds a label of low, medium or high risk for each action to system C, and it is hers to build (entry 24). By 12 November Joseph had suggested a first rule to her: a field goal's risk follows the field position around 40 yards, and a try's risk follows it around 25 yards. On 12 November Joseph sent her this entry's tables in a note. The note also gave his rule for a try's reward and the option of three bins.
 
 - **The field-goal rule fits.** nfl4th's estimated chance that the kick is good falls fastest around 40 yards from the opponent's goal line. It is 66% from 31 to 40 yards out, which means kicks of 48 to 57 yards. It is 30% from 41 to 50 yards out, or kicks of 58 to 67 yards. These are estimates for every play in the band, and on most of those plays nobody kicked. Corrected on 13 November: real 2025 kicks of 58 to 67 yards were good 28 times in 48 (entry 34).
 - **Field position hardly changes the chance of a first down.** That chance stays between 37% and 43% in every band of field position. It falls from 67% at 4th and 1 to 15% at 11 yards or more. So a try's risk label should come from yards to go.
@@ -356,7 +356,7 @@ Many tests pass more often by luck. Suppose 10 results each sat exactly at the c
 
 ### 21. Reversing the order removes the success probabilities' discrimination between plays
 
-This entry splits the runs of entries 15 and 17 by nfl4th's best action. We computed the split in the session of 11 November; `position/score_position.py` has written it since 12 November (entry 26).
+This entry splits the runs of entries 15 and 17 by nfl4th's best action. We computed the split in the session of 11 November; [`position/score_position.py`](position/score_position.py) has written it since 12 November (entry 26).
 
 On the 200 plays, trying for a first down is nfl4th's best action on 85, the punt on 62 and the field goal on 53. Among the 3,355 training plays of 2025, trying is best on 1,351, or 40%. So trying is not almost always right, and it is costly when wrong. Always trying gives up 2.57 points per play. Always taking the first action of the reversed order gives up 1.99.
 
@@ -375,13 +375,13 @@ In this table, "try" is the share of the six models' replies that try for a firs
 
 ### 20. Every hand-labeled set now names its labeler
 
-Joseph Catanzarite made every hand label so far: judge sheets 1 and 2 and facts sheets 1 and 2, 50 rows each, all committed on 10 November 2026. On 11 November he asked that every hand-labeled set record who labeled it. `hand_labels.json` now lists each set with its labeler, and `tests/test_nfl_hand_labels.py` fails when a labeled file is missing from that list.
+Joseph Catanzarite made every hand label so far: judge sheets 1 and 2 and facts sheets 1 and 2, 50 rows each, all committed on 10 November 2026. On 11 November he asked that every hand-labeled set record who labeled it. [`hand_labels.json`](hand_labels.json) now lists each set with its labeler, and [`tests/test_nfl_hand_labels.py`](../../tests/test_nfl_hand_labels.py) fails when a labeled file is missing from that list.
 
-- **The second labels for judge sheet 2 have no labeler yet.** Lu Zhu declined on 11 November, because she does not know enough about football. The blank copy, `judge/labels_sheet_2_second.csv`, waits for another person.
+- **The second labels for judge sheet 2 have no labeler yet.** Lu Zhu declined on 11 November, because she does not know enough about football. The blank copy, [`judge/labels_sheet_2_second.csv`](judge/labels_sheet_2_second.csv), waits for another person.
 
 ### 19. The Phase 3 results after the Holm adjustment
 
-The evidence is in `results/scores_200.md`, which `scores_200/score_200.py` writes. Lu Zhu asked on 11 November whether the 95% ranges of the Phase 3 report are Holm adjusted. They are not. The Phase 2 report applied the adjustment to its differences, but the 200-play scorer reported ranges only, and the Phase 3 report listed this as limit 6. The scorer now gives Holm-adjusted p-values beside each range.
+The evidence is in [`results/scores_200.md`](results/scores_200.md), which [`scores_200/score_200.py`](scores_200/score_200.py) writes. Lu Zhu asked on 11 November whether the 95% ranges of the Phase 3 report are Holm adjusted. They are not. The Phase 2 report applied the adjustment to its differences, but the 200-play scorer reported ranges only, and the Phase 3 report listed this as limit 6. The scorer now gives Holm-adjusted p-values beside each range.
 
 - **Two of the nine changes from the success probabilities no longer pass.** The range of C minus B excludes zero for 9 of the 15 models, and 7 pass after the adjustment over those 15. Gemma 4 26B A4B (-0.10 points, adjusted p = 0.085) and Nemotron 3 Nano 30B A3B (+0.37, adjusted p = 0.123) do not.
 - **One of the fourteen reliable results no longer passes.** Of 43 model-and-system cells, 14 have their whole range under the critical value, and 13 pass after the adjustment over all 43. Ministral 8B in system C does not (0.58, range 0.32 to 0.92, adjusted p = 0.297). Phase 2 never adjusted the reliable test, so this part of the rule is new.
@@ -390,7 +390,7 @@ The evidence is in `results/scores_200.md`, which `scores_200/score_200.py` writ
 
 ### 18. With no data, the game redraws now say so
 
-Joseph asked on 11 November that the game-redraw functions in `ml_baseline/ml_baseline.py` fail gracefully on an empty list of results. Checking them showed a worse fault than a crash.
+Joseph asked on 11 November that the game-redraw functions in [`ml_baseline/ml_baseline.py`](ml_baseline/ml_baseline.py) fail gracefully on an empty list of results. Checking them showed a worse fault than a crash.
 
 - **Before the fix, no data could read as a significant result.** With no values, `game_p` returned 0.0, which the tables print as "p < 0.001". `game_range` returned "not a number" (NaN) for the mean and the 95% range, with warnings.
 - **Mismatched lists were cut short without a word.** When the list of values and the list of games had different lengths, the extra values were dropped.
@@ -399,16 +399,16 @@ Joseph asked on 11 November that the game-redraw functions in `ml_baseline/ml_ba
 
 ### 17. The date check: the usual order reproduces, so the order effect stands
 
-The evidence is in `results/position_date_check.md`, which `position/score_position.py` writes from `results/trial_200_usual_rerun_bc.jsonl`. The six models answered systems B and C again in the usual order on 11 November, the day of the reversed run: 7,200 calls, $0.17 billed. The earlier usual-order runs were made on 8 to 10 November.
+The evidence is in [`results/position_date_check.md`](results/position_date_check.md), which [`position/score_position.py`](position/score_position.py) writes from `results/trial_200_usual_rerun_bc.jsonl`. The six models answered systems B and C again in the usual order on 11 November, the day of the reversed run: 7,200 calls, $0.17 billed. The earlier usual-order runs were made on 8 to 10 November.
 
 - **The usual order reproduces.** Today's usual order minus the earlier one is -0.02 points (95% range -0.07 to 0.03) in B and -0.01 (-0.04 to 0.02) in C, for the six models. On the same play, system and seed, each model made the same choice on 92% to 99% of its replies.
 - **Run on the same day, the order still matters in B and not on average in C.** Reversed minus today's usual order is -0.41 (-0.71 to -0.14), p = 0.002, in B and +0.11 (-0.17 to 0.38), p = 0.46, in C. So the change of entry 15 comes from the order, not from the date.
 - **The success probabilities' gain reproduces in the usual order and mostly goes in reverse.** C minus B is -0.68 in the earlier usual order, -0.67 today and -0.15 (-0.37 to 0.07) in reverse order.
-- The p-values here and in `results/position_scores_bc.md` come from the same 10,000 game redraws as the 95% ranges (`game_p` in `ml_baseline/ml_baseline.py`). Llama 3.2 1B's B figure moved most between the dates, by -0.28 points; it is out of the group averages (entry 16).
+- The p-values here and in [`results/position_scores_bc.md`](results/position_scores_bc.md) come from the same 10,000 game redraws as the 95% ranges (`game_p` in [`ml_baseline/ml_baseline.py`](ml_baseline/ml_baseline.py)). Llama 3.2 1B's B figure moved most between the dates, by -0.28 points; it is out of the group averages (entry 16).
 
 ### 16. Llama 3.2 1B leaves the group averages
 
-Joseph Catanzarite decided on 11 November 2026 to leave Llama 3.2 1B out of the group averages, because its choices follow its random seed rather than the play (entry 11). Its own figures stay in every per-model table. `results/scores_200.md` and both position-test files now give the group rows without it beside the rows with it, which the Phase 3 report quotes.
+Joseph Catanzarite decided on 11 November 2026 to leave Llama 3.2 1B out of the group averages, because its choices follow its random seed rather than the play (entry 11). Its own figures stay in every per-model table. [`results/scores_200.md`](results/scores_200.md) and both position-test files now give the group rows without it beside the rows with it, which the Phase 3 report quotes.
 
 | Average of the small non-reasoning models, win probability given up per valid reply | With Llama 3.2 1B (seven models) | Without it (six models) |
 |---|---|---|
@@ -420,7 +420,7 @@ Leaving it out changes no conclusion of entries 13 and 15. In the position tests
 
 ### 15. Systems B and C with the actions reversed: the success probabilities' gain mostly goes
 
-The evidence is in `results/position_scores_bc.md`, which `position/score_position.py` writes from `results/trial_200_position_bc.jsonl`. The reversed prompts are in `position/cases_reordered.json`, written by `position/make_reordered.py`, which now also reverses system C's two success probabilities, so the field goal's chance comes first. The system B and D prompts in that file are unchanged, and the system D results of entry 13 reproduce exactly.
+The evidence is in [`results/position_scores_bc.md`](results/position_scores_bc.md), which [`position/score_position.py`](position/score_position.py) writes from `results/trial_200_position_bc.jsonl`. The reversed prompts are in [`position/cases_reordered.json`](position/cases_reordered.json), written by [`position/make_reordered.py`](position/make_reordered.py), which now also reverses system C's two success probabilities, so the field goal's chance comes first. The system B and D prompts in that file are unchanged, and the system D results of entry 13 reproduce exactly.
 
 The six small non-reasoning models that OpenRouter still serves answered systems B and C again with the actions in reverse order: 7,200 calls, $0.18 billed. The rule fixed before the results was that the order matters in a system when the six models' paired difference, reversed minus usual, has a 95% range that excludes zero.
 
@@ -437,12 +437,12 @@ Each check asks whether a model's rationale supports its decision. All four were
 
 - **Structured claims: paused.** The reply form would ask the model to list the claims behind its rationale, each tied to one line of the prompt, as in the oil-well study's claims checks. A claim might read `{"claim": "We trail by 7 points", "uses": "score"}`. A program could then check every claim against the prompt, and a claim tied to no line would count as unsupported. On the 50 plays, the estimate was under $0.10 for the seven small non-reasoning models and about $4 more for the two large models. The risk is that a new reply form changes the decisions, as the reason-first rerun showed, and Llama 3.2 1B may break the format. It waits, with the change-the-situation test, until the work due on 19 November is done.
 - **Change the situation: paused.** The test changes one fact on each play, such as the score, so that nfl4th's best action changes. The models then answer again, and the test asks whether the decision and the rationale change sensibly. Each changed play needs new win probabilities from nfl4th. On 50 plays, the estimate was about a day of work, under $1 for the seven small non-reasoning models and about $4 more for the two large models. It waits on the same terms as structured claims.
-- **Repeated rationales: done on 50 plays.** A rationale that appears word for word on different plays cannot be about any one play. On the 50 plays, 64 of Llama 3.2 1B's 374 valid replies repeat a rationale it gave on another play. Llama 3.1 8B, Ministral 8B and both large models repeat none. The count is in `results/repeated_reasons.md`, written by `reasons/repeated.py`, and in appendix A.5 of the Phase 2 report. Extending it to the 200-play replies and the reasoning models costs nothing and is open.
+- **Repeated rationales: done on 50 plays.** A rationale that appears word for word on different plays cannot be about any one play. On the 50 plays, 64 of Llama 3.2 1B's 374 valid replies repeat a rationale it gave on another play. Llama 3.1 8B, Ministral 8B and both large models repeat none. The count is in [`results/repeated_reasons.md`](results/repeated_reasons.md), written by [`reasons/repeated.py`](reasons/repeated.py), and in appendix A.5 of the Phase 2 report. Extending it to the 200-play replies and the reasoning models costs nothing and is open.
 - **A similarity measure: dropped.** It would score how close each rationale's wording is to a statement of each action. The natural-language inference model, a small model that decides whether one text implies another, is the stronger method of this kind. It agreed with the hand labels on 37 and 40 of 50, under the pass mark of 45, so the similarity measure would very likely fail too.
 
 ### 13. The position test: both causes are real, and they differ by model
 
-The evidence is in `results/position_scores.md`, which `position/score_position.py` writes. The reversed prompts are in `position/cases_reordered.json`, written by `position/make_reordered.py`.
+The evidence is in [`results/position_scores.md`](results/position_scores.md), which [`position/score_position.py`](position/score_position.py) writes. The reversed prompts are in [`position/cases_reordered.json`](position/cases_reordered.json), written by [`position/make_reordered.py`](position/make_reordered.py).
 
 The six small non-reasoning models that OpenRouter still serves answered system D again, with the actions in reverse order. Trying for a first down was now listed last. The rule for reading the result was fixed before it arrived. If the misses now picked whichever action came first, the lean followed the position. If they still tried for a first down, it followed the action.
 
@@ -457,7 +457,7 @@ The six small non-reasoning models that OpenRouter still serves answered system 
 
 ### 12. No model knows a 2026 game's score
 
-The evidence is in `results/date_test.md` and `results/date_test.jsonl`, which `dates/date_test.py` writes.
+The evidence is in [`results/date_test.md`](results/date_test.md) and `results/date_test.jsonl`, which [`dates/date_test.py`](dates/date_test.py) writes.
 
 Each model was asked the final score of 5 games from week 1 of the 2026 season. To check that the question works, each was also asked 4 control games. These were 3 games from week 1 of 2025 and the Super Bowl of February 2026. Qwen 2.5 7B was left out, because OpenRouter no longer serves it.
 
@@ -468,7 +468,7 @@ Each model was asked the final score of 5 games from week 1 of the 2026 season. 
 
 ### 11. Run-to-run agreement, and a model that follows its seed
 
-The figures are in the "Each model" table of `results/scores_200.md`. They count the pairs of runs on one play, both valid, that chose the same action.
+The figures are in the "Each model" table of [`results/scores_200.md`](results/scores_200.md). They count the pairs of runs on one play, both valid, that chose the same action.
 
 - Most models agree with themselves on 74% to 100% of such pairs. Exceptions: Llama 3.2 3B in C (59%) and gpt-oss-20b in B (67%).
 - **Llama 3.2 1B follows its random seed, not the play.** Its runs agree on 12% of pairs in B, 49% in C and 39% in D. In run 1 it tries for a first down on all 597 of its valid replies, across the three systems. In run 2 most of its replies are invalid. In run 3 it mostly kicks or punts. Its figures therefore measure that habit, not judgment. Every report that shows Llama 3.2 1B should say so.
@@ -477,14 +477,14 @@ The figures are in the "Each model" table of `results/scores_200.md`. They count
 
 Ian's directive lists required measurements for every system. Three were missing for some models, and two figures needed redrawing:
 
-1. **Size, active parameters, quantization and licence** now cover all 14 models (`results/model_facts.md`, written by `models/model_facts.py` from `models/model_facts.json`). Three reasoning models are mixtures of experts, which use only part of their weights for each token. Gemma 4 26B A4B uses 3.8 of its 25.8 billion parameters. The model gpt-oss-20b uses 3.6 of 20.9 billion, and Nemotron 3 Nano 3.5 of 31.6 billion. All five reasoning models have open weights.
-2. **Input, output and total tokens per decision** are in the cost table of `results/scores_200.md`. Each model's own tokenizer counts them.
+1. **Size, active parameters, quantization and licence** now cover all 14 models ([`results/model_facts.md`](results/model_facts.md), written by [`models/model_facts.py`](models/model_facts.py) from [`models/model_facts.json`](models/model_facts.json)). Three reasoning models are mixtures of experts, which use only part of their weights for each token. Gemma 4 26B A4B uses 3.8 of its 25.8 billion parameters. The model gpt-oss-20b uses 3.6 of 20.9 billion, and Nemotron 3 Nano 3.5 of 31.6 billion. All five reasoning models have open weights.
+2. **Input, output and total tokens per decision** are in the cost table of [`results/scores_200.md`](results/scores_200.md). Each model's own tokenizer counts them.
 3. **Run-to-run agreement** is in the "Each model" table (entry 11).
-4. **Figures 4 and 5,** quality against size and quality against cost, are in `figures/`, drawn by `figures/make_figures_200.py`. Each marks the critical value and the gradient-boosted trees. Figure 5 leaves out Qwen 2.5 7B, whose Colab run had no bill.
+4. **Figures 4 and 5,** quality against size and quality against cost, are in `figures/`, drawn by [`figures/make_figures_200.py`](figures/make_figures_200.py). Each marks the critical value and the gradient-boosted trees. Figure 5 leaves out Qwen 2.5 7B, whose Colab run had no bill.
 
 ### 1. Every system scored on the 200 plays
 
-The evidence is in `results/scores_200.md` and `results/scored_calls_200.csv`, which `scores_200/score_200.py` writes.
+The evidence is in [`results/scores_200.md`](results/scores_200.md) and [`results/scored_calls_200.csv`](results/scored_calls_200.csv), which [`scores_200/score_200.py`](scores_200/score_200.py) writes.
 
 The 200 plays in `cases_200/` hold the 50 study plays unchanged as c01 to c50, plus 150 new ones. Half are close and half clear, and they come from 93 games. Every model answered each play three times in each of its systems.
 
@@ -515,7 +515,7 @@ Findings:
 
 ### 2. A trained model as a baseline
 
-The evidence is in `ml_baseline/` and `results/ml_baseline_scores.md`.
+The evidence is in `ml_baseline/` and [`results/ml_baseline_scores.md`](results/ml_baseline_scores.md).
 
 Joseph Catanzarite designed it, and logistic regression and gradient-boosted trees were trained. Each takes system B's five inputs, or C's seven, and no win probability. A training play's label is nfl4th's best action. Each play is weighted by its gap: the win probability given up by the second-best action. Training uses the 3,355 fourth downs of 2025 that are not nearly decided, from 285 games. Five-fold cross-validation chose the settings and kept each game in one fold.
 
@@ -527,12 +527,12 @@ Joseph Catanzarite designed it, and logistic regression and gradient-boosted tre
 - **The weights help the trees.** Without them, the trees give up 0.12 with B's inputs and 0.17 with C's.
 - **Unequal action counts need no correction.** Joseph Catanzarite asked whether a method such as SMOTE should balance the training set. SMOTE adds invented plays of the rarer action, each blended from two real plays. The recommendation was no, for three reasons:
   1. The counts are only mildly unequal. Of the 3,355 training plays, the best action is to try for a first down on 1,351. It is to punt on 1,217 and to kick on 787.
-  2. The mistakes do not fall on the rarest action ("Counts for the study log" in `results/scores_200.md`). On the 200 plays, the trees with C's inputs miss 4 of the 53 field-goal plays. They miss 2 of the 62 punt plays and 15 of the 85 plays where trying is best. They already choose the field goal on 62 plays, where nfl4th chooses it on 53.
+  2. The mistakes do not fall on the rarest action ("Counts for the study log" in [`results/scores_200.md`](results/scores_200.md)). On the 200 plays, the trees with C's inputs miss 4 of the 53 field-goal plays. They miss 2 of the 62 punt plays and 15 of the 85 plays where trying is best. They already choose the field goal on 62 plays, where nfl4th chooses it on 53.
   3. An invented play has no nfl4th win probability. So it has no true label and no gap to weight it by. A blend of plays at a team's own 40 and the opponent's 35 can easily carry the wrong label.
 
 ### 3. Qwen 2.5 7B moved to Colab
 
-The evidence is in `colab/`, `results/trial_200_qwen_colab.jsonl` and `results/qwen_servers.md`.
+The evidence is in `colab/`, `results/trial_200_qwen_colab.jsonl` and [`results/qwen_servers.md`](results/qwen_servers.md).
 
 OpenRouter stopped serving Qwen 2.5 7B on 10 November 2026, after 1,259 of its 1,800 calls. The other 541 got HTTP 404. The Colab notebook ran all 1,800 calls on vLLM, an open-source server for language models, with the published weights. It ran on an A100, though the plan named an L4. It used commit d6583b6 and the same prompts, temperature (0.7) and seeds. All 1,800 replies were valid, at 0.7 seconds per call.
 
@@ -540,7 +540,7 @@ On the 1,259 calls both servers answered, the decision is the same on 92%. Two r
 
 ### 4. A smaller judge
 
-The evidence is in `judge/weaker_judge.py` and `results/weaker_judge_scores.md`.
+The evidence is in [`judge/weaker_judge.py`](judge/weaker_judge.py) and [`results/weaker_judge_scores.md`](results/weaker_judge_scores.md).
 
 gpt-oss-20b read the 100 hand-labeled reasons with the large judge's prompt and settings. It agrees with the hand labels on 50 of 50 on sheet 1 and 45 of 50 on sheet 2, the same as gpt-oss-120b. The two judges give the same yes-or-no answer on 94 of the 100. The 200 calls cost $0.004.
 
@@ -566,7 +566,7 @@ In system D, the prompt shows the win probability after each action, so the best
 | Replies that miss nfl4th's best action | 451 | 1,844 |
 | Of those, replies that try for a first down | 416 | 1,705 |
 
-The counts come from the section "Counts for the study log" in `results/scores_200.md`. Trying for a first down is nfl4th's best action on 85 of the 200 plays. It is also listed first on all 200 plays, so the lean may be toward whichever action comes first. Entry 13 gives the position test, which reorders the actions to tell the two causes apart. The reasoning models show no lean in D: 2,995 of their 2,997 valid replies pick nfl4th's best action.
+The counts come from the section "Counts for the study log" in [`results/scores_200.md`](results/scores_200.md). Trying for a first down is nfl4th's best action on 85 of the 200 plays. It is also listed first on all 200 plays, so the lean may be toward whichever action comes first. Entry 13 gives the position test, which reorders the actions to tell the two causes apart. The reasoning models show no lean in D: 2,995 of their 2,997 valid replies pick nfl4th's best action.
 
 ### 7. Weight-space programming: future work
 
@@ -596,7 +596,7 @@ Entry 12 gives the direct test, which asked each model for a 2026 game's final s
 
 ### 9. What the runs cost, and what is planned
 
-The 200-play files record these billed costs: $0.20 for the small non-reasoning models, $2.89 for the reasoning models and $12.88 for the two large models. The first figure leaves out Qwen 2.5 7B's OpenRouter calls, and the last includes the large models' first 50 plays (`results/scores_200.md`). The large judge's run on the 50 plays came to about $0.55 at the November 2026 list price. The smaller judge's check cost $0.004.
+The 200-play files record these billed costs: $0.20 for the small non-reasoning models, $2.89 for the reasoning models and $12.88 for the two large models. The first figure leaves out Qwen 2.5 7B's OpenRouter calls, and the last includes the large models' first 50 plays ([`results/scores_200.md`](results/scores_200.md)). The large judge's run on the 50 plays came to about $0.55 at the November 2026 list price. The smaller judge's check cost $0.004.
 
 | Planned run | Estimate |
 |---|---|
@@ -613,31 +613,31 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. Done on 12 November for Gemma 4 26B A4B with 4-bit weights (entries 28 and 29). The cost still needs the A100 rate reconciled (entry 29). On 12 November Joseph read the rate in Colab's Resources panel. On Colab Pro, the A100 with 40 GB costs 6.73 compute units an hour. A unit costs $0.10, so an hour costs about $0.67. Reconciling it with the 16.73 of step 1 waits for the next A100 session. Joseph decided on 13 November that the Colab result goes into the paper, due 26 November.
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
 5. Open again. On 13 November Joseph accepted the ICLR 2027 workshop as the venue Ian asks for, with the Connecticut Sports Analytics Symposium poster of 22 March 2027 as the backup. On 15 and 16 November his note to Ian compared six conferences, ICLR 2027 workshops among them. It recommends ACL 2027, with FLAIRS-40 as the fallback, and Ian chooses the venue (entry 44).
-6. Done on 13 November: Louis independently made the second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`; entries 20 and 24). Louis labeled all 50 rows, and entry 41 scores the 27 from models still in the study.
+6. Done on 13 November: Louis independently made the second labels for judge sheet 2 ([`judge/labels_sheet_2_second.csv`](judge/labels_sheet_2_second.csv); entries 20 and 24). Louis labeled all 50 rows, and entry 41 scores the 27 from models still in the study.
 7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). Joseph decided on 12 November to skip it for the other reasoning models and the control, which would have cost about $1.90.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
 9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26). Since 16 November it also covers the between plays and all 300 plays, with the retired models left out (entry 44).
 10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.
 11. Done on 15 November: the Holm adjustment counts the 34 model+systems of the models still in the study, and every table prints the p-value before the adjustment beside the adjusted one. The test that counts is balanced for order and re-averaged with the between plays (entry 43).
 12. Done on 12 November: the two extra orders ran, and the figures are balanced for order (entry 26).
-13. Report latency. The figures are in `results/latency_200.md` (entry 26). Joseph decided on 12 November that they go into the next report rather than to Lu Zhu alone. On 13 November he decided that the next report is the paper, due 26 November.
-14. Done on 12 November: the split by best action is in `position/score_position.py` (entry 26).
-15. Done on 12 November: the data-leakage safeguards are listed in `ml_baseline/README.md` (pull request #82).
+13. Report latency. The figures are in [`results/latency_200.md`](results/latency_200.md) (entry 26). Joseph decided on 12 November that they go into the next report rather than to Lu Zhu alone. On 13 November he decided that the next report is the paper, due 26 November.
+14. Done on 12 November: the split by best action is in [`position/score_position.py`](position/score_position.py) (entry 26).
+15. Done on 12 November: the data-leakage safeguards are listed in [`ml_baseline/README.md`](ml_baseline/README.md) (pull request #82).
 16. Done on 13 November: 100 between plays ran for four models, and every model's score is re-averaged to the real mix of 2026 plays (entry 31).
 17. Done on 13 November: Joseph kept the critical value at 1.0 point for re-averaged figures. Reports give the plain and the re-averaged figures side by side. Over close and clear plays, 26 of the 40 results pass it, against 14 on the equal split (entry 31).
 18. Done on 13 November: the draft rules page is checked on 2014 to 2025 (entry 32), and Joseph approved a revised text the same day (entry 34).
 19. Done on 13 November: the Colab notebook compared Nimble with Qwen3.5-9B on an L4 card, and both are scored (entry 37).
-20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page. The team note `rules_page/system_h_2026-11-15.md`, written on 15 November 2026, describes the rules and the planned trial. It replaces the note to Lu Zhu of the same day. Joseph posted its permalink on Teams on 15 November (entry 43).
-21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and `colab/score_tev1.py` scores it (entry 42).
+20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page. The team note [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md), written on 15 November 2026, describes the rules and the planned trial. It replaces the note to Lu Zhu of the same day. Joseph posted its permalink on Teams on 15 November (entry 43).
+21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and [`colab/score_tev1.py`](colab/score_tev1.py) scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
-23. Score the run of Qwen3.5-9B with reasoning on in every order once it ends, and add its files to `real_mix/score_real_mix.py`. Its three rows of Table 4 then rest on every order (entry 44).
+23. Score the run of Qwen3.5-9B with reasoning on in every order once it ends, and add its files to [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 then rest on every order (entry 44).
 24. Run system G on all 300 plays with text prompts (entry 44). Who writes the rules for its risk labels is open.
 
 ## Where earlier decisions are recorded
 
 | Topic | File |
 |---|---|
-| Scope, terms and run settings | `scope_nfl_fourth_down_2026-11-07-rev38.md` |
-| The 50-play results and the Phase 2 analysis | `nfl_phase2_report_2026-11-10.md` |
-| The judge, its rulings and the hand labels | `judge/README.md` |
-| The trained-model method | `ml_baseline/README.md` and the opening comment of `ml_baseline/ml_baseline.py` |
+| Scope, terms and run settings | [`scope_nfl_fourth_down_2026-11-07-rev38.md`](scope_nfl_fourth_down_2026-11-07-rev38.md) |
+| The 50-play results and the Phase 2 analysis | [`nfl_phase2_report_2026-11-10.md`](nfl_phase2_report_2026-11-10.md) |
+| The judge, its rulings and the hand labels | [`judge/README.md`](judge/README.md) |
+| The trained-model method | [`ml_baseline/README.md`](ml_baseline/README.md) and the opening comment of [`ml_baseline/ml_baseline.py`](ml_baseline/ml_baseline.py) |

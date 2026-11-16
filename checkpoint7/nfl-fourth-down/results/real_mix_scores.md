@@ -6,7 +6,7 @@ Real 2026 plays in games not nearly decided: 1,542. By kind: close 851, between 
 
 "Close and clear, re-averaged" weights the four close and clear groups by their real counts (217, 634, 49, 104); "by kind alone" weights close and clear 851 to 153. Every model has this figure, so it is the one to compare models by. "With between plays" adds the two between groups; every model still in the study answered the between plays. The retired models (Llama 3.2 1B, Llama 3.2 3B and Command R7B) are left out of every table.
 
-Tables 1 to 3 come before the Holm adjustment. Table 4 holds the reliability test that counts, adjusted by Holm over its 34 model+systems.
+Tables 1 to 3 come before the Holm adjustment. Table 4 holds the reliability test that counts, adjusted by Holm over its 35 rows: 34 model+systems and System H.
 
 ## Table 1. Every model and system, usual order of the actions
 
@@ -126,7 +126,7 @@ Gap of 2 points or more but under 5, from 100 plays. "Usual order" has one value
 
 ## Table 4. The reliability test that counts
 
-For each model+system still in the study: the figure balanced for order and re-averaged with the between plays (27 of 34), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The one-sided p-value is the share of redraws at or above 1.0 point. The Holm adjustment counts all 34 rows, and a model+system is reliable if, and only if, its adjusted p-value is under 0.025 (Joseph Catanzarite, 15 November 2026).
+For each model+system still in the study: the figure balanced for order and re-averaged with the between plays (27 of 34), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six rules of the rules page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above 1.0 point. The Holm adjustment counts all 35 rows, and a row is reliable if, and only if, its adjusted p-value is under 0.025 (Joseph Catanzarite, 15 November 2026).
 
 | Model | System | Orders asked | Re-averaged with between plays (95% range) | Plays left out | Passes before Holm (p) | Reliable after Holm (adjusted p) |
 |---|---|---|---|---|---|---|
@@ -164,3 +164,4 @@ For each model+system still in the study: the figure balanced for order and re-a
 | Claude Opus 5.5 | F | usual order only | **0.16 (0.11 to 0.23)** | - | yes (p < 0.001) | yes (p < 0.001) |
 | GPT-5.6 Sol | E | usual order only | **0.25 (0.17 to 0.34)** | - | yes (p < 0.001) | yes (p < 0.001) |
 | GPT-5.6 Sol | F | usual order only | **0.28 (0.19 to 0.37)** | - | yes (p < 0.001) | yes (p < 0.001) |
+| System H | H | no model: one value per play | **0.22 (0.13 to 0.32)** | - | yes (p < 0.001) | yes (p < 0.001) |

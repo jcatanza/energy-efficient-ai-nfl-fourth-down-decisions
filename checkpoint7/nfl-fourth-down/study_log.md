@@ -8,11 +8,21 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 - **Win probability given up:** the best action's chance of winning minus the chosen action's, in percentage points. 0 means the model chose nfl4th's best action.
 - **Critical value:** 1.0 percentage point. Before the Holm adjustment, a model+system passes the reliability test when its whole 95% range lies under it. That is necessary for reliability, not sufficient (see the Holm adjustment below).
+
+  The scope of 7 November 2026 set 1.0 as a provisional value. Joseph Catanzarite kept it on 10 November 2026, after the 50-play trial and before the study scored any of the 200 test plays. The reason comes from Brill, Yurko and Wyner, "Analytics, have some humility" (*The American Statistician*, 2025). When a play's two best actions differ by under 1 point, a fourth-down model usually cannot tell which is better. They find such a gap on 44% of fourth downs. Two limits go with the reason: they used their own model, not nfl4th, and their paper supports 1.0 without deriving it.
 - **Model+system:** one model answering in one system, such as Ministral 8B in system C. Joseph Catanzarite named it on 15 November 2026. Entry 19 calls it a model-and-system cell.
 - **Reliability test:** a statistical test. Its one-sided p-value is the share of game redraws at or above the critical value. Joseph named it on 15 November 2026; earlier entries call it the reliable check or the reliable test.
 - **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
 - **Hand labels (a standing rule):** every hand-labeled set names who labeled it in `hand_labels.json`. A test fails when a file holds filled hand labels and is missing there.
-- **Retired models (a standing rule):** a model that leaves the study's figures also leaves every new sample, hand-label sheet and judge check. Joseph Catanzarite set this rule on 12 November 2026, after 43 of his 150 hand labels turned out to be Llama 3.2 1B's reasons (entry 30). Sheets already drawn stay as drawn, and their scores leave the model out. `run_trial.py` lists the retired models in `RETIRED`. Llama 3.2 1B was retired on 12 November. Joseph took Llama 3.2 3B and Command R7B out of the study on 15 November 2026 (entry 43).
+- **Retired models (a standing rule):** a model that leaves the study's figures also leaves every new sample, hand-label sheet and judge check. Joseph Catanzarite set this rule on 12 November 2026, after 43 of his 150 hand labels turned out to be Llama 3.2 1B's reasons (entry 30). Sheets already drawn stay as drawn, and their scores leave the model out. `run_trial.py` lists the retired models in `RETIRED`. Llama 3.2 1B was retired on 12 November, because its choices follow its random seed rather than the play (entry 11). Joseph took Llama 3.2 3B and Command R7B out of the study on 15 November 2026 (entry 43).
+
+  On 13 November he asked which models cost the most time or perform much worse. The comparison gave three reasons against these two, from the 200 test plays:
+  - Command R7B tries for a first down on 98% of its replies in system B and 99% in system D. It gives up 2.52 points in B, balanced for order, and 2.53 in D. The fixed rule "always try for a first down" gives up 2.57. In D the model sees each action's win probability and still ignores it.
+  - Llama 3.2 3B tries for a first down on 84% of its replies in B and 92% in D. It gives up 2.35 in B, balanced for order, and 2.15 in D, and both 95% ranges include 2.57.
+  - Llama 3.2 3B is also erratic. In system C its two runs of a play make the same choice only 59% of the time. The other five models of that comparison do so 86% to 98% of the time. They are Gemma 3 4B, Llama 3.1 8B, Ministral 8B, Command R7B and Gemma 4 26B A4B.
+
+  Llama 3.2 3B also cost the most time, because its host refused many calls. A range that includes the rule's figure is a rough check, not a paired test.
+- **Model size:** a model's total parameters, with the parameters it uses per token beside them. Joseph Catanzarite chose this measure on 16 November 2026. The two differ for a model that uses only part of itself per token: Gemma 4 26B A4B uses about 3.8 billion parameters per token.
 - **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model+system is reliable if, and only if, its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The adjustment counts the 34 model+systems of models still in the study (Joseph, 15 November 2026; entry 43). The Phase 2 report set this rule for differences; entry 19 extends it to the reliability test.
 - **Colab runs (a standing rule):** from 12 November 2026, every Colab run records each of these where the runtime allows, and its results file says which it could not record. Joseph set the list, and he added its last three items later the same day.
   - tokens in and out per call
@@ -38,6 +48,39 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | F | A large model | As in C |
 
 - **System H:** the program that follows the six rules of the rules page, with no language model. Joseph Catanzarite named it on 15 November 2026. Earlier entries and the results pages call it "the rules page" or "heuristics extracted from nfl4th". `rules_page/system_h_2026-11-15.md` describes it.
+
+## 16 November 2026
+
+### 44. System H joins Table 4, the pooled rows leave out every retired model, and the decisions of 16 November
+
+The figures are in `results/real_mix_scores.md`, `results/table4_checks.md` and `results/repeated_reasons_between.md`. The judge and position figures are in `results/judge_200_scores.md`, `results/position_scores.md`, `results/position_scores_bc.md`, `results/position_date_check.md` and `results/order_balanced_bc.md`.
+
+- **System H is the 35th row of Table 4, and the Holm adjustment counts it.** Joseph Catanzarite ruled this on 16 November 2026. System H has no reply-to-reply chance, but its figure moves with the plays sampled, so the study tests it like the model+systems. It gives up 0.22 points (0.13 to 0.32), and none of the 10,000 redraws reaches the critical value.
+- **22 of the 35 rows are reliable after the Holm adjustment.** They are the 21 model+systems of entry 43 and System H. Llama 3.1 8B in system C still passes before the adjustment, at 0.84 (0.73 to 0.95), and its adjusted p-value stays 0.036. System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test.
+- **The results page calls the rules program System H.** The name replaces "heuristics extracted from nfl4th" (`exec_summary/build_at_a_glance.py`).
+- **The pooled rows of the judge page and the position test now leave out all three retired models.** Until now they left out only Llama 3.2 1B (entry 16). The group still in the study holds four small non-reasoning models on the judge page. On the position pages it holds three: Gemma 3 4B, Llama 3.1 8B and Ministral 8B. The rows of all six models stay, because the reading rules fixed in advance use them, and none of their figures changed.
+- **The Holm adjustment of the position pages counts only the tests of models still in the study.** The B and C reversal table now counts 6 tests instead of 12, and the balanced table 3 instead of 6. A retired model's cells say "outside the Holm count (retired)".
+- **Five verdicts changed.** Each pooled figure below is for the three models still in the study, against the old row of five models.
+
+| Page and comparison | Before: five models | After: three models | What changed |
+|---|---|---|---|
+| `position_scores.md`: system D, reversed minus usual | -0.26 (-0.47 to -0.06) | -0.14 (-0.41 to 0.12) | the range now includes zero |
+| `position_scores_bc.md`: system C, reversed minus usual | +0.20 (-0.08 to +0.47), p = 0.165 | +0.36 (0.05 to 0.68), p = 0.020 | the range now excludes zero |
+| `position_date_check.md`: system C, reversed minus same-day usual | 0.21 (-0.06 to 0.47), p = 0.130 | 0.36 (0.06 to 0.67), p = 0.017 | the range now excludes zero |
+| `position_scores_bc.md`: Ministral 8B, system C, reversed minus usual (+0.54) | adjusted p = 0.056 over 12 tests | adjusted p = 0.038 over 6 tests | now beyond luck |
+| `order_balanced_bc.md`: Command R7B, C minus B, balanced (-0.34) | passed after Holm | outside the Holm count | no longer counted |
+
+- **The posted Phase 3 addendum stays as written.** Its column "Five models, without Llama 3.2 1B" quotes four figures that changed. Reversed minus usual is now -0.44 (-0.80 to -0.09) in B and +0.36 (0.05 to 0.68) in C. C minus B is now -1.00 (-1.46 to -0.56) in the usual order and -0.20 (-0.54 to 0.14) reversed. Its main column, the six-model rule fixed in advance, did not change. Joseph decided on 16 November that the new figures go in this entry only.
+- **Entries 16 and 26 keep their figures as of their dates.** For the models still in the study, entry 26's pooled C minus B balanced is now -0.78 (-1.18 to -0.38), not -0.60. Of the four small non-reasoning models' 2,717 wrong choices, 99.5% have a reason that argues for the choice. For six models it was 99.3% of 4,610. Only Ministral 8B and Llama 3.1 8B pass after Holm in the balanced table.
+- **A committed script now writes the checks behind Table 4.** `real_mix/table4_checks.py` replaces two read-only scripts of 15 November, and its figures equal theirs. The two sets of plays come from 93 + 68 - 55 = 106 games, the size of every redraw. For Llama 3.1 8B in C, 28 of the 10,000 redraws reach the critical value. Balancing for order changes the 27 figures by -0.64 to +1.03 points, with a median of 0.00. It raises 8, lowers 13, and changes 4 verdicts before Holm.
+- **The repeated-reason count now covers the between plays and all 300 plays.** `reasons/repeated.py --plays between` counts the usual-order replies and leaves out the retired models. Over all 300 plays, Qwen 2.5 7B repeats 400 of its 2,700 reasons word for word. Gemma 3 4B repeats 46 of 2,700, Qwen3.5-9B with reasoning off 15 of 2,646, and GPT-5.6 Sol 4 of 1,800. The other eight models repeat 2 or fewer.
+- **The paper reports the repeated-reason count.** Joseph decided on 16 November that the paper describes the count, justifies it and gives its results, with the retired models left out. It takes one column in the table of checks on the reasons, and its full table goes in an appendix.
+- **Terms now give the critical value's date and reason, the reasons two models left, and model size.** Joseph chose total parameters as model size on 16 November, with the parameters used per token beside them.
+- **The JSON case runner is on hold.** Entry 43 planned that new runs of system G use Lu Zhu's JSON case format. On 16 November Lu and Joseph put the JSON case runner on hold. The format test that Joseph agreed the same day waits with it: one small run comparing her JSON format with text prompts.
+- **System G will run on all 300 plays.** Joseph agreed with Lu on 16 November to run system G and add it to the results. He chose all 300 plays, because Table 4 weights six groups and the 200 test plays hold no between plays. With the JSON runner on hold, system G uses text prompts, as systems B to F do (open item 24).
+- **Two topics become future work in the paper.** Joseph agreed on 16 November that OpenJev and a wider survey of decision models go there. OpenJev never ran (entry 33).
+- **Ian chooses the venue.** Joseph's note to Ian of 15 and 16 November recommends ACL 2027, with FLAIRS-40 as the fallback (open item 5).
+- **Qwen3.5-9B with reasoning on is answering every order.** The run asks 4,068 calls in systems B, C and D, on both sets of plays. Joseph approved it on 16 November, at 8 calls at once and about $5 to $6. Its figures get their own entry once it ends (open item 23).
 
 ## 15 November 2026
 
@@ -569,11 +612,11 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 2. Done on 12 November: sheet 3 is labeled and scored (entry 30). Joseph decided on 13 November that gpt-oss-120b stays the judge, as the evidence of entry 30 supports. He also decided that the bar of 45 of 50 stays as written for sheets 1 and 2 as drawn. The bar first appears in commit 81d8ca4 of 9 November, the commit that also holds sheet 1's labels, so git cannot show that the bar came first.
 3. Run one reasoning model on Colab for Ian's hardware figures. Joseph also promised this to Lu Zhu (entry 24). It must record what the Colab rule in Terms lists, energy included. Done on 12 November for Gemma 4 26B A4B with 4-bit weights (entries 28 and 29). The cost still needs the A100 rate reconciled (entry 29). On 12 November Joseph read the rate in Colab's Resources panel. On Colab Pro, the A100 with 40 GB costs 6.73 compute units an hour. A unit costs $0.10, so an hour costs about $0.67. Reconciling it with the 16.73 of step 1 waits for the next A100 session. Joseph decided on 13 November that the Colab result goes into the paper, due 26 November.
 4. Done on 11 November: pull requests #71 to #76 merged the six stacked branches into checkpoint7, from `jcat/nfl-200-plays` to `jcat/nfl-phase3-report`.
-5. Done on 13 November: Joseph accepted the ICLR 2027 workshop as the venue Ian asks for, with the Connecticut Sports Analytics Symposium poster of 22 March 2027 as the backup.
+5. Open again. On 13 November Joseph accepted the ICLR 2027 workshop as the venue Ian asks for, with the Connecticut Sports Analytics Symposium poster of 22 March 2027 as the backup. On 15 and 16 November his note to Ian compared six conferences, ICLR 2027 workshops among them. It recommends ACL 2027, with FLAIRS-40 as the fallback, and Ian chooses the venue (entry 44).
 6. Done on 13 November: Louis independently made the second labels for judge sheet 2 (`judge/labels_sheet_2_second.csv`; entries 20 and 24). Louis labeled all 50 rows, and entry 41 scores the 27 from models still in the study.
 7. Done on 11 November with the actions reversed rather than shuffled, so that every prompt changes (entry 15). Done on 12 November for Gemma 4 26B A4B (entry 26). Joseph decided on 12 November to skip it for the other reasoning models and the control, which would have cost about $1.90.
 8. Resume structured claims and the change-the-situation test once the work due on 19 November is done (entry 14).
-9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26).
+9. Done on 12 November: the repeated-rationale count covers the 200 plays (entry 26). Since 16 November it also covers the between plays and all 300 plays, with the retired models left out (entry 44).
 10. Mention weight-space programming as future work in the paper (entry 7). The Phase 3 report already mentions it, after the position test.
 11. Done on 15 November: the Holm adjustment counts the 34 model+systems of the models still in the study, and every table prints the p-value before the adjustment beside the adjusted one. The test that counts is balanced for order and re-averaged with the between plays (entry 43).
 12. Done on 12 November: the two extra orders ran, and the figures are balanced for order (entry 26).
@@ -587,6 +630,8 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page. The team note `rules_page/system_h_2026-11-15.md`, written on 15 November 2026, describes the rules and the planned trial. It replaces the note to Lu Zhu of the same day. Joseph posted its permalink on Teams on 15 November (entry 43).
 21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and `colab/score_tev1.py` scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
+23. Score the run of Qwen3.5-9B with reasoning on in every order once it ends, and add its files to `real_mix/score_real_mix.py`. Its three rows of Table 4 then rest on every order (entry 44).
+24. Run system G on all 300 plays with text prompts (entry 44). Who writes the rules for its risk labels is open.
 
 ## Where earlier decisions are recorded
 

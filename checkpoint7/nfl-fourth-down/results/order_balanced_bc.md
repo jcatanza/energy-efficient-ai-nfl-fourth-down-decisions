@@ -4,14 +4,14 @@ Written by `position/score_balanced.py`; the method is in its opening comment. E
 
 | Model | System B | System C | C minus B | Plays |
 |---|---|---|---|---|
-| Llama 3.2 1B | 2.66 (2.23 to 3.21) | 2.58 (2.19 to 3.05) | -0.08 (-0.22 to 0.04), p = 0.203, Holm-adjusted p = 0.334 | 200 of 200 |
-| Llama 3.2 3B | 2.35 (1.89 to 2.83) | 2.02 (1.65 to 2.42) | -0.33 (-0.61 to -0.05), p = 0.019, Holm-adjusted p = 0.058 | 200 of 200 |
-| Gemma 3 4B | 1.68 (1.28 to 2.09) | 1.34 (1.00 to 1.70) | -0.34 (-0.84 to 0.14), p = 0.167, Holm-adjusted p = 0.334 | 200 of 200 |
-| Command R7B | 2.52 (1.94 to 3.10) | 2.18 (1.68 to 2.71) | -0.34 (-0.50 to -0.19), p < 0.001, Holm-adjusted p < 0.001 | 200 of 200 |
+| Llama 3.2 1B | 2.66 (2.23 to 3.21) | 2.58 (2.19 to 3.05) | -0.08 (-0.22 to 0.04), p = 0.203, outside the Holm count (retired) | 200 of 200 |
+| Llama 3.2 3B | 2.35 (1.89 to 2.83) | 2.02 (1.65 to 2.42) | -0.33 (-0.61 to -0.05), p = 0.019, outside the Holm count (retired) | 200 of 200 |
+| Gemma 3 4B | 1.68 (1.28 to 2.09) | 1.34 (1.00 to 1.70) | -0.34 (-0.84 to 0.14), p = 0.167, Holm-adjusted p = 0.167 | 200 of 200 |
+| Command R7B | 2.52 (1.94 to 3.10) | 2.18 (1.68 to 2.71) | -0.34 (-0.50 to -0.19), p < 0.001, outside the Holm count (retired) | 200 of 200 |
 | Llama 3.1 8B | 2.06 (1.72 to 2.46) | 1.34 (1.06 to 1.65) | -0.72 (-1.02 to -0.44), p < 0.001, Holm-adjusted p < 0.001 | 200 of 200 |
 | Ministral 8B | 2.15 (1.66 to 2.65) | 0.88 (0.62 to 1.19) | -1.26 (-1.84 to -0.70), p < 0.001, Holm-adjusted p < 0.001 | 200 of 200 |
-| Five, without Llama 3.2 1B | 2.15 (1.76 to 2.56) | 1.55 (1.31 to 1.82) | -0.60 (-0.90 to -0.30), p < 0.001 | 200 of 200 |
-| All six | 2.23 (1.85 to 2.65) | 1.71 (1.45 to 1.99) | -0.52 (-0.77 to -0.28), p < 0.001 | 200 of 200 |
+| Still in the study (3) | 1.97 (1.62 to 2.34) | 1.19 (0.92 to 1.48) | -0.78 (-1.18 to -0.38), p < 0.001 | 200 of 200 |
+| All six, the three retired ones included | 2.23 (1.85 to 2.65) | 1.71 (1.45 to 1.99) | -0.52 (-0.77 to -0.28), p < 0.001 | 200 of 200 |
 
 # Gemma 4 26B A4B in systems B and C with the actions reversed
 

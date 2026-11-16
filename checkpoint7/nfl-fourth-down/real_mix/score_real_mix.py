@@ -41,8 +41,15 @@ The fourth is the reliability test that counts (Joseph Catanzarite, 15 November 
 model+system still in the study, the figure balanced for order and re-averaged with the between
 plays, or, where a model did not answer every order, the usual-order figure re-averaged with
 the between plays. Its one-sided p-value is the share of redraws at or above the critical
-value. The Holm adjustment runs over all the model+systems of that table, and a model+system is
+value. The Holm adjustment runs over all the rows of that table, and a model+system is
 reliable if, and only if, its adjusted p-value is under 0.025 (study log, open item 11).
+
+Table 4 also holds System H, the program that follows the six rules of the rules page with no
+language model (rules_page/, study log entries 34 and 35). It has one value per play: the
+win probability given up by the action rules_choice() picks. Its figure has no reply-to-reply
+chance, but it moves with the plays sampled, so Joseph Catanzarite ruled on 16 November 2026 that
+it is tested and counted by Holm like the model+systems. System A, nfl4th's own best action,
+gives up exactly 0 on every play, so it needs no test and is not a row.
 
     python real_mix/score_real_mix.py
 """
@@ -58,10 +65,13 @@ sys.path.insert(0, str(STUDY))
 sys.path.insert(0, str(STUDY / "scores_200"))
 sys.path.insert(0, str(STUDY / "ml_baseline"))
 sys.path.insert(0, str(STUDY / "position"))
+sys.path.insert(0, str(STUDY / "rules_page"))
 
+import rules_evidence as rev  # noqa: E402
 import run_trial as rt  # noqa: E402
 import score_200 as sc  # noqa: E402
 import score_balanced as sb  # noqa: E402
+import score_rules_2026 as sr  # noqa: E402
 import score_trial as st  # noqa: E402
 from ml_baseline import N_BOOT, SEED, game_range  # noqa: E402
 import table_csvs  # noqa: E402
@@ -136,6 +146,7 @@ ORDERS_200 = {
         "trial_200_rotation3_qwen_colab.jsonl",
     ),
 }
+SYSTEM_H = "System H"  # Table 4's name for the rules program; not a model ID
 CLOSE_CLEAR = ("close_2", "close_3", "clear_2", "clear_3")
 ALL_SIX = ("close_2", "close_3", "between_2", "between_3", "clear_2", "clear_3")
 
@@ -445,12 +456,44 @@ def between_alone_table(rows_by_order, info):
     return "\n".join(lines)
 
 
-def reliability_table(balanced_six, usual_six):
+def system_h_values(key_paths=(sc.KEY_200, KEY_BETWEEN)):
+    """case_id -> the win probability System H gives up on the play, in percentage points.
+
+    System H takes the action rules_choice() picks from the play's game situation and offered
+    actions; its value is that action's deficit in the answer key, as for a model's reply.
+    """
+    out = {}
+    for path in key_paths:
+        for p in sr.load_2026(path):
+            choice = rev.rules_choice(p)
+            if choice not in p["deficit"]:
+                raise ValueError(
+                    f"System H picks {choice} on {p['id']}, which the play does not offer"
+                )
+            out[p["id"]] = p["deficit"][choice]
+    return out
+
+
+def system_h_figure(info, counts, values=None):
+    """System H's figure re-averaged over all six groups, with its range and p-value."""
+    n_actions, kinds, games = info
+    values = system_h_values() if values is None else values
+    cases = sorted(values)
+    return figures_for(
+        [values[c] for c in cases],
+        [group_of(c, n_actions, kinds) for c in cases],
+        [games[c] for c in cases],
+        counts,
+    )["six"]
+
+
+def reliability_table(balanced_six, usual_six, system_h=None):
     """Table 4: the reliability test that counts, with the Holm adjustment over its rows.
 
     Each model+system still in the study takes its figure balanced for order and re-averaged
     with the between plays when it has one, and otherwise its usual-order figure re-averaged
-    with the between plays. Returns the table and its rows, for the tests.
+    with the between plays. System H, when given, joins as the last row and counts toward
+    Holm. Returns the table and its rows, for the tests.
     """
     rows = []
     for group, model, cond, system in model_systems():
@@ -458,6 +501,8 @@ def reliability_table(balanced_six, usual_six):
             rows.append((model, system, "every order", *balanced_six[(model, cond)]))
         elif (model, cond) in usual_six:
             rows.append((model, system, "usual order only", *usual_six[(model, cond)]))
+    if system_h is not None:
+        rows.append((SYSTEM_H, "H", "no model: one value per play", system_h, "-"))
     adjusted = st.holm([fig[3] for _, _, _, fig, _ in rows])
     head = (
         "| Model | System | Orders asked | Re-averaged with between plays (95% range) "
@@ -468,8 +513,9 @@ def reliability_table(balanced_six, usual_six):
     for (model, system, orders, fig, left), q in zip(rows, adjusted):
         before = f"{'yes' if fig[3] < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(fig[3])})"
         after = f"{'yes' if q < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(q)})"
+        name = SYSTEM_H if model == SYSTEM_H else sc.NAMES[model]
         lines.append(
-            f"| {sc.NAMES[model]} | {system} | {orders} | {cell(fig)} | {left} | {before} | {after} |"
+            f"| {name} | {system} | {orders} | {cell(fig)} | {left} | {before} | {after} |"
         )
     return "\n".join(lines), [(m, s, o, f, q) for (m, s, o, f, _), q in zip(rows, adjusted)]
 
@@ -485,9 +531,9 @@ def load_info():
     return key, (n_actions, kinds, games)
 
 
-def report(results=RESULTS):
-    key, info = load_info()
-    counts = real_counts()
+def load_orders(key, results=RESULTS):
+    """The scored replies of the models still in the study: the 200 test plays in the usual
+    order, the between plays by order, and both sets together by order."""
     rows_200 = [
         r
         for g in ("small", "reasoning", "large")
@@ -495,13 +541,25 @@ def report(results=RESULTS):
     ]
     between = {o: load_between(o, key, results) for o in BETWEEN_FILES}
     orders_200 = {"usual": rows_200}
-    orders_200.update({o: load_files(names, key, results) for o, names in ORDERS_200.items()})
+    orders_200.update(
+        {o: load_files(names, key, results) for o, names in ORDERS_200.items()}
+    )
     both_orders = {o: orders_200[o] + between[o] for o in BETWEEN_FILES}
+    return rows_200, between, both_orders
+
+
+def report(results=RESULTS):
+    key, info = load_info()
+    counts = real_counts()
+    rows_200, between, both_orders = load_orders(key, results)
     t1, d1, usual_six = usual_table(rows_200, between["usual"], info, counts)
     t2, d2, balanced_six = balanced_table(both_orders, info, counts)
     t3 = between_alone_table(between, info)
-    t4, t4_rows = reliability_table(balanced_six, usual_six)
+    t4, t4_rows = reliability_table(
+        balanced_six, usual_six, system_h_figure(info, counts)
+    )
     n_every = sum(1 for r in t4_rows if r[2] == "every order")
+    n_models = sum(1 for r in t4_rows if r[0] != SYSTEM_H)
     kind_cc, kind_all = by_kind(counts, CLOSE_CLEAR), by_kind(counts, ALL_SIX)
     total = sum(counts[g] for g in ALL_SIX)
     group_line = ", ".join(
@@ -519,7 +577,7 @@ Real 2026 plays in games not nearly decided: {total:,}. By kind: close {kind_all
 
 "Close and clear, re-averaged" weights the four close and clear groups by their real counts ({", ".join(f"{counts[g]:,}" for g in CLOSE_CLEAR)}); "by kind alone" weights close and clear {kind_cc["close"]:,} to {kind_cc["clear"]:,}. Every model has this figure, so it is the one to compare models by. "With between plays" adds the two between groups; every model still in the study answered the between plays. The retired models (Llama 3.2 1B, Llama 3.2 3B and Command R7B) are left out of every table.
 
-Tables 1 to 3 come before the Holm adjustment. Table 4 holds the reliability test that counts, adjusted by Holm over its {len(t4_rows)} model+systems.
+Tables 1 to 3 come before the Holm adjustment. Table 4 holds the reliability test that counts, adjusted by Holm over its {len(t4_rows)} rows: {n_models} model+systems and System H.
 
 ## Table 1. Every model and system, usual order of the actions
 
@@ -541,7 +599,7 @@ Gap of 2 points or more but under 5, from 100 plays. "Usual order" has one value
 
 ## Table 4. The reliability test that counts
 
-For each model+system still in the study: the figure balanced for order and re-averaged with the between plays ({n_every} of {len(t4_rows)}), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The one-sided p-value is the share of redraws at or above {st.CRITICAL_VALUE_PP} point. The Holm adjustment counts all {len(t4_rows)} rows, and a model+system is reliable if, and only if, its adjusted p-value is under {sc.RELIABLE_ALPHA} (Joseph Catanzarite, 15 November 2026).
+For each model+system still in the study: the figure balanced for order and re-averaged with the between plays ({n_every} of {n_models}), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six rules of the rules page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above {st.CRITICAL_VALUE_PP} point. The Holm adjustment counts all {len(t4_rows)} rows, and a row is reliable if, and only if, its adjusted p-value is under {sc.RELIABLE_ALPHA} (Joseph Catanzarite, 15 November 2026).
 
 {t4}
 """

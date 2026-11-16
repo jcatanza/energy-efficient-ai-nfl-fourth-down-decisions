@@ -1,5 +1,5 @@
 Chooser,Percentage points lost,Plays
-Heuristics extracted from nfl4th,0.21,100
+System H,0.21,100
 The coaches' actual choices,0.50,91
 "Simplest heuristics: try for 1st down only on 4th and 1, else attempt a field goal at the opponent's 40 or closer, else punt",0.74,100
 Always try for a first down,1.84,100

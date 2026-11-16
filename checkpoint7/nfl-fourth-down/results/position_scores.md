@@ -16,13 +16,13 @@ Written by `position/score_position.py`; the method and the reading rule are in 
 | Llama 3.1 8B | reversed | 581 of 600 | 225 | 2 of 225 (1%) | 206 of 225 (92%) | 1.48 |
 | Ministral 8B | usual | 600 of 600 | 102 | 102 of 102 (100%) | 102 of 102 (100%) | 0.23 |
 | Ministral 8B | reversed | 600 of 600 | 37 | 35 of 37 (95%) | 2 of 37 (5%) | 0.12 |
-| All six | usual | 3,558 of 3,600 | 1,593 | 1,454 of 1,593 (91%) | 1,454 of 1,593 (91%) | 1.79 |
-| All six | reversed | 3,506 of 3,600 | 1,274 | 749 of 1,274 (59%) | 500 of 1,274 (39%) | 1.45 |
-| Five, without Llama 3.2 1B | usual | 2,988 of 3,000 | 1,272 | 1,260 of 1,272 (99%) | 1,260 of 1,272 (99%) | 1.62 |
-| Five, without Llama 3.2 1B | reversed | 2,980 of 3,000 | 1,033 | 692 of 1,033 (67%) | 316 of 1,033 (31%) | 1.36 |
+| All six, the three retired ones included | usual | 3,558 of 3,600 | 1,593 | 1,454 of 1,593 (91%) | 1,454 of 1,593 (91%) | 1.79 |
+| All six, the three retired ones included | reversed | 3,506 of 3,600 | 1,274 | 749 of 1,274 (59%) | 500 of 1,274 (39%) | 1.45 |
+| Still in the study (3) | usual | 1,788 of 1,800 | 622 | 616 of 622 (99%) | 616 of 622 (99%) | 1.13 |
+| Still in the study (3) | reversed | 1,781 of 1,800 | 496 | 192 of 496 (39%) | 280 of 496 (56%) | 0.99 |
 
 In the usual order the first-listed action is trying for a first down, so the two middle columns count the same replies there.
 
 Reversed minus usual, all six models, paired by play over 200 plays: -0.35 (-0.59 to -0.13) percentage points (95% range redrawing games).
 
-The same without Llama 3.2 1B, five models over 200 plays: -0.26 (-0.47 to -0.06) percentage points.
+The same for the 3 models still in the study, over 200 plays: -0.14 (-0.41 to 0.12) percentage points.

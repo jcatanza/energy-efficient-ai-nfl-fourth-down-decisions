@@ -79,6 +79,7 @@ def load_2026(path):
     for t in mb.load_test(path):
         p = {s: t["x"][s] for s in STATE}
         p.update(
+            id=t["id"],
             game_id=t["game_id"],
             kind=t["kind"],
             offered=set(t["offered"]),

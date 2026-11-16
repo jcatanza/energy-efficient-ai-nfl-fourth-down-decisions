@@ -21,6 +21,7 @@ sys.path.insert(0, str(STUDY / "real_mix"))
 
 import build_cases as bc  # noqa: E402
 import score_real_mix as rm  # noqa: E402
+import table4_checks as t4c  # noqa: E402
 
 try:
     import numpy  # noqa: F401
@@ -148,6 +149,55 @@ class WeightedFigureTests(unittest.TestCase):
         self.assertEqual(round(kind[0], 2), 1.07)
 
 
+@unittest.skipUnless(HAVE_NUMPY, "numpy is needed for the game redraws")
+class SystemHTests(unittest.TestCase):
+    """System H joins Table 4 and the Holm count (Joseph Catanzarite, 16 November 2026)."""
+
+    def test_values_reproduce_its_committed_2026_score(self):
+        """One value per play: 0.26 on the 200 test plays and 0.21 on the 100 between plays,
+        the figures of results/rules_2026_score.md."""
+        values = rm.system_h_values()
+        self.assertEqual(len(values), 300)
+        for prefix, expected in (("c", 0.26), ("b", 0.21)):
+            got = [v for c, v in values.items() if c.startswith(prefix)]
+            self.assertEqual(round(sum(got) / len(got), 2), expected)
+
+    def test_its_row_counts_toward_holm(self):
+        """With System H, Holm counts one more row, and H sits last."""
+        model, cond = "mistralai/ministral-8b-2512", "components"
+        other, ocond = "google/gemma-3-4b-it", "components"
+
+        def fig(p):
+            return (0.5, 0.4, 0.6, p, 0)
+
+        balanced = {(model, cond): (fig(0.01), "0"), (other, ocond): (fig(0.03), "0")}
+        _, without = rm.reliability_table(balanced, {})
+        _, with_h = rm.reliability_table(balanced, {}, fig(0.005))
+        self.assertEqual([len(without), len(with_h)], [2, 3])
+        self.assertEqual(with_h[-1][0], rm.SYSTEM_H)
+        # Holm over 2 rows: 0.01 x 2 = 0.02, then max(0.02, 0.03 x 1) = 0.03.
+        adj = {row[0]: row[4] for row in without}
+        self.assertAlmostEqual(adj[model], 0.02)
+        self.assertAlmostEqual(adj[other], 0.03)
+        # Holm over 3 rows: H's 0.005 is the smallest, so it is scaled by 3; the others keep
+        # their adjusted values, because H sorts ahead of them.
+        adj = {row[0]: row[4] for row in with_h}
+        self.assertAlmostEqual(adj[rm.SYSTEM_H], 0.015)
+        self.assertAlmostEqual(adj[model], 0.02)
+        self.assertAlmostEqual(adj[other], 0.03)
+
+    def test_it_passes_and_no_redraw_reaches_the_critical_value(self):
+        """Re-averaged with the between plays: 0.22 (0.13 to 0.32). Its p-value is 0, so it
+        sorts first in the Holm order and moves no other row's multiplier."""
+        _, info = rm.load_info()
+        point, lo, hi, p, dropped = rm.system_h_figure(info, rm.real_counts())
+        self.assertEqual(
+            [round(point, 2), round(lo, 2), round(hi, 2)], [0.22, 0.13, 0.32]
+        )
+        self.assertEqual(p, 0.0)
+        self.assertEqual(dropped, 0)
+
+
 class ReorderGuardTests(unittest.TestCase):
     def test_other_source_needs_an_out_dir(self):
         sys.path.insert(0, str(STUDY / "position"))
@@ -160,6 +210,76 @@ class ReorderGuardTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 with contextlib.redirect_stderr(io.StringIO()):
                     mr.main(argv)
+
+
+class Table4ChecksTests(unittest.TestCase):
+    """real_mix/table4_checks.py: the checks behind Table 4 that the methodology quotes."""
+
+    GEMMA = "google/gemma-3-4b-it"
+
+    def test_a_game_that_gives_plays_to_both_sets_counts_once(self):
+        games = {"c01": "g1", "c02": "g2", "b01": "g2", "b02": "g3", "b03": "g3"}
+        self.assertEqual(
+            t4c.game_counts(games),
+            {
+                "test plays": 2,
+                "between plays": 3,
+                "test games": 2,
+                "between games": 2,
+                "both": 1,
+                "together": 3,
+            },
+        )
+
+    def test_the_redraw_count_is_over_the_redraws_kept(self):
+        self.assertEqual(
+            t4c.redraws_at_or_above((0.84, 0.73, 0.95, 0.0028, 0)), (28, 10_000)
+        )
+        self.assertEqual(
+            t4c.redraws_at_or_above((1.0, 0.9, 1.1, 0.5, 10)), (4_995, 9_990)
+        )
+
+    def test_a_change_that_rounds_to_zero_has_no_sign(self):
+        self.assertEqual(t4c.signed(-0.004), "0.00")
+        self.assertEqual(t4c.signed(0.001), "0.00")
+        self.assertEqual(t4c.signed(1.03), "+1.03")
+        self.assertEqual(t4c.signed(-0.64), "-0.64")
+
+    def test_order_changes_come_largest_first_and_flag_a_changed_verdict(self):
+        usual = {
+            (self.GEMMA, "components"): ((0.96, 0.80, 1.14, 0.3, 0), "-"),
+            (self.GEMMA, "none"): ((0.95, 0.79, 1.10, 0.2, 0), "-"),
+        }
+        balanced = {
+            (self.GEMMA, "none"): ((0.95, 0.80, 1.11, 0.25, 0), "0"),
+            (self.GEMMA, "components"): ((0.79, 0.67, 0.92, 0.0, 0), "0"),
+        }
+        rows = t4c.order_changes(usual, balanced)
+        self.assertEqual([r[1] for r in rows], ["components", "none"])
+        self.assertAlmostEqual(rows[0][4], -0.17)
+        self.assertTrue(rows[0][5])
+        self.assertFalse(rows[1][5])
+
+    def test_a_balanced_figure_without_a_usual_one_is_refused(self):
+        balanced = {(self.GEMMA, "none"): ((0.95, 0.80, 1.11, 0.25, 0), "0")}
+        with self.assertRaises(ValueError):
+            t4c.order_changes({}, balanced)
+
+    def test_the_committed_page_holds_the_figures_the_methodology_quotes(self):
+        text = (STUDY / "results" / "table4_checks.md").read_text(encoding="utf-8")
+        for line in (
+            "for a figure with a value in every game | 106 |",
+            "The games in all are 93 + 68 - 55 = 106",
+            "| Llama 3.1 8B | C | every order | **0.84 (0.73 to 0.95)** | 28 of 10,000 | 0.0028 |",
+            "| Smallest change | -0.64 |",
+            "| Median change | 0.00 |",
+            "| Largest change | +1.03 |",
+            "| Figures raised by balancing | 8 |",
+            "| Figures lowered by balancing | 13 |",
+            "| Verdicts before Holm that differ (range wholly under 1.0 or not) | 4 |",
+        ):
+            self.assertIn(line, text)
+        self.assertEqual(text.count(" * |"), 4)
 
 
 if __name__ == "__main__":

@@ -27,6 +27,10 @@ two rotations of the usual order in which each action comes first once:
     rotation 3      punt, try_for_first_down, field_goal    (position/cases_rotation3.json)
 
 Each rotation file holds only the three-action plays, reordered by the same function.
+
+System G's "risk" prompts are not reordered here: this script reorders the prompts of systems B
+to D only. system_g/build_g_inputs.py builds each file's "risk" prompt from its system C prompt,
+so run it after this script.
 """
 
 import json
@@ -140,6 +144,8 @@ def reordered_cases(cases, order_of=lambda actions: list(reversed(actions))):
         new_order = order_of(c["actions"])
         prompts = {}
         for cond, p in c["prompts"].items():
+            if cond not in rt.CONDITIONS:
+                continue
             q = reorder_prompt(p, c["actions"], new_order)
             if not same_lines_but_reply(p, q) or q == p:
                 raise ValueError(

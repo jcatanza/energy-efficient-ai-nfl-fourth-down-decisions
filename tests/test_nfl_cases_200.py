@@ -34,7 +34,9 @@ class Cases200Tests(unittest.TestCase):
         new = {c["case_id"]: c for c in load("cases_200", "cases.json")}
         self.assertEqual(len(new), 200)
         for cid, c in old.items():
-            self.assertEqual(new[cid]["prompts"], c["prompts"])
+            # System G's "risk" prompt was added to cases_200 on 16 November 2026.
+            b_to_d = {k: p for k, p in new[cid]["prompts"].items() if k != "risk"}
+            self.assertEqual(b_to_d, c["prompts"])
 
     def test_keys_agree_on_the_first_50_and_split_evenly(self):
         old = {k["case_id"]: k for k in load("cases", "key.json")}

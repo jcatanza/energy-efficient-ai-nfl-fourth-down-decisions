@@ -1,5 +1,8 @@
 """Export the existing 200 NFL cases without changing checkpoint7 sources.
 
+main() takes another key, case file and output, so the same calculation can serve the 100
+between plays (checkpoint7/nfl-fourth-down/system_g/build_g_inputs.py); its defaults are the 200.
+
 Run: python3 checkpoint8/risk_assessment/action_risk/build_nfl_cases.py
 Uses frozen pretrained EP/action models locally; see requirements-ep-prototype.txt.
 No network, R, or training is needed.
@@ -20,15 +23,15 @@ OUT = HERE.parent / "nfl_fourth_down_cases.csv"
 ACTIONS = {"try_for_first_down": "go", "field_goal": "fg", "punt": "punt"}
 
 
-def build_rows():
-    keys = json.loads(KEY.read_text())["cases"]
-    cases = json.loads(CASES.read_text())["cases"]
+def build_rows(key=KEY, cases_file=CASES, expected=200):
+    keys = json.loads(key.read_text())["cases"]
+    cases = json.loads(cases_file.read_text())["cases"]
     by_id = {c["case_id"]: c for c in cases}
     with COMPONENTS.open(newline="") as stream:
         components = list(csv.DictReader(stream))
     by_play = {(r["game_id"], int(r["play_id"])): r for r in components}
     assert len(by_play) == len(components), "Duplicate component play identifiers"
-    assert len(keys) == len(cases) == len(by_id) == 200
+    assert len(keys) == len(cases) == len(by_id) == expected
     assert {k["case_id"] for k in keys} == set(by_id)
     seen = set()
     rows = []
@@ -73,8 +76,8 @@ def build_rows():
     return rows
 
 
-def main():
-    rows = build_rows()
+def main(key=KEY, cases_file=CASES, out=OUT, expected=200):
+    rows = build_rows(key, cases_file, expected)
     try:
         from . import ep_prototype as ep
     except ImportError:
@@ -111,7 +114,7 @@ def main():
             if row[f"{prefix}_available"]:
                 if not -7 <= row[f"{prefix}_ep"] <= 7:
                     raise ValueError("EP outside scoring-value bounds")
-    with OUT.open("w", newline="") as stream:
+    with out.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
@@ -122,12 +125,12 @@ def main():
         "expected_points": "Pretrained-model probability-weighted next-score EP, original possessing team's perspective; provisional specification v0.1 in EP_SPEC.md.",
         "validation": validation,
         "xgboost_version": ep.xgb.__version__,
-        "sources": {str(p.relative_to(REPO_ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in (KEY, CASES, COMPONENTS, ep.SOURCE / "play_by_play_2026.parquet", ep.SOURCE / "ep_model.rda", ep.SOURCE / "fd_model.rds", ep.SOURCE / "punt_data.rds")},
+        "sources": {str(p.relative_to(REPO_ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in (key, cases_file, COMPONENTS, ep.SOURCE / "play_by_play_2026.parquet", ep.SOURCE / "ep_model.rda", ep.SOURCE / "fd_model.rds", ep.SOURCE / "punt_data.rds")},
         "implementation_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (Path(__file__), HERE / "ep_prototype.py", HERE / "EP_SPEC.md")},
-        "csv_sha256": hashlib.sha256(OUT.read_bytes()).hexdigest(),
+        "csv_sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
     }
-    OUT.with_suffix(".meta.json").write_text(json.dumps(metadata, indent=2) + "\n")
-    print(f"Wrote {len(rows)} cases and {len(rows[0])} columns to {OUT}")
+    out.with_suffix(".meta.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    print(f"Wrote {len(rows)} cases and {len(rows[0])} columns to {out}")
 
 
 if __name__ == "__main__":

@@ -126,42 +126,42 @@ Gap of 2 points or more but under 5, from 100 plays. "Usual order" has one value
 
 ## Table 4. The reliability test that counts
 
-For each model+system still in the study: the figure balanced for order and re-averaged with the between plays (27 of 34), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six rules of the rules page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above 1.0 point. The Holm adjustment counts all 35 rows, and a row is reliable if, and only if, its adjusted p-value is under 0.025 (Joseph Catanzarite, 15 November 2026).
+For each model+system still in the study: the figure balanced for order and re-averaged with the between plays (27 of 34), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six rules of the rules page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above 1.0 point. When no redraw reaches it, the p-value is not 0 but under 1 over the redraws kept, so an adjusted value that rests on such a row is known only as an upper bound: 35 x 0.0001 = 0.0035 prints as "p < 0.004". The Holm adjustment counts all 35 rows, and a row is reliable if, and only if, its adjusted p-value is under 0.025 (Joseph Catanzarite, 15 November 2026).
 
 | Model | System | Orders asked | Re-averaged with between plays (95% range) | Plays left out | Passes before Holm (p) | Reliable after Holm (adjusted p) |
 |---|---|---|---|---|---|---|
 | Gemma 3 4B | B | every order | 0.95 (0.80 to 1.11) | 0 | no (p = 0.251) | no (p = 1.000) |
-| Gemma 3 4B | C | every order | **0.79 (0.67 to 0.92)** | 0 | yes (p < 0.001) | yes (p = 0.003) |
+| Gemma 3 4B | C | every order | **0.79 (0.67 to 0.92)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
 | Gemma 3 4B | D | every order | 1.29 (1.09 to 1.50) | 0 | no (p = 0.998) | no (p = 1.000) |
 | Qwen 2.5 7B | B | every order | 2.57 (2.40 to 2.76) | 0 | no (p = 1.000) | no (p = 1.000) |
 | Qwen 2.5 7B | C | every order | 0.91 (0.74 to 1.07) | 0 | no (p = 0.124) | no (p = 1.000) |
-| Qwen 2.5 7B | D | every order | **0.68 (0.57 to 0.79)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
+| Qwen 2.5 7B | D | every order | **0.68 (0.57 to 0.79)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
 | Llama 3.1 8B | B | every order | 1.77 (1.61 to 1.94) | 0 | no (p = 1.000) | no (p = 1.000) |
 | Llama 3.1 8B | C | every order | **0.84 (0.73 to 0.95)** | 0 | yes (p = 0.003) | no (p = 0.036) |
 | Llama 3.1 8B | D | every order | 2.33 (2.18 to 2.49) | 1 | no (p = 1.000) | no (p = 1.000) |
 | Ministral 8B | B | every order | 1.34 (1.18 to 1.50) | 0 | no (p = 1.000) | no (p = 1.000) |
-| Ministral 8B | C | every order | **0.55 (0.47 to 0.63)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
-| Ministral 8B | D | every order | **0.19 (0.14 to 0.23)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
-| Qwen3.5-9B, reasoning on | B | usual order only | **0.67 (0.52 to 0.85)** | - | yes (p < 0.001) | yes (p = 0.002) |
-| Qwen3.5-9B, reasoning on | C | usual order only | **0.59 (0.47 to 0.72)** | - | yes (p < 0.001) | yes (p < 0.001) |
-| Qwen3.5-9B, reasoning on | D | usual order only | **0.00 (0.00 to 0.00)** | - | yes (p < 0.001) | yes (p < 0.001) |
+| Ministral 8B | C | every order | **0.55 (0.47 to 0.63)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
+| Ministral 8B | D | every order | **0.19 (0.14 to 0.23)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
+| Qwen3.5-9B, reasoning on | B | usual order only | **0.67 (0.52 to 0.85)** | - | yes (p < 0.001) | yes (p < 0.004) |
+| Qwen3.5-9B, reasoning on | C | usual order only | **0.59 (0.47 to 0.72)** | - | yes (p < 0.001) | yes (p < 0.004) |
+| Qwen3.5-9B, reasoning on | D | usual order only | **0.00 (0.00 to 0.00)** | - | yes (p < 0.001) | yes (p < 0.004) |
 | Granite 4.2 8B | B | every order | 1.05 (0.91 to 1.19) | 0 | no (p = 0.740) | no (p = 1.000) |
-| Granite 4.2 8B | C | every order | **0.68 (0.57 to 0.80)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
-| Granite 4.2 8B | D | every order | **0.00 (0.00 to 0.00)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
+| Granite 4.2 8B | C | every order | **0.68 (0.57 to 0.80)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
+| Granite 4.2 8B | D | every order | **0.00 (0.00 to 0.00)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
 | gpt-oss-20b | B | every order | 1.57 (1.33 to 1.81) | 0 | no (p = 1.000) | no (p = 1.000) |
-| gpt-oss-20b | C | every order | **0.68 (0.58 to 0.77)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
-| gpt-oss-20b | D | every order | **0.00 (0.00 to 0.00)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
-| Gemma 4 26B A4B | B | every order | **0.27 (0.20 to 0.35)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
-| Gemma 4 26B A4B | C | every order | **0.22 (0.16 to 0.28)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
-| Gemma 4 26B A4B | D | every order | **0.00 (0.00 to 0.00)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
+| gpt-oss-20b | C | every order | **0.68 (0.58 to 0.77)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
+| gpt-oss-20b | D | every order | **0.00 (0.00 to 0.00)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
+| Gemma 4 26B A4B | B | every order | **0.27 (0.20 to 0.35)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
+| Gemma 4 26B A4B | C | every order | **0.22 (0.16 to 0.28)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
+| Gemma 4 26B A4B | D | every order | **0.00 (0.00 to 0.00)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
 | Nemotron 3 Nano 30B A3B | B | every order | 0.84 (0.70 to 1.00) | 0 | no (p = 0.028) | no (p = 0.337) |
 | Nemotron 3 Nano 30B A3B | C | every order | 0.89 (0.75 to 1.03) | 0 | no (p = 0.059) | no (p = 0.653) |
-| Nemotron 3 Nano 30B A3B | D | every order | **0.00 (0.00 to 0.00)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
+| Nemotron 3 Nano 30B A3B | D | every order | **0.00 (0.00 to 0.00)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
 | Qwen3.5-9B, reasoning off (control) | B | every order | 0.91 (0.75 to 1.08) | 0 | no (p = 0.149) | no (p = 1.000) |
-| Qwen3.5-9B, reasoning off (control) | C | every order | **0.55 (0.46 to 0.66)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
-| Qwen3.5-9B, reasoning off (control) | D | every order | **0.03 (0.01 to 0.04)** | 0 | yes (p < 0.001) | yes (p < 0.001) |
-| Claude Opus 5.5 | E | usual order only | **0.16 (0.10 to 0.23)** | - | yes (p < 0.001) | yes (p < 0.001) |
-| Claude Opus 5.5 | F | usual order only | **0.16 (0.11 to 0.23)** | - | yes (p < 0.001) | yes (p < 0.001) |
-| GPT-5.6 Sol | E | usual order only | **0.25 (0.17 to 0.34)** | - | yes (p < 0.001) | yes (p < 0.001) |
-| GPT-5.6 Sol | F | usual order only | **0.28 (0.19 to 0.37)** | - | yes (p < 0.001) | yes (p < 0.001) |
-| System H | H | no model: one value per play | **0.22 (0.13 to 0.32)** | - | yes (p < 0.001) | yes (p < 0.001) |
+| Qwen3.5-9B, reasoning off (control) | C | every order | **0.55 (0.46 to 0.66)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
+| Qwen3.5-9B, reasoning off (control) | D | every order | **0.03 (0.01 to 0.04)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
+| Claude Opus 5.5 | E | usual order only | **0.16 (0.10 to 0.23)** | - | yes (p < 0.001) | yes (p < 0.004) |
+| Claude Opus 5.5 | F | usual order only | **0.16 (0.11 to 0.23)** | - | yes (p < 0.001) | yes (p < 0.004) |
+| GPT-5.6 Sol | E | usual order only | **0.25 (0.17 to 0.34)** | - | yes (p < 0.001) | yes (p < 0.004) |
+| GPT-5.6 Sol | F | usual order only | **0.28 (0.19 to 0.37)** | - | yes (p < 0.001) | yes (p < 0.004) |
+| System H | H | no model: one value per play | **0.22 (0.13 to 0.32)** | - | yes (p < 0.001) | yes (p < 0.004) |

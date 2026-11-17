@@ -318,16 +318,19 @@ class Table4ChecksTests(unittest.TestCase):
             "| Llama 3.1 8B | C | every order | **0.84 (0.73 to 0.95)** | 28 of 10,000 | 0.0028 |",
             "| System H | H | no model: one value per play | **0.22 (0.13 to 0.32)** | 0 of 10,000 "
             "| under 0.0001 |",
+            "| Model+systems with every order | 30 |",
             "| Smallest change | -0.64 |",
             "| Median change | 0.00 |",
             "| Largest change | +1.03 |",
-            "| Figures raised by balancing | 8 |",
-            "| Figures lowered by balancing | 13 |",
+            "| Figures raised by balancing | 9 |",
+            "| Figures lowered by balancing | 14 |",
             "| Verdicts before Holm that differ (range wholly under 1.0 or not) | 4 |",
         ):
             self.assertIn(line, text)
         self.assertEqual(text.count(" * |"), 4)
-        self.assertEqual(text.count("| 0 of 10,000 | under 0.0001 |"), 20)
+        # 21 since study log entry 51: Qwen3.5-9B with reasoning on in B, balanced for order,
+        # has no redraw at or above 1.0 point (1 of 10,000 in the usual order alone).
+        self.assertEqual(text.count("| 0 of 10,000 | under 0.0001 |"), 21)
         self.assertNotIn("| 0.0000 |", text)
 
 

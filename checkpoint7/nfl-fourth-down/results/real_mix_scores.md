@@ -67,6 +67,9 @@ One value per play: the mean of its per-order means. The table lists every model
 | Ministral 8B | B | 2.15 (1.66 to 2.65) | 1.05 (0.89 to 1.19) | 0.97 | 1.34 (1.18 to 1.50) | 1.20 | 0 |
 | Ministral 8B | C | 0.88 (0.62 to 1.19) | **0.49 (0.40 to 0.59)** | 0.55 | **0.55 (0.47 to 0.63)** | 0.64 | 0 |
 | Ministral 8B | D | **0.13 (0.09 to 0.17)** | **0.17 (0.12 to 0.23)** | 0.14 | **0.19 (0.14 to 0.23)** | 0.15 | 0 |
+| Qwen3.5-9B, reasoning on | B | 0.92 (0.68 to 1.19) | **0.64 (0.50 to 0.79)** | 0.58 | **0.73 (0.61 to 0.85)** | 0.65 | 3 |
+| Qwen3.5-9B, reasoning on | C | **0.71 (0.53 to 0.92)** | **0.46 (0.36 to 0.57)** | 0.50 | **0.58 (0.49 to 0.68)** | 0.62 | 0 |
+| Qwen3.5-9B, reasoning on | D | **0.00 (0.00 to 0.00)** | **0.00 (0.00 to 0.00)** | 0.00 | **0.00 (0.00 to 0.00)** | 0.00 | 0 |
 | Granite 4.2 8B | B | 1.54 (1.17 to 1.92) | **0.82 (0.68 to 0.96)** | 0.77 | 1.05 (0.91 to 1.19) | 0.99 | 0 |
 | Granite 4.2 8B | C | 0.93 (0.66 to 1.26) | **0.54 (0.42 to 0.67)** | 0.57 | **0.68 (0.57 to 0.80)** | 0.70 | 0 |
 | Granite 4.2 8B | D | **0.00 (0.00 to 0.00)** | **0.00 (0.00 to 0.00)** | 0.00 | **0.00 (0.00 to 0.00)** | 0.00 | 0 |
@@ -101,9 +104,9 @@ Gap of 2 points or more but under 5, from 100 plays. "Usual order" has one value
 | Ministral 8B | B | 300 of 300 | 1.86 (1.50 to 2.21) | 1.64 (1.34 to 1.94) | 0 |
 | Ministral 8B | C | 299 of 300 | **0.53 (0.35 to 0.73)** | 0.79 (0.58 to 1.03) | 0 |
 | Ministral 8B | D | 300 of 300 | **0.35 (0.21 to 0.50)** | **0.17 (0.11 to 0.23)** | 0 |
-| Qwen3.5-9B, reasoning on | B | 258 of 300 | 0.81 (0.55 to 1.13) | not every order | - |
-| Qwen3.5-9B, reasoning on | C | 291 of 300 | 0.81 (0.59 to 1.07) | not every order | - |
-| Qwen3.5-9B, reasoning on | D | 296 of 300 | **0.00 (0.00 to 0.00)** | not every order | - |
+| Qwen3.5-9B, reasoning on | B | 258 of 300 | 0.81 (0.55 to 1.13) | **0.76 (0.59 to 0.95)** | 1 |
+| Qwen3.5-9B, reasoning on | C | 291 of 300 | 0.81 (0.59 to 1.07) | 0.84 (0.63 to 1.07) | 0 |
+| Qwen3.5-9B, reasoning on | D | 296 of 300 | **0.00 (0.00 to 0.00)** | **0.00 (0.00 to 0.00)** | 0 |
 | Granite 4.2 8B | B | 300 of 300 | 1.64 (1.31 to 1.96) | 1.41 (1.14 to 1.68) | 0 |
 | Granite 4.2 8B | C | 300 of 300 | 1.16 (0.89 to 1.45) | 0.92 (0.71 to 1.15) | 0 |
 | Granite 4.2 8B | D | 300 of 300 | **0.00 (0.00 to 0.00)** | **0.00 (0.00 to 0.00)** | 0 |
@@ -126,7 +129,7 @@ Gap of 2 points or more but under 5, from 100 plays. "Usual order" has one value
 
 ## Table 4. The reliability test that counts
 
-For each model+system still in the study: the figure balanced for order and re-averaged with the between plays (27 of 34), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six rules of the rules page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above 1.0 point. When no redraw reaches it, the p-value is not 0 but under 1 over the redraws kept, so an adjusted value that rests on such a row is known only as an upper bound: 35 x 0.0001 = 0.0035 prints as "p < 0.004". The Holm adjustment counts all 35 rows, and a row is reliable if, and only if, its adjusted p-value is under 0.025 (Joseph Catanzarite, 15 November 2026).
+For each model+system still in the study: the figure balanced for order and re-averaged with the between plays (30 of 34), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six rules of the rules page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above 1.0 point. When no redraw reaches it, the p-value is not 0 but under 1 over the redraws kept, so an adjusted value that rests on such a row is known only as an upper bound: 35 x 0.0001 = 0.0035 prints as "p < 0.004". The Holm adjustment counts all 35 rows, and a row is reliable if, and only if, its adjusted p-value is under 0.025 (Joseph Catanzarite, 15 November 2026).
 
 | Model | System | Orders asked | Re-averaged with between plays (95% range) | Plays left out | Passes before Holm (p) | Reliable after Holm (adjusted p) |
 |---|---|---|---|---|---|---|
@@ -142,9 +145,9 @@ For each model+system still in the study: the figure balanced for order and re-a
 | Ministral 8B | B | every order | 1.34 (1.18 to 1.50) | 0 | no (p = 1.000) | no (p = 1.000) |
 | Ministral 8B | C | every order | **0.55 (0.47 to 0.63)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
 | Ministral 8B | D | every order | **0.19 (0.14 to 0.23)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
-| Qwen3.5-9B, reasoning on | B | usual order only | **0.67 (0.52 to 0.85)** | - | yes (p < 0.001) | yes (p < 0.004) |
-| Qwen3.5-9B, reasoning on | C | usual order only | **0.59 (0.47 to 0.72)** | - | yes (p < 0.001) | yes (p < 0.004) |
-| Qwen3.5-9B, reasoning on | D | usual order only | **0.00 (0.00 to 0.00)** | - | yes (p < 0.001) | yes (p < 0.004) |
+| Qwen3.5-9B, reasoning on | B | every order | **0.73 (0.61 to 0.85)** | 3 | yes (p < 0.001) | yes (p < 0.004) |
+| Qwen3.5-9B, reasoning on | C | every order | **0.58 (0.49 to 0.68)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
+| Qwen3.5-9B, reasoning on | D | every order | **0.00 (0.00 to 0.00)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
 | Granite 4.2 8B | B | every order | 1.05 (0.91 to 1.19) | 0 | no (p = 0.740) | no (p = 1.000) |
 | Granite 4.2 8B | C | every order | **0.68 (0.57 to 0.80)** | 0 | yes (p < 0.001) | yes (p < 0.004) |
 | Granite 4.2 8B | D | every order | **0.00 (0.00 to 0.00)** | 0 | yes (p < 0.001) | yes (p < 0.004) |

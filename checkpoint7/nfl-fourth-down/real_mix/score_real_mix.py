@@ -111,18 +111,21 @@ BETWEEN_FILES = {
         "trial_between_reordered_gemma4.jsonl",
         "trial_between_reordered_more_models.jsonl",
         "trial_between_reordered_qwen_colab.jsonl",
+        "trial_between_reordered_reasoning_qwen.jsonl",
     ),
     "rotation 2": (
         "trial_between_rotation2.jsonl",
         "trial_between_rotation2_gemma4.jsonl",
         "trial_between_rotation2_more_models.jsonl",
         "trial_between_rotation2_qwen_colab.jsonl",
+        "trial_between_rotation2_reasoning_qwen.jsonl",
     ),
     "rotation 3": (
         "trial_between_rotation3.jsonl",
         "trial_between_rotation3_gemma4.jsonl",
         "trial_between_rotation3_more_models.jsonl",
         "trial_between_rotation3_qwen_colab.jsonl",
+        "trial_between_rotation3_reasoning_qwen.jsonl",
     ),
 }
 # The 200 test plays in the orders other than the usual one (the usual order comes from
@@ -135,16 +138,19 @@ ORDERS_200 = {
         "trial_200_position.jsonl",
         "trial_200_reversed_more_models.jsonl",
         "trial_200_reversed_qwen_colab.jsonl",
+        "trial_200_reversed_reasoning_qwen.jsonl",
     ),
     "rotation 2": (
         "trial_200_rotation2_bc.jsonl",
         "trial_200_rotation2_more_models.jsonl",
         "trial_200_rotation2_qwen_colab.jsonl",
+        "trial_200_rotation2_reasoning_qwen.jsonl",
     ),
     "rotation 3": (
         "trial_200_rotation3_bc.jsonl",
         "trial_200_rotation3_more_models.jsonl",
         "trial_200_rotation3_qwen_colab.jsonl",
+        "trial_200_rotation3_reasoning_qwen.jsonl",
     ),
 }
 SYSTEM_H = "System H"  # Table 4's name for the rules program; not a model ID

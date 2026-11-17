@@ -52,6 +52,26 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 17 November 2026
 
+### 51. Qwen3.5-9B with reasoning on answers every order, and its three Table 4 rows now rest on it
+
+The figures are in [`results/real_mix_scores.md`](results/real_mix_scores.md) and [`results/table4_checks.md`](results/table4_checks.md), written by [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py) and [`real_mix/table4_checks.py`](real_mix/table4_checks.py).
+
+- **The run.** Joseph Catanzarite approved it on 16 November, at 8 calls at once and about $5 to $6 (entry 44). Qwen3.5-9B with its reasoning on answered systems B, C and D in the three orders it lacked, with three seeds, on both sets of plays. Its 4,068 calls ran from 01:30 to 21:26 UTC on 16 November.
+- **The files.** The three `results/trial_200_*_reasoning_qwen.jsonl` files hold 882 calls on the 98 two-action test plays reversed and 918 on each rotation of the 102 other test plays. Three new `results/trial_between_*_reasoning_qwen.jsonl` files hold 450 calls each, on 50 between plays per order. The usual-order between file dates from 15 November.
+- **Every call has a reply record.** Every prompt matches its cases file. 3,874 replies are valid and 194 are empty. Of the empty ones, 191 stopped at the limit of 16,000 output tokens before writing an answer, and 3 ended with an error from the host. The 16 calls that failed at first were sent again and answered.
+- **Hosts, length and cost.** DeepInfra served 4,026 calls and Parasail 42. A call used 5,136 output tokens on average at DeepInfra and 6,303 at Parasail, hidden reasoning included. The usual-order runs of 15 November averaged 5,567 on the between plays and 5,127 on the test plays. The billed cost of the 4,068 calls is $3.69, under the $5 to $6 approved.
+- **Table 4.** Its three rows for Qwen3.5-9B with reasoning on are now balanced for order. All three stay reliable, with adjusted p-values under 0.004, and Table 4 keeps 22 reliable results of 35.
+
+  | System | Usual order only (95% range) | Every order (95% range) | Plays left out |
+  |---|---|---|---|
+  | B | 0.67 (0.52 to 0.85) | 0.73 (0.61 to 0.85) | 3 |
+  | C | 0.59 (0.47 to 0.72) | 0.58 (0.49 to 0.68) | 0 |
+  | D | 0.00 (0.00 to 0.00) | 0.00 (0.00 to 0.00) | 0 |
+
+- **30 of Table 4's 34 model+systems now rest on every order.** The four left are Claude Opus 5.5 and GPT-5.6 Sol in systems E and F. Over the 30, balancing moves a figure by between -0.64 and +1.03 points, and it changes 4 verdicts before Holm, as over the 27 before.
+- **System G's page did not change.** Qwen3.5-9B's G replies are still coming (open item 24). Once they are in, its reasoning-on row compares G with this every-order C.
+- **The table of all replies** now holds 116,804 rows from 64 run files ([`results/all_replies_runs.md`](results/all_replies_runs.md)).
+
 ### 50. How the paper states the broad idea, the source behind the Holm counts, and System H's role
 
 - **Joseph Catanzarite's decisions of 17 November.** The paper states the broad idea that extra information helps only as a conclusion drawn from the specific tests, with no p-value of its own. A tested broad claim would need one Holm count over G minus C, C minus B and D minus B. H2's paired comparisons, C minus B and D minus B, will share one count (open item 25).
@@ -697,7 +717,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 20. Done on 13 November: the program that follows the rules page gives up 0.24 points on the 300 plays of 2026 (entry 35). Lu Zhu sees the plan before any model reads the rules page. The team note [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md), written on 15 November 2026, describes the rules and the planned trial. It replaces the note to Lu Zhu of the same day. Joseph posted its permalink on Teams on 15 November (entry 43).
 21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and [`colab/score_tev1.py`](colab/score_tev1.py) scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
-23. Score the run of Qwen3.5-9B with reasoning on in every order once it ends, and add its files to [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 then rest on every order (entry 44).
+23. Done on 17 November: the run of Qwen3.5-9B with reasoning on in every order is scored, and its files are in [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 now rest on every order (entry 51).
 24. Run system G on all 300 plays, in every order (entries 44 to 48). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46), and so is Qwen 2.5 7B on Colab (entry 48). Qwen3.5-9B, with its reasoning on and off, answers G now. Then the G files join the table of all replies. G keeps its own page, with three Holm counts of its own (entries 47 and 49), and Table 4 keeps its 35 rows.
 25. Add the paired comparisons to Table 4: C minus B and D minus B, model by model, in one shared Holm count (entry 50). The comparison of a small model in C with a large model in E has no count yet.
 

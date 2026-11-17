@@ -23,7 +23,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
   Llama 3.2 3B also cost the most time, because its host refused many calls. A range that includes the rule's figure is a rough check, not a paired test.
 - **Model size:** a model's total parameters, with the parameters it uses per token beside them. Joseph Catanzarite chose this measure on 16 November 2026. The two differ for a model that uses only part of itself per token: Gemma 4 26B A4B uses about 3.8 billion parameters per token.
-- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model+system is reliable if, and only if, its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. Table 4's adjustment counts the 34 model+systems of models still in the study (Joseph, 15 November 2026; entry 43) and System H (entry 44). System G has its own count of 11: its ten model+systems and the expected-points rule (entry 47). The Phase 2 report set this rule for differences; entry 19 extends it to the reliability test.
+- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model+system is reliable if, and only if, its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. Table 4's adjustment counts the 34 model+systems of models still in the study (Joseph, 15 November 2026; entry 43) and System H (entry 44). System G has its own count of 11: its ten model+systems and the expected-points rule (entry 47). Each of its two comparisons, G minus C and G minus the rule, has a count of ten (entry 49). The Phase 2 report set this rule for differences; entry 19 extends it to the reliability test.
 - **Colab runs (a standing rule):** from 12 November 2026, every Colab run records each of these where the runtime allows, and its results file says which it could not record. Joseph set the list, and he added its last three items later the same day.
   - tokens in and out per call
   - latency: the time from sending a request to receiving the whole reply, per call
@@ -51,6 +51,20 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **System H:** the program that follows the six rules of the rules page, with no language model. Joseph Catanzarite named it on 15 November 2026. Earlier entries and the results pages call it "the rules page" or "heuristics extracted from nfl4th". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 
 ## 17 November 2026
+
+### 49. System G's three questions each have their own Holm count
+
+The figures are in [`results/system_g_scores.md`](results/system_g_scores.md), written by [`real_mix/score_system_g.py`](real_mix/score_system_g.py).
+
+- **Joseph Catanzarite's decision of 17 November.** A Holm count holds the tests behind one claim. System G makes three claims, so it has three counts, all apart from Table 4's 35 rows. The tests need not be statistically independent: G shares its 300 plays and its redraws with Table 4, and the Holm adjustment is valid under any dependence.
+- **The three counts.** Reliability in G keeps its 11 rows (entry 47). "Does G improve on C?" has ten tests, one for each model. "Does a model in G match the expected-points rule?" has ten more.
+- **G minus C is the test of G's own idea,** that more information in the prompt improves the choices. H2's comparison, C minus B, keeps its own count.
+- **How a difference is tested.** Each play's difference is re-averaged to the real mix, as the figures are. Its two-sided p-value is twice the smaller share of redrawn differences on either side of zero. When no redraw crosses zero, the p-value is only known to be under 2 in 10,000, and the page prints that bound after the adjustment. A difference is beyond luck when its adjusted p-value is under 0.05.
+- **G improves on C for six of the eight models scored so far.** They are Gemma 3 4B, Qwen 2.5 7B, Ministral 8B, Granite 4.2 8B, gpt-oss-20b and Nemotron 3 Nano. Llama 3.1 8B shows no change, at -0.01 (-0.11 to +0.07). Gemma 4 26B A4B's -0.05 is not beyond luck: its adjusted p-value is at most 0.287.
+- **Six of the eight give up more than the rule that takes the highest expected points.** Llama 3.1 8B gives up 0.64 points more, Qwen 2.5 7B 0.54, Gemma 3 4B 0.43, gpt-oss-20b 0.12, Ministral 8B 0.10 and Granite 4.2 8B 0.02. Gemma 4 26B A4B and Nemotron 3 Nano do not differ from the rule beyond luck. No model gives up less than the rule.
+- **The two Qwen3.5-9B rows are still to come.** Each missing test enters its count at p = 1, so today's adjusted values are upper bounds.
+- **Table 4 did not change.** [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py) now keeps its redraws in one function that the figures and the differences share, and its page rebuilds byte for byte.
+- **The cost of separate counts.** Each count holds its own chance of a lucky result under its level. The methodology must state that the chance across all counts is larger.
 
 ### 48. Qwen 2.5 7B answers system G on Colab
 

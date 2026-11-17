@@ -185,15 +185,12 @@ def by_kind(counts, labels):
 # ---------------------------------------------------------------- the re-averaged figure
 
 
-def weighted_figure(values, groups, games, weights, n_boot=N_BOOT, seed=SEED):
-    """Re-average values by group, with a 95% range that redraws whole games.
+def weighted_redraws(values, groups, games, weights, n_boot=N_BOOT, seed=SEED):
+    """The re-averaged figure, its figures over redraws of whole games, and the redraws dropped.
 
     values, groups and games pair up, one entry per reply (or per play). weights maps each
-    group to its real count. Returns the figure, the range's ends, the share of redraws at or
-    above the critical value, and the number of redraws dropped because they left a group
-    empty. When a weighted group has no value, every number is NaN, so the table says "no
-    data" for that cell instead of stopping. With one group, the figure and range equal
-    ml_baseline's game_range on the same values, because the redraws are the same.
+    group to its real count. A redraw that leaves a group with no play is dropped. Returns
+    None when a weighted group has no value at all.
     """
     import numpy as np
 
@@ -209,8 +206,7 @@ def weighted_figure(values, groups, games, weights, n_boot=N_BOOT, seed=SEED):
     labels = sorted(weights)
     missing = [g for g in labels if g not in set(groups)]
     if missing:
-        nan = float("nan")
-        return nan, nan, nan, nan, 0
+        return None
     names = sorted(set(games))
     col = {g: i for i, g in enumerate(names)}
     row = {g: i for i, g in enumerate(labels)}
@@ -226,9 +222,49 @@ def weighted_figure(values, groups, games, weights, n_boot=N_BOOT, seed=SEED):
     s, c = sums[:, idx].sum(axis=2), counts[:, idx].sum(axis=2)
     kept = (c > 0).all(axis=0)
     figures = (w[:, None] * s[:, kept] / c[:, kept]).sum(axis=0) / w.sum()
+    return point, figures, int((~kept).sum())
+
+
+def weighted_figure(values, groups, games, weights, n_boot=N_BOOT, seed=SEED):
+    """Re-average values by group, with a 95% range that redraws whole games.
+
+    values, groups and games pair up, one entry per reply (or per play). weights maps each
+    group to its real count. Returns the figure, the range's ends, the share of redraws at or
+    above the critical value, and the number of redraws dropped because they left a group
+    empty. When a weighted group has no value, every number is NaN, so the table says "no
+    data" for that cell instead of stopping. With one group, the figure and range equal
+    ml_baseline's game_range on the same values, because the redraws are the same.
+    """
+    import numpy as np
+
+    drawn = weighted_redraws(values, groups, games, weights, n_boot, seed)
+    if drawn is None:
+        nan = float("nan")
+        return nan, nan, nan, nan, 0
+    point, figures, dropped = drawn
     lo, hi = np.percentile(figures, [2.5, 97.5])
     p_over = float((figures >= st.CRITICAL_VALUE_PP).mean())
-    return point, float(lo), float(hi), p_over, int((~kept).sum())
+    return point, float(lo), float(hi), p_over, dropped
+
+
+def weighted_difference(values, groups, games, weights, n_boot=N_BOOT, seed=SEED):
+    """A re-averaged difference, its 95% range and its two-sided p-value against zero.
+
+    values holds one difference per play. The p-value comes from the same redraws as the range:
+    twice the smaller share of redrawn figures on either side of zero, at most 1, as
+    ml_baseline.game_p gives for a plain mean. Returns the figure, the range's ends, the
+    p-value and the redraws dropped; every number is NaN when a weighted group has no value.
+    """
+    import numpy as np
+
+    drawn = weighted_redraws(values, groups, games, weights, n_boot, seed)
+    if drawn is None:
+        nan = float("nan")
+        return nan, nan, nan, nan, 0
+    point, figures, dropped = drawn
+    lo, hi = np.percentile(figures, [2.5, 97.5])
+    p = float(min(1.0, 2 * min((figures <= 0).mean(), (figures >= 0).mean())))
+    return point, float(lo), float(hi), p, dropped
 
 
 # ---------------------------------------------------------------- loading
@@ -269,11 +305,17 @@ def has_every_order(rows_by_order, model, cond, n_actions, sets=("c", "b")):
     A record of any outcome counts as asked, so an invalid reply leaves a play out of the
     balanced figure without taking the model+system out of the table."""
     asked = {
-        o: {r["case_id"] for r in rows if r["model_id"] == model and r["condition"] == cond}
+        o: {
+            r["case_id"]
+            for r in rows
+            if r["model_id"] == model and r["condition"] == cond
+        }
         for o, rows in rows_by_order.items()
     }
     for case, n in n_actions.items():
-        if case[0] in sets and any(case not in asked.get(o, ()) for o in sb.orders_of(n)):
+        if case[0] in sets and any(
+            case not in asked.get(o, ()) for o in sb.orders_of(n)
+        ):
             return False
     return True
 
@@ -444,9 +486,12 @@ def between_alone_table(rows_by_order, info):
             values, missing = balanced_values(
                 rows_by_order, model, cond, n_actions, cases
             )
-            bal = cell(game_range(
-                [values[c] for c in sorted(values)], [games[c] for c in sorted(values)]
-            ))
+            bal = cell(
+                game_range(
+                    [values[c] for c in sorted(values)],
+                    [games[c] for c in sorted(values)],
+                )
+            )
             left = str(len(missing))
         else:
             bal, left = "not every order", "-"

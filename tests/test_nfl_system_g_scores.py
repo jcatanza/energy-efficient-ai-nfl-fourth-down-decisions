@@ -44,6 +44,8 @@ class GFileTests(unittest.TestCase):
         self.assertFalse(set(models) & set(g.srm.rt.RETIRED))
         # G's own Holm count (17 November 2026): its ten rows and the expected-points rule.
         self.assertEqual(g.HOLM_ROWS, len(models) + 1)
+        # Each comparison has one test for each of those models.
+        self.assertEqual(g.DIFF_ROWS, len(models))
 
 
 class HolmBoundTests(unittest.TestCase):
@@ -110,12 +112,53 @@ class FigureTests(unittest.TestCase):
     def test_g_minus_c_is_the_shift_when_g_is_c_less_a_constant(self):
         c_values = {c: 1.0 + i % 3 for i, c in enumerate(sorted(self.info[0]))}
         g_values = {c: v - 0.25 for c, v in c_values.items()}
-        point, lo, hi, _, dropped = g.difference(
-            g_values, c_values, self.info, self.counts
-        )
+        diff = g.difference(g_values, c_values, self.info, self.counts)
+        point, lo, hi, p, dropped = diff
         for x in (point, lo, hi):
             self.assertAlmostEqual(x, -0.25)
         self.assertEqual(dropped, 0)
+        # Every redraw lies below zero, so the count gives p = 0 and the bound is 2 in 10,000.
+        self.assertEqual(p, 0.0)
+        self.assertAlmostEqual(g.two_sided_upper(diff), 0.0002)
+
+    def test_a_difference_centered_on_zero_has_a_large_p_value(self):
+        plays = sorted(self.info[0])
+        a = {c: 1.0 + (0.5 if i % 2 else -0.5) for i, c in enumerate(plays)}
+        b = {c: 1.0 for c in plays}
+        point, lo, hi, p, _ = g.difference(a, b, self.info, self.counts)
+        self.assertLess(lo, 0)
+        self.assertGreater(hi, 0)
+        self.assertGreater(p, 0.05)
+
+
+class DifferenceTableTests(unittest.TestCase):
+    """Each comparison has its own Holm count of ten tests (17 November 2026)."""
+
+    CLEAR = (-0.50, -0.60, -0.40, 0.0, 0)  # no redraw at or above zero
+    NONE = (0.00, -0.10, 0.10, 0.5, 0)
+
+    def test_a_missing_test_enters_at_p_1_and_the_bound_is_printed(self):
+        rows = [
+            ("google/gemma-3-4b-it", self.CLEAR),
+            ("mistralai/ministral-8b-2512", self.NONE),
+        ]
+        table = g.difference_table(rows, 8, "G minus C")
+        # The clear difference: 10 x 0.0002 = 0.002, an upper bound. The other: 9 x 0.5, capped.
+        self.assertIn(
+            "| Gemma 3 4B | -0.50 (-0.60 to -0.40) | p < 0.001 | yes (p < 0.002) |",
+            table,
+        )
+        self.assertIn(
+            "| Ministral 8B | +0.00 (-0.10 to +0.10) | p = 0.500 | no (p = 1.000) |",
+            table,
+        )
+
+    def test_the_tests_must_add_up_to_ten(self):
+        with self.assertRaises(ValueError):
+            g.difference_table([("google/gemma-3-4b-it", self.CLEAR)], 8, "G minus C")
+
+    def test_a_p_value_above_zero_is_its_own_bound(self):
+        self.assertEqual(g.two_sided_upper(self.NONE), 0.5)
 
 
 @unittest.skipUnless(HAVE_NUMPY, "numpy is needed for the redraws")
@@ -127,20 +170,38 @@ class CommittedPageTests(unittest.TestCase):
         text = PAGE.read_text(encoding="utf-8")
         for line in (
             "| Llama 3.1 8B | **0.84 (0.73 to 0.95)** | **0.82 (0.71 to 0.94)** "
-            "| -0.01 (-0.11 to +0.07) | 0 | yes (p = 0.001) | yes (p = 0.004) "
-            "| 1,655 of 2,240 (73.9%) |",
+            "| 0 | yes (p = 0.001) | yes (p = 0.004) | 1,655 of 2,240 (73.9%) |",
             "| Granite 4.2 8B | **0.68 (0.57 to 0.80)** | **0.20 (0.14 to 0.26)** "
-            "| -0.49 (-0.61 to -0.37) | 0 | yes (p < 0.001) | yes (p < 0.002) "
-            "| 2,239 of 2,255 (99.3%) |",
-            "| Expected points alone (no model) | - | **0.18 (0.12 to 0.25)** | - | 0 "
+            "| 0 | yes (p < 0.001) | yes (p < 0.002) | 2,239 of 2,255 (99.3%) |",
+            "| Expected points alone (no model) | - | **0.18 (0.12 to 0.25)** | 0 "
             "| yes (p < 0.001) | yes (p < 0.002) | - |",
-            "its own Holm count of 11 rows",
+            "The Holm count holds 11 rows",
             "That action is nfl4th's best action on 262 of them.",
+            # Table 2: G minus C.
+            "| Granite 4.2 8B | -0.49 (-0.61 to -0.37) | p < 0.001 | yes (p < 0.002) |",
+            "| Llama 3.1 8B | -0.01 (-0.11 to +0.07) | p = 0.770 | no (p = 1.000) |",
+            "| Gemma 4 26B A4B | -0.05 (-0.11 to +0.00) | p = 0.072 | no (p = 0.287) |",
+            # Table 3: G minus the expected-points rule.
+            "| Gemma 3 4B | +0.43 (+0.32 to +0.54) | p < 0.001 | yes (p < 0.002) |",
+            "| Granite 4.2 8B | +0.02 (+0.00 to +0.03) | p = 0.008 | yes (p = 0.041) |",
+            "| Gemma 4 26B A4B | -0.01 (-0.06 to +0.03) | p = 0.550 | no (p = 1.000) |",
         ):
             self.assertIn(line, text)
         # Seven models and the rule: 11 x 0.0001 = 0.0011 prints "p < 0.002".
         self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.002) |"), 8)
         self.assertNotIn("over 45", text)
+        # Beyond luck after Holm: G improves on C for six models, and six give up more than
+        # the rule; no model gives up less than the rule beyond luck.
+        table_2 = text[text.index("## Table 2") : text.index("## Table 3")]
+        table_3 = text[text.index("## Table 3") :]
+        self.assertEqual(table_2.count("| yes (p"), 6)
+        self.assertEqual(table_3.count("| yes (p"), 6)
+        beats_the_rule = [
+            row
+            for row in table_3.splitlines()
+            if "| yes (p" in row and float(row.split("|")[2].split()[0]) < 0
+        ]
+        self.assertEqual(beats_the_rule, [])
 
 
 if __name__ == "__main__":

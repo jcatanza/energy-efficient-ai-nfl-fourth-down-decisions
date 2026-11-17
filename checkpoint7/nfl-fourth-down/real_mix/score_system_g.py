@@ -39,12 +39,18 @@ HOLM_ROWS = 11  # G's own count: ten G rows and the expected-points rule
 RULE = "Expected points alone (no model)"
 # Each order's G replies. The 200 test plays and the between plays share one file list per order;
 # the reversed file of the 200 holds only the two-action plays, which is all that order needs.
-# Qwen3.5-9B's files (ending in _qwen) join when its G run ends; Qwen 2.5 7B's come from Colab.
-G_FILES = {
+# Qwen3.5-9B's files (ending in _qwen) join when its G run ends.
+OPENROUTER_G_FILES = {
     "usual": ("trial_g_200_usual.jsonl", "trial_g_between_usual.jsonl"),
     "reversed": ("trial_g_200_reversed.jsonl", "trial_g_between_reordered.jsonl"),
     "rotation 2": ("trial_g_200_rotation2.jsonl", "trial_g_between_rotation2.jsonl"),
     "rotation 3": ("trial_g_200_rotation3.jsonl", "trial_g_between_rotation3.jsonl"),
+}
+# Qwen 2.5 7B's G files from Colab carry the same names with "_qwen_colab" added (study log
+# entry 48), as its runs of systems B to D do.
+G_FILES = {
+    order: names + tuple(n.replace(".jsonl", "_qwen_colab.jsonl") for n in names)
+    for order, names in OPENROUTER_G_FILES.items()
 }
 
 

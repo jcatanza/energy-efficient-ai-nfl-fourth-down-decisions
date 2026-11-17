@@ -97,8 +97,10 @@ class QwenNotebookTests(unittest.TestCase):
         sys.path.insert(0, str(NFL / "all_replies"))
         import build_all_replies as ar
 
+        colab = {n for n in ar.G_PENDING if n.endswith("_qwen_colab.jsonl")}
+        self.assertEqual({p[2] for p in parts}, colab)
         names = {p[2].replace("_qwen_colab", "") for p in parts}
-        self.assertEqual(names, ar.G_PENDING)
+        self.assertEqual(names, ar.G_PENDING - colab)
 
     def test_only_the_g_run_set_names_system_g(self):
         settings = self.code[0].replace('"%s"' % COMMIT, '"x"')

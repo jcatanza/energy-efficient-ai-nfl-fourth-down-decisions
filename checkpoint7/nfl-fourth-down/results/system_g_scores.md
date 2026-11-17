@@ -2,12 +2,13 @@
 
 Written by `real_mix/score_system_g.py`; the method is in its opening comment. Each cell is the win probability given up, in percentage points, re-averaged to the real mix of 2026 plays; lower is better. A bold cell's whole 95% range lies under 1.0 point. "G minus C" is negative where G gives up less than C.
 
-System G is a separate experiment, so it has its own Holm count of 11 rows: ten G rows, one for each model in systems B to D, and the expected-points rule (Joseph Catanzarite, 17 November 2026). Table 4 keeps its 35 rows. G rows still to come: Qwen 2.5 7B, Qwen3.5-9B, reasoning on, Qwen3.5-9B, reasoning off (control). Each enters the Holm adjustment with p = 1, so every adjusted value below is an upper bound on its final value.
+System G is a separate experiment, so it has its own Holm count of 11 rows: ten G rows, one for each model in systems B to D, and the expected-points rule (Joseph Catanzarite, 17 November 2026). Table 4 keeps its 35 rows. G rows still to come: Qwen3.5-9B, reasoning on, Qwen3.5-9B, reasoning off (control). Each enters the Holm adjustment with p = 1, so every adjusted value below is an upper bound on its final value.
 
 | Model | C, as in Table 4 (95% range) | G, every order (95% range) | G minus C (95% range) | Plays left out in G | Passes before Holm (p) | Reliable after Holm over 11, at worst (adjusted p) | Valid G replies that take the top expected points |
 |---|---|---|---|---|---|---|---|
 | Gemma 3 4B | **0.79 (0.67 to 0.92)** | **0.61 (0.51 to 0.72)** | -0.18 (-0.28 to -0.09) | 0 | yes (p < 0.001) | yes (p < 0.002) | 1,792 of 2,256 (79.4%) |
-| Llama 3.1 8B | **0.84 (0.73 to 0.95)** | **0.82 (0.71 to 0.94)** | -0.01 (-0.11 to +0.07) | 0 | yes (p = 0.001) | yes (p = 0.006) | 1,655 of 2,240 (73.9%) |
+| Qwen 2.5 7B | 0.91 (0.74 to 1.07) | **0.72 (0.60 to 0.85)** | -0.18 (-0.30 to -0.07) | 0 | yes (p < 0.001) | yes (p < 0.002) | 1,775 of 2,255 (78.7%) |
+| Llama 3.1 8B | **0.84 (0.73 to 0.95)** | **0.82 (0.71 to 0.94)** | -0.01 (-0.11 to +0.07) | 0 | yes (p = 0.001) | yes (p = 0.004) | 1,655 of 2,240 (73.9%) |
 | Ministral 8B | **0.55 (0.47 to 0.63)** | **0.28 (0.21 to 0.35)** | -0.27 (-0.35 to -0.18) | 0 | yes (p < 0.001) | yes (p < 0.002) | 2,078 of 2,256 (92.1%) |
 | Granite 4.2 8B | **0.68 (0.57 to 0.80)** | **0.20 (0.14 to 0.26)** | -0.49 (-0.61 to -0.37) | 0 | yes (p < 0.001) | yes (p < 0.002) | 2,239 of 2,255 (99.3%) |
 | gpt-oss-20b | **0.68 (0.58 to 0.77)** | **0.30 (0.24 to 0.36)** | -0.38 (-0.47 to -0.29) | 0 | yes (p < 0.001) | yes (p < 0.002) | 2,039 of 2,200 (92.7%) |

@@ -127,7 +127,7 @@ class CommittedPageTests(unittest.TestCase):
         text = PAGE.read_text(encoding="utf-8")
         for line in (
             "| Llama 3.1 8B | **0.84 (0.73 to 0.95)** | **0.82 (0.71 to 0.94)** "
-            "| -0.01 (-0.11 to +0.07) | 0 | yes (p = 0.001) | yes (p = 0.006) "
+            "| -0.01 (-0.11 to +0.07) | 0 | yes (p = 0.001) | yes (p = 0.004) "
             "| 1,655 of 2,240 (73.9%) |",
             "| Granite 4.2 8B | **0.68 (0.57 to 0.80)** | **0.20 (0.14 to 0.26)** "
             "| -0.49 (-0.61 to -0.37) | 0 | yes (p < 0.001) | yes (p < 0.002) "
@@ -138,8 +138,8 @@ class CommittedPageTests(unittest.TestCase):
             "That action is nfl4th's best action on 262 of them.",
         ):
             self.assertIn(line, text)
-        # Six models and the rule: 11 x 0.0001 = 0.0011 prints "p < 0.002".
-        self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.002) |"), 7)
+        # Seven models and the rule: 11 x 0.0001 = 0.0011 prints "p < 0.002".
+        self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.002) |"), 8)
         self.assertNotIn("over 45", text)
 
 

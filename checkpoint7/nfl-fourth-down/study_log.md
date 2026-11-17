@@ -52,6 +52,16 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 17 November 2026
 
+### 48. Qwen 2.5 7B answers system G on Colab
+
+- **The run.** On 17 November 2026 Qwen 2.5 7B answered G on Colab, on an A100 card with vLLM, at commit 606fb60. All 2,256 calls have a record: 2,255 valid replies and 1 that was not JSON. The calls ran from 02:20:45 to 02:22:45 UTC. The replies are in the eight `results/trial_g_*_qwen_colab.jsonl` files, and the card's samples in [`results/monitor_g_every_order_qwen_colab.csv`](results/monitor_g_every_order_qwen_colab.csv).
+- **Its G row.** Qwen 2.5 7B fails in system C, at 0.91 (0.74 to 1.07), and passes in G, at 0.72 (0.60 to 0.85). G minus C is -0.18 (-0.30 to -0.07). It takes the action with the highest expected points in 78.7% of its 2,255 valid G replies. Under G's own Holm count, its adjusted value is under 0.002 ([`results/system_g_scores.md`](results/system_g_scores.md)).
+- **One fewer row now enters Holm at p = 1,** so Llama 3.1 8B's adjusted value in G falls to at most 0.004.
+- **The Colab figures** come from [`colab/qwen_colab_run_figures.py`](colab/qwen_colab_run_figures.py). Each call took 349 tokens in and wrote 57 out, with a median time of 0.80 seconds. The card drew 59 W at idle and 295 W on average over the 120 seconds of calls. It used 9.74 Wh over the calls, 7.79 Wh above idle, so 12.4 joules above idle per valid reply. Peak memory was 37,018 MiB on the card and 6,753 MiB in the system.
+- **Not recorded.** The notebook takes no snapshot of the server's metrics page, so the time to the first token and the time per output token are missing. Qwen 2.5 7B writes no reasoning text.
+- **The cost.** The A100 costs 6.73 compute units an hour at $0.10 a unit, as Joseph read the rate on 17 November. The units this session used wait on his reading of the balance at the finish.
+- **Eight of G's ten rows are in.** Qwen3.5-9B, with its reasoning on and off, answers G now on OpenRouter (open item 24).
+
 ### 47. System G has its own Holm count, and Table 4 keeps its 35
 
 - **Joseph Catanzarite's decision of 17 November.** System G is a separate experiment, so its tests form their own Holm count, apart from Table 4's. This replaces the decision of 16 November that G's ten rows join Table 4 for a count of 45 (entry 45).
@@ -665,7 +675,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and [`colab/score_tev1.py`](colab/score_tev1.py) scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 23. Score the run of Qwen3.5-9B with reasoning on in every order once it ends, and add its files to [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 then rest on every order (entry 44).
-24. Run system G on all 300 plays, in every order (entries 44 to 47). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46). Qwen3.5-9B, with its reasoning on and off, answers G now, and Qwen 2.5 7B runs it on Colab. Then the G files join the table of all replies. G keeps its own page and its own Holm count of 11, and Table 4 keeps its 35 rows (entry 47).
+24. Run system G on all 300 plays, in every order (entries 44 to 48). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46), and so is Qwen 2.5 7B on Colab (entry 48). Qwen3.5-9B, with its reasoning on and off, answers G now. Then the G files join the table of all replies. G keeps its own page and its own Holm count of 11, and Table 4 keeps its 35 rows (entry 47).
 
 ## Where earlier decisions are recorded
 

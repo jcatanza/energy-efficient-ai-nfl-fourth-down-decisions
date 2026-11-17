@@ -1,4 +1,4 @@
-# System G so far: reliability, G against C, and G against the expected-points rule
+# System G so far: reliability, G against C, and G against expected points alone
 
 Written by `real_mix/score_system_g.py`; the method is in its opening comment. Each cell is the win probability given up, in percentage points, re-averaged to the real mix of 2026 plays; lower is better.
 
@@ -8,7 +8,7 @@ System G is a separate experiment, so its tests are counted apart from Table 4's
 
 ## Table 1. Is each model reliable in system G?
 
-A bold cell's whole 95% range lies under 1.0 point. The Holm count holds 11 rows: ten G rows, one for each model in systems B to D, and the expected-points rule. A row is reliable when its adjusted p-value is under 0.025.
+A bold cell's whole 95% range lies under 1.0 point. The Holm count holds 11 rows: ten G rows, one for each model in systems B to D, and expected points alone. A row is reliable when its adjusted p-value is under 0.025.
 
 | Model | C, as in Table 4 (95% range) | G, every order (95% range) | Plays left out in G | Passes before Holm (p) | Reliable after Holm over 11, at worst (adjusted p) | Valid G replies that take the top expected points |
 |---|---|---|---|---|---|---|
@@ -22,7 +22,9 @@ A bold cell's whole 95% range lies under 1.0 point. The Holm count holds 11 rows
 | Nemotron 3 Nano 30B A3B | 0.89 (0.75 to 1.03) | **0.19 (0.14 to 0.26)** | 0 | yes (p < 0.001) | yes (p < 0.002) | 2,228 of 2,250 (99.0%) |
 | Expected points alone (no model) | - | **0.18 (0.12 to 0.25)** | 0 | yes (p < 0.001) | yes (p < 0.002) | - |
 
-The last row is a rule with no model: it takes the action with the highest expected points on each of the 300 plays. That action is nfl4th's best action on 262 of them. The last column counts, over every order, the valid G replies that chose that same action.
+The last row, expected points alone, uses no model: it takes the action with the highest expected points on each of the 300 plays. That action is nfl4th's best action on 262 of them. The last column counts, over every order, the valid G replies that chose that same action.
+
+One Holm count over Table 4's 35 tests and these 11, 46 in all, would change no verdict. Each missing G row enters it with p = 1 (study log entry 50).
 
 ## Table 2. Does system G improve on system C?
 
@@ -39,11 +41,11 @@ Each difference is a play's G value minus its C value, on the plays both have, r
 | Gemma 4 26B A4B | -0.05 (-0.11 to +0.00) | p = 0.072 | no (p = 0.287) |
 | Nemotron 3 Nano 30B A3B | -0.69 (-0.84 to -0.55) | p < 0.001 | yes (p < 0.002) |
 
-## Table 3. Does each model in system G match the expected-points rule?
+## Table 3. Does each model in system G match expected points alone?
 
-Each difference is a play's G value minus the rule's value on that play. A positive difference means the model gives up more than the rule alone, so it loses part of the help in its prompt. The test and the Holm count are as in Table 2.
+Each difference is a play's G value minus the value of expected points alone on that play. A positive difference means the model gives up more than expected points alone, so it loses part of the help in its prompt. The test and the Holm count are as in Table 2.
 
-| Model | G minus the rule (95% range) | Before Holm (p) | Beyond luck after Holm over 10, at worst (adjusted p) |
+| Model | G minus expected points alone (95% range) | Before Holm (p) | Beyond luck after Holm over 10, at worst (adjusted p) |
 |---|---|---|---|
 | Gemma 3 4B | +0.43 (+0.32 to +0.54) | p < 0.001 | yes (p < 0.002) |
 | Qwen 2.5 7B | +0.54 (+0.42 to +0.67) | p < 0.001 | yes (p < 0.002) |

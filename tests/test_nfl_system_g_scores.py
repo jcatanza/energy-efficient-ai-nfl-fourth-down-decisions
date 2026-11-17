@@ -2,8 +2,10 @@
 Offline tests for real_mix/score_system_g.py, which scores system G beside system C.
 
 The scorer re-averages each model's G replies to the real mix of 2026 plays, as Table 4 does,
-compares G with C play by play, applies Holm over 45 rows with each missing G row at p = 1,
-and gives a reference with no model: the action with the highest expected points.
+compares G with C and with a reference with no model (the action with the highest expected
+points), and gives each of G's three questions its own Holm count, with each missing test at
+p = 1. It also checks whether one count over Table 4 and G's reliability tests would change a
+verdict.
 
 Run from the repo root:
     python -m unittest discover -s tests -v
@@ -42,7 +44,7 @@ class GFileTests(unittest.TestCase):
         self.assertIn("qwen/qwen-2.5-7b-instruct", models)
         self.assertIn("qwen/qwen3.5-9b#reasoning-off", models)
         self.assertFalse(set(models) & set(g.srm.rt.RETIRED))
-        # G's own Holm count (17 November 2026): its ten rows and the expected-points rule.
+        # G's own Holm count (17 November 2026): its ten rows and expected points alone.
         self.assertEqual(g.HOLM_ROWS, len(models) + 1)
         # Each comparison has one test for each of those models.
         self.assertEqual(g.DIFF_ROWS, len(models))
@@ -161,6 +163,19 @@ class DifferenceTableTests(unittest.TestCase):
         self.assertEqual(g.two_sided_upper(self.NONE), 0.5)
 
 
+class OneCountTests(unittest.TestCase):
+    """One count over Table 4 and G's reliability tests, against the separate counts."""
+
+    def test_a_verdict_that_one_count_would_flip_is_named(self):
+        # Apart, "a" is alone: 0.013 passes. Together it is second of three: 2 x 0.013 = 0.026.
+        n, changed = g.one_count([("a", 0.013)], [("c", 0.001), ("d", 1.0)])
+        self.assertEqual((n, changed), (3, ["a"]))
+
+    def test_no_flip_when_every_verdict_survives(self):
+        n, changed = g.one_count([("a", 0.0001)], [("c", 0.0001), ("d", 1.0)])
+        self.assertEqual((n, changed), (3, []))
+
+
 @unittest.skipUnless(HAVE_NUMPY, "numpy is needed for the redraws")
 class CommittedPageTests(unittest.TestCase):
     def test_the_committed_page_equals_a_fresh_build(self):
@@ -177,21 +192,24 @@ class CommittedPageTests(unittest.TestCase):
             "| yes (p < 0.001) | yes (p < 0.002) | - |",
             "The Holm count holds 11 rows",
             "That action is nfl4th's best action on 262 of them.",
+            # The check of separate counts (study log entry 50).
+            "One Holm count over Table 4's 35 tests and these 11, 46 in all, would change "
+            "no verdict.",
             # Table 2: G minus C.
             "| Granite 4.2 8B | -0.49 (-0.61 to -0.37) | p < 0.001 | yes (p < 0.002) |",
             "| Llama 3.1 8B | -0.01 (-0.11 to +0.07) | p = 0.770 | no (p = 1.000) |",
             "| Gemma 4 26B A4B | -0.05 (-0.11 to +0.00) | p = 0.072 | no (p = 0.287) |",
-            # Table 3: G minus the expected-points rule.
+            # Table 3: G minus expected points alone.
             "| Gemma 3 4B | +0.43 (+0.32 to +0.54) | p < 0.001 | yes (p < 0.002) |",
             "| Granite 4.2 8B | +0.02 (+0.00 to +0.03) | p = 0.008 | yes (p = 0.041) |",
             "| Gemma 4 26B A4B | -0.01 (-0.06 to +0.03) | p = 0.550 | no (p = 1.000) |",
         ):
             self.assertIn(line, text)
-        # Seven models and the rule: 11 x 0.0001 = 0.0011 prints "p < 0.002".
+        # Seven models and expected points alone: 11 x 0.0001 = 0.0011 prints "p < 0.002".
         self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.002) |"), 8)
         self.assertNotIn("over 45", text)
         # Beyond luck after Holm: G improves on C for six models, and six give up more than
-        # the rule; no model gives up less than the rule beyond luck.
+        # expected points alone; no model gives up less than it beyond luck.
         table_2 = text[text.index("## Table 2") : text.index("## Table 3")]
         table_3 = text[text.index("## Table 3") :]
         self.assertEqual(table_2.count("| yes (p"), 6)

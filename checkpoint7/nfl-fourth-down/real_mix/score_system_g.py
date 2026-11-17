@@ -1,4 +1,4 @@
-"""System G's scores so far: reliability, G against C, and G against the expected-points rule.
+"""System G's scores so far: reliability, G against C, and G against expected points alone.
 
 System G (condition "risk", system_g/build_g_inputs.py) gives a small model system C's prompt
 plus Lu Zhu's expected points for each action and two risk labels. This page scores every
@@ -11,15 +11,15 @@ System G is a separate experiment, so its tests are counted apart from Table 4's
 each has its own Holm count:
 
 1. Is each model reliable in G? Eleven rows: ten G rows, one for each model in systems B to D,
-   and the expected-points rule, a reference with no model that takes the action with the
+   and expected points alone, a reference with no model that takes the action with the
    highest expected points on every play. A row is reliable when its adjusted one-sided p-value
    is under 0.025, as in Table 4.
 2. Does G improve on C? Ten tests, one for each model: each play's G value minus its C value,
    on the plays both have, re-averaged in the same way. A negative difference means G gives up
    less win probability than C.
-3. Does each model in G match the expected-points rule? Ten tests: each play's G value minus
-   the rule's value on that play. A positive difference means the model gives up more than the
-   rule alone.
+3. Does each model in G match expected points alone? Ten tests: each play's G value minus
+   the value of expected points alone on that play. A positive difference means the model
+   gives up more than expected points alone. (Until 17 November it was called "the expected-points rule"; study log entry 50.)
 
 A difference's p-value is two-sided and comes from the same redraws as its range
 (score_real_mix.weighted_difference). It is beyond luck when its adjusted p-value is under
@@ -28,6 +28,9 @@ A difference's p-value is two-sided and comes from the same redraws as its range
 Until every G run is in, each test still missing enters its count with p = 1. Holm's adjusted
 values never rise when an input p-value falls, so the adjusted values printed here are upper
 bounds on the final ones: a "yes" stays a "yes".
+
+The page also says whether one Holm count over Table 4's tests and G's reliability tests would
+change any verdict (study log entry 50), so the choice of separate counts can be checked.
 
     python real_mix/score_system_g.py [--g-results DIR]
 """
@@ -46,7 +49,7 @@ import score_real_mix as srm  # noqa: E402
 sc, st = srm.sc, srm.st
 CONDITION, SYSTEM = "risk", "G"
 OUT_MD = srm.RESULTS / "system_g_scores.md"
-HOLM_ROWS = 11  # G's own count: ten G rows and the expected-points rule
+HOLM_ROWS = 11  # G's own count: ten G rows and expected points alone
 RULE = "Expected points alone (no model)"
 # Each order's G replies. The 200 test plays and the between plays share one file list per order;
 # the reversed file of the 200 holds only the two-action plays, which is all that order needs.
@@ -187,6 +190,29 @@ def difference_table(rows, missing, label):
     return "\n".join(lines)
 
 
+def one_count(t4_upper, g_upper):
+    """The verdicts that change when Table 4's tests and G's reliability tests share one count.
+
+    Each argument lists (name, p-value upper bound) pairs, with a missing test at p = 1. Holm
+    runs over each list apart, as the pages do, and over both together. Returns the size of the
+    single count and the names whose verdict differs between the two.
+    """
+    # A NaN would drop out of a Holm count and shift the names against the adjusted values.
+    no_p = [name for name, p in t4_upper + g_upper if math.isnan(p)]
+    if no_p:
+        raise ValueError(f"rows with no p-value: {', '.join(no_p)}")
+    apart = list(st.holm([p for _, p in t4_upper]))
+    apart += list(st.holm([p for _, p in g_upper]))
+    rows = t4_upper + g_upper
+    together = list(st.holm([p for _, p in rows]))
+    changed = [
+        name
+        for (name, _), a, b in zip(rows, apart, together)
+        if (a < sc.RELIABLE_ALPHA) != (b < sc.RELIABLE_ALPHA)
+    ]
+    return len(rows), changed
+
+
 def report(g_results=srm.RESULTS):
     key, info = srm.load_info()
     n_actions = info[0]
@@ -228,7 +254,7 @@ def report(g_results=srm.RESULTS):
             (model, c_fig, g_fig, len(g_missing), follows_top(g_orders, model, top))
         )
 
-    # Table 1's Holm count: the finished G rows, the expected-points rule, and p = 1 for each G
+    # Table 1's Holm count: the finished G rows, expected points alone, and p = 1 for each G
     # row still missing. A NaN p-value would drop out of the count, so a row without one stops
     # the page.
     figs = [row[2] for row in done] + [ep_fig]
@@ -276,7 +302,33 @@ def report(g_results=srm.RESULTS):
     table_2 = difference_table(
         against_c, len(waiting) + len(done) - len(against_c), "G minus C"
     )
-    table_3 = difference_table(against_rule, len(waiting), "G minus the rule")
+    table_3 = difference_table(
+        against_rule, len(waiting), "G minus expected points alone"
+    )
+
+    # The check of separate counts: Table 4's rows as its page counts them, and G's rows in the
+    # order of Table 1's count.
+    _, t4_rows = srm.reliability_table(
+        balanced_six, usual_six, srm.system_h_figure(info, counts)
+    )
+    t4_upper = [
+        (f"{sc.NAMES.get(m, m)} in {s}", srm.p_upper(f)) for m, s, _, f, _ in t4_rows
+    ]
+    g_upper = [(f"{sc.NAMES[row[0]]} in G", srm.p_upper(row[2])) for row in done]
+    g_upper += [(RULE, srm.p_upper(ep_fig))]
+    g_upper += [(f"{sc.NAMES[m]} in G", 1.0) for m in waiting]
+    n_one, changed = one_count(t4_upper, g_upper)
+    one_count_line = (
+        f"One Holm count over Table 4's {len(t4_upper)} tests and these {HOLM_ROWS}, "
+        f"{n_one} in all, would change "
+        + (
+            f"{len(changed)} verdict{'' if len(changed) == 1 else 's'}: "
+            f"{', '.join(changed)}."
+            if changed
+            else "no verdict."
+        )
+        + " Each missing G row enters it with p = 1 (study log entry 50)."
+    )
 
     missing = ", ".join(sc.NAMES[m] for m in waiting) or "none"
     # A model with a G row but only the usual order in C has no G-minus-C test yet.
@@ -287,7 +339,7 @@ def report(g_results=srm.RESULTS):
         if no_c
         else ""
     )
-    return f"""# System G so far: reliability, G against C, and G against the expected-points rule
+    return f"""# System G so far: reliability, G against C, and G against expected points alone
 
 Written by `real_mix/score_system_g.py`; the method is in its opening comment. Each cell is the win probability given up, in percentage points, re-averaged to the real mix of 2026 plays; lower is better.
 
@@ -297,11 +349,13 @@ System G is a separate experiment, so its tests are counted apart from Table 4's
 
 ## Table 1. Is each model reliable in system G?
 
-A bold cell's whole 95% range lies under {st.CRITICAL_VALUE_PP} point. The Holm count holds {HOLM_ROWS} rows: ten G rows, one for each model in systems B to D, and the expected-points rule. A row is reliable when its adjusted p-value is under {sc.RELIABLE_ALPHA}.
+A bold cell's whole 95% range lies under {st.CRITICAL_VALUE_PP} point. The Holm count holds {HOLM_ROWS} rows: ten G rows, one for each model in systems B to D, and expected points alone. A row is reliable when its adjusted p-value is under {sc.RELIABLE_ALPHA}.
 
 {chr(10).join(lines)}
 
-The last row is a rule with no model: it takes the action with the highest expected points on each of the {ep_plays} plays. That action is nfl4th's best action on {ep_best} of them. The last column counts, over every order, the valid G replies that chose that same action.
+The last row, expected points alone, uses no model: it takes the action with the highest expected points on each of the {ep_plays} plays. That action is nfl4th's best action on {ep_best} of them. The last column counts, over every order, the valid G replies that chose that same action.
+
+{one_count_line}
 
 ## Table 2. Does system G improve on system C?
 
@@ -309,9 +363,9 @@ Each difference is a play's G value minus its C value, on the plays both have, r
 
 {table_2}
 
-## Table 3. Does each model in system G match the expected-points rule?
+## Table 3. Does each model in system G match expected points alone?
 
-Each difference is a play's G value minus the rule's value on that play. A positive difference means the model gives up more than the rule alone, so it loses part of the help in its prompt. The test and the Holm count are as in Table 2.
+Each difference is a play's G value minus the value of expected points alone on that play. A positive difference means the model gives up more than expected points alone, so it loses part of the help in its prompt. The test and the Holm count are as in Table 2.
 
 {table_3}
 """

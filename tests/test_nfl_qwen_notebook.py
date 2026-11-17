@@ -1,6 +1,7 @@
 """Tests for checkpoint7/nfl-fourth-down/colab/make_qwen_notebook.py (no Colab, no GPU)."""
 
 import ast
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -47,12 +48,16 @@ class QwenNotebookTests(unittest.TestCase):
 
     def run_sets(self):
         scope = {}
-        exec(self.code[0].replace('"%s"' % COMMIT, '"x"'), scope)  # the settings cell is plain Python
+        exec(
+            self.code[0].replace('"%s"' % COMMIT, '"x"'), scope
+        )  # the settings cell is plain Python
         return scope["RUN_SETS"]
 
     def test_the_usual_run_set_is_the_200_plays(self):
-        self.assertEqual(self.run_sets()["200 plays, usual order"],
-                         [("cases_200/cases.json", False, "trial_200_qwen_colab.jsonl", 1800)])
+        self.assertEqual(
+            self.run_sets()["200 plays, usual order"],
+            [("cases_200/cases.json", False, "trial_200_qwen_colab.jsonl", 1800)],
+        )
 
     def test_the_every_order_run_set_matches_the_case_files(self):
         import json
@@ -62,11 +67,52 @@ class QwenNotebookTests(unittest.TestCase):
         for cases_file, two_only, name, expected in parts:
             data = json.loads((NFL / cases_file).read_text())
             cases = data if isinstance(data, list) else data["cases"]
-            n = sum(1 for c in cases if len(c["actions"]) == 2) if two_only else len(cases)
+            n = (
+                sum(1 for c in cases if len(c["actions"]) == 2)
+                if two_only
+                else len(cases)
+            )
             self.assertEqual(n * 3 * 3, expected, name)  # 3 systems x 3 seeds
             total += expected
         self.assertEqual(total, 4968)
         self.assertEqual(len({p[2] for p in parts}), len(parts))  # one file per part
+
+    def test_the_g_run_set_matches_the_case_files_and_holds_g_prompts(self):
+        import json
+
+        parts = self.run_sets()["system G, every order"]
+        total = 0
+        for cases_file, two_only, name, expected in parts:
+            data = json.loads((NFL / cases_file).read_text())
+            cases = data if isinstance(data, list) else data["cases"]
+            if two_only:
+                cases = [c for c in cases if len(c["actions"]) == 2]
+            self.assertTrue(all("risk" in c["prompts"] for c in cases), cases_file)
+            self.assertEqual(len(cases) * 3, expected, name)  # one system x 3 seeds
+            self.assertTrue(name.startswith("trial_g_"), name)
+            total += expected
+        self.assertEqual(total, 2256)
+        self.assertEqual(len({p[2] for p in parts}), len(parts))  # one file per part
+        # The Colab files are the OpenRouter G files' names with "_qwen_colab" added.
+        sys.path.insert(0, str(NFL / "all_replies"))
+        import build_all_replies as ar
+
+        names = {p[2].replace("_qwen_colab", "") for p in parts}
+        self.assertEqual(names, ar.G_PENDING)
+
+    def test_only_the_g_run_set_names_system_g(self):
+        settings = self.code[0].replace('"%s"' % COMMIT, '"x"')
+        for run_set, conditions in (
+            ("system G, every order", ["--conditions", "risk"]),
+            ("every order and between plays", []),
+        ):
+            scope = {}
+            exec(
+                re.sub(r'RUN_SET = "[^"]*"', f'RUN_SET = "{run_set}"', settings), scope
+            )
+            self.assertEqual(scope["CONDITIONS"], conditions, run_set)
+        for cell in (self.code[4], self.code[5]):  # the preflight and the full run
+            self.assertIn("*CONDITIONS]", cell)
 
     def test_the_run_starts_and_stops_the_card_monitor(self):
         run = self.code[5]

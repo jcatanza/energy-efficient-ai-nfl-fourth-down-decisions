@@ -23,7 +23,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
   Llama 3.2 3B also cost the most time, because its host refused many calls. A range that includes the rule's figure is a rough check, not a paired test.
 - **Model size:** a model's total parameters, with the parameters it uses per token beside them. Joseph Catanzarite chose this measure on 16 November 2026. The two differ for a model that uses only part of itself per token: Gemma 4 26B A4B uses about 3.8 billion parameters per token.
-- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model+system is reliable if, and only if, its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. The adjustment counts the 34 model+systems of models still in the study (Joseph, 15 November 2026; entry 43). The Phase 2 report set this rule for differences; entry 19 extends it to the reliability test.
+- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model+system is reliable if, and only if, its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. Table 4's adjustment counts the 34 model+systems of models still in the study (Joseph, 15 November 2026; entry 43) and System H (entry 44). System G has its own count of 11: its ten model+systems and the expected-points rule (entry 47). The Phase 2 report set this rule for differences; entry 19 extends it to the reliability test.
 - **Colab runs (a standing rule):** from 12 November 2026, every Colab run records each of these where the runtime allows, and its results file says which it could not record. Joseph set the list, and he added its last three items later the same day.
   - tokens in and out per call
   - latency: the time from sending a request to receiving the whole reply, per call
@@ -52,6 +52,14 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 17 November 2026
 
+### 47. System G has its own Holm count, and Table 4 keeps its 35
+
+- **Joseph Catanzarite's decision of 17 November.** System G is a separate experiment, so its tests form their own Holm count, apart from Table 4's. This replaces the decision of 16 November that G's ten rows join Table 4 for a count of 45 (entry 45).
+- **The count is 11.** It holds the ten G model+systems, one for each model in systems B to D, and the expected-points rule. The rule takes the action with the highest expected points on every play and uses no model. It is tested like System H in Table 4, because its figure also moves with the plays sampled.
+- **The reasons.** G asks its own question: does adding expected points and the risk labels help a small model? The study designed it after Table 4's results were in. With its own count, no later experiment changes Table 4's adjusted values.
+- **The cost.** Each count holds its chance of a lucky "reliable" mark under 2.5%. Across both counts together, that chance can reach about 5%. The methodology must say so once.
+- **No verdict changes.** Table 4's 35 rows keep their adjusted values. Under the count of 11, with the three G rows still to come at p = 1, all seven finished G rows and the rule are reliable. Llama 3.1 8B's adjusted value is now at most 0.006, not 0.024. The six other models and the rule are at most 0.002, from 11 x 0.0001 = 0.0011 ([`results/system_g_scores.md`](results/system_g_scores.md)).
+
 ### 46. System G's first scores: seven models, in every order
 
 The figures are in [`results/system_g_scores.md`](results/system_g_scores.md), written by [`real_mix/score_system_g.py`](real_mix/score_system_g.py).
@@ -63,7 +71,7 @@ The figures are in [`results/system_g_scores.md`](results/system_g_scores.md), w
 - **All seven G rows are reliable after Holm over 45 rows.** Three G rows are still to come, so each enters at p = 1. Holm never raises an adjusted value when another p-value falls, so these values bound the final ones. Llama 3.1 8B comes closest to the bar, at 0.024 or less. None of Table 4's 35 verdicts changes under the count of 45.
 - **Expected points alone match the best models.** A rule with no model that takes the action with the highest expected points gives up 0.18 (0.12 to 0.25). It picks nfl4th's best action on 262 of the 300 plays, and on the 200 test plays it gives up 0.35, as Lu Zhu found. Granite 4.2 8B and Nemotron 3 Nano take that action in 99% of their valid G replies. So far, G's gain comes from the expected points in the prompt.
 - **G adds the expected points and the risk labels together,** so this run cannot separate their effects.
-- **Still open.** Qwen3.5-9B answers G now, with its reasoning on and off, and Qwen 2.5 7B runs it on Colab (open item 24). The G files join the table of all replies and the repeated-reason count once every G run is in ([`all_replies/build_all_replies.py`](all_replies/build_all_replies.py) names them in `G_PENDING`). On 17 November Joseph asked whether G should have its own Holm count instead of joining Table 4's.
+- **Still open.** Qwen3.5-9B answers G now, with its reasoning on and off, and Qwen 2.5 7B runs it on Colab (open item 24). The G files join the table of all replies and the repeated-reason count once every G run is in ([`all_replies/build_all_replies.py`](all_replies/build_all_replies.py) names them in `G_PENDING`). On 17 November Joseph decided that G has its own Holm count (entry 47).
 
 ## 16 November 2026
 
@@ -657,7 +665,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and [`colab/score_tev1.py`](colab/score_tev1.py) scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 23. Score the run of Qwen3.5-9B with reasoning on in every order once it ends, and add its files to [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 then rest on every order (entry 44).
-24. Run system G on all 300 plays, in every order (entries 44 to 46). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46). Qwen3.5-9B, with its reasoning on and off, answers G now, and Qwen 2.5 7B runs it on Colab. Then the G files join the table of all replies, and Table 4 is rebuilt once the Holm count for G is decided.
+24. Run system G on all 300 plays, in every order (entries 44 to 47). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46). Qwen3.5-9B, with its reasoning on and off, answers G now, and Qwen 2.5 7B runs it on Colab. Then the G files join the table of all replies. G keeps its own page and its own Holm count of 11, and Table 4 keeps its 35 rows (entry 47).
 
 ## Where earlier decisions are recorded
 

@@ -24,6 +24,8 @@ A bold cell's whole 95% range lies under 1.0 point. The Holm count holds 11 rows
 
 The last row is a rule with no model: it takes the action with the highest expected points on each of the 300 plays. That action is nfl4th's best action on 262 of them. The last column counts, over every order, the valid G replies that chose that same action.
 
+One Holm count over Table 4's 35 tests and these 11, 46 in all, would change no verdict. Each missing G row enters it with p = 1 (study log entry 50).
+
 ## Table 2. Does system G improve on system C?
 
 Each difference is a play's G value minus its C value, on the plays both have, re-averaged like the figures above. A negative difference means G gives up less than C. The p-value is two-sided and comes from the same redraws as the range. The Holm count holds 10 tests, one for each model, and a difference is beyond luck when its adjusted p-value is under 0.05.

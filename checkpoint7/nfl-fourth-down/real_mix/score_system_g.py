@@ -29,6 +29,9 @@ Until every G run is in, each test still missing enters its count with p = 1. Ho
 values never rise when an input p-value falls, so the adjusted values printed here are upper
 bounds on the final ones: a "yes" stays a "yes".
 
+The page also says whether one Holm count over Table 4's tests and G's reliability tests would
+change any verdict (study log entry 50), so the choice of separate counts can be checked.
+
     python real_mix/score_system_g.py [--g-results DIR]
 """
 
@@ -187,6 +190,29 @@ def difference_table(rows, missing, label):
     return "\n".join(lines)
 
 
+def one_count(t4_upper, g_upper):
+    """The verdicts that change when Table 4's tests and G's reliability tests share one count.
+
+    Each argument lists (name, p-value upper bound) pairs, with a missing test at p = 1. Holm
+    runs over each list apart, as the pages do, and over both together. Returns the size of the
+    single count and the names whose verdict differs between the two.
+    """
+    # A NaN would drop out of a Holm count and shift the names against the adjusted values.
+    no_p = [name for name, p in t4_upper + g_upper if math.isnan(p)]
+    if no_p:
+        raise ValueError(f"rows with no p-value: {', '.join(no_p)}")
+    apart = list(st.holm([p for _, p in t4_upper]))
+    apart += list(st.holm([p for _, p in g_upper]))
+    rows = t4_upper + g_upper
+    together = list(st.holm([p for _, p in rows]))
+    changed = [
+        name
+        for (name, _), a, b in zip(rows, apart, together)
+        if (a < sc.RELIABLE_ALPHA) != (b < sc.RELIABLE_ALPHA)
+    ]
+    return len(rows), changed
+
+
 def report(g_results=srm.RESULTS):
     key, info = srm.load_info()
     n_actions = info[0]
@@ -278,6 +304,30 @@ def report(g_results=srm.RESULTS):
     )
     table_3 = difference_table(against_rule, len(waiting), "G minus the rule")
 
+    # The check of separate counts: Table 4's rows as its page counts them, and G's rows in the
+    # order of Table 1's count.
+    _, t4_rows = srm.reliability_table(
+        balanced_six, usual_six, srm.system_h_figure(info, counts)
+    )
+    t4_upper = [
+        (f"{sc.NAMES.get(m, m)} in {s}", srm.p_upper(f)) for m, s, _, f, _ in t4_rows
+    ]
+    g_upper = [(f"{sc.NAMES[row[0]]} in G", srm.p_upper(row[2])) for row in done]
+    g_upper += [(RULE, srm.p_upper(ep_fig))]
+    g_upper += [(f"{sc.NAMES[m]} in G", 1.0) for m in waiting]
+    n_one, changed = one_count(t4_upper, g_upper)
+    one_count_line = (
+        f"One Holm count over Table 4's {len(t4_upper)} tests and these {HOLM_ROWS}, "
+        f"{n_one} in all, would change "
+        + (
+            f"{len(changed)} verdict{'' if len(changed) == 1 else 's'}: "
+            f"{', '.join(changed)}."
+            if changed
+            else "no verdict."
+        )
+        + " Each missing G row enters it with p = 1 (study log entry 50)."
+    )
+
     missing = ", ".join(sc.NAMES[m] for m in waiting) or "none"
     # A model with a G row but only the usual order in C has no G-minus-C test yet.
     have_c = {m for m, _ in against_c}
@@ -302,6 +352,8 @@ A bold cell's whole 95% range lies under {st.CRITICAL_VALUE_PP} point. The Holm 
 {chr(10).join(lines)}
 
 The last row is a rule with no model: it takes the action with the highest expected points on each of the {ep_plays} plays. That action is nfl4th's best action on {ep_best} of them. The last column counts, over every order, the valid G replies that chose that same action.
+
+{one_count_line}
 
 ## Table 2. Does system G improve on system C?
 

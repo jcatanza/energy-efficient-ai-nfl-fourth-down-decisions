@@ -2,8 +2,10 @@
 Offline tests for real_mix/score_system_g.py, which scores system G beside system C.
 
 The scorer re-averages each model's G replies to the real mix of 2026 plays, as Table 4 does,
-compares G with C play by play, applies Holm over 45 rows with each missing G row at p = 1,
-and gives a reference with no model: the action with the highest expected points.
+compares G with C and with a reference with no model (the action with the highest expected
+points), and gives each of G's three questions its own Holm count, with each missing test at
+p = 1. It also checks whether one count over Table 4 and G's reliability tests would change a
+verdict.
 
 Run from the repo root:
     python -m unittest discover -s tests -v
@@ -161,6 +163,19 @@ class DifferenceTableTests(unittest.TestCase):
         self.assertEqual(g.two_sided_upper(self.NONE), 0.5)
 
 
+class OneCountTests(unittest.TestCase):
+    """One count over Table 4 and G's reliability tests, against the separate counts."""
+
+    def test_a_verdict_that_one_count_would_flip_is_named(self):
+        # Apart, "a" is alone: 0.013 passes. Together it is second of three: 2 x 0.013 = 0.026.
+        n, changed = g.one_count([("a", 0.013)], [("c", 0.001), ("d", 1.0)])
+        self.assertEqual((n, changed), (3, ["a"]))
+
+    def test_no_flip_when_every_verdict_survives(self):
+        n, changed = g.one_count([("a", 0.0001)], [("c", 0.0001), ("d", 1.0)])
+        self.assertEqual((n, changed), (3, []))
+
+
 @unittest.skipUnless(HAVE_NUMPY, "numpy is needed for the redraws")
 class CommittedPageTests(unittest.TestCase):
     def test_the_committed_page_equals_a_fresh_build(self):
@@ -177,6 +192,9 @@ class CommittedPageTests(unittest.TestCase):
             "| yes (p < 0.001) | yes (p < 0.002) | - |",
             "The Holm count holds 11 rows",
             "That action is nfl4th's best action on 262 of them.",
+            # The check of separate counts (study log entry 50).
+            "One Holm count over Table 4's 35 tests and these 11, 46 in all, would change "
+            "no verdict.",
             # Table 2: G minus C.
             "| Granite 4.2 8B | -0.49 (-0.61 to -0.37) | p < 0.001 | yes (p < 0.002) |",
             "| Llama 3.1 8B | -0.01 (-0.11 to +0.07) | p = 0.770 | no (p = 1.000) |",

@@ -1,13 +1,13 @@
 # Consolidated decision results
 
-`final_report_results.csv` contains 95,850 decision-call rows from 36 checkpoint7 run files,
-with 129 columns. There are 2,024 failed/invalid replies. The CSV uses UTF-8 with a BOM
+`final_report_results.csv` contains 122,478 decision-call rows from 66 checkpoint7 run files,
+with 139 columns. There are 2,329 failed/invalid replies. The CSV uses UTF-8 with a BOM
 for spreadsheet compatibility and standard CSV quoting for multiline replies.
 
 Rebuild from the repository root:
 
 ```sh
-python3 checkpoint8/export_results.py
+python3 checkpoint8/test-results-and-graphs/final_report_results.py
 ```
 
 ## Scope and row selection
@@ -25,6 +25,13 @@ python3 checkpoint8/export_results.py
 - Judge calls, date quizzes, and non-LLM baselines are separate kinds of observations and
   are not decision-call rows in this export. System A's reference probabilities are included
   in the `reference.*` columns rather than artificial LLM-call rows.
+- Includes 22,560 System G calls from 24 raw files: ten models, each with 300 plays,
+  three seeds, and balanced action orders. There are 22,449 valid and 111 failed/invalid G
+  calls. G is condition `risk`; both Qwen3.5-9B reasoning-on/off runs are now included.
+- The exporter supplements upstream `all_replies.csv` directly with available `trial_g_*.jsonl`
+  files. It skips filenames already incorporated upstream, so a later rebuild does not double
+  count G. Latest-record selection includes gpt-oss-20b's final successful retries and preserves
+  the remaining 37 call errors.
 
 ## Fields
 
@@ -48,6 +55,16 @@ on its rows: **do not sum them across calls**. `run_metadata_source` identifies 
 GPU-monitor time series and aggregate score/judge tables remain in checkpoint7; they are
 not per-call measurements. API model energy is unavailable.
 
+G's additional inputs are exposed as `g_input.*`: expected points by action and need/capacity
+risk labels and explanations, from `system_g/g_inputs.json`. They are supplied context,
+not additional reference win probabilities.
+
+Qwen 2.5 7B's G metadata combines the upstream GPU-monitor calculation with the human-reported
+1.57 compute units at $0.10/unit in study log entry 48. The resulting $0.157 covers the entire
+Colab session including setup, whereas recorded energy covers the calls only. The session cost
+per valid reply is a repeated run average; the per-call API billing field remains blank.
+`run_metadata.cost_scope` and `run_metadata.energy_scope` document this distinction.
+
 ## Failure flag
 
 - `call_failed=True`: the source records a call error, the reply's `outcome` is not `ok`,
@@ -65,3 +82,9 @@ not per-call measurements. API model energy is unavailable.
 The exporter verifies source timestamps, unique within-run call identities, exclusion counts,
 raw-field coverage, row counts, failure counts, and lossless CSV round-tripping of every
 original raw field, including multiline text. It does not rerun any model or alter checkpoint7.
+
+## Latest Qwen update
+
+Added 4,068 Qwen3.5-9B reasoning-on B/C/D reordered calls and 4,512 G calls
+for Qwen3.5-9B reasoning on/off. These 8,580 additions include 235 invalid replies.
+All previously exported calls and failure flags remain intact.

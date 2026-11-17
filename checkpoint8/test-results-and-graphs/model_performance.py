@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = next(p for p in HERE.parents if (p / "checkpoint7/nfl-fourth-down").is_dir())
 SOURCE = HERE / "final_report_results.csv"
 OUTPUT = HERE / "model_performance.csv"
 
@@ -45,6 +46,11 @@ KEEP = {
     "run_metadata.energy_above_idle_wh_per_valid_decision": "run_average_energy_above_idle_wh_per_valid_decision",
     "run_metadata.peak_gpu_memory_mib": "run_peak_gpu_memory_mib",
     "run_metadata.peak_system_memory_mib": "run_peak_system_memory_mib",
+    "g_input.expected_points_by_action.try_for_first_down": "go_expected_points",
+    "g_input.expected_points_by_action.field_goal": "field_goal_expected_points",
+    "g_input.expected_points_by_action.punt": "punt_expected_points",
+    "g_input.need_to_take_risk.level": "need_to_take_risk",
+    "g_input.capacity_to_absorb_risk.level": "capacity_to_absorb_risk",
 }
 EXTRA = ["run_id", "action_order", "model_name", "model_family", "model_parameters_billions",
          "model_active_parameters_billions", "open_weights", "nfl4th_best_win_probability",
@@ -62,7 +68,7 @@ def action_order(filename):
 
 
 def build():
-    facts = json.loads((HERE.parent / "checkpoint7/nfl-fourth-down/models/model_facts.json").read_text())["models"]
+    facts = json.loads((ROOT / "checkpoint7/nfl-fourth-down/models/model_facts.json").read_text())["models"]
     n = failed = 0
     scenarios = Counter()
     with SOURCE.open(encoding="utf-8-sig", newline="") as source, OUTPUT.open("w", encoding="utf-8-sig", newline="") as output:

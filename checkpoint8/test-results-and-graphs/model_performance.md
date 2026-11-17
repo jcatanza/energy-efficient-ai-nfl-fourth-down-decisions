@@ -1,16 +1,19 @@
 # Model performance CSV
 
 `model_performance.csv` is the compact plotting version of `final_report_results.csv`:
-95,850 rows, 65 columns, approximately 50 MB. No rationale, raw output, reasoning text,
-prompt text/hash, or code-version objects are included. The full export is unchanged.
+122,478 rows, 70 columns, approximately 65 MB. No rationale, raw output, reasoning text,
+prompt text/hash, or code-version objects are included. Original B-F rows retain all their
+original values; 22,560 G calls are included.
 
-Rebuild: `python3 checkpoint8/export_plot_results.py`.
+Rebuild: `python3 checkpoint8/test-results-and-graphs/model_performance.py`.
+Run `final_report_results.py` in the same folder first to refresh the full export.
 
 ## What to plot
 
 - Group by `model_id`, `scenario`, `run_id`, and `play_set`. `action_order` distinguishes
   usual/reversed/rotated prompts. `seed` identifies repetitions.
-- `scenario` contains B, C, D, E, F. There are no System G calls in the source CSV.
+- `scenario` contains B, C, D, E, F, G. G uses condition `risk` and adds expected points
+  and risk labels to C. All ten G models are available, including Qwen3.5-9B reasoning on/off.
   System A is represented by nfl4th reference columns on each call, not added as fictitious calls.
 - `model_decision`, `nfl4th_best_action`, `picked_best`, and `model_decision_win_probability`
   describe the decision. `nfl4th_best_win_probability` is the original reference probability
@@ -29,6 +32,11 @@ Rebuild: `python3 checkpoint8/export_plot_results.py`.
   `models/model_facts.json`; proprietary parameter counts remain blank. Sizes describe
   stored weight totals (which can include image encoders), not measured computation.
   Active-parameter size is recorded only where the saved facts provide it.
+- G's added numeric/category columns are `go_expected_points`, `field_goal_expected_points`,
+  `punt_expected_points`, `need_to_take_risk`, and `capacity_to_absorb_risk`.
+  They are blank for B-F, since those prompts did not supply this information.
+- Qwen's G run averages use energy calculated from its saved monitor and session cost from
+  study log entry 48. Cost includes setup/model loading; energy covers the calls only.
 
 ## Selecting comparable rows
 
@@ -43,6 +51,23 @@ calls, average within play before aggregating plays. Whole-game uncertainty esti
 use `game_id`. Real-mix weighting and Holm-adjusted reliability results require the original
 analysis methods; simple CSV means do not reproduce those verdicts.
 
+`graphs.ipynb` now includes G's position-balanced graph using the same 0-3 pp x-axis as
+B-D. E/F remain usual-order only. Its notebook outputs have been refreshed from the new CSV.
+
 Validation checks preserve all source rows and failure counts, confirm reference best
 probabilities equal the maximum offered probabilities, and reconcile each successful
 decision's probability difference with its original recorded decision loss.
+
+The latest refresh adds 8,580 Qwen calls. Qwen3.5-9B reasoning-on now has the
+reordered B/C/D runs needed for position-balanced performance graphs; both Qwen3.5-9B
+variants now have G bars. Invalid replies retain worst-action strict loss.
+
+## Valid-only graph update
+
+`graphs.ipynb` now uses `decision_loss_pp` from valid replies only for every performance
+graph. The CSV retains both original and strict losses; no raw records or flags are removed.
+Position-balanced scores require at least one valid reply in every required order per play.
+The `n` labels count only valid calls contributing to a plotted score, not plays or all calls.
+The new invalid-rate cell uses all selected calls, reports rates by scenario, and places
+call-weighted overall rates alongside them. These overall rates reflect each model's available
+scenario/order coverage. Performance scores still use equal play weights, not real-game-mix weights.

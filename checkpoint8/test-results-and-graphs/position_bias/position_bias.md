@@ -5,7 +5,9 @@
 Open `position_bias.ipynb` and run its four code cells in order. Alternatively copy the
 numbered cells from `position_bias.py` into your existing notebook starting at Cell 2.
 These cells are self-contained and reload the unfiltered plotting CSV. Your original
-`graphs.ipynb` is unchanged. Packages: pandas, numpy, matplotlib.
+`graphs.ipynb` lives in the parent folder. Packages: pandas, numpy, matplotlib.
+The bias notebook reads `../model_performance.csv` by locating the repository root, and
+all bias CSV/PNG outputs are written into this `position_bias` subfolder.
 
 ## Main question and graph
 
@@ -49,10 +51,24 @@ For each matched play/action/seed, subtract its selection rate when later from i
 selection rate when first. Average over actions for the primary metric, then over
 matched seeds within plays. Bootstrap whole games 10,000 times, retaining all their
 plays. Calculate an approximate two-sided null-centered cluster-bootstrap p-value;
-Holm-adjust across all primary model/scenario/option-count tests. This is an exploratory
+Holm-adjust within each exploratory family: the 60 B-D model/scenario/option-count
+tests, and the 20 G tests from ten models. G is a separate later experiment, consistent
+with checkpoint7's decision to separate G from the original study. The bootstrap runs G
+after B-D to preserve B-D's seeded samples. The `test_family` column records the family.
+Familywise control is within each family, not across both families together. This is an exploratory
 bootstrap test, not an exact randomized experiment or a pre-registered test. The p-value
 can be unstable for discrete/degenerate effects and is subject to Monte Carlo error.
 Run timing, providers, and service changes remain possible confounders of order effects.
+
+## System G update
+
+The source now contains 22,560 G calls, including failures, from ten models on all 300 plays.
+The same complete-valid matched-seed rule is applied to G. Both Qwen3.5-9B reasoning-on/off G runs are now included. The original B-D calls and methods remain unchanged. The new G points
+appear in the primary graphs, and G receives its own two-/three-option order-comparison plots.
+Its three-option comparison uses the three cyclic orders, because G's reversed files hold
+only two-option plays. The point estimates and B-D p-values are not changed merely by adding G.
+The new B/C/D reasoning-on coverage adds six B-D comparisons, so its Holm family
+now has 60 tests. G has 20. Adjusted p-values may change as each family expands.
 
 ## Direct comparison of order names
 

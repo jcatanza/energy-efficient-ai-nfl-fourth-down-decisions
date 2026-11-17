@@ -7,8 +7,9 @@ import pandas as pd
 ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents]
             if (p / "checkpoint7/nfl-fourth-down").is_dir())
 STUDY = ROOT / "checkpoint7/nfl-fourth-down"
-OUT = ROOT / "checkpoint8/test-results-and-graphs"
-df = pd.read_csv(OUT / "model_performance.csv", encoding="utf-8-sig", low_memory=False)
+DATA_DIR = ROOT / "checkpoint8/test-results-and-graphs"
+OUT = DATA_DIR / "position_bias"
+df = pd.read_csv(DATA_DIR / "model_performance.csv", encoding="utf-8-sig", low_memory=False)
 
 def boolean(s):
     return s.astype(str).str.lower().eq("true")
@@ -94,7 +95,10 @@ per_play.to_csv(OUT / "position_bias_per_play.csv", index=False)
 B = 10000
 rng = np.random.default_rng(20261116)
 results = []
-for (model, scenario, n), group in per_play.groupby(["model", "scenario", "n_actions"]):
+# Append G after the original groups to preserve B-D's seeded bootstrap draws.
+groups = sorted(per_play.groupby(["model", "scenario", "n_actions"]),
+                key=lambda item: (item[0][1] == "G", item[0]))
+for (model, scenario, n), group in groups:
     game_stats = group.groupby("game_id")[METRICS].agg(["sum", "count"])
     sums = np.column_stack([game_stats[(m, "sum")].to_numpy() for m in METRICS])
     counts = game_stats[(METRICS[0], "count")].to_numpy()
@@ -111,12 +115,14 @@ for (model, scenario, n), group in per_play.groupby(["model", "scenario", "n_act
     results.append(row)
 
 summary = pd.DataFrame(results)
-# Holm adjustment across all primary model/scenario/option-count tests.
-idx = np.argsort(summary["p_approx"].to_numpy())
-p_sorted = summary["p_approx"].to_numpy()[idx]
-adjusted = np.minimum(1, np.maximum.accumulate(p_sorted * np.arange(len(idx), 0, -1)))
+# G is a later, separate experiment. Preserve the existing B-D test family.
+summary["test_family"] = np.where(summary["scenario"].eq("G"), "G", "B-D")
 summary["p_holm_approx"] = np.nan
-summary.loc[summary.index[idx], "p_holm_approx"] = adjusted
+for family, group in summary.groupby("test_family"):
+    idx = np.argsort(group["p_approx"].to_numpy())
+    p_sorted = group["p_approx"].to_numpy()[idx]
+    adjusted = np.minimum(1, np.maximum.accumulate(p_sorted * np.arange(len(idx), 0, -1)))
+    summary.loc[group.index[idx], "p_holm_approx"] = adjusted
 summary["first_position_bias_supported"] = (
     summary["first_position_lift"].gt(0) & summary["p_holm_approx"].lt(0.05))
 summary.to_csv(OUT / "position_bias.csv", index=False)

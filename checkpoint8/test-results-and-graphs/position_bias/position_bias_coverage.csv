@@ -21,6 +21,11 @@ gemma-3-4b-it,D,3,reversed,102,306,0.0
 gemma-3-4b-it,D,3,rotation_2,152,456,0.0
 gemma-3-4b-it,D,3,rotation_3,152,456,0.0
 gemma-3-4b-it,D,3,usual,152,456,0.0
+gemma-3-4b-it,G,2,reversed,148,444,0.0
+gemma-3-4b-it,G,2,usual,148,444,0.0
+gemma-3-4b-it,G,3,rotation_2,152,456,0.0
+gemma-3-4b-it,G,3,rotation_3,152,456,0.0
+gemma-3-4b-it,G,3,usual,152,456,0.0
 gemma-4-26b-a4b-it,B,2,reversed,148,444,0.0
 gemma-4-26b-a4b-it,B,2,usual,148,444,0.0022522522522522522
 gemma-4-26b-a4b-it,B,3,reversed,102,306,0.0
@@ -38,6 +43,11 @@ gemma-4-26b-a4b-it,D,2,usual,148,444,0.0
 gemma-4-26b-a4b-it,D,3,rotation_2,152,456,0.0
 gemma-4-26b-a4b-it,D,3,rotation_3,152,456,0.0
 gemma-4-26b-a4b-it,D,3,usual,152,456,0.0021929824561403508
+gemma-4-26b-a4b-it,G,2,reversed,148,444,0.0022522522522522522
+gemma-4-26b-a4b-it,G,2,usual,148,444,0.0022522522522522522
+gemma-4-26b-a4b-it,G,3,rotation_2,152,456,0.0043859649122807015
+gemma-4-26b-a4b-it,G,3,rotation_3,152,456,0.0021929824561403508
+gemma-4-26b-a4b-it,G,3,usual,152,456,0.0
 gemma-4-26b-a4b-it [Colab 4-bit],B,2,usual,98,294,0.0
 gemma-4-26b-a4b-it [Colab 4-bit],B,3,usual,102,306,0.0
 gemma-4-26b-a4b-it [Colab 4-bit],C,2,usual,98,294,0.0
@@ -63,6 +73,11 @@ gpt-oss-20b,D,2,usual,148,444,0.0
 gpt-oss-20b,D,3,rotation_2,152,456,0.0
 gpt-oss-20b,D,3,rotation_3,152,456,0.0
 gpt-oss-20b,D,3,usual,152,456,0.0
+gpt-oss-20b,G,2,reversed,148,444,0.0
+gpt-oss-20b,G,2,usual,148,444,0.03153153153153153
+gpt-oss-20b,G,3,rotation_2,152,456,0.0021929824561403508
+gpt-oss-20b,G,3,rotation_3,152,456,0.02412280701754386
+gpt-oss-20b,G,3,usual,152,456,0.03289473684210526
 granite-4.2-8b,B,2,reversed,148,444,0.0
 granite-4.2-8b,B,2,usual,148,444,0.0
 granite-4.2-8b,B,3,rotation_2,152,456,0.0
@@ -78,6 +93,11 @@ granite-4.2-8b,D,2,usual,148,444,0.0
 granite-4.2-8b,D,3,rotation_2,152,456,0.0
 granite-4.2-8b,D,3,rotation_3,152,456,0.0
 granite-4.2-8b,D,3,usual,152,456,0.0021929824561403508
+granite-4.2-8b,G,2,reversed,148,444,0.0
+granite-4.2-8b,G,2,usual,148,444,0.0
+granite-4.2-8b,G,3,rotation_2,152,456,0.0
+granite-4.2-8b,G,3,rotation_3,152,456,0.0
+granite-4.2-8b,G,3,usual,152,456,0.0021929824561403508
 llama-3.1-8b-instruct,B,2,reversed,148,444,0.013513513513513514
 llama-3.1-8b-instruct,B,2,usual,148,444,0.018018018018018018
 llama-3.1-8b-instruct,B,3,reversed,102,306,0.00980392156862745
@@ -96,6 +116,11 @@ llama-3.1-8b-instruct,D,3,reversed,102,306,0.032679738562091505
 llama-3.1-8b-instruct,D,3,rotation_2,152,456,0.05043859649122807
 llama-3.1-8b-instruct,D,3,rotation_3,152,456,0.008771929824561403
 llama-3.1-8b-instruct,D,3,usual,152,456,0.019736842105263157
+llama-3.1-8b-instruct,G,2,reversed,148,444,0.009009009009009009
+llama-3.1-8b-instruct,G,2,usual,148,444,0.01126126126126126
+llama-3.1-8b-instruct,G,3,rotation_2,152,456,0.006578947368421052
+llama-3.1-8b-instruct,G,3,rotation_3,152,456,0.0043859649122807015
+llama-3.1-8b-instruct,G,3,usual,152,456,0.0043859649122807015
 ministral-8b-2512,B,2,reversed,148,444,0.0
 ministral-8b-2512,B,2,usual,148,444,0.0
 ministral-8b-2512,B,3,reversed,102,306,0.0
@@ -114,6 +139,11 @@ ministral-8b-2512,D,3,reversed,102,306,0.0
 ministral-8b-2512,D,3,rotation_2,152,456,0.0
 ministral-8b-2512,D,3,rotation_3,152,456,0.0
 ministral-8b-2512,D,3,usual,152,456,0.0
+ministral-8b-2512,G,2,reversed,148,444,0.0
+ministral-8b-2512,G,2,usual,148,444,0.0
+ministral-8b-2512,G,3,rotation_2,152,456,0.0
+ministral-8b-2512,G,3,rotation_3,152,456,0.0
+ministral-8b-2512,G,3,usual,152,456,0.0
 nemotron-3-nano-30b-a3b,B,2,reversed,148,444,0.0022522522522522522
 nemotron-3-nano-30b-a3b,B,2,usual,148,444,0.0
 nemotron-3-nano-30b-a3b,B,3,rotation_2,152,456,0.0
@@ -129,6 +159,11 @@ nemotron-3-nano-30b-a3b,D,2,usual,148,444,0.0
 nemotron-3-nano-30b-a3b,D,3,rotation_2,152,456,0.0
 nemotron-3-nano-30b-a3b,D,3,rotation_3,152,456,0.0021929824561403508
 nemotron-3-nano-30b-a3b,D,3,usual,152,456,0.0021929824561403508
+nemotron-3-nano-30b-a3b,G,2,reversed,148,444,0.0045045045045045045
+nemotron-3-nano-30b-a3b,G,2,usual,148,444,0.0045045045045045045
+nemotron-3-nano-30b-a3b,G,3,rotation_2,152,456,0.0043859649122807015
+nemotron-3-nano-30b-a3b,G,3,rotation_3,152,456,0.0
+nemotron-3-nano-30b-a3b,G,3,usual,152,456,0.0
 qwen-2.5-7b-instruct,B,2,reversed,148,444,0.0
 qwen-2.5-7b-instruct,B,2,usual,148,444,0.0
 qwen-2.5-7b-instruct,B,3,rotation_2,152,456,0.0
@@ -144,12 +179,31 @@ qwen-2.5-7b-instruct,D,2,usual,148,444,0.0
 qwen-2.5-7b-instruct,D,3,rotation_2,152,456,0.0021929824561403508
 qwen-2.5-7b-instruct,D,3,rotation_3,152,456,0.0
 qwen-2.5-7b-instruct,D,3,usual,152,456,0.0
+qwen-2.5-7b-instruct,G,2,reversed,148,444,0.0
+qwen-2.5-7b-instruct,G,2,usual,148,444,0.0
+qwen-2.5-7b-instruct,G,3,rotation_2,152,456,0.0
+qwen-2.5-7b-instruct,G,3,rotation_3,152,456,0.0
+qwen-2.5-7b-instruct,G,3,usual,152,456,0.0021929824561403508
+qwen3.5-9b,B,2,reversed,148,444,0.10585585585585586
 qwen3.5-9b,B,2,usual,148,444,0.0472972972972973
+qwen3.5-9b,B,3,rotation_2,152,456,0.1074561403508772
+qwen3.5-9b,B,3,rotation_3,152,456,0.08114035087719298
 qwen3.5-9b,B,3,usual,152,456,0.046052631578947366
+qwen3.5-9b,C,2,reversed,148,444,0.038288288288288286
 qwen3.5-9b,C,2,usual,148,444,0.01126126126126126
+qwen3.5-9b,C,3,rotation_2,152,456,0.02412280701754386
+qwen3.5-9b,C,3,rotation_3,152,456,0.03070175438596491
 qwen3.5-9b,C,3,usual,152,456,0.010964912280701754
+qwen3.5-9b,D,2,reversed,148,444,0.02027027027027027
 qwen3.5-9b,D,2,usual,148,444,0.0022522522522522522
+qwen3.5-9b,D,3,rotation_2,152,456,0.013157894736842105
+qwen3.5-9b,D,3,rotation_3,152,456,0.008771929824561403
 qwen3.5-9b,D,3,usual,152,456,0.006578947368421052
+qwen3.5-9b,G,2,reversed,148,444,0.02027027027027027
+qwen3.5-9b,G,2,usual,148,444,0.0045045045045045045
+qwen3.5-9b,G,3,rotation_2,152,456,0.017543859649122806
+qwen3.5-9b,G,3,rotation_3,152,456,0.008771929824561403
+qwen3.5-9b,G,3,usual,152,456,0.015350877192982455
 qwen3.5-9b#reasoning-off,B,2,reversed,148,444,0.0022522522522522522
 qwen3.5-9b#reasoning-off,B,2,usual,148,444,0.015765765765765764
 qwen3.5-9b#reasoning-off,B,3,rotation_2,152,456,0.015350877192982455
@@ -165,3 +219,8 @@ qwen3.5-9b#reasoning-off,D,2,usual,148,444,0.036036036036036036
 qwen3.5-9b#reasoning-off,D,3,rotation_2,152,456,0.021929824561403508
 qwen3.5-9b#reasoning-off,D,3,rotation_3,152,456,0.015350877192982455
 qwen3.5-9b#reasoning-off,D,3,usual,152,456,0.02412280701754386
+qwen3.5-9b#reasoning-off,G,2,reversed,148,444,0.0022522522522522522
+qwen3.5-9b#reasoning-off,G,2,usual,148,444,0.0
+qwen3.5-9b#reasoning-off,G,3,rotation_2,152,456,0.010964912280701754
+qwen3.5-9b#reasoning-off,G,3,rotation_3,152,456,0.0
+qwen3.5-9b#reasoning-off,G,3,usual,152,456,0.010964912280701754

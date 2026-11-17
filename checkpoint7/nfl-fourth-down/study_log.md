@@ -50,6 +50,21 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **System G:** a small model with system C's prompt plus three things from Lu Zhu's code: each action's expected points, the need to take risk and the capacity to absorb risk, each label low, neutral or high (entry 45). Its condition is named `risk`.
 - **System H:** the program that follows the six rules of the rules page, with no language model. Joseph Catanzarite named it on 15 November 2026. Earlier entries and the results pages call it "the rules page" or "heuristics extracted from nfl4th". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 
+## 17 November 2026
+
+### 46. System G's first scores: seven models, in every order
+
+The figures are in [`results/system_g_scores.md`](results/system_g_scores.md), written by [`real_mix/score_system_g.py`](real_mix/score_system_g.py).
+
+- **The run.** Seven OpenRouter models answered G on all 300 plays, in every order, three times per prompt. They ran on 16 November 2026 from 14:05 to 18:03 UTC. Of the 15,792 calls, 15,708 gave a valid reply, 24 were not JSON, 8 were empty and 52 failed at the host.
+- **The 52 failed calls are all gpt-oss-20b's.** DeepInfra, its only pinned host, answered HTTP 429: "temporarily rate-limited upstream". Each call had 7 tries in the run and 7 more in a retry pass on 17 November, from 00:09 to 00:27 UTC. None succeeded. Every play still has a valid gpt-oss-20b reply in every order, so no play leaves its figure.
+- **The method is Table 4's.** Each play's value is the mean of its per-order means, re-averaged to the real mix of 2026 plays, with 10,000 redraws of whole games. "G minus C" takes each play's G value minus its C value and re-averages the differences in the same way.
+- **G clearly lowers the figure for 5 of the 7 models.** For Llama 3.1 8B and Gemma 4 26B A4B, the range of G minus C includes 0. Nemotron 3 Nano fails in system C, at 0.89 (0.75 to 1.03), and passes in G, at 0.19 (0.14 to 0.26).
+- **All seven G rows are reliable after Holm over 45 rows.** Three G rows are still to come, so each enters at p = 1. Holm never raises an adjusted value when another p-value falls, so these values bound the final ones. Llama 3.1 8B comes closest to the bar, at 0.024 or less. None of Table 4's 35 verdicts changes under the count of 45.
+- **Expected points alone match the best models.** A rule with no model that takes the action with the highest expected points gives up 0.18 (0.12 to 0.25). It picks nfl4th's best action on 262 of the 300 plays, and on the 200 test plays it gives up 0.35, as Lu Zhu found. Granite 4.2 8B and Nemotron 3 Nano take that action in 99% of their valid G replies. So far, G's gain comes from the expected points in the prompt.
+- **G adds the expected points and the risk labels together,** so this run cannot separate their effects.
+- **Still open.** Qwen3.5-9B answers G now, with its reasoning on and off, and Qwen 2.5 7B runs it on Colab (open item 24). The G files join the table of all replies and the repeated-reason count once every G run is in ([`all_replies/build_all_replies.py`](all_replies/build_all_replies.py) names them in `G_PENDING`). On 17 November Joseph asked whether G should have its own Holm count instead of joining Table 4's.
+
 ## 16 November 2026
 
 ### 45. System G's inputs and prompts are built for all 300 plays, in every order
@@ -642,7 +657,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and [`colab/score_tev1.py`](colab/score_tev1.py) scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 23. Score the run of Qwen3.5-9B with reasoning on in every order once it ends, and add its files to [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 then rest on every order (entry 44).
-24. Run system G on all 300 plays, in every order (entries 44 and 45). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). A pilot of 30 calls comes next, then the full run.
+24. Run system G on all 300 plays, in every order (entries 44 to 46). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46). Qwen3.5-9B, with its reasoning on and off, answers G now, and Qwen 2.5 7B runs it on Colab. Then the G files join the table of all replies, and Table 4 is rebuilt once the Holm count for G is decided.
 
 ## Where earlier decisions are recorded
 

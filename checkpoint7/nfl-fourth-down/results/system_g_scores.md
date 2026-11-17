@@ -1,0 +1,19 @@
+# System G so far: each model in system G beside system C
+
+Written by `real_mix/score_system_g.py`; the method is in its opening comment. Each cell is the win probability given up, in percentage points, re-averaged to the real mix of 2026 plays; lower is better. A bold cell's whole 95% range lies under 1.0 point. "G minus C" is negative where G gives up less than C.
+
+G rows still to come: Qwen 2.5 7B, Qwen3.5-9B, reasoning on, Qwen3.5-9B, reasoning off (control). Each enters the Holm adjustment with p = 1, so every adjusted value below is an upper bound on its final value.
+
+| Model | C, as in Table 4 (95% range) | G, every order (95% range) | G minus C (95% range) | Plays left out in G | G passes before Holm (p) | G reliable after Holm over 45, at worst (adjusted p) | Valid G replies that take the top expected points |
+|---|---|---|---|---|---|---|---|
+| Gemma 3 4B | **0.79 (0.67 to 0.92)** | **0.61 (0.51 to 0.72)** | -0.18 (-0.28 to -0.09) | 0 | yes (p < 0.001) | yes (p < 0.005) | 1,792 of 2,256 (79.4%) |
+| Llama 3.1 8B | **0.84 (0.73 to 0.95)** | **0.82 (0.71 to 0.94)** | -0.01 (-0.11 to +0.07) | 0 | yes (p = 0.001) | yes (p = 0.024) | 1,655 of 2,240 (73.9%) |
+| Ministral 8B | **0.55 (0.47 to 0.63)** | **0.28 (0.21 to 0.35)** | -0.27 (-0.35 to -0.18) | 0 | yes (p < 0.001) | yes (p < 0.005) | 2,078 of 2,256 (92.1%) |
+| Granite 4.2 8B | **0.68 (0.57 to 0.80)** | **0.20 (0.14 to 0.26)** | -0.49 (-0.61 to -0.37) | 0 | yes (p < 0.001) | yes (p < 0.005) | 2,239 of 2,255 (99.3%) |
+| gpt-oss-20b | **0.68 (0.58 to 0.77)** | **0.30 (0.24 to 0.36)** | -0.38 (-0.47 to -0.29) | 0 | yes (p < 0.001) | yes (p < 0.005) | 2,039 of 2,200 (92.7%) |
+| Gemma 4 26B A4B | **0.22 (0.16 to 0.28)** | **0.17 (0.12 to 0.22)** | -0.05 (-0.11 to +0.00) | 0 | yes (p < 0.001) | yes (p < 0.005) | 2,140 of 2,251 (95.1%) |
+| Nemotron 3 Nano 30B A3B | 0.89 (0.75 to 1.03) | **0.19 (0.14 to 0.26)** | -0.69 (-0.84 to -0.55) | 0 | yes (p < 0.001) | yes (p < 0.005) | 2,228 of 2,250 (99.0%) |
+
+For reference, with no model: taking the action with the highest expected points on every play gives up 0.18 (0.12 to 0.25), and it is nfl4th's best action on 262 of 300 plays. This reference is not a row of the Holm count. The last column counts, over every order, the valid G replies that chose that same action.
+
+Under the count of 45, at worst, Table 4's verdicts that change: none.

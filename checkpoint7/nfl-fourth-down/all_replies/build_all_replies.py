@@ -77,6 +77,17 @@ NOT_REPLIES = {
     "nli.jsonl",
     "date_test.jsonl",
 }
+# System G's run files (condition "risk", study log entry 46). They join RUNS, and so the table
+# of all replies and the repeated-reason count, once every G run is in: Qwen3.5-9B's on
+# OpenRouter and Qwen 2.5 7B's on Colab. Until then real_mix/score_system_g.py alone reads them.
+G_PENDING = {
+    f"trial_g_{plays}_{order}.jsonl"
+    for plays, orders in (
+        ("200", ("usual", "reversed", "rotation2", "rotation3")),
+        ("between", ("usual", "reordered", "rotation2", "rotation3")),
+    )
+    for order in orders
+}
 RUNS = (
     ("trial_reason_first.jsonl", STUDY_50, "Reason before choice"),
     ("trial_large_pilot.jsonl", STUDY_50, "Large models, pilot"),

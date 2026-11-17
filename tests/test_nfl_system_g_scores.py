@@ -185,7 +185,7 @@ class CommittedPageTests(unittest.TestCase):
         text = PAGE.read_text(encoding="utf-8")
         for line in (
             "| Llama 3.1 8B | **0.84 (0.73 to 0.95)** | **0.82 (0.71 to 0.94)** "
-            "| 0 | yes (p = 0.001) | yes (p = 0.004) | 1,655 of 2,240 (73.9%) |",
+            "| 0 | yes (p = 0.001) | yes (p = 0.001) | 1,655 of 2,240 (73.9%) |",
             "| Granite 4.2 8B | **0.68 (0.57 to 0.80)** | **0.20 (0.14 to 0.26)** "
             "| 0 | yes (p < 0.001) | yes (p < 0.002) | 2,239 of 2,255 (99.3%) |",
             "| Expected points alone (no model) | - | **0.18 (0.12 to 0.25)** | 0 "
@@ -197,23 +197,32 @@ class CommittedPageTests(unittest.TestCase):
             "no verdict.",
             # Table 2: G minus C.
             "| Granite 4.2 8B | -0.49 (-0.61 to -0.37) | p < 0.001 | yes (p < 0.002) |",
-            "| Llama 3.1 8B | -0.01 (-0.11 to +0.07) | p = 0.770 | no (p = 1.000) |",
-            "| Gemma 4 26B A4B | -0.05 (-0.11 to +0.00) | p = 0.072 | no (p = 0.287) |",
+            "| Llama 3.1 8B | -0.01 (-0.11 to +0.07) | p = 0.770 | no (p = 0.770) |",
+            "| Gemma 4 26B A4B | -0.05 (-0.11 to +0.00) | p = 0.072 | no (p = 0.144) |",
             # Table 3: G minus expected points alone.
             "| Gemma 3 4B | +0.43 (+0.32 to +0.54) | p < 0.001 | yes (p < 0.002) |",
-            "| Granite 4.2 8B | +0.02 (+0.00 to +0.03) | p = 0.008 | yes (p = 0.041) |",
-            "| Gemma 4 26B A4B | -0.01 (-0.06 to +0.03) | p = 0.550 | no (p = 1.000) |",
+            "| Granite 4.2 8B | +0.02 (+0.00 to +0.03) | p = 0.008 | yes (p = 0.025) |",
+            "| Gemma 4 26B A4B | -0.01 (-0.06 to +0.03) | p = 0.550 | no (p = 0.550) |",
+            # Qwen3.5-9B, the last G rows (study log entry 53).
+            "| Qwen3.5-9B, reasoning on | **0.58 (0.49 to 0.68)** | **0.22 (0.17 to 0.28)** "
+            "| 0 | yes (p < 0.001) | yes (p < 0.002) | 2,148 of 2,226 (96.5%) |",
+            "| Qwen3.5-9B, reasoning on | -0.36 (-0.47 to -0.26) | p < 0.001 | yes (p < 0.002) |",
+            "| Qwen3.5-9B, reasoning on | +0.04 (+0.02 to +0.07) | p = 0.002 | yes (p = 0.007) |",
+            "| Qwen3.5-9B, reasoning off (control) | +0.10 (+0.04 to +0.17) | p = 0.001 "
+            "| yes (p = 0.006) |",
+            "Every G row is in, so no test enters a count at p = 1.",
         ):
             self.assertIn(line, text)
-        # Seven models and expected points alone: 11 x 0.0001 = 0.0011 prints "p < 0.002".
-        self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.002) |"), 8)
+        # Nine models and expected points alone: 11 x 0.0001 = 0.0011 prints "p < 0.002".
+        self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.002) |"), 10)
         self.assertNotIn("over 45", text)
-        # Beyond luck after Holm: G improves on C for six models, and six give up more than
+        self.assertNotIn("still to come", text)
+        # Beyond luck after Holm: G improves on C for eight models, and eight give up more than
         # expected points alone; no model gives up less than it beyond luck.
         table_2 = text[text.index("## Table 2") : text.index("## Table 3")]
         table_3 = text[text.index("## Table 3") :]
-        self.assertEqual(table_2.count("| yes (p"), 6)
-        self.assertEqual(table_3.count("| yes (p"), 6)
+        self.assertEqual(table_2.count("| yes (p"), 8)
+        self.assertEqual(table_3.count("| yes (p"), 8)
         beats_the_rule = [
             row
             for row in table_3.splitlines()

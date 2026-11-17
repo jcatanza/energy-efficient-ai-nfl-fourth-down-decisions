@@ -100,7 +100,10 @@ class QwenNotebookTests(unittest.TestCase):
         colab = {n for n in ar.G_PENDING if n.endswith("_qwen_colab.jsonl")}
         self.assertEqual({p[2] for p in parts}, colab)
         names = {p[2].replace("_qwen_colab", "") for p in parts}
-        self.assertEqual(names, ar.G_PENDING - colab)
+        # Qwen3.5-9B's OpenRouter G files add "_qwen" to the same names (study log entry 53).
+        qwen35 = {n.replace(".jsonl", "_qwen.jsonl") for n in names}
+        self.assertLessEqual(qwen35, ar.G_PENDING)
+        self.assertEqual(names, ar.G_PENDING - colab - qwen35)
 
     def test_only_the_g_run_set_names_system_g(self):
         settings = self.code[0].replace('"%s"' % COMMIT, '"x"')

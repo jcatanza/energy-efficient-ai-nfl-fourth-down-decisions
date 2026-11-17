@@ -52,6 +52,21 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 17 November 2026
 
+### 53. Qwen3.5-9B answers system G, so all ten G rows are in; CodeCarbon stays future work
+
+The figures are in [`results/system_g_scores.md`](results/system_g_scores.md), written by [`real_mix/score_system_g.py`](real_mix/score_system_g.py).
+
+- **The run.** Qwen3.5-9B, with its reasoning on and off, answered G on all 300 plays, in every order, three times per prompt, on OpenRouter (open item 24). The calls ran on 17 November from 00:09 to 09:58 UTC. All 4,512 calls have a record, every prompt matches its cases file, and no call failed at the host. The replies are in the eight `results/trial_g_*_qwen.jsonl` files.
+- **Valid replies.** With reasoning on, 2,226 of 2,256 replies are valid: 29 are empty, all stopped at the limit of 16,000 output tokens, and 1 is not JSON. With reasoning off, 2,245 are valid and 11 are not JSON. Both rows keep a valid reply for every play in every order.
+- **Hosts, length, time and cost.** With reasoning on, DeepInfra served 2,116 calls and Parasail 140. The median reply used 4,065 output tokens, 3,802 of them hidden reasoning, and took 92 seconds. With reasoning off, DeepInfra served 2,103 and Parasail 153, and the median reply used 114 tokens and took 3.4 seconds. The billed cost is $1.74 with reasoning on and $0.13 with it off.
+- **Both rows are reliable in G,** with adjusted p-values under 0.002. With reasoning on, Qwen3.5-9B gives up 0.22 (0.17 to 0.28) in G against 0.58 in C; with it off, 0.28 (0.22 to 0.35) against 0.55. All ten G rows and expected points alone are reliable. No row now enters at p = 1, so Llama 3.1 8B's adjusted value falls to 0.001.
+- **G improves on C for eight of the ten models.** Qwen3.5-9B's G minus C is -0.36 (-0.47 to -0.26) with reasoning on and -0.27 (-0.35 to -0.19) with it off. Llama 3.1 8B (p = 0.770) and Gemma 4 26B A4B (adjusted 0.144) show no change beyond luck.
+- **Eight of the ten give up more than expected points alone.** Qwen3.5-9B gives up +0.04 (+0.02 to +0.07) more with reasoning on, adjusted 0.007, and +0.10 (+0.04 to +0.17) with it off, adjusted 0.006. Gemma 4 26B A4B (p = 0.550) and Nemotron 3 Nano (adjusted 0.063) match it, and no model gives up less. Granite 4.2 8B's adjusted value is now 0.025.
+- **Qwen3.5-9B takes the top expected-points action** in 2,148 of its 2,226 valid G replies with reasoning on (96.5%), and in 2,001 of 2,245 with it off (89.1%).
+- **One Holm count of 46 would still change no verdict** (entry 50).
+- **CodeCarbon (Joseph Catanzarite, 17 November).** The paper treats CodeCarbon as future work, unless a Colab run gives useful figures. Pull request #109 built it into the Qwen Colab notebook, so the next Colab run tries it.
+- **Still open.** The G files join the table of all replies and the repeated-reason count in a change of their own (open item 24).
+
 ### 52. H2's paired comparisons: systems C and D against B, in one Holm count of 20
 
 The figures are in [`results/paired_comparisons.md`](results/paired_comparisons.md), written by [`real_mix/score_paired.py`](real_mix/score_paired.py).
@@ -729,7 +744,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and [`colab/score_tev1.py`](colab/score_tev1.py) scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 23. Done on 17 November: the run of Qwen3.5-9B with reasoning on in every order is scored, and its files are in [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 now rest on every order (entry 51).
-24. Run system G on all 300 plays, in every order (entries 44 to 48). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46), and so is Qwen 2.5 7B on Colab (entry 48). Qwen3.5-9B, with its reasoning on and off, answers G now. Then the G files join the table of all replies. G keeps its own page, with three Holm counts of its own (entries 47 and 49), and Table 4 keeps its 35 rows.
+24. Run system G on all 300 plays, in every order (entries 44 to 48). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46), and so is Qwen 2.5 7B on Colab (entry 48). Qwen3.5-9B, with its reasoning on and off, is done and scored too (entry 53), so all ten G rows are in. Still open: the G files join the table of all replies and the repeated-reason count. G keeps its own page, with three Holm counts of its own (entries 47 and 49), and Table 4 keeps its 35 rows.
 25. Done on 17 November for C minus B and D minus B: model by model, in one shared Holm count of 20 (entries 50 and 52). Still open: the comparison of a small model in C with a large model in E has no count yet.
 
 ## Where earlier decisions are recorded

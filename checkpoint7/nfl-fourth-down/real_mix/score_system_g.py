@@ -26,8 +26,9 @@ A difference's p-value is two-sided and comes from the same redraws as its range
 0.05, the study's rule for differences.
 
 Until every G run is in, each test still missing enters its count with p = 1. Holm's adjusted
-values never rise when an input p-value falls, so the adjusted values printed here are upper
-bounds on the final ones: a "yes" stays a "yes".
+values never rise when an input p-value falls, so the adjusted values printed then are upper
+bounds on the final ones: a "yes" stays a "yes". The page says whether any row is still to
+come.
 
 The page also says whether one Holm count over Table 4's tests and G's reliability tests would
 change any verdict (study log entry 50), so the choice of separate counts can be checked.
@@ -53,7 +54,6 @@ HOLM_ROWS = 11  # G's own count: ten G rows and expected points alone
 RULE = "Expected points alone (no model)"
 # Each order's G replies. The 200 test plays and the between plays share one file list per order;
 # the reversed file of the 200 holds only the two-action plays, which is all that order needs.
-# Qwen3.5-9B's files (ending in _qwen) join when its G run ends.
 OPENROUTER_G_FILES = {
     "usual": ("trial_g_200_usual.jsonl", "trial_g_between_usual.jsonl"),
     "reversed": ("trial_g_200_reversed.jsonl", "trial_g_between_reordered.jsonl"),
@@ -61,9 +61,12 @@ OPENROUTER_G_FILES = {
     "rotation 3": ("trial_g_200_rotation3.jsonl", "trial_g_between_rotation3.jsonl"),
 }
 # Qwen 2.5 7B's G files from Colab carry the same names with "_qwen_colab" added (study log
-# entry 48), as its runs of systems B to D do.
+# entry 48), as its runs of systems B to D do. Qwen3.5-9B's, with its reasoning on and off, add
+# "_qwen" (entry 53).
+G_SUFFIXES = ("_qwen_colab", "_qwen")
 G_FILES = {
-    order: names + tuple(n.replace(".jsonl", "_qwen_colab.jsonl") for n in names)
+    order: names
+    + tuple(n.replace(".jsonl", f"{s}.jsonl") for s in G_SUFFIXES for n in names)
     for order, names in OPENROUTER_G_FILES.items()
 }
 
@@ -327,10 +330,21 @@ def report(g_results=srm.RESULTS):
             if changed
             else "no verdict."
         )
-        + " Each missing G row enters it with p = 1 (study log entry 50)."
+        + (
+            " Each missing G row enters it with p = 1 (study log entry 50)."
+            if waiting
+            else ""
+        )
     )
 
-    missing = ", ".join(sc.NAMES[m] for m in waiting) or "none"
+    missing = ", ".join(sc.NAMES[m] for m in waiting)
+    so_far = " so far" if waiting else ""
+    still_to_come = (
+        f"G rows still to come: {missing}. Each test still missing enters its count with "
+        "p = 1, so every adjusted value below is an upper bound on its final value."
+        if waiting
+        else "Every G row is in, so no test enters a count at p = 1."
+    )
     # A model with a G row but only the usual order in C has no G-minus-C test yet.
     have_c = {m for m, _ in against_c}
     no_c = ", ".join(sc.NAMES[row[0]] for row in done if row[0] not in have_c)
@@ -339,13 +353,13 @@ def report(g_results=srm.RESULTS):
         if no_c
         else ""
     )
-    return f"""# System G so far: reliability, G against C, and G against expected points alone
+    return f"""# System G{so_far}: reliability, G against C, and G against expected points alone
 
 Written by `real_mix/score_system_g.py`; the method is in its opening comment. Each cell is the win probability given up, in percentage points, re-averaged to the real mix of 2026 plays; lower is better.
 
-The replies are in the `results/trial_g_*.jsonl` files. In a file name, "200" marks the 200 test plays and "between" the 100 between plays, so a "200" file and its "between" file together cover all 300 plays. A name ending in `_qwen_colab` holds Qwen 2.5 7B's replies from Colab.
+The replies are in the `results/trial_g_*.jsonl` files. In a file name, "200" marks the 200 test plays and "between" the 100 between plays, so a "200" file and its "between" file together cover all 300 plays. A name ending in `_qwen_colab` holds Qwen 2.5 7B's replies from Colab, and one ending in `_qwen` holds Qwen3.5-9B's, with its reasoning on and off.
 
-System G is a separate experiment, so its tests are counted apart from Table 4's 35 rows (Joseph Catanzarite, 17 November 2026). Each of the three tables below answers its own question, so each has its own Holm count. G rows still to come: {missing}. Each test still missing enters its count with p = 1, so every adjusted value below is an upper bound on its final value.
+System G is a separate experiment, so its tests are counted apart from Table 4's 35 rows (Joseph Catanzarite, 17 November 2026). Each of the three tables below answers its own question, so each has its own Holm count. {still_to_come}
 
 ## Table 1. Is each model reliable in system G?
 

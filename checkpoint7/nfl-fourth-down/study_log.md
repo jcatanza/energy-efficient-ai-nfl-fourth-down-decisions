@@ -52,6 +52,17 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 17 November 2026
 
+### 52. H2's paired comparisons: systems C and D against B, in one Holm count of 20
+
+The figures are in [`results/paired_comparisons.md`](results/paired_comparisons.md), written by [`real_mix/score_paired.py`](real_mix/score_paired.py).
+
+- **The method.** For each of the ten models of systems B to D, each comparison takes a play's value in C, or in D, minus its value in B, on the plays both have. The values are balanced for order and re-averaged to the real mix with the between plays, as in Table 4. A negative difference means the added numbers help: the model gives up less than in B.
+- **One count of 20.** Both comparisons test H2, so their 20 tests share one Holm count (entry 50). As for system G's differences (entry 49), each p-value is two-sided, and a difference is beyond luck when its adjusted p-value is under 0.05. Every model answered every order in B, C and D, so no test enters at p = 1.
+- **C helps 7 of the 10 models, and hurts none.** C gives up less than B, beyond luck, for Qwen 2.5 7B, Llama 3.1 8B, Ministral 8B, both Qwen3.5-9B rows, Granite 4.2 8B and gpt-oss-20b. The largest change is Qwen 2.5 7B's, -1.67 (-1.89 to -1.46). Three differences are within luck: Gemma 3 4B at -0.15 (-0.29 to -0.02) and Gemma 4 26B A4B at -0.05 (-0.10 to -0.00), both adjusted 0.081, and Nemotron 3 Nano at +0.05 (-0.06 to +0.15).
+- **D helps 8 of the 10 models, and hurts 2.** D gives up more than B, beyond luck, for Gemma 3 4B, +0.35 (+0.17 to +0.52), and Llama 3.1 8B, +0.55 (+0.41 to +0.70). The largest gain is Qwen 2.5 7B's, -1.90 (-2.11 to -1.71).
+- **A check against Table 4.** On the same plays, a re-averaged difference equals the difference of the re-averaged figures. So where both systems have all 300 plays, each difference is Table 4's C (or D) figure minus its B figure. A test checks this for those 17 rows at two decimals. The other three compare fewer plays: 297 for both Qwen3.5-9B reasoning-on rows and 299 for Llama 3.1 8B's D minus B.
+- **Still without a count:** the comparison of a small model in C with a large model in E (open item 25).
+
 ### 51. Qwen3.5-9B with reasoning on answers every order, and its three Table 4 rows now rest on it
 
 The figures are in [`results/real_mix_scores.md`](results/real_mix_scores.md) and [`results/table4_checks.md`](results/table4_checks.md), written by [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py) and [`real_mix/table4_checks.py`](real_mix/table4_checks.py).
@@ -719,7 +730,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 23. Done on 17 November: the run of Qwen3.5-9B with reasoning on in every order is scored, and its files are in [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 now rest on every order (entry 51).
 24. Run system G on all 300 plays, in every order (entries 44 to 48). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46), and so is Qwen 2.5 7B on Colab (entry 48). Qwen3.5-9B, with its reasoning on and off, answers G now. Then the G files join the table of all replies. G keeps its own page, with three Holm counts of its own (entries 47 and 49), and Table 4 keeps its 35 rows.
-25. Add the paired comparisons to Table 4: C minus B and D minus B, model by model, in one shared Holm count (entry 50). The comparison of a small model in C with a large model in E has no count yet.
+25. Done on 17 November for C minus B and D minus B: model by model, in one shared Holm count of 20 (entries 50 and 52). Still open: the comparison of a small model in C with a large model in E has no count yet.
 
 ## Where earlier decisions are recorded
 

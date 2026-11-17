@@ -11,10 +11,12 @@ re-averages the differences in the same way, so its range comes from the same re
 A negative difference means G gives up less win probability than C. It describes the change;
 it is not a reliability test and does not count toward Holm.
 
-Once every G run is in, the Holm adjustment counts 45 rows: Table 4's 35 and ten G rows, one
-for each model in systems B to D (Joseph Catanzarite, 16 November 2026). Until then each G row
-still missing enters with p = 1. Holm's adjusted values never rise when an input p-value falls,
-so the adjusted values printed here are upper bounds on the final ones: a "yes" stays a "yes".
+G has its own Holm count, because it is a separate experiment (Joseph Catanzarite, 17 November
+2026). It counts 11 rows: ten G rows, one for each model in systems B to D, and the
+expected-points rule, a reference with no model that takes the action with the highest expected
+points on every play. Table 4 keeps its 35 rows. Until every G run is in, each G row still
+missing enters with p = 1. Holm's adjusted values never rise when an input p-value falls, so the
+adjusted values printed here are upper bounds on the final ones: a "yes" stays a "yes".
 
     python real_mix/score_system_g.py [--g-results DIR]
 """
@@ -33,7 +35,8 @@ import score_real_mix as srm  # noqa: E402
 sc, st = srm.sc, srm.st
 CONDITION, SYSTEM = "risk", "G"
 OUT_MD = srm.RESULTS / "system_g_scores.md"
-HOLM_ROWS = 45
+HOLM_ROWS = 11  # G's own count: ten G rows and the expected-points rule
+RULE = "Expected points alone (no model)"
 # Each order's G replies. The 200 test plays and the between plays share one file list per order;
 # the reversed file of the 200 holds only the two-action plays, which is all that order needs.
 # Qwen3.5-9B's files (ending in _qwen) join when its G run ends; Qwen 2.5 7B's come from Colab.
@@ -126,9 +129,6 @@ def report(g_results=srm.RESULTS):
     rows_200, between, both_orders = srm.load_orders(key)
     _, _, usual_six = srm.usual_table(rows_200, between["usual"], info, counts)
     _, _, balanced_six = srm.balanced_table(both_orders, info, counts)
-    _, t4_rows = srm.reliability_table(
-        balanced_six, usual_six, srm.system_h_figure(info, counts)
-    )
     g_orders = {
         o: srm.load_files(names, key, g_results) for o, names in G_FILES.items()
     }
@@ -169,71 +169,64 @@ def report(g_results=srm.RESULTS):
             )
         )
 
-    # Holm over 45: Table 4's rows, the finished G rows, and p = 1 for each G row still missing.
-    t4_bounds = [srm.p_upper(f) for _, _, _, f, _ in t4_rows]
-    g_figs = [row[2] for row in done]
-    # A NaN p-value would drop out of Holm's count, so a G row without one stops the page.
+    # G's own Holm count: the finished G rows, the expected-points rule, and p = 1 for each G
+    # row still missing. A NaN p-value would drop out of the count, so a row without one stops
+    # the page.
+    figs = [row[2] for row in done] + [ep_fig]
     no_p = [sc.NAMES[row[0]] for row in done if math.isnan(row[2][3])]
+    no_p += [RULE] if math.isnan(ep_fig[3]) else []
     if no_p:
-        raise ValueError(f"G rows with no p-value: {', '.join(no_p)}")
-    g_bounds = [srm.p_upper(g) for g in g_figs]
-    pad = HOLM_ROWS - len(t4_rows) - len(done) - len(waiting)
-    if pad:
-        raise ValueError(f"expected {HOLM_ROWS} rows, found {HOLM_ROWS - pad}")
+        raise ValueError(f"rows with no p-value: {', '.join(no_p)}")
+    if len(figs) + len(waiting) != HOLM_ROWS:
+        raise ValueError(f"expected {HOLM_ROWS} rows, found {len(figs) + len(waiting)}")
     # As in Table 4, Holm runs over the p-values and over their upper bounds; the verdict uses
     # the bound, and where the two differ the table prints "p <" the bound.
     ones = [1.0] * len(waiting)
-    exact = st.holm([f[3] for _, _, _, f, _ in t4_rows] + [g[3] for g in g_figs] + ones)
-    bounds = st.holm(t4_bounds + g_bounds + ones)
-    t4_adj = bounds[: len(t4_rows)]
-    g_adj = list(zip(exact[len(t4_rows) :], bounds[len(t4_rows) :]))
+    exact = st.holm([f[3] for f in figs] + ones)
+    bounds = st.holm([srm.p_upper(f) for f in figs] + ones)
+    adjusted = list(zip(exact, bounds))
 
-    lines = [
-        "| Model | C, as in Table 4 (95% range) | G, every order (95% range) "
-        "| G minus C (95% range) | Plays left out in G | G passes before Holm (p) "
-        "| G reliable after Holm over 45, at worst (adjusted p) "
-        "| Valid G replies that take the top expected points |",
-        "|---|---|---|---|---|---|---|---|",
-    ]
-    for (model, c_fig, g_fig, diff, left, (agree, valid)), (q, qb) in zip(done, g_adj):
+    def verdicts(fig, q, qb):
         before = (
-            f"{'yes' if g_fig[3] < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(g_fig[3])})"
+            f"{'yes' if fig[3] < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(fig[3])})"
         )
         after = (
             f"{'yes' if qb < sc.RELIABLE_ALPHA else 'no'} ({srm.adjusted_text(q, qb)})"
         )
+        return before, after
+
+    lines = [
+        "| Model | C, as in Table 4 (95% range) | G, every order (95% range) "
+        "| G minus C (95% range) | Plays left out in G | Passes before Holm (p) "
+        f"| Reliable after Holm over {HOLM_ROWS}, at worst (adjusted p) "
+        "| Valid G replies that take the top expected points |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for (model, c_fig, g_fig, diff, left, (agree, valid)), (q, qb) in zip(
+        done, adjusted
+    ):
+        before, after = verdicts(g_fig, q, qb)
         share = f"{agree:,} of {valid:,} ({agree / valid:.1%})" if valid else "-"
         lines.append(
             f"| {sc.NAMES[model]} | {srm.cell(c_fig)} | {srm.cell(g_fig)} "
             f"| {signed(diff) if diff else '-'} | {left} | {before} | {after} | {share} |"
         )
-    changed = [
-        (m, s)
-        for (m, s, _, _, old), new in zip(t4_rows, t4_adj)
-        if (old < sc.RELIABLE_ALPHA) != (new < sc.RELIABLE_ALPHA)
-    ]
-
-    def names(pairs):
-        return (
-            ", ".join(
-                f"{srm.SYSTEM_H if m == srm.SYSTEM_H else sc.NAMES[m]} in {s}"
-                for m, s in pairs
-            )
-            or "none"
-        )
+    before, after = verdicts(ep_fig, *adjusted[len(done)])
+    lines.append(
+        f"| {RULE} | - | {srm.cell(ep_fig)} | - | {len(n_actions) - ep_plays} "
+        f"| {before} | {after} | - |"
+    )
 
     missing = ", ".join(sc.NAMES[m] for m in waiting) or "none"
     return f"""# System G so far: each model in system G beside system C
 
 Written by `real_mix/score_system_g.py`; the method is in its opening comment. Each cell is the win probability given up, in percentage points, re-averaged to the real mix of 2026 plays; lower is better. A bold cell's whole 95% range lies under {st.CRITICAL_VALUE_PP} point. "G minus C" is negative where G gives up less than C.
 
-G rows still to come: {missing}. Each enters the Holm adjustment with p = 1, so every adjusted value below is an upper bound on its final value.
+System G is a separate experiment, so it has its own Holm count of {HOLM_ROWS} rows: ten G rows, one for each model in systems B to D, and the expected-points rule (Joseph Catanzarite, 17 November 2026). Table 4 keeps its 35 rows. G rows still to come: {missing}. Each enters the Holm adjustment with p = 1, so every adjusted value below is an upper bound on its final value.
 
 {chr(10).join(lines)}
 
-For reference, with no model: taking the action with the highest expected points on every play gives up {srm.cell(ep_fig, bold_if_reliable=False)}, and it is nfl4th's best action on {ep_best} of {ep_plays} plays. This reference is not a row of the Holm count. The last column counts, over every order, the valid G replies that chose that same action.
-
-Under the count of {HOLM_ROWS}, at worst, Table 4's verdicts that change: {names(changed)}.
+The last row is a rule with no model: it takes the action with the highest expected points on each of the {ep_plays} plays. That action is nfl4th's best action on {ep_best} of them. The last column counts, over every order, the valid G replies that chose that same action.
 """
 
 

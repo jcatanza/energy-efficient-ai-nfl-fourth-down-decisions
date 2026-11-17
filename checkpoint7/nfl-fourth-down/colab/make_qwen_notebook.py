@@ -11,7 +11,10 @@ be compared with the Colab ones.
 Since 15 November 2026 step 1 also offers a second run set, "every order and between plays": the
 100 between plays in the usual order, and the extra orders that the every-order test needs on both
 play sets (two-action plays reversed, three-action plays in rotations 2 and 3), 4,968 calls in all.
-A card monitor (gpu_monitor.py) samples power and memory during the run, for energy per call.
+Since 17 November 2026 step 1 offers a third run set, "system G, every order": the model in system G
+(condition "risk", study log entries 45 and 46) on all 300 plays in every order, 2,256 calls. It
+needs a commit that holds G's prompts, 606fb60 or later. A card monitor (gpu_monitor.py) samples
+power and memory during the run, for energy per call.
 
 The notebook is a generated file: edit this script and run it again. Never edit the notebook.
 
@@ -54,12 +57,16 @@ runner, `run_trial.py`, against that server. It sends all 1,800 calls: 200 plays
 
 **How long.** About 20 to 40 minutes, most of it the vLLM install and the model download.
 
-**Two run sets (step 1, `RUN_SET`).**
+**Three run sets (step 1, `RUN_SET`).**
 - `200 plays, usual order`: the 1,800 calls above.
 - `every order and between plays` (added 15 November 2026): 4,968 calls. The 100 between plays
   in the usual order (900), and the extra orders of the every-order test: two-action plays with
   the actions reversed, three-action plays in rotations 2 and 3, on the 100 between plays (1,350)
   and the 200 test plays (2,718).
+- `system G, every order` (added 17 November 2026): 2,256 calls in system G alone, with each
+  action's expected points and two risk labels added to system C's prompt. All 300 plays in the
+  usual order (900), and the same extra orders as above (1,356). The last every-order run took
+  about 20 minutes for 4,968 calls on an L4, so this one should take about 10.
 
 **Where the results go.** `MyDrive/thea_runs/nfl_qwen/`, one file per part of the run set, plus
 `monitor_<run set>.csv`, the card's power and memory once a second. If the runtime stops, run the
@@ -83,7 +90,7 @@ DRIVE_ROOT = "/content/drive/MyDrive"
 WORK_DIR = "/content"
 SERVER_PORT = 8000
 SERVER_URL = f"http://localhost:{SERVER_PORT}/v1/chat/completions"
-RUN_SET = "every order and between plays"  #@param ["200 plays, usual order", "every order and between plays"]
+RUN_SET = "system G, every order"  #@param ["200 plays, usual order", "every order and between plays", "system G, every order"]
 # Each part: (cases file, two-action plays only?, output file, calls expected)
 RUN_SETS = {
     "200 plays, usual order": [
@@ -98,9 +105,22 @@ RUN_SETS = {
         ("position/cases_rotation2.json", False, "trial_200_rotation2_qwen_colab.jsonl", 918),
         ("position/cases_rotation3.json", False, "trial_200_rotation3_qwen_colab.jsonl", 918),
     ],
+    "system G, every order": [
+        ("cases_200/cases.json", False, "trial_g_200_usual_qwen_colab.jsonl", 600),
+        ("cases_between/cases.json", False, "trial_g_between_usual_qwen_colab.jsonl", 300),
+        ("position/cases_reordered.json", True, "trial_g_200_reversed_qwen_colab.jsonl", 294),
+        ("position/cases_rotation2.json", False, "trial_g_200_rotation2_qwen_colab.jsonl", 306),
+        ("position/cases_rotation3.json", False, "trial_g_200_rotation3_qwen_colab.jsonl", 306),
+        ("cases_between/cases_reordered.json", False, "trial_g_between_reordered_qwen_colab.jsonl", 150),
+        ("cases_between/cases_rotation2.json", False, "trial_g_between_rotation2_qwen_colab.jsonl", 150),
+        ("cases_between/cases_rotation3.json", False, "trial_g_between_rotation3_qwen_colab.jsonl", 150),
+    ],
 }
 JOBS = RUN_SETS[RUN_SET]
-MONITOR_NAME = "monitor_" + ("200_usual" if RUN_SET.startswith("200") else "every_order") + ".csv"
+# The runner sends systems B, C and D unless told otherwise; system G must be named.
+CONDITIONS = ["--conditions", "risk"] if RUN_SET.startswith("system G") else []
+MONITOR_NAME = "monitor_" + {"200 plays, usual order": "200_usual", "every order and between plays": "every_order",
+                             "system G, every order": "g_every_order"}[RUN_SET] + ".csv"
 """
 
 FETCH = """\
@@ -217,7 +237,7 @@ pre = f"{OUT_DIR}/preflight.jsonl"
 if os.path.exists(pre):
     os.remove(pre)
 cmd = [sys.executable, "run_trial.py", "--models", MODEL_ID, "--cases", "cases_200/cases.json",
-       "--server", SERVER_URL, "--output", pre, "--limit", "3", "--workers", "3"]
+       "--server", SERVER_URL, "--output", pre, "--limit", "3", "--workers", "3", *CONDITIONS]
 print(subprocess.run(cmd, cwd=NFL_DIR, capture_output=True, text=True).stdout[-1500:])
 for line in open(pre):
     r = json.loads(line)
@@ -253,7 +273,7 @@ try:
     for cases_file, two_only, name, expected in JOBS:
         out = f"{OUT_DIR}/{name}"
         cmd = [sys.executable, "run_trial.py", "--models", MODEL_ID, "--cases", cases_file,
-               "--server", SERVER_URL, "--output", out, "--resume", "--workers", str(WORKERS)]
+               "--server", SERVER_URL, "--output", out, "--resume", "--workers", str(WORKERS), *CONDITIONS]
         if two_only:
             cmd += ["--case-ids", *two_action_ids(cases_file)]
         print(f"== {name}: {expected} calls expected")

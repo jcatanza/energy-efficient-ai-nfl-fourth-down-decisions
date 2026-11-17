@@ -42,7 +42,8 @@ class GFileTests(unittest.TestCase):
         self.assertIn("qwen/qwen-2.5-7b-instruct", models)
         self.assertIn("qwen/qwen3.5-9b#reasoning-off", models)
         self.assertFalse(set(models) & set(g.srm.rt.RETIRED))
-        self.assertEqual(g.HOLM_ROWS, 35 + len(models))
+        # G's own Holm count (17 November 2026): its ten rows and the expected-points rule.
+        self.assertEqual(g.HOLM_ROWS, len(models) + 1)
 
 
 class HolmBoundTests(unittest.TestCase):
@@ -122,20 +123,24 @@ class CommittedPageTests(unittest.TestCase):
     def test_the_committed_page_equals_a_fresh_build(self):
         self.assertEqual(g.report(), PAGE.read_text(encoding="utf-8"))
 
-    def test_the_committed_page_holds_the_figures_the_note_to_lu_quotes(self):
+    def test_the_committed_page_holds_the_figures_the_study_log_quotes(self):
         text = PAGE.read_text(encoding="utf-8")
         for line in (
             "| Llama 3.1 8B | **0.84 (0.73 to 0.95)** | **0.82 (0.71 to 0.94)** "
-            "| -0.01 (-0.11 to +0.07) | 0 | yes (p = 0.001) | yes (p = 0.024) "
+            "| -0.01 (-0.11 to +0.07) | 0 | yes (p = 0.001) | yes (p = 0.006) "
             "| 1,655 of 2,240 (73.9%) |",
             "| Granite 4.2 8B | **0.68 (0.57 to 0.80)** | **0.20 (0.14 to 0.26)** "
-            "| -0.49 (-0.61 to -0.37) | 0 | yes (p < 0.001) | yes (p < 0.005) "
+            "| -0.49 (-0.61 to -0.37) | 0 | yes (p < 0.001) | yes (p < 0.002) "
             "| 2,239 of 2,255 (99.3%) |",
-            "gives up 0.18 (0.12 to 0.25), and it is nfl4th's best action on 262 of 300 plays",
-            "Table 4's verdicts that change: none.",
+            "| Expected points alone (no model) | - | **0.18 (0.12 to 0.25)** | - | 0 "
+            "| yes (p < 0.001) | yes (p < 0.002) | - |",
+            "its own Holm count of 11 rows",
+            "That action is nfl4th's best action on 262 of them.",
         ):
             self.assertIn(line, text)
-        self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.005) |"), 6)
+        # Six models and the rule: 11 x 0.0001 = 0.0011 prints "p < 0.002".
+        self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.002) |"), 7)
+        self.assertNotIn("over 45", text)
 
 
 if __name__ == "__main__":

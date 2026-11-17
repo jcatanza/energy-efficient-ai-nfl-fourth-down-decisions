@@ -331,10 +331,10 @@ def findings(all_rows, chooser_rows, between, between_rows):
     better = [r["name"] for r in rows if given(r["figs"]["none"]) < rules]
     out.append(
         [
-            "System H is a program that follows six rules of thumb, the heuristics extracted "
-            "from nfl4th.",
-            'One rule says, "On 4th and 2 or 3, try for the first down."',
-            "The study wrote the rules from nfl4th's best actions in the 2025 season.",
+            "System H is a program that follows six heuristics extracted from nfl4th. "
+            "It is a benchmark, not a test of the hypotheses.",
+            'One heuristic says, "On 4th and 2 or 3, try for the first down."',
+            "The study wrote the heuristics from nfl4th's best actions in the 2025 season.",
             "System H follows them exactly, uses no language model and gives up "
             f"{sc.f2(rules)} points.",
             f"With only the game situation, {names(better)} "

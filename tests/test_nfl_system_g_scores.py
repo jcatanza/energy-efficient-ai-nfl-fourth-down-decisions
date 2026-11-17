@@ -44,7 +44,7 @@ class GFileTests(unittest.TestCase):
         self.assertIn("qwen/qwen-2.5-7b-instruct", models)
         self.assertIn("qwen/qwen3.5-9b#reasoning-off", models)
         self.assertFalse(set(models) & set(g.srm.rt.RETIRED))
-        # G's own Holm count (17 November 2026): its ten rows and the expected-points rule.
+        # G's own Holm count (17 November 2026): its ten rows and expected points alone.
         self.assertEqual(g.HOLM_ROWS, len(models) + 1)
         # Each comparison has one test for each of those models.
         self.assertEqual(g.DIFF_ROWS, len(models))
@@ -199,17 +199,17 @@ class CommittedPageTests(unittest.TestCase):
             "| Granite 4.2 8B | -0.49 (-0.61 to -0.37) | p < 0.001 | yes (p < 0.002) |",
             "| Llama 3.1 8B | -0.01 (-0.11 to +0.07) | p = 0.770 | no (p = 1.000) |",
             "| Gemma 4 26B A4B | -0.05 (-0.11 to +0.00) | p = 0.072 | no (p = 0.287) |",
-            # Table 3: G minus the expected-points rule.
+            # Table 3: G minus expected points alone.
             "| Gemma 3 4B | +0.43 (+0.32 to +0.54) | p < 0.001 | yes (p < 0.002) |",
             "| Granite 4.2 8B | +0.02 (+0.00 to +0.03) | p = 0.008 | yes (p = 0.041) |",
             "| Gemma 4 26B A4B | -0.01 (-0.06 to +0.03) | p = 0.550 | no (p = 1.000) |",
         ):
             self.assertIn(line, text)
-        # Seven models and the rule: 11 x 0.0001 = 0.0011 prints "p < 0.002".
+        # Seven models and expected points alone: 11 x 0.0001 = 0.0011 prints "p < 0.002".
         self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.002) |"), 8)
         self.assertNotIn("over 45", text)
         # Beyond luck after Holm: G improves on C for six models, and six give up more than
-        # the rule; no model gives up less than the rule beyond luck.
+        # expected points alone; no model gives up less than it beyond luck.
         table_2 = text[text.index("## Table 2") : text.index("## Table 3")]
         table_3 = text[text.index("## Table 3") :]
         self.assertEqual(table_2.count("| yes (p"), 6)

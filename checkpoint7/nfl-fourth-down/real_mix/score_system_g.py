@@ -1,0 +1,265 @@
+"""System G's scores so far: each model's figure in system G beside its figure in system C.
+
+System G (condition "risk", system_g/build_g_inputs.py) gives a small model system C's prompt
+plus Lu Zhu's expected points for each action and two risk labels. This page scores every
+model+system whose G run holds every play in every order, with the method of Table 4
+(score_real_mix.py): one value per play, the mean of its per-order means, re-averaged over the
+six groups by their real 2026 counts, with a 95% range that redraws whole games 10,000 times.
+
+"G minus C" takes each play's G value minus its C value, on the plays both have, and
+re-averages the differences in the same way, so its range comes from the same redraws of games.
+A negative difference means G gives up less win probability than C. It describes the change;
+it is not a reliability test and does not count toward Holm.
+
+Once every G run is in, the Holm adjustment counts 45 rows: Table 4's 35 and ten G rows, one
+for each model in systems B to D (Joseph Catanzarite, 16 November 2026). Until then each G row
+still missing enters with p = 1. Holm's adjusted values never rise when an input p-value falls,
+so the adjusted values printed here are upper bounds on the final ones: a "yes" stays a "yes".
+
+    python real_mix/score_system_g.py [--g-results DIR]
+"""
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import score_real_mix as srm  # noqa: E402
+
+sc, st = srm.sc, srm.st
+CONDITION, SYSTEM = "risk", "G"
+OUT_MD = srm.RESULTS / "system_g_scores.md"
+HOLM_ROWS = 45
+# Each order's G replies. The 200 test plays and the between plays share one file list per order;
+# the reversed file of the 200 holds only the two-action plays, which is all that order needs.
+# Qwen3.5-9B's files (ending in _qwen) join when its G run ends; Qwen 2.5 7B's come from Colab.
+G_FILES = {
+    "usual": ("trial_g_200_usual.jsonl", "trial_g_between_usual.jsonl"),
+    "reversed": ("trial_g_200_reversed.jsonl", "trial_g_between_reordered.jsonl"),
+    "rotation 2": ("trial_g_200_rotation2.jsonl", "trial_g_between_rotation2.jsonl"),
+    "rotation 3": ("trial_g_200_rotation3.jsonl", "trial_g_between_rotation3.jsonl"),
+}
+
+
+G_INPUTS = srm.STUDY / "system_g" / "g_inputs.json"
+
+
+def top_expected_points():
+    """case_id -> the action with the highest expected points in G's prompt (Lu Zhu's EP v0.1)."""
+    blocks = json.loads(G_INPUTS.read_text(encoding="utf-8"))["cases"]
+    return {
+        case: max(
+            b["expected_points_by_action"], key=b["expected_points_by_action"].get
+        )
+        for case, b in blocks.items()
+    }
+
+
+def expected_points_alone(key, info, counts, top):
+    """A reference with no model: take the top expected-points action on every play.
+
+    Returns its re-averaged figure and the number of plays where it is nfl4th's best action.
+    """
+    n_actions, kinds, games = info
+    cases = sorted(top)
+    fig = srm.weighted_figure(
+        [key[c]["deficit"][top[c]] for c in cases],
+        [srm.group_of(c, n_actions, kinds) for c in cases],
+        [games[c] for c in cases],
+        {g: counts[g] for g in srm.ALL_SIX},
+    )
+    return fig, sum(top[c] == key[c]["best"] for c in cases), len(cases)
+
+
+def follows_top(rows_by_order, model, top):
+    """(valid G replies that chose the top expected-points action, valid G replies), every order."""
+    chosen = [
+        r["chosen"] == top[r["case_id"]]
+        for rows in rows_by_order.values()
+        for r in rows
+        if r["model_id"] == model
+        and r["condition"] == CONDITION
+        and r["outcome"] == "ok"
+    ]
+    return sum(chosen), len(chosen)
+
+
+def g_models():
+    """The models G is planned for: every model still in the study in systems B to D."""
+    return [
+        m
+        for group in ("small", "reasoning")
+        for m in sc.LISTED[group]
+        if m not in srm.rt.RETIRED
+    ]
+
+
+def play_values(rows_by_order, model, cond, n_actions):
+    return srm.balanced_values(rows_by_order, model, cond, n_actions, sorted(n_actions))
+
+
+def difference(g_values, c_values, info, counts):
+    """G minus C, play by play on the plays both have, re-averaged over the six groups."""
+    n_actions, kinds, games = info
+    both = sorted(set(g_values) & set(c_values))
+    return srm.weighted_figure(
+        [g_values[c] - c_values[c] for c in both],
+        [srm.group_of(c, n_actions, kinds) for c in both],
+        [games[c] for c in both],
+        {g: counts[g] for g in srm.ALL_SIX},
+    )
+
+
+def signed(fig):
+    point, lo, hi = fig[0], fig[1], fig[2]
+    return f"{point:+.2f} ({lo:+.2f} to {hi:+.2f})"
+
+
+def report(g_results=srm.RESULTS):
+    key, info = srm.load_info()
+    n_actions = info[0]
+    counts = srm.real_counts()
+    rows_200, between, both_orders = srm.load_orders(key)
+    _, _, usual_six = srm.usual_table(rows_200, between["usual"], info, counts)
+    _, _, balanced_six = srm.balanced_table(both_orders, info, counts)
+    _, t4_rows = srm.reliability_table(
+        balanced_six, usual_six, srm.system_h_figure(info, counts)
+    )
+    g_orders = {
+        o: srm.load_files(names, key, g_results) for o, names in G_FILES.items()
+    }
+
+    top = top_expected_points()
+    ep_fig, ep_best, ep_plays = expected_points_alone(key, info, counts, top)
+    done, waiting = [], []
+    for model in g_models():
+        if not srm.has_every_order(g_orders, model, CONDITION, n_actions):
+            waiting.append(model)
+            continue
+        g_values, g_missing = play_values(g_orders, model, CONDITION, n_actions)
+        c_values, _ = play_values(both_orders, model, "components", n_actions)
+        cases = sorted(g_values)
+        g_fig = srm.weighted_figure(
+            [g_values[c] for c in cases],
+            [srm.group_of(c, n_actions, info[1]) for c in cases],
+            [info[2][c] for c in cases],
+            {g: counts[g] for g in srm.ALL_SIX},
+        )
+        # C's figure as Table 4 takes it: balanced for order where the model answered every
+        # order in C, else its usual-order figure. G minus C needs C's per-play values in every
+        # order, so it is left out ("-") when C has only the usual order.
+        if (model, "components") in balanced_six:
+            c_fig = balanced_six[(model, "components")][0]
+            diff = difference(g_values, c_values, info, counts)
+        else:
+            c_fig = usual_six.get((model, "components"), ((math.nan,) * 5, "-"))[0]
+            diff = None
+        done.append(
+            (
+                model,
+                c_fig,
+                g_fig,
+                diff,
+                len(g_missing),
+                follows_top(g_orders, model, top),
+            )
+        )
+
+    # Holm over 45: Table 4's rows, the finished G rows, and p = 1 for each G row still missing.
+    t4_bounds = [srm.p_upper(f) for _, _, _, f, _ in t4_rows]
+    g_figs = [row[2] for row in done]
+    # A NaN p-value would drop out of Holm's count, so a G row without one stops the page.
+    no_p = [sc.NAMES[row[0]] for row in done if math.isnan(row[2][3])]
+    if no_p:
+        raise ValueError(f"G rows with no p-value: {', '.join(no_p)}")
+    g_bounds = [srm.p_upper(g) for g in g_figs]
+    pad = HOLM_ROWS - len(t4_rows) - len(done) - len(waiting)
+    if pad:
+        raise ValueError(f"expected {HOLM_ROWS} rows, found {HOLM_ROWS - pad}")
+    # As in Table 4, Holm runs over the p-values and over their upper bounds; the verdict uses
+    # the bound, and where the two differ the table prints "p <" the bound.
+    ones = [1.0] * len(waiting)
+    exact = st.holm([f[3] for _, _, _, f, _ in t4_rows] + [g[3] for g in g_figs] + ones)
+    bounds = st.holm(t4_bounds + g_bounds + ones)
+    t4_adj = bounds[: len(t4_rows)]
+    g_adj = list(zip(exact[len(t4_rows) :], bounds[len(t4_rows) :]))
+
+    lines = [
+        "| Model | C, as in Table 4 (95% range) | G, every order (95% range) "
+        "| G minus C (95% range) | Plays left out in G | G passes before Holm (p) "
+        "| G reliable after Holm over 45, at worst (adjusted p) "
+        "| Valid G replies that take the top expected points |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for (model, c_fig, g_fig, diff, left, (agree, valid)), (q, qb) in zip(done, g_adj):
+        before = (
+            f"{'yes' if g_fig[3] < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(g_fig[3])})"
+        )
+        after = (
+            f"{'yes' if qb < sc.RELIABLE_ALPHA else 'no'} ({srm.adjusted_text(q, qb)})"
+        )
+        share = f"{agree:,} of {valid:,} ({agree / valid:.1%})" if valid else "-"
+        lines.append(
+            f"| {sc.NAMES[model]} | {srm.cell(c_fig)} | {srm.cell(g_fig)} "
+            f"| {signed(diff) if diff else '-'} | {left} | {before} | {after} | {share} |"
+        )
+    changed = [
+        (m, s)
+        for (m, s, _, _, old), new in zip(t4_rows, t4_adj)
+        if (old < sc.RELIABLE_ALPHA) != (new < sc.RELIABLE_ALPHA)
+    ]
+
+    def names(pairs):
+        return (
+            ", ".join(
+                f"{srm.SYSTEM_H if m == srm.SYSTEM_H else sc.NAMES[m]} in {s}"
+                for m, s in pairs
+            )
+            or "none"
+        )
+
+    missing = ", ".join(sc.NAMES[m] for m in waiting) or "none"
+    return f"""# System G so far: each model in system G beside system C
+
+Written by `real_mix/score_system_g.py`; the method is in its opening comment. Each cell is the win probability given up, in percentage points, re-averaged to the real mix of 2026 plays; lower is better. A bold cell's whole 95% range lies under {st.CRITICAL_VALUE_PP} point. "G minus C" is negative where G gives up less than C.
+
+G rows still to come: {missing}. Each enters the Holm adjustment with p = 1, so every adjusted value below is an upper bound on its final value.
+
+{chr(10).join(lines)}
+
+For reference, with no model: taking the action with the highest expected points on every play gives up {srm.cell(ep_fig, bold_if_reliable=False)}, and it is nfl4th's best action on {ep_best} of {ep_plays} plays. This reference is not a row of the Holm count. The last column counts, over every order, the valid G replies that chose that same action.
+
+Under the count of {HOLM_ROWS}, at worst, Table 4's verdicts that change: {names(changed)}.
+"""
+
+
+def snapshot_ok(path):
+    """True when the file ends with a complete line, so a run still writing it cannot break the read."""
+    data = path.read_bytes()
+    return not data or data.endswith(b"\n")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument(
+        "--g-results",
+        type=Path,
+        default=srm.RESULTS,
+        help="the folder that holds the G result files (default: results/)",
+    )
+    args = ap.parse_args(argv)
+    for names in G_FILES.values():
+        for name in names:
+            path = args.g_results / name
+            if path.exists() and not snapshot_ok(path):
+                raise SystemExit(f"{path} ends mid-line; a run is still writing it")
+    OUT_MD.write_text(report(args.g_results), encoding="utf-8")
+    print(f"wrote {OUT_MD}")
+
+
+if __name__ == "__main__":
+    main()

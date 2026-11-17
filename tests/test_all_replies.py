@@ -141,7 +141,12 @@ class CommittedFilesTest(unittest.TestCase):
         found = {
             p.relative_to(ar.RESULTS).as_posix() for p in ar.RESULTS.rglob("*.jsonl")
         }
-        named = {f for f, _, _ in ar.RUNS} | set(ar.COPIED_INTO) | ar.NOT_REPLIES
+        named = (
+            {f for f, _, _ in ar.RUNS}
+            | set(ar.COPIED_INTO)
+            | ar.NOT_REPLIES
+            | ar.G_PENDING
+        )
         self.assertEqual(found, named)
 
     def test_the_left_out_files_hold_the_same_calls_as_their_copies(self):

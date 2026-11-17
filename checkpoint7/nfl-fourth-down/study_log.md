@@ -59,7 +59,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **One fewer row now enters Holm at p = 1,** so Llama 3.1 8B's adjusted value in G falls to at most 0.004.
 - **The Colab figures** come from [`colab/qwen_colab_run_figures.py`](colab/qwen_colab_run_figures.py). Each call took 349 tokens in and wrote 57 out, with a median time of 0.80 seconds. The card drew 59 W at idle and 295 W on average over the 120 seconds of calls. It used 9.74 Wh over the calls, 7.79 Wh above idle, so 12.4 joules above idle per valid reply. Peak memory was 37,018 MiB on the card and 6,753 MiB in the system.
 - **Not recorded.** The notebook takes no snapshot of the server's metrics page, so the time to the first token and the time per output token are missing. Qwen 2.5 7B writes no reasoning text.
-- **The cost.** The A100 costs 6.73 compute units an hour at $0.10 a unit, as Joseph read the rate on 17 November. The units this session used wait on his reading of the balance at the finish.
+- **The cost.** The session used 1.57 compute units, from 347.72 to 346.15 as Joseph read the balance, so about $0.16 at $0.10 a unit. At the A100's 6.73 units an hour, which he also read, that is about 14 minutes; the calls took 2 of them. Per valid reply it comes to about $0.00007.
 - **Eight of G's ten rows are in.** Qwen3.5-9B, with its reasoning on and off, answers G now on OpenRouter (open item 24).
 
 ### 47. System G has its own Holm count, and Table 4 keeps its 35

@@ -18,7 +18,7 @@ The reply's reason, its full text and any reasoning text stay in the run files, 
 this file small enough to open in a spreadsheet. Two kinds of file are left out:
 results/date_test.jsonl, which asks the models about game dates and makes no fourth-down
 decision, and the baselines that use no language model. The trained models' choices are in
-results/ml_baseline_choices.csv, and rules_page/score_rules_2026.py scores the rules program.
+results/ml_baseline_choices.csv, and rules_page/score_rules_2026.py scores the heuristics program.
 
     python all_replies/build_all_replies.py
 """

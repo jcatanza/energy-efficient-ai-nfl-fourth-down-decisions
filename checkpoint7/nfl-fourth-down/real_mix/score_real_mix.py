@@ -44,7 +44,7 @@ the between plays. Its one-sided p-value is the share of redraws at or above the
 value. The Holm adjustment runs over all the rows of that table, and a model+system is
 reliable if, and only if, its adjusted p-value is under 0.025 (study log, open item 11).
 
-Table 4 also holds System H, the program that follows the six rules of the rules page with no
+Table 4 also holds System H, the program that follows the six heuristics of the heuristics page with no
 language model (rules_page/, study log entries 34 and 35). It has one value per play: the
 win probability given up by the action rules_choice() picks. Its figure has no reply-to-reply
 chance, but it moves with the plays sampled, so Joseph Catanzarite ruled on 16 November 2026 that
@@ -153,7 +153,7 @@ ORDERS_200 = {
         "trial_200_rotation3_reasoning_qwen.jsonl",
     ),
 }
-SYSTEM_H = "System H"  # Table 4's name for the rules program; not a model ID
+SYSTEM_H = "System H"  # Table 4's name for the heuristics program; not a model ID
 CLOSE_CLEAR = ("close_2", "close_3", "clear_2", "clear_3")
 ALL_SIX = ("close_2", "close_3", "between_2", "between_3", "clear_2", "clear_3")
 
@@ -683,7 +683,7 @@ Gap of 2 points or more but under 5, from 100 plays. "Usual order" has one value
 
 ## Table 4. The reliability test that counts
 
-For each model+system still in the study: the figure balanced for order and re-averaged with the between plays ({n_every} of {n_models}), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six rules of the rules page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above {st.CRITICAL_VALUE_PP} point. When no redraw reaches it, the p-value is not 0 but under 1 over the redraws kept, so an adjusted value that rests on such a row is known only as an upper bound: {len(t4_rows)} x {1 / N_BOOT:g} = {len(t4_rows) / N_BOOT:g} prints as "{adjusted_text(0.0, len(t4_rows) / N_BOOT)}". The Holm adjustment counts all {len(t4_rows)} rows, and a row is reliable if, and only if, its adjusted p-value is under {sc.RELIABLE_ALPHA} (Joseph Catanzarite, 15 November 2026).
+For each model+system still in the study: the figure balanced for order and re-averaged with the between plays ({n_every} of {n_models}), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six heuristics of the heuristics page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above {st.CRITICAL_VALUE_PP} point. When no redraw reaches it, the p-value is not 0 but under 1 over the redraws kept, so an adjusted value that rests on such a row is known only as an upper bound: {len(t4_rows)} x {1 / N_BOOT:g} = {len(t4_rows) / N_BOOT:g} prints as "{adjusted_text(0.0, len(t4_rows) / N_BOOT)}". The Holm adjustment counts all {len(t4_rows)} rows, and a row is reliable if, and only if, its adjusted p-value is under {sc.RELIABLE_ALPHA} (Joseph Catanzarite, 15 November 2026).
 
 {t4}
 """

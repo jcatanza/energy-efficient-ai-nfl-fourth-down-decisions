@@ -121,6 +121,55 @@ class QwenNotebookTests(unittest.TestCase):
         self.assertIn("colab/gpu_monitor.py", run)
         self.assertIn("finally:", run)
 
+    def settings_scope(self):
+        scope = {}
+        exec(self.code[0].replace('"%s"' % COMMIT, '"x"'), scope)
+        return scope
+
+    def test_codecarbon_is_pinned_and_installed_apart_from_vllm(self):
+        scope = self.settings_scope()
+        self.assertEqual(scope["CODECARBON_VERSION"], mq.CODECARBON_VERSION)
+        self.assertTrue(scope["USE_CODECARBON"])
+        self.assertEqual(scope["CODECARBON_NAME"], "codecarbon_g_every_order")
+        install = self.code[2]
+        self.assertIn('f"codecarbon=={CODECARBON_VERSION}"', install)
+        # A failed CodeCarbon install turns it off instead of stopping the run.
+        self.assertIn("USE_CODECARBON = False", install)
+        self.assertNotIn("codecarbon", install.split("if USE_CODECARBON:")[0])
+        # The shared install step stays free of it: the Gemma 4 notebook reuses it.
+        self.assertNotIn("CODECARBON", mq.INSTALL)
+
+    def test_the_saved_codecarbon_file_holds_energy_and_no_location(self):
+        keep = set(self.settings_scope()["CODECARBON_KEEP"])
+        self.assertTrue({"energy_consumed", "gpu_energy", "duration"} <= keep)
+        location = {
+            "country_name",
+            "country_iso_code",
+            "region",
+            "longitude",
+            "latitude",
+            "cloud_provider",
+            "cloud_region",
+            "on_cloud",
+        }
+        self.assertFalse(keep & location)
+
+    def test_codecarbon_runs_offline_beside_the_monitor_and_cannot_stop_the_run(self):
+        run = self.code[5]
+        self.assertIn("OfflineEmissionsTracker(", run)
+        self.assertIn('tracking_mode="machine"', run)
+        self.assertIn("measure_power_secs=1", run)
+        # It starts after the monitor and stops inside the monitor's finally block.
+        self.assertLess(run.index("gpu_monitor.py"), run.index("tracker.start()"))
+        self.assertGreater(run.index("tracker.stop()"), run.index("finally:"))
+        # Both its start and its stop catch every error, so the run's results are never at risk.
+        self.assertEqual(run.count("except Exception as err:"), 2)
+        # Only the trimmed file goes to Drive; the full file stays on the Colab disk.
+        self.assertIn('cc_full = f"{WORK_DIR}/', run)
+        self.assertIn('cc_csv = f"{OUT_DIR}/', run)
+        # The log is closed in the finally block, since Drive uploads a file only once closed.
+        self.assertGreater(run.index("cc_log.close()"), run.index("finally:"))
+
     def test_the_server_ignores_the_model_download_defaults(self):
         self.assertIn('"--generation-config", "vllm"', self.code[3])
 

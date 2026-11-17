@@ -22,6 +22,9 @@ def load(folder, name):
     return json.loads((STUDY / folder / name).read_text(encoding="utf-8"))["cases"]
 
 
+B_TO_D = ("none", "components", "full")  # the conditions of systems B, C and D
+
+
 class Cases200Tests(unittest.TestCase):
     def test_strata_take_200_and_contain_the_50(self):
         self.assertEqual(sum(s[3] for s in bc.STRATA_200), 200)
@@ -34,8 +37,9 @@ class Cases200Tests(unittest.TestCase):
         new = {c["case_id"]: c for c in load("cases_200", "cases.json")}
         self.assertEqual(len(new), 200)
         for cid, c in old.items():
-            # System G's "risk" prompt was added to cases_200 on 16 November 2026.
-            b_to_d = {k: p for k, p in new[cid]["prompts"].items() if k != "risk"}
+            # Systems B to D only: system G's prompt (16 November 2026) and the heuristics
+            # trials' prompts (17 November) come from their own builders.
+            b_to_d = {k: p for k, p in new[cid]["prompts"].items() if k in B_TO_D}
             self.assertEqual(b_to_d, c["prompts"])
 
     def test_keys_agree_on_the_first_50_and_split_evenly(self):

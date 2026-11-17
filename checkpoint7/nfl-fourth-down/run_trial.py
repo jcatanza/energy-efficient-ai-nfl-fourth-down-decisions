@@ -80,9 +80,11 @@ MAX_TOKENS = 1500
 SEEDS = (1, 2, 3)
 CONDITIONS = ("none", "components", "full")
 # System G (Joseph Catanzarite, 16 November 2026): system C's prompt plus Lu Zhu's expected
-# points and risk labels, built by system_g/build_g_inputs.py. It runs only when --conditions
-# names it, so a default run still sends systems B, C and D alone.
-EXTRA_CONDITIONS = ("risk",)
+# points and risk labels, built by system_g/build_g_inputs.py. The two heuristics trials
+# (17 November 2026, study log entry 54): system B's or system C's prompt plus System H's
+# heuristics page, built by rules_page/build_heuristics_prompts.py. Each runs only when
+# --conditions names it, so a default run still sends systems B, C and D alone.
+EXTRA_CONDITIONS = ("risk", "heuristics_b", "heuristics_c")
 REQUEST_TIMEOUT_S = 300
 RETRY_DELAYS_S = (2, 4, 8, 16, 32, 64)
 MAX_RETRY_AFTER_S = 60
@@ -195,6 +197,25 @@ def plan(cases, models=ACTIVE_MODELS, conditions=CONDITIONS, seeds=SEEDS):
                         }
                     )
     return jobs
+
+
+def apply_pins(models, overrides):
+    """The models with some provider pins replaced, for one run.
+
+    Each override reads MODEL=HOST or MODEL=HOST,HOST. The heuristics trials use it to move
+    gpt-oss-20b from DeepInfra, which refused 52 of its system G calls at first, to DekaLLM
+    (study log entry 54). The model table above keeps the pins of the earlier runs.
+    """
+    pins = {}
+    for item in overrides:
+        model, sep, hosts = item.partition("=")
+        hosts = tuple(h.strip() for h in hosts.split(",") if h.strip())
+        if not sep or not model or not hosts:
+            raise ValueError(f"a pin reads MODEL=HOST[,HOST]: {item!r}")
+        if model not in {m for m, _ in models}:
+            raise ValueError(f"{model} is not among this run's models")
+        pins[model] = hosts
+    return tuple((m, pins.get(m, pin)) for m, pin in models)
 
 
 def job_key(job_or_record):
@@ -619,6 +640,12 @@ def main():
         "--case-ids", nargs="+", help="only these case IDs, such as c01 c02"
     )
     ap.add_argument("--seeds", nargs="+", type=int)
+    ap.add_argument(
+        "--pin",
+        nargs="+",
+        metavar="MODEL=HOST[,HOST]",
+        help="replace a model's provider pin for this run only",
+    )
     ap.add_argument("--limit", type=int, help="send at most this many calls")
     ap.add_argument("--workers", type=int, default=DEFAULT_WORKERS)
     ap.add_argument("--key-file", help="a JSON file with an OPENROUTER_API_KEY entry")
@@ -636,7 +663,9 @@ def main():
     )
     args = ap.parse_args()
 
-    conditions = tuple(dict.fromkeys(args.conditions)) if args.conditions else CONDITIONS
+    conditions = (
+        tuple(dict.fromkeys(args.conditions)) if args.conditions else CONDITIONS
+    )
     cases = load_cases(args.cases, conditions)
     if args.case_ids:
         unknown = set(args.case_ids) - {c["case_id"] for c in cases}
@@ -649,6 +678,11 @@ def main():
         if unknown:
             ap.error(f"unknown model IDs: {sorted(unknown)}")
         models = tuple(m for m in ALL_MODELS if m[0] in args.models)
+    if args.pin:
+        try:
+            models = apply_pins(models, args.pin)
+        except ValueError as error:
+            ap.error(str(error))
     seeds = tuple(dict.fromkeys(args.seeds)) if args.seeds else SEEDS
     jobs = plan(cases, models, conditions, seeds)
 

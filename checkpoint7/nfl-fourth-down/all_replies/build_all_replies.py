@@ -185,6 +185,38 @@ RUNS = (
         TEST_200,
         "Actions in rotation 3, Qwen 2.5 7B on Colab",
     ),
+    # 16 November 2026: Qwen3.5-9B with reasoning on, in the three orders it lacked
+    # (study log entry 51).
+    (
+        "trial_between_reordered_reasoning_qwen.jsonl",
+        BETWEEN_100,
+        "Actions in reverse order, Qwen3.5-9B with reasoning on",
+    ),
+    (
+        "trial_between_rotation2_reasoning_qwen.jsonl",
+        BETWEEN_100,
+        "Actions in rotation 2, Qwen3.5-9B with reasoning on",
+    ),
+    (
+        "trial_between_rotation3_reasoning_qwen.jsonl",
+        BETWEEN_100,
+        "Actions in rotation 3, Qwen3.5-9B with reasoning on",
+    ),
+    (
+        "trial_200_reversed_reasoning_qwen.jsonl",
+        TEST_200,
+        "Actions in reverse order, Qwen3.5-9B with reasoning on",
+    ),
+    (
+        "trial_200_rotation2_reasoning_qwen.jsonl",
+        TEST_200,
+        "Actions in rotation 2, Qwen3.5-9B with reasoning on",
+    ),
+    (
+        "trial_200_rotation3_reasoning_qwen.jsonl",
+        TEST_200,
+        "Actions in rotation 3, Qwen3.5-9B with reasoning on",
+    ),
     # Nimble and its base model score each prompt once on Colab, with no text and no seeds
     # (colab/run_nimble.py; study log entry 37).
     (

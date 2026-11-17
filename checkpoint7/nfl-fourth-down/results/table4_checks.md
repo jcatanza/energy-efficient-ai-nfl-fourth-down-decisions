@@ -33,9 +33,9 @@ Each row gives Table 4's figure and how many redraws fall at or above 1.0 point.
 | Ministral 8B | B | every order | 1.34 (1.18 to 1.50) | 9,999 of 10,000 | 0.9999 |
 | Ministral 8B | C | every order | **0.55 (0.47 to 0.63)** | 0 of 10,000 | under 0.0001 |
 | Ministral 8B | D | every order | **0.19 (0.14 to 0.23)** | 0 of 10,000 | under 0.0001 |
-| Qwen3.5-9B, reasoning on | B | usual order only | **0.67 (0.52 to 0.85)** | 1 of 10,000 | 0.0001 |
-| Qwen3.5-9B, reasoning on | C | usual order only | **0.59 (0.47 to 0.72)** | 0 of 10,000 | under 0.0001 |
-| Qwen3.5-9B, reasoning on | D | usual order only | **0.00 (0.00 to 0.00)** | 0 of 10,000 | under 0.0001 |
+| Qwen3.5-9B, reasoning on | B | every order | **0.73 (0.61 to 0.85)** | 0 of 10,000 | under 0.0001 |
+| Qwen3.5-9B, reasoning on | C | every order | **0.58 (0.49 to 0.68)** | 0 of 10,000 | under 0.0001 |
+| Qwen3.5-9B, reasoning on | D | every order | **0.00 (0.00 to 0.00)** | 0 of 10,000 | under 0.0001 |
 | Granite 4.2 8B | B | every order | 1.05 (0.91 to 1.19) | 7,404 of 10,000 | 0.7404 |
 | Granite 4.2 8B | C | every order | **0.68 (0.57 to 0.80)** | 0 of 10,000 | under 0.0001 |
 | Granite 4.2 8B | D | every order | **0.00 (0.00 to 0.00)** | 0 of 10,000 | under 0.0001 |
@@ -59,17 +59,17 @@ Each row gives Table 4's figure and how many redraws fall at or above 1.0 point.
 
 ## 3. How much balancing for order changes each figure
 
-Each change is the figure balanced for order minus the usual-order figure, for the 27 model+systems that answered every order. Both figures are re-averaged with the between plays. A change under 0.005 either way counts as none.
+Each change is the figure balanced for order minus the usual-order figure, for the 30 model+systems that answered every order. Both figures are re-averaged with the between plays. A change under 0.005 either way counts as none.
 
 | What it counts | Value |
 |---|---|
-| Model+systems with every order | 27 |
+| Model+systems with every order | 30 |
 | Smallest change | -0.64 |
 | Median change | 0.00 |
 | Mean change | +0.04 |
 | Largest change | +1.03 |
-| Figures raised by balancing | 8 |
-| Figures lowered by balancing | 13 |
+| Figures raised by balancing | 9 |
+| Figures lowered by balancing | 14 |
 | Verdicts before Holm that differ (range wholly under 1.0 or not) | 4 |
 
 Every model+system with every order, largest change first. A star marks a verdict that differs.
@@ -94,10 +94,13 @@ Every model+system with every order, largest change first. A star marks a verdic
 | Qwen3.5-9B, reasoning off (control) | C | **0.44 (0.35 to 0.54)** | **0.55 (0.46 to 0.66)** | +0.11 |
 | Ministral 8B | C | **0.45 (0.35 to 0.56)** | **0.55 (0.47 to 0.63)** | +0.10 |
 | gpt-oss-20b | B | 1.64 (1.33 to 1.98) | 1.57 (1.33 to 1.81) | -0.08 |
+| Qwen3.5-9B, reasoning on | B | **0.67 (0.52 to 0.85)** | **0.73 (0.61 to 0.85)** | +0.05 |
 | Gemma 4 26B A4B | B | **0.30 (0.21 to 0.39)** | **0.27 (0.20 to 0.35)** | -0.03 |
 | gpt-oss-20b | C | **0.70 (0.60 to 0.80)** | **0.68 (0.58 to 0.77)** | -0.02 |
 | Gemma 4 26B A4B | C | **0.23 (0.16 to 0.30)** | **0.22 (0.16 to 0.28)** | -0.01 |
+| Qwen3.5-9B, reasoning on | C | **0.59 (0.47 to 0.72)** | **0.58 (0.49 to 0.68)** | -0.01 |
 | Qwen3.5-9B, reasoning off (control) | D | **0.03 (0.01 to 0.05)** | **0.03 (0.01 to 0.04)** | 0.00 |
+| Qwen3.5-9B, reasoning on | D | **0.00 (0.00 to 0.00)** | **0.00 (0.00 to 0.00)** | 0.00 |
 | Gemma 3 4B | B | 0.95 (0.79 to 1.10) | 0.95 (0.80 to 1.11) | 0.00 |
 | Gemma 4 26B A4B | D | **0.00 (0.00 to 0.00)** | **0.00 (0.00 to 0.00)** | 0.00 |
 | Granite 4.2 8B | D | **0.00 (0.00 to 0.00)** | **0.00 (0.00 to 0.00)** | 0.00 |

@@ -52,6 +52,17 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 17 November 2026
 
+### 48. Qwen 2.5 7B answers system G on Colab
+
+- **The run.** On 17 November 2026 Qwen 2.5 7B answered G on Colab, on an A100 card with vLLM, at commit 606fb60. All 2,256 calls have a record: 2,255 valid replies and 1 that was not JSON. The calls ran from 02:20:45 to 02:22:45 UTC. The replies are in the eight `results/trial_g_*_qwen_colab.jsonl` files, and the card's samples in [`results/monitor_g_every_order_qwen_colab.csv`](results/monitor_g_every_order_qwen_colab.csv).
+- **Its G row.** Qwen 2.5 7B fails in system C, at 0.91 (0.74 to 1.07), and passes in G, at 0.72 (0.60 to 0.85). G minus C is -0.18 (-0.30 to -0.07). It takes the action with the highest expected points in 78.7% of its 2,255 valid G replies. Under G's own Holm count, its adjusted value is under 0.002 ([`results/system_g_scores.md`](results/system_g_scores.md)).
+- **One fewer row now enters Holm at p = 1,** so Llama 3.1 8B's adjusted value in G falls to at most 0.004.
+- **The Colab figures** come from [`colab/qwen_colab_run_figures.py`](colab/qwen_colab_run_figures.py). Each call took 349 tokens in and wrote 57 out, with a median time of 0.80 seconds. The card drew 59 W at idle and 295 W on average over the 120 seconds of calls. It used 9.74 Wh over the calls, 7.79 Wh above idle, so 12.4 joules above idle per valid reply. Peak memory was 37,018 MiB on the card and 6,753 MiB in the system.
+- **Not recorded.** The notebook takes no snapshot of the server's metrics page, so the time to the first token and the time per output token are missing. Qwen 2.5 7B writes no reasoning text.
+- **The cost.** The session used 1.57 compute units, from 347.72 to 346.15 as Joseph read the balance, so about $0.16 at $0.10 a unit. At the A100's 6.73 units an hour, which he also read, that is about 14 minutes; the calls took 2 of them. Per valid reply it comes to about $0.00007.
+- **A final retry pass recovered 15 of gpt-oss-20b's 52 failed G calls** (entry 46). It ran on 17 November from 03:08 to 03:22 UTC, on Joseph's go. The other 37 failed again with HTTP 429 at DeepInfra, after 21 tries each in all, and stay recorded as failed. gpt-oss-20b now has 2,215 valid G replies; its figures did not change at two decimals.
+- **Eight of G's ten rows are in.** Qwen3.5-9B, with its reasoning on and off, answers G now on OpenRouter (open item 24).
+
 ### 47. System G has its own Holm count, and Table 4 keeps its 35
 
 - **Joseph Catanzarite's decision of 17 November.** System G is a separate experiment, so its tests form their own Holm count, apart from Table 4's. This replaces the decision of 16 November that G's ten rows join Table 4 for a count of 45 (entry 45).
@@ -65,7 +76,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 The figures are in [`results/system_g_scores.md`](results/system_g_scores.md), written by [`real_mix/score_system_g.py`](real_mix/score_system_g.py).
 
 - **The run.** Seven OpenRouter models answered G on all 300 plays, in every order, three times per prompt. They ran on 16 November 2026 from 14:05 to 18:03 UTC. Of the 15,792 calls, 15,708 gave a valid reply, 24 were not JSON, 8 were empty and 52 failed at the host.
-- **The 52 failed calls are all gpt-oss-20b's.** DeepInfra, its only pinned host, answered HTTP 429: "temporarily rate-limited upstream". Each call had 7 tries in the run and 7 more in a retry pass on 17 November, from 00:09 to 00:27 UTC. None succeeded. Every play still has a valid gpt-oss-20b reply in every order, so no play leaves its figure.
+- **The 52 failed calls are all gpt-oss-20b's.** DeepInfra, its only pinned host, answered HTTP 429: "temporarily rate-limited upstream". Each call had 7 tries in the run and 7 more in a retry pass on 17 November, from 00:09 to 00:27 UTC. None succeeded; a final pass later that day recovered 15 (entry 48). Every play still has a valid gpt-oss-20b reply in every order, so no play leaves its figure.
 - **The method is Table 4's.** Each play's value is the mean of its per-order means, re-averaged to the real mix of 2026 plays, with 10,000 redraws of whole games. "G minus C" takes each play's G value minus its C value and re-averages the differences in the same way.
 - **G clearly lowers the figure for 5 of the 7 models.** For Llama 3.1 8B and Gemma 4 26B A4B, the range of G minus C includes 0. Nemotron 3 Nano fails in system C, at 0.89 (0.75 to 1.03), and passes in G, at 0.19 (0.14 to 0.26).
 - **All seven G rows are reliable after Holm over 45 rows.** Three G rows are still to come, so each enters at p = 1. Holm never raises an adjusted value when another p-value falls, so these values bound the final ones. Llama 3.1 8B comes closest to the bar, at 0.024 or less. None of Table 4's 35 verdicts changes under the count of 45.
@@ -665,7 +676,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and [`colab/score_tev1.py`](colab/score_tev1.py) scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 23. Score the run of Qwen3.5-9B with reasoning on in every order once it ends, and add its files to [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 then rest on every order (entry 44).
-24. Run system G on all 300 plays, in every order (entries 44 to 47). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46). Qwen3.5-9B, with its reasoning on and off, answers G now, and Qwen 2.5 7B runs it on Colab. Then the G files join the table of all replies. G keeps its own page and its own Holm count of 11, and Table 4 keeps its 35 rows (entry 47).
+24. Run system G on all 300 plays, in every order (entries 44 to 48). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46), and so is Qwen 2.5 7B on Colab (entry 48). Qwen3.5-9B, with its reasoning on and off, answers G now. Then the G files join the table of all replies. G keeps its own page and its own Holm count of 11, and Table 4 keeps its 35 rows (entry 47).
 
 ## Where earlier decisions are recorded
 

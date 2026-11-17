@@ -25,7 +25,7 @@ This folder holds the scope for National Football League (NFL) fourth-down decis
 | `rules_page/` | Holds the rules page Joseph approved on 13 November 2026. It checks the six rules on the 2014 to 2025 seasons and writes `results/rules_evidence.md`. It scores the program that follows the rules once on the 2026 plays and writes `results/rules_2026_score.md`. `system_h_2026-11-15.md` is the team note that introduces System H, the program that follows the six rules. |
 | `all_replies/` | Gathers every model reply of the study into `results/all_replies.csv`, one row per call. Its README says what each column holds. |
 | `ml_baseline/` | The trained-model baseline, with its own README. |
-| `colab/` | The Colab notebook for Qwen 2.5 7B, its generator, and the comparison of the two servers. |
+| `colab/` | The Colab notebook for Qwen 2.5 7B, its generator, the comparison of the two servers, and `qwen_colab_run_figures.py`, which gives a run's energy, memory, tokens and times (study log entry 48). |
 | `judge/` | The judge of whether a reason argues for its choice, with its own README. |
 | `baseline/`, `costs/`, `facts/`, `figures/`, `large/`, `models/`, `nli/`, `ranges/`, `reason_first/`, `reasons/` | The analyses behind the Phase 2 report. Each script's opening comment says what it does. |
 

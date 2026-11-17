@@ -1,12 +1,12 @@
 """
 make_qwen_notebook.py
 
-Builds nfl_qwen_colab.ipynb: a Colab notebook that runs Qwen 2.5 7B Instruct on the 200 football
+Builds nfl_qwen_colab.ipynb: a Colab notebook that runs Qwen 2.5 7B Instruct on the football
 plays, because OpenRouter stopped serving that model on 10 November 2026. The notebook starts a
 vLLM server for the model on the Colab graphics processor and runs the unchanged run_trial.py
-against it with --server. It runs all 1,800 calls (200 plays x 3 systems x 3 runs), so every
-Qwen 2.5 7B reply in the report comes from one server, and the calls OpenRouter did answer can
-be compared with the Colab ones.
+against it with --server. Its first run set sends all 1,800 calls of the 200 test plays (200
+plays x 3 systems x 3 runs), so every Qwen 2.5 7B reply in the report comes from one server, and
+the calls OpenRouter did answer can be compared with the Colab ones.
 
 Since 15 November 2026 step 1 also offers a second run set, "every order and between plays": the
 100 between plays in the usual order, and the extra orders that the every-order test needs on both
@@ -38,7 +38,7 @@ MODEL_HF = "Qwen/Qwen2.5-7B-Instruct"  # the published weights
 MODEL_ID = "qwen/qwen-2.5-7b-instruct"  # the name the runner and the results use
 
 INTRO = """\
-# Qwen 2.5 7B on the 200 football plays, on Colab
+# Qwen 2.5 7B on the football plays, on Colab
 
 **Why.** OpenRouter stopped serving Qwen 2.5 7B Instruct during the 200-play run of
 10 November 2026, so 541 of its calls got no reply. This notebook runs the model on a Colab
@@ -46,8 +46,9 @@ graphics processor instead.
 
 **What it does.** It loads the published weights (`Qwen/Qwen2.5-7B-Instruct`) into vLLM, an
 open-source server that answers in the same format as OpenRouter. Then it runs the study's own
-runner, `run_trial.py`, against that server. It sends all 1,800 calls: 200 plays, 3 systems
-(B, C, D) and 3 runs, at temperature 0.7 with seeds 1 to 3, exactly as on OpenRouter.
+runner, `run_trial.py`, against that server, at temperature 0.7 with seeds 1 to 3, exactly as on
+OpenRouter. Step 1 chooses one of the three run sets below. The third, system G, covers all 300
+plays: the 200 test plays and the 100 between plays.
 
 **What you need.**
 1. A GPU runtime: Runtime > Change runtime type > L4 (an A100 also works). The weights need
@@ -58,7 +59,7 @@ runner, `run_trial.py`, against that server. It sends all 1,800 calls: 200 plays
 **How long.** About 20 to 40 minutes, most of it the vLLM install and the model download.
 
 **Three run sets (step 1, `RUN_SET`).**
-- `200 plays, usual order`: the 1,800 calls above.
+- `200 plays, usual order`: 1,800 calls, the 200 test plays in systems B, C and D, 3 runs each.
 - `every order and between plays` (added 15 November 2026): 4,968 calls. The 100 between plays
   in the usual order (900), and the extra orders of the every-order test: two-action plays with
   the actions reversed, three-action plays in rotations 2 and 3, on the 100 between plays (1,350)

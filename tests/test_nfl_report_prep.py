@@ -231,17 +231,18 @@ class TestRotations(unittest.TestCase):
     def test_committed_rotation_files_match_the_function(self):
         for number, path in mr.ROTATIONS.items():
             got = json.loads(path.read_text())["cases"]
-            # System G's "risk" prompts come from system_g/build_g_inputs.py, not this function.
-            got = [{**c, "prompts": without_risk(c["prompts"])} for c in got]
+            # System G's and the heuristics trials' prompts come from their own builders
+            # (system_g/build_g_inputs.py, rules_page/build_heuristics_prompts.py).
+            got = [{**c, "prompts": b_to_d(c["prompts"])} for c in got]
             want = mr.rotated_cases(self.cases, number)
             self.assertEqual(len(got), 102)
             self.assertEqual(got, want)
             self.assertTrue(all(c["actions"][0] == want[0]["actions"][0] for c in got))
 
 
-def without_risk(prompts):
-    """The prompts of systems B to D, leaving out system G's."""
-    return {k: v for k, v in prompts.items() if k != "risk"}
+def b_to_d(prompts):
+    """The prompts of systems B to D, leaving out system G's and the heuristics trials'."""
+    return {k: v for k, v in prompts.items() if k in ("none", "components", "full")}
 
 
 class TestBestActionSplit(unittest.TestCase):

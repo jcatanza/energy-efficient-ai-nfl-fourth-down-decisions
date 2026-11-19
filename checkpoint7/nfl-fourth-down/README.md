@@ -16,6 +16,7 @@ This folder holds the scope for National Football League (NFL) fourth-down decis
 | `football_prompt_draft_2026-11-07.txt` | The prompt the models will see in each of the three conditions. |
 | `scripts/` | The scripts behind the scope's numbers, with their own README. |
 | `study_log.md` | Findings, decisions and open items, newest first. Start here when writing a report. |
+| `paper/` | The paper's drafts and a note to the team, as Joseph Catanzarite posted them on Teams, frozen copies of those versions: the methodology (draft 10), the paper outline (revision 7) and the note to Lu Zhu, "System G: results for all 10 models". Each file name ends with its date, month first, and its revision. |
 | `cases_200/` | The 200 plays: the 50 cases unchanged, plus 150 more, built by `cases/build_cases.py`. |
 | `scores_200/` | The scorer for every system on the 200 plays. It writes `results/scores_200.md`. |
 | `cases_between/` | The 100 between plays (a gap of 2 points or more but under 5), IDs b01 to b100, built by `cases/build_cases.py --plays between`, with their actions in every order from `position/make_reordered.py`. |

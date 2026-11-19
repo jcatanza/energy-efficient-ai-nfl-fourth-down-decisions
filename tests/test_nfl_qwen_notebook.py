@@ -105,10 +105,42 @@ class QwenNotebookTests(unittest.TestCase):
         self.assertLessEqual(qwen35, ar.G_PENDING)
         self.assertEqual(names, ar.G_PENDING - colab - qwen35)
 
-    def test_only_the_g_run_set_names_system_g(self):
+    def test_the_heuristics_run_set_matches_the_case_files_and_openrouter(self):
+        import json
+
+        parts = self.run_sets()["heuristics trials, every order"]
+        g_parts = self.run_sets()["system G, every order"]
+        total = 0
+        for (cases_file, two_only, name, expected), g in zip(parts, g_parts):
+            data = json.loads((NFL / cases_file).read_text())
+            cases = data if isinstance(data, list) else data["cases"]
+            if two_only:
+                cases = [c for c in cases if len(c["actions"]) == 2]
+            for cond in ("heuristics_b", "heuristics_c"):
+                self.assertTrue(all(cond in c["prompts"] for c in cases), cases_file)
+            # Two systems x 3 seeds.
+            self.assertEqual(len(cases) * 2 * 3, expected, name)
+            # The same plays and orders as system G, in the same sequence.
+            self.assertEqual((cases_file, two_only), g[:2], name)
+            total += expected
+        self.assertEqual(total, 4512)
+        self.assertEqual(len({p[2] for p in parts}), len(parts))  # one file per part
+        # The OpenRouter drivers write trial_heuristics_<part>_<model>.jsonl for these parts.
+        driver = (NFL / "rules_page" / "run_heuristics_trials.sh").read_text()
+        driver_parts = re.findall(r"^  run (\w+) --cases", driver, re.M)
+        self.assertEqual(
+            [f"trial_heuristics_{d}_qwen_colab.jsonl" for d in driver_parts],
+            [p[2] for p in parts],
+        )
+
+    def test_only_the_g_and_heuristics_run_sets_name_their_systems(self):
         settings = self.code[0].replace('"%s"' % COMMIT, '"x"')
         for run_set, conditions in (
             ("system G, every order", ["--conditions", "risk"]),
+            (
+                "heuristics trials, every order",
+                ["--conditions", "heuristics_b", "heuristics_c"],
+            ),
             ("every order and between plays", []),
         ):
             scope = {}
@@ -133,7 +165,7 @@ class QwenNotebookTests(unittest.TestCase):
         scope = self.settings_scope()
         self.assertEqual(scope["CODECARBON_VERSION"], mq.CODECARBON_VERSION)
         self.assertTrue(scope["USE_CODECARBON"])
-        self.assertEqual(scope["CODECARBON_NAME"], "codecarbon_g_every_order")
+        self.assertEqual(scope["CODECARBON_NAME"], "codecarbon_heuristics_every_order")
         install = self.code[2]
         self.assertIn('f"codecarbon=={CODECARBON_VERSION}"', install)
         # A failed CodeCarbon install turns it off instead of stopping the run.

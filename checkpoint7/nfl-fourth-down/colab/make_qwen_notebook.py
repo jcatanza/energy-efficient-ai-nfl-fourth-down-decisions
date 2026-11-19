@@ -13,8 +13,11 @@ Since 15 November 2026 step 1 also offers a second run set, "every order and bet
 play sets (two-action plays reversed, three-action plays in rotations 2 and 3), 4,968 calls in all.
 Since 17 November 2026 step 1 offers a third run set, "system G, every order": the model in system G
 (condition "risk", study log entries 45 and 46) on all 300 plays in every order, 2,256 calls. It
-needs a commit that holds G's prompts, 606fb60 or later. A card monitor (gpu_monitor.py) samples
-power and memory during the run, for energy per call.
+needs a commit that holds G's prompts, 606fb60 or later. Since 19 November 2026 step 1 offers a
+fourth run set, "heuristics trials, every order": the model in "B plus the heuristics" and "C plus
+the heuristics" (conditions heuristics_b and heuristics_c, study log entry 54) on the same plays and
+orders as system G, 4,512 calls. It needs a commit that holds the heuristics prompts, 6ed9c4a or
+later. A card monitor (gpu_monitor.py) samples power and memory during the run, for energy per call.
 
 Since 17 November 2026 the run also starts CodeCarbon's offline tracker beside the card monitor,
 as the team note on CodeCarbon proposed (USE_CODECARBON in step 1; version pinned). It is
@@ -53,8 +56,8 @@ graphics processor instead.
 **What it does.** It loads the published weights (`Qwen/Qwen2.5-7B-Instruct`) into vLLM, an
 open-source server that answers in the same format as OpenRouter. Then it runs the study's own
 runner, `run_trial.py`, against that server, at temperature 0.7 with seeds 1 to 3, exactly as on
-OpenRouter. Step 1 chooses one of the three run sets below. The third, system G, covers all 300
-plays: the 200 test plays and the 100 between plays.
+OpenRouter. Step 1 chooses one of the four run sets below. The third and fourth, system G and the
+heuristics trials, cover all 300 plays: the 200 test plays and the 100 between plays.
 
 **What you need.**
 1. A GPU runtime: Runtime > Change runtime type > L4 (an A100 also works). The weights need
@@ -64,7 +67,7 @@ plays: the 200 test plays and the 100 between plays.
 
 **How long.** About 20 to 40 minutes, most of it the vLLM install and the model download.
 
-**Three run sets (step 1, `RUN_SET`).**
+**Four run sets (step 1, `RUN_SET`).**
 - `200 plays, usual order`: 1,800 calls, the 200 test plays in systems B, C and D, 3 runs each.
 - `every order and between plays` (added 15 November 2026): 4,968 calls. The 100 between plays
   in the usual order (900), and the extra orders of the every-order test: two-action plays with
@@ -74,6 +77,10 @@ plays: the 200 test plays and the 100 between plays.
   action's expected points and two risk labels added to system C's prompt. All 300 plays in the
   usual order (900), and the same extra orders as above (1,356). The last every-order run took
   about 20 minutes for 4,968 calls on an L4, so this one should take about 10.
+- `heuristics trials, every order` (added 19 November 2026): 4,512 calls in two systems, "B plus
+  the heuristics" and "C plus the heuristics". Each adds System H's six heuristics to the prompt
+  of system B or system C. The same plays and orders as system G, twice as many calls. The
+  every-order run took about 20 minutes for 4,968 calls on an L4, so this one should take about 20.
 
 **Where the results go.** `MyDrive/thea_runs/nfl_qwen/`, one file per part of the run set, plus
 `monitor_<run set>.csv`, the card's power and memory once a second. With `USE_CODECARBON` on,
@@ -99,7 +106,7 @@ DRIVE_ROOT = "/content/drive/MyDrive"
 WORK_DIR = "/content"
 SERVER_PORT = 8000
 SERVER_URL = f"http://localhost:{SERVER_PORT}/v1/chat/completions"
-RUN_SET = "system G, every order"  #@param ["200 plays, usual order", "every order and between plays", "system G, every order"]
+RUN_SET = "heuristics trials, every order"  #@param ["200 plays, usual order", "every order and between plays", "system G, every order", "heuristics trials, every order"]
 # Each part: (cases file, two-action plays only?, output file, calls expected)
 RUN_SETS = {
     "200 plays, usual order": [
@@ -124,12 +131,26 @@ RUN_SETS = {
         ("cases_between/cases_rotation2.json", False, "trial_g_between_rotation2_qwen_colab.jsonl", 150),
         ("cases_between/cases_rotation3.json", False, "trial_g_between_rotation3_qwen_colab.jsonl", 150),
     ],
+    # The OpenRouter drivers' parts and names (rules_page/run_heuristics_trials.sh), two systems each.
+    "heuristics trials, every order": [
+        ("cases_200/cases.json", False, "trial_heuristics_200_usual_qwen_colab.jsonl", 1200),
+        ("cases_between/cases.json", False, "trial_heuristics_between_usual_qwen_colab.jsonl", 600),
+        ("position/cases_reordered.json", True, "trial_heuristics_200_reversed_qwen_colab.jsonl", 588),
+        ("position/cases_rotation2.json", False, "trial_heuristics_200_rotation2_qwen_colab.jsonl", 612),
+        ("position/cases_rotation3.json", False, "trial_heuristics_200_rotation3_qwen_colab.jsonl", 612),
+        ("cases_between/cases_reordered.json", False, "trial_heuristics_between_reordered_qwen_colab.jsonl", 300),
+        ("cases_between/cases_rotation2.json", False, "trial_heuristics_between_rotation2_qwen_colab.jsonl", 300),
+        ("cases_between/cases_rotation3.json", False, "trial_heuristics_between_rotation3_qwen_colab.jsonl", 300),
+    ],
 }
 JOBS = RUN_SETS[RUN_SET]
-# The runner sends systems B, C and D unless told otherwise; system G must be named.
-CONDITIONS = ["--conditions", "risk"] if RUN_SET.startswith("system G") else []
+# The runner sends systems B, C and D unless told otherwise; system G and the heuristics trials
+# must be named.
+CONDITIONS = {"system G, every order": ["--conditions", "risk"],
+              "heuristics trials, every order": ["--conditions", "heuristics_b", "heuristics_c"]}.get(RUN_SET, [])
 MONITOR_NAME = "monitor_" + {"200 plays, usual order": "200_usual", "every order and between plays": "every_order",
-                             "system G, every order": "g_every_order"}[RUN_SET] + ".csv"
+                             "system G, every order": "g_every_order",
+                             "heuristics trials, every order": "heuristics_every_order"}[RUN_SET] + ".csv"
 # CodeCarbon (optional): an offline energy tracker beside the card monitor. Only these columns
 # are saved to Drive; its location columns (country, region, longitude, latitude) never are.
 USE_CODECARBON = True  #@param {type:"boolean"}

@@ -51,6 +51,25 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **System G:** a small model with system C's prompt plus three things from Lu Zhu's code: each action's expected points, the need to take risk and the capacity to absorb risk, each label low, neutral or high (entry 45). Its condition is named `risk`.
 - **System H:** the program that follows the six heuristics of the heuristics page, [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54). Earlier entries, the file and function names and some results pages call its heuristics "rules". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 
+## 19 November 2026
+
+### 56. The heuristics trials: eight of nine models in; the heuristics help in B, and three models come within 0.02 points of System H
+
+The figures are in [`results/heuristics_scores.md`](results/heuristics_scores.md), written by [`real_mix/score_heuristics.py`](real_mix/score_heuristics.py), with the five questions and Holm counts of the plan (entry 54).
+
+- **The runs (17 November, 14:51 to 22:48 UTC).** The eight OpenRouter models answered both trials: 4,512 calls each, 36,096 in all. At 15:45:27 UTC the OpenRouter key reached its $40 limit, and every later call failed. Joseph Catanzarite raised the limit, and Gemma 4 26B A4B and Granite 4.2 8B resumed at 20:00:47 UTC. Every call now has a final reply, and no call error is left. The runs cost $5.01.
+- **Valid replies.** 36,028 of the 36,096 calls gave a valid reply. The other 68 are 52 replies that were not JSON and 16 empty ones; Qwen3.5-9B with its reasoning off has 30 of them.
+- **Hosts.** Granite 4.2 8B ran on CoreWeave only, and gpt-oss-20b on DekaLLM only, as the plan set. Gemma 4 26B A4B got 4,485 replies from CoreWeave and 27 from Parasail. Llama 3.1 8B got 4,267 from DeepInfra and 245 from CoreWeave. Each other model had one host.
+- **The files.** The drivers wrote one file per model and part. `results/trial_heuristics_<part>.jsonl` joins the eight models' files for each part. The files keep the failed records of the first round, as the runner does, and the scorers read only the latest record of each call.
+- **Question 1: reliable in "B plus the heuristics".** Five of the eight are: Gemma 4 26B A4B gives up 0.22, Granite 4.2 8B and Nemotron 3 Nano 0.23, gpt-oss-20b 0.25 and Qwen3.5-9B with its reasoning off 0.68. Gemma 3 4B (1.36), Llama 3.1 8B (1.35) and Ministral 8B (1.21) are not.
+- **Question 2: the heuristics help in B for six of the eight, beyond luck.** The gains run from 0.13 points per play (Ministral 8B) to 1.32 (gpt-oss-20b). Gemma 4 26B A4B shows no change beyond luck, −0.05 (−0.13 to +0.03). Gemma 3 4B gets worse: +0.41 (+0.26 to +0.56).
+- **Question 3: three models come within 0.02 points of System H.** Granite 4.2 8B, Gemma 4 26B A4B and Nemotron 3 Nano show no difference from System H beyond luck, and each 95% range lies within 0.02 points of zero. A difference test that finds nothing does not by itself show that two figures are the same (methodology section 3.4); here the ranges show how close they are. In "B plus the heuristics" they take System H's action in 98.9% to 100% of their valid replies. gpt-oss-20b gives up 0.03 more, beyond luck (adjusted p = 0.042). The other four give up 0.46 to 1.14 more. No model gives up less than System H, which gives up 0.22 (0.13 to 0.32).
+- **Question 4: reliable in "C plus the heuristics".** Seven of the eight are; Gemma 3 4B, at 1.37, is not.
+- **Question 5: the heuristics help in C for three, and hurt two.** Granite 4.2 8B, gpt-oss-20b and Nemotron 3 Nano give up 0.43 to 0.64 less than in C. Gemma 3 4B (+0.58) and Ministral 8B (+0.22) give up more. Llama 3.1 8B, Gemma 4 26B A4B and Qwen3.5-9B with its reasoning off show no change beyond luck after Holm.
+- **What the results say.** The models that gain most simply apply the heuristics: they take System H's action almost every time, so they give up about what System H gives up. So, as with system G and expected points alone, the gain comes from the heuristics themselves, and no model adds anything measurable beyond them.
+- **Qwen 2.5 7B is still to come.** Its run waits for Colab: the notebook's run set "heuristics trials, every order" is ready (pull request #119). Until it is in, each of its five tests enters its count with p = 1, so the adjusted values printed are upper bounds on the final ones.
+- **Code.** `score_system_g.difference_table` now takes the size of its Holm count, so the trials' tables reuse it; system G's page is unchanged. The table of all replies names the trial files as pending, as it does G's (open item 27).
+
 ## 17 November 2026
 
 ### 55. H1's equivalence test: one small model, Gemma 4 26B A4B, matches Claude Opus 5.5
@@ -769,7 +788,8 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 23. Done on 17 November: the run of Qwen3.5-9B with reasoning on in every order is scored, and its files are in [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 now rest on every order (entry 51).
 24. Run system G on all 300 plays, in every order (entries 44 to 48). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46), and so is Qwen 2.5 7B on Colab (entry 48). Qwen3.5-9B, with its reasoning on and off, is done and scored too (entry 53), so all ten G rows are in. Still open: the G files join the table of all replies and the repeated-reason count. G keeps its own page, with three Holm counts of its own (entries 47 and 49), and Table 4 keeps its 35 rows.
 25. Done on 17 November for C minus B and D minus B: model by model, in one shared Holm count of 20 (entries 50 and 52). Done on 17 November for a small model in C against a large model in E: an equivalence test of each of the ten models against Claude Opus 5.5 in E, with a margin of 0.25 points, in one Holm count of 10 (entry 55).
-26. Prepare and run the heuristics trials (entry 54): the prompt builder, two runner conditions, gpt-oss-20b's new host, one driver per model and per trial, and a pilot.
+26. Done on 17 November: the heuristics trials are prepared and run on the eight OpenRouter models, and scored on 19 November (entries 54 and 56).
+27. Qwen 2.5 7B's run of the heuristics trials on Colab (entry 56). Then the trial files join the table of all replies and the repeated-reason count, as G's still must (open item 24).
 
 ## Where earlier decisions are recorded
 

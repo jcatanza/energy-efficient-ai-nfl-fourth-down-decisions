@@ -146,8 +146,15 @@ class CommittedFilesTest(unittest.TestCase):
             | set(ar.COPIED_INTO)
             | ar.NOT_REPLIES
             | ar.G_PENDING
+            | ar.HEURISTICS_PENDING
         )
-        self.assertEqual(found, named)
+        self.assertLessEqual(found, named)
+        # Every file named is there, except the Colab files still to come.
+        self.assertEqual(
+            named - found,
+            {n for n in ar.HEURISTICS_PENDING if n.endswith("_qwen_colab.jsonl")}
+            - found,
+        )
 
     def test_the_left_out_files_hold_the_same_calls_as_their_copies(self):
         for old, new in ar.COPIED_INTO.items():

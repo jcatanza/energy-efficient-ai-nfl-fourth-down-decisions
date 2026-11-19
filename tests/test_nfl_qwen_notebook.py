@@ -218,6 +218,52 @@ class QwenNotebookTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             mq.build("abc1234")
 
+    # Step 8 (study log entry 60): save to Drive, then end the runtime once every part is done.
+    def run_end_step(self, lines_per_part, extra_line=None):
+        """Run step 8 against a fake google.colab; return the calls it made, in order.
+        extra_line, if given, ends part_a.jsonl, after a blank line."""
+        import json
+        import tempfile
+        import types
+        from unittest import mock
+
+        made = []
+        colab = types.ModuleType("google.colab")
+        colab.drive = types.SimpleNamespace(flush_and_unmount=lambda: made.append("flush"))
+        colab.runtime = types.SimpleNamespace(unassign=lambda: made.append("unassign"))
+        google = types.ModuleType("google")
+        google.colab = colab
+        jobs = [("cases.json", False, "part_a.jsonl", 2), ("cases.json", False, "part_b.jsonl", 1)]
+        with tempfile.TemporaryDirectory() as out:
+            for name, case_ids in lines_per_part.items():
+                with open(f"{out}/{name}", "w", encoding="utf-8") as fh:
+                    for case_id in case_ids:
+                        fh.write(json.dumps({"case_id": case_id, "condition": "x", "seed": 1}) + "\n")
+                    if extra_line is not None and name == "part_a.jsonl":
+                        fh.write("\n" + extra_line)
+            with mock.patch.dict(sys.modules, {"google": google, "google.colab": colab}):
+                exec(self.code[7], {"JOBS": jobs, "OUT_DIR": out, "print": lambda *a: None})
+        return made
+
+    def test_step_8_is_the_last_code_cell(self):
+        self.assertEqual(len(self.code), 8)
+        self.assertTrue(self.code[7].startswith("#@title 8. Save to Drive and end the runtime"))
+
+    def test_step_8_saves_to_drive_then_ends_the_runtime_when_every_part_is_complete(self):
+        made = self.run_end_step({"part_a.jsonl": ["c1", "c2"], "part_b.jsonl": ["c1"]})
+        self.assertEqual(made, ["flush", "unassign"])
+
+    def test_step_8_saves_but_leaves_the_runtime_on_when_a_part_is_short(self):
+        # part_b is missing, and part_a's second line repeats a call, so it holds 1 of 2.
+        made = self.run_end_step({"part_a.jsonl": ["c1", "c1"]})
+        self.assertEqual(made, ["flush"])
+
+    def test_step_8_still_saves_when_a_line_was_cut_off_and_leaves_the_runtime_on(self):
+        made = self.run_end_step(
+            {"part_a.jsonl": ["c1", "c2"], "part_b.jsonl": ["c1"]}, extra_line='{"case_id": "c'
+        )
+        self.assertEqual(made, ["flush"])
+
 
 if __name__ == "__main__":
     unittest.main()

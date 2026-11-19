@@ -53,6 +53,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 19 November 2026
 
+### 60. The Colab notebook ends its own runtime
+
+- **Why.** Colab bills a runtime until it disconnects, even when nothing runs. The heuristics session billed 10.65 units, about 95 minutes, for under 6 minutes of work after setup (entry 59).
+- **Joseph Catanzarite's decision (19 November).** He approved a last notebook step that saves to Drive and then ends the runtime.
+- **What step 8 does.** [`colab/make_qwen_notebook.py`](colab/make_qwen_notebook.py) adds it after the summary. It counts each part's calls as step 7 does, then writes every file still waiting to reach Drive. When every part has a record for each call, it ends the runtime. When a part is short, it leaves the runtime on, so step 6 can resume.
+- **The balance comes first.** The notebook's text now says to read the compute-unit balance after step 7 and before step 8.
+- **The notebook was rebuilt from the script at commit ac677bc.** Apart from nbformat's random cell IDs, the old script reproduces the committed notebook exactly. The rebuild changes only the opening text, the new step and the help table. Four new tests run step 8 against a stand-in for Colab. It saves before it ends the runtime, and it leaves the runtime on when a part is short or a line was cut off mid-write.
+- **Not yet in the run instructions.** The next Colab run needs a new revision of its instructions and a fresh notebook copy in OneDrive.
+
 ### 59. Qwen 2.5 7B answers the heuristics trials on Colab, so all nine models are in
 
 The figures are in [`results/heuristics_scores.md`](results/heuristics_scores.md), written by [`real_mix/score_heuristics.py`](real_mix/score_heuristics.py), with the five questions and Holm counts of the plan (entry 54).

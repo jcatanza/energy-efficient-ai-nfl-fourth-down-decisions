@@ -83,8 +83,34 @@ def slug(heading):
     return name
 
 
+def table_headings(text):
+    """[(name, heading text)] for every Markdown table of a page, in page order: the name that
+    page_tables gives it, and the text of the heading above it, without its # marks."""
+    names = [name for name, _, _ in page_tables(text)]
+    headings = [heading.lstrip("#").strip() for heading, _, _ in table_blocks(text)]
+    return list(zip(names, headings))
+
+
 def page_tables(text):
     """[(name, header, rows)] for every Markdown table of a page, in page order."""
+    found = table_blocks(text)
+    per_heading, seen, out = Counter(h for h, _, _ in found), Counter(), []
+    for heading, header, rows in found:
+        name = slug(heading)
+        if per_heading[heading] > 1:
+            seen[heading] += 1
+            name = f"{name}_{seen[heading]}"
+        out.append((name, header, rows))
+    names = [name for name, _, _ in out]
+    if len(set(names)) != len(names):
+        raise ValueError(
+            f"two tables share a name: {sorted(n for n in names if names.count(n) > 1)}"
+        )
+    return out
+
+
+def table_blocks(text):
+    """[(heading line, header, rows)] for every Markdown table of a page, in page order."""
     lines = text.splitlines()
     found, heading, i = [], None, 0
     while i < len(lines):
@@ -111,19 +137,7 @@ def page_tables(text):
             found.append((heading, header, rows))
             continue
         i += 1
-    per_heading, seen, out = Counter(h for h, _, _ in found), Counter(), []
-    for heading, header, rows in found:
-        name = slug(heading)
-        if per_heading[heading] > 1:
-            seen[heading] += 1
-            name = f"{name}_{seen[heading]}"
-        out.append((name, header, rows))
-    names = [name for name, _, _ in out]
-    if len(set(names)) != len(names):
-        raise ValueError(
-            f"two tables share a name: {sorted(n for n in names if names.count(n) > 1)}"
-        )
-    return out
+    return found
 
 
 def column_parts(title, column, bold_table):

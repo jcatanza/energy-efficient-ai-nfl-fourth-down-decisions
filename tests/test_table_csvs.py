@@ -137,6 +137,15 @@ class NamingTest(unittest.TestCase):
         )
         names = [name for name, _, _ in tc.page_tables(text)]
         self.assertEqual(names, ["each_rule_on_300_plays", "counts_1", "counts_2"])
+        # table_headings pairs each name with its heading's text, for the results index.
+        self.assertEqual(
+            tc.table_headings(text),
+            [
+                ("each_rule_on_300_plays", "Table 2. Each rule, on 300 plays"),
+                ("counts_1", "Counts"),
+                ("counts_2", "Counts"),
+            ],
+        )
 
     def test_a_table_before_any_heading_is_refused(self):
         with self.assertRaises(ValueError):

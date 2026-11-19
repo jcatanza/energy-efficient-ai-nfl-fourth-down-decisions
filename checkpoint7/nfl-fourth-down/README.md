@@ -29,6 +29,6 @@ This folder holds the scope for National Football League (NFL) fourth-down decis
 | `ml_baseline/` | The trained-model baseline, with its own README. |
 | `colab/` | The Colab notebook for Qwen 2.5 7B, its generator, the comparison of the two servers, and `qwen_colab_run_figures.py`, which gives a run's energy, memory, tokens and times (study log entry 48). |
 | `judge/` | The judge of whether a reason argues for its choice, with its own README. |
-| `baseline/`, `costs/`, `facts/`, `figures/`, `large/`, `models/`, `nli/`, `ranges/`, `reason_first/`, `reasons/` | The analyses behind the Phase 2 report. Each script's opening comment says what it does. |
+| `baseline/`, `costs/`, `facts/`, `figures/`, `large/`, `models/`, `nli/`, `ranges/`, `reason_first/`, `reasons/` | The analyses behind the Phase 2 report. Each script's opening comment says what it does. `figures/make_figures_table4.py` draws Figures 4 and 5 again from Table 4 (study log entry 57). |
 
 To rebuild the HTML after an edit, run `./make_report_html.sh scope_nfl_fourth_down_2026-11-07-rev38.md scope_nfl_fourth_down_2026-11-07-rev38.html` from this folder. The script needs pandoc. On 8 November 2026, with pandoc 3.1.3, the build reproduced the posted rev35 HTML byte for byte.

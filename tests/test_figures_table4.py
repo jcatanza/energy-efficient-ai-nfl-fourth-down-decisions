@@ -1,0 +1,102 @@
+"""
+Offline tests for figures/make_figures_table4.py: Figures 4 and 5 drawn from Table 4.
+
+The tests check the data behind the two figures, not the pictures: every point is its Table 4
+row, the right models appear in each figure, and each cost comes from billed calls.
+
+Run from the repo root:
+    python -m unittest discover -s tests -v
+"""
+
+import csv
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STUDY = ROOT / "checkpoint7" / "nfl-fourth-down"
+sys.path.insert(0, str(STUDY / "figures"))
+sys.path.insert(0, str(STUDY / "real_mix"))
+
+try:
+    import numpy  # noqa: F401
+
+    import make_figures_table4 as ft
+
+    HAVE_NUMPY = True
+except ImportError:
+    HAVE_NUMPY = False
+
+TABLE4_CSV = (
+    STUDY / "results" / "tables" / "score_real_mix_the_reliability_test_that_counts.csv"
+)
+QWEN_25 = "qwen/qwen-2.5-7b-instruct"
+
+
+@unittest.skipUnless(HAVE_NUMPY, "numpy is needed for Table 4's redraws")
+class FigureDataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.figs, cls.h_fig = ft.table4()
+        cls.records = ft.raw_records()
+        cls.usage = ft.costs(cls.figs, cls.records)
+
+    def test_every_point_is_its_table_4_row(self):
+        with open(TABLE4_CSV, encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        col = "Re-averaged with between plays"
+        by_name = {(r["Model"], r["System"]): r for r in rows}
+        self.assertEqual(len(self.figs), len(rows) - 1)  # every row but System H's
+        for (m, cond), (fig, orders) in self.figs.items():
+            group = next(g for g in ft.sc.LISTED if m in ft.sc.LISTED[g])
+            row = by_name[(ft.sc.NAMES[m], ft.sc.SYSTEM[group][cond])]
+            self.assertEqual(orders, row["Orders asked"], m)
+            for i, part in enumerate(("figure", "range low", "range high")):
+                self.assertEqual(f"{fig[i]:.2f}", row[f"{col} ({part})"], (m, cond))
+        h = by_name[("System H", "H")]
+        self.assertEqual(f"{self.h_fig[0]:.2f}", h[f"{col} (figure)"])
+
+    def test_figure_4_shows_the_ten_small_models_in_b_and_c(self):
+        order = ft.size_order()
+        models = [m for _, m in order]
+        self.assertEqual(len(models), 10)
+        self.assertEqual(len(set(models)), 10)
+        for m in models:
+            for cond in ft.CONDS:
+                self.assertIn((m, cond), self.figs, m)
+        # Qwen3.5-9B with its reasoning off sits with the models that do not reason.
+        self.assertIn(("small", ft.CONTROL), order)
+        self.assertIn(("reasoning", "qwen/qwen3.5-9b"), order)
+
+    def test_figure_5_leaves_out_only_the_unbilled_colab_model(self):
+        slots = [m for _, m in ft.billed(self.figs, self.usage)]
+        every = {m for m, _ in self.figs}
+        self.assertEqual(every - set(slots), {QWEN_25})
+        self.assertIn("anthropic/claude-opus-5.5", slots)
+        costs = [self.usage[(m, "none")]["dollars"] for m in slots]
+        self.assertEqual(costs, sorted(costs))  # in order of cost without numbers
+        for m in slots:
+            for cond in ft.CONDS:
+                u = self.usage[(m, cond)]
+                self.assertFalse(u["colab"], m)
+                self.assertGreater(u["dollars"], 0, (m, cond))
+                self.assertGreater(u["priced"], 0, (m, cond))
+
+    def test_each_cost_uses_the_calls_behind_its_figure(self):
+        # A balanced figure's cost reads every order; a usual-order figure's reads one.
+        records = self.records
+        for (m, cond), (_, orders) in self.figs.items():
+            n = self.usage[(m, cond)]["calls"]
+            usual = sum(
+                1
+                for r in records["usual"]
+                if r["model_id"] == m and r["condition"] == cond
+            )
+            if orders == "every order":
+                self.assertGreater(n, usual, (m, cond))
+            else:
+                self.assertEqual(n, usual, (m, cond))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -34,6 +34,17 @@ Run it from `checkpoint7/nfl-fourth-down/`. Most of its run time goes to choosin
 | `../results/ml_baseline_time.md` | Training and decision times. They change from run to run. |
 | `../results/ml_baseline_choices.csv` | Each model's choice on each of the 200 plays. |
 
+## The trees on Table 4's 300 plays
+
+Table 4 of `../results/real_mix_scores.md` rests on 300 plays: the 200 test plays and the 100 between plays of `../cases_between/`. `score_trees_table4.py` gives the gradient-boosted trees a figure on those 300 plays, re-averaged as Table 4 is. It repeats this folder's training with the same settings. Before it writes anything, it checks that the trees' 400 choices on the 200 test plays equal those in `../results/ml_baseline_choices.csv`. The between plays are new test plays: no setting was chosen with them.
+
+```bash
+export NFL_DATA=~/data/thea-nfl
+uvx --with scikit-learn==1.9.1 --with numpy==2.5.4 --with pandas==3.1.1 --with pyarrow==26.0.1 --with pyreadr==0.5.9 python -I ml_baseline/score_trees_table4.py
+```
+
+The versions are pinned because another scikit-learn may choose differently, or another pyarrow or pyreadr may read the training data differently, and the check would then stop the run. It takes about four minutes and writes `../results/trees_table4.md`, its tables as CSV files in `../results/tables/`, and `../results/trees_table4_choices.csv`. The trees are a benchmark and join no Holm count.
+
 ## The two chances for 2025
 
 The chance of making the first down and the chance that the field goal is good come from nfl4th 1.0.7, run on every 2025 fourth down. The result is frozen in `components_2025.csv`, and `components_2025.meta.json` records the R and nfl4th versions. The 2026 chances in the prompts came from the same R script, `../cases/components.R`. To recompute the 2025 file, which needs R 4.3.3, nfl4th 1.0.7 and the internet:

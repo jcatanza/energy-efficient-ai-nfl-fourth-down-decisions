@@ -53,6 +53,16 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 19 November 2026
 
+### 58. The trained trees on Table 4's 300 plays: 0.07 points with system B's inputs, 0.09 with C's
+
+[`ml_baseline/score_trees_table4.py`](ml_baseline/score_trees_table4.py) gives the gradient-boosted trees of entry 2 a figure on Table 4's 300 plays, re-averaged as Table 4 is. It writes [`results/trees_table4.md`](results/trees_table4.md) and [`results/trees_table4_choices.csv`](results/trees_table4_choices.csv). It is the first of the two analyses in the plan for the methodology gaps, which Joseph approved ("Yes, all three", 11:57 UTC, 19 November).
+
+- **The same trees.** The script repeats the training of [`ml_baseline/ml_baseline.py`](ml_baseline/ml_baseline.py): the 3,355 plays of 2025, the same cross-validation and the same settings. It stops unless the trees' 400 choices on the 200 test plays equal the committed ones, and all 400 do. Two runs wrote the same choices file, byte for byte.
+- **The between plays are new test plays.** No setting was chosen with them, and the trees chose on them once.
+- **The figures.** Re-averaged with the between plays, the trees give up 0.07 points per play (95% range 0.04 to 0.11) with system B's inputs and 0.09 (0.05 to 0.14) with system C's. System H gives up 0.22 (0.13 to 0.32). On the 100 between plays, the trees choose nfl4th's best action on 98% with B's inputs and on 97% with C's.
+- **No Holm count changes.** The trees are a benchmark: they learn nfl4th's choices, and nfl4th's estimates score them. Table 4 keeps its 35 rows. If the trees were counted as System H is, Holm would count 37, and none of Table 4's verdicts would change.
+- **Figures 4 and 5 can now mark the trees.** Entry 57 left them out because they had no figure on these plays. Redrawing the figures is not part of this change.
+
 ### 57. Figures 4 and 5 redrawn from Table 4
 
 [`figures/make_figures_table4.py`](figures/make_figures_table4.py) draws [`figures/fig4_size_table4.png`](figures/fig4_size_table4.png) and [`figures/fig5_cost_table4.png`](figures/fig5_cost_table4.png). The 200-play figures of the Phase 3 report stay as they were, drawn by [`figures/make_figures_200.py`](figures/make_figures_200.py).

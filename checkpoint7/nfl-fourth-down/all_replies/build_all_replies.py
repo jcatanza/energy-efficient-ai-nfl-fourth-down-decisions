@@ -91,6 +91,19 @@ G_PENDING = {
     for order in orders
     for host in ("", "_qwen_colab", "_qwen")
 }
+# The heuristics trials' run files (conditions heuristics_b and heuristics_c, study log entries 54
+# and 56): the eight OpenRouter models' replies, one file per part, and Qwen 2.5 7B's from Colab
+# (ending in _qwen_colab) once its run is in. Like G's files, they join RUNS in a change of their
+# own; until then real_mix/score_heuristics.py alone reads them.
+HEURISTICS_PENDING = {
+    f"trial_heuristics_{plays}_{order}{host}.jsonl"
+    for plays, orders in (
+        ("200", ("usual", "reversed", "rotation2", "rotation3")),
+        ("between", ("usual", "reordered", "rotation2", "rotation3")),
+    )
+    for order in orders
+    for host in ("", "_qwen_colab")
+}
 RUNS = (
     ("trial_reason_first.jsonl", STUDY_50, "Reason before choice"),
     ("trial_large_pilot.jsonl", STUDY_50, "Large models, pilot"),

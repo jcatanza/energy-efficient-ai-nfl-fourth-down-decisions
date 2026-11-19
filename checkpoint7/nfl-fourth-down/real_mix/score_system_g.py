@@ -164,8 +164,8 @@ def signed(fig):
     return f"{point:+.2f} ({lo:+.2f} to {hi:+.2f})"
 
 
-def difference_table(rows, missing, label):
-    """A table of paired differences with its own Holm count of DIFF_ROWS tests.
+def difference_table(rows, missing, label, count=DIFF_ROWS):
+    """A table of paired differences with its own Holm count of `count` tests (DIFF_ROWS for G).
 
     rows holds (model, difference) for each model that has the comparison, and missing counts
     the models that do not have it yet. Each missing test enters at p = 1, so the adjusted
@@ -175,14 +175,14 @@ def difference_table(rows, missing, label):
     no_p = [sc.NAMES[m] for m, d in rows if math.isnan(d[3])]
     if no_p:
         raise ValueError(f"differences with no p-value: {', '.join(no_p)}")
-    if len(rows) + missing != DIFF_ROWS:
-        raise ValueError(f"expected {DIFF_ROWS} tests, found {len(rows) + missing}")
+    if len(rows) + missing != count:
+        raise ValueError(f"expected {count} tests, found {len(rows) + missing}")
     ones = [1.0] * missing
     exact = st.holm([d[3] for _, d in rows] + ones)
     bounds = st.holm([two_sided_upper(d) for _, d in rows] + ones)
     lines = [
         f"| Model | {label} (95% range) | Before Holm (p) "
-        f"| Beyond luck after Holm over {DIFF_ROWS}, at worst (adjusted p) |",
+        f"| Beyond luck after Holm over {count}, at worst (adjusted p) |",
         "|---|---|---|---|",
     ]
     for (model, d), q, qb in zip(rows, exact, bounds):

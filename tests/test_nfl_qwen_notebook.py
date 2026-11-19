@@ -132,6 +132,12 @@ class QwenNotebookTests(unittest.TestCase):
             [f"trial_heuristics_{d}_qwen_colab.jsonl" for d in driver_parts],
             [p[2] for p in parts],
         )
+        # The replies table and the scorer expect exactly these Colab files.
+        sys.path.insert(0, str(NFL / "all_replies"))
+        import build_all_replies as ar
+
+        colab = {n for n in ar.HEURISTICS_PENDING if n.endswith("_qwen_colab.jsonl")}
+        self.assertEqual({p[2] for p in parts}, colab)
 
     def test_only_the_g_and_heuristics_run_sets_name_their_systems(self):
         settings = self.code[0].replace('"%s"' % COMMIT, '"x"')

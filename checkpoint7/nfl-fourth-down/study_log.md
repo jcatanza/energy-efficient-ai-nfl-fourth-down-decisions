@@ -55,7 +55,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ### 57. Figures 4 and 5 redrawn from Table 4
 
-[`figures/make_figures_table4.py`](figures/make_figures_table4.py) draws [`figures/fig4_size_table4.png`](figures/fig4_size_table4.png) and [`figures/fig5_cost_table4.png`](figures/fig5_cost_table4.png). The 200-play figures of the Phase 3 report stay as they were, drawn by `figures/make_figures_200.py`.
+[`figures/make_figures_table4.py`](figures/make_figures_table4.py) draws [`figures/fig4_size_table4.png`](figures/fig4_size_table4.png) and [`figures/fig5_cost_table4.png`](figures/fig5_cost_table4.png). The 200-play figures of the Phase 3 report stay as they were, drawn by [`figures/make_figures_200.py`](figures/make_figures_200.py).
 
 - **Each point is its Table 4 row.** All 300 plays of 2026, re-averaged to the real mix, balanced for the order of the actions where every order was asked. A test checks every point and range against Table 4's CSV file. The three retired models are gone, as in Table 4.
 - **Figure 4: the ten small models by size, in systems B and C.** Qwen3.5-9B with its reasoning off sits with the models that answer without reasoning, and its tick says so.

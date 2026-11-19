@@ -53,13 +53,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 19 November 2026
 
-### 60. The Colab notebook ends its own runtime
+### 60. The Colab notebook records its own cost and ends its own runtime
 
 - **Why.** Colab bills a runtime until it disconnects, even when nothing runs. The heuristics session billed 10.65 units, about 95 minutes, for under 6 minutes of work after setup (entry 59).
-- **Joseph Catanzarite's decision (19 November).** He approved a last notebook step that saves to Drive and then ends the runtime.
+- **Joseph Catanzarite's decisions (19 November).** He approved a last notebook step that saves to Drive and then ends the runtime. He runs the notebook with Run all, so he also asked that the notebook record the balance and the hourly rate, and he approved the design below. From now on, every Colab notebook ends its runtime after its task.
 - **What step 8 does.** [`colab/make_qwen_notebook.py`](colab/make_qwen_notebook.py) adds it after the summary. It counts each part's calls as step 7 does, then writes every file still waiting to reach Drive. When every part has a record for each call, it ends the runtime. When a part is short, it leaves the runtime on, so step 6 can resume.
-- **The balance comes first.** The notebook's text now says to read the compute-unit balance after step 7 and before step 8.
-- **The notebook was rebuilt from the script at commit ac677bc.** Apart from nbformat's random cell IDs, the old script reproduces the committed notebook exactly. The rebuild changes only the opening text, the new step and the help table. Four new tests run step 8 against a stand-in for Colab. It saves before it ends the runtime, and it leaves the runtime on when a part is short or a line was cut off mid-write.
+- **The cost is typed, then timed.** No code can read Colab's balance or hourly rate: they appear only in the resources panel of a connected runtime, and no documented interface returns them. So step 1 has two fields, `BALANCE_BEFORE` and `UNITS_PER_HOUR`, typed from that panel before Run all. Step 8 times the runtime from its first process's start, which is when Colab assigned it, to the moment step 8 ends it. It writes `session_<run set>.json` with both times, the hours, the GPU's name, the typed rate and balance, the units (rate × hours), the cost at $0.10 a unit, and the balance to expect afterwards. The clock stops when the runtime ends, so no idle time is counted; the balances read before and after stay a cross-check.
+- **Checked on this computer.** The start time that step 1's `runtime_start` computes equals the start that `ps` reports for the first process, to the second. It is not yet checked on Colab. If Colab hands out a runtime started in advance, that start would come before the assignment. So step 1 also keeps a second clock, the first time it ran on the runtime, and the session file gives the minutes between the two. A gap of more than a few minutes on the first run would show the first clock runs early.
+- **A second run of step 8 mounts Drive again.** After an incomplete pass the step has unmounted Drive, so it mounts it before it reads or writes there.
+- **The notebook was rebuilt from the script at commit ac677bc.** Apart from nbformat's random cell IDs, the old script reproduces the committed notebook exactly. The rebuild changes only the opening text, the new step and the help table. Eight new tests run steps 1 and 8. Step 8 saves before it ends the runtime, leaves the runtime on when a part is short or a line was cut off mid-write, and records half an hour at 6.73 units an hour as 3.365 units and $0.34. Fields left at 0 read "not typed".
 - **Not yet in the run instructions.** The next Colab run needs a new revision of its instructions and a fresh notebook copy in OneDrive.
 
 ### 59. Qwen 2.5 7B answers the heuristics trials on Colab, so all nine models are in

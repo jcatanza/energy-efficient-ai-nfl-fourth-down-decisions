@@ -218,12 +218,15 @@ class QwenNotebookTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             mq.build("abc1234")
 
-    # Step 8 (study log entry 60): save to Drive, then end the runtime once every part is done.
-    def run_end_step(self, lines_per_part, extra_line=None):
-        """Run step 8 against a fake google.colab; return the calls it made, in order.
+    # Step 8 (study log entry 60): record the cost, save to Drive, then end the runtime once
+    # every part is done.
+    def run_end_step(self, lines_per_part, extra_line=None, rate=0.0, balance=0.0, started=1800):
+        """Run step 8 against a fake google.colab, with a runtime that started `started` seconds
+        ago. Return (the calls it made, in order; the session file it wrote).
         extra_line, if given, ends part_a.jsonl, after a blank line."""
         import json
         import tempfile
+        import time
         import types
         from unittest import mock
 
@@ -234,6 +237,19 @@ class QwenNotebookTests(unittest.TestCase):
         google = types.ModuleType("google")
         google.colab = colab
         jobs = [("cases.json", False, "part_a.jsonl", 2), ("cases.json", False, "part_b.jsonl", 1)]
+        now = time.time()
+        first_file = tempfile.NamedTemporaryFile("w", delete=False, suffix=".txt")
+        first_file.write(str(now - started + 120 if started is not None else now))
+        first_file.close()
+        self.addCleanup(Path(first_file.name).unlink)
+        first_file = first_file.name
+        scope = {
+            "JOBS": jobs, "RUN_SET": "heuristics trials, every order",
+            "UNITS_PER_HOUR": rate, "BALANCE_BEFORE": balance, "UNIT_PRICE_USD": 0.10,
+            "SESSION_NAME": "session_test.json", "FIRST_STEP_1_FILE": first_file,
+            "runtime_start": lambda: None if started is None else now - started,
+            "print": lambda *a: None,
+        }
         with tempfile.TemporaryDirectory() as out:
             for name, case_ids in lines_per_part.items():
                 with open(f"{out}/{name}", "w", encoding="utf-8") as fh:
@@ -241,29 +257,67 @@ class QwenNotebookTests(unittest.TestCase):
                         fh.write(json.dumps({"case_id": case_id, "condition": "x", "seed": 1}) + "\n")
                     if extra_line is not None and name == "part_a.jsonl":
                         fh.write("\n" + extra_line)
+            scope["OUT_DIR"] = out
             with mock.patch.dict(sys.modules, {"google": google, "google.colab": colab}):
-                exec(self.code[7], {"JOBS": jobs, "OUT_DIR": out, "print": lambda *a: None})
-        return made
+                exec(self.code[7], scope)
+            with open(f"{out}/session_test.json", encoding="utf-8") as fh:
+                session = json.load(fh)
+        return made, session
+
+    COMPLETE = {"part_a.jsonl": ["c1", "c2"], "part_b.jsonl": ["c1"]}
 
     def test_step_8_is_the_last_code_cell(self):
         self.assertEqual(len(self.code), 8)
-        self.assertTrue(self.code[7].startswith("#@title 8. Save to Drive and end the runtime"))
+        self.assertTrue(self.code[7].startswith("#@title 8. Record the cost, save to Drive"))
 
     def test_step_8_saves_to_drive_then_ends_the_runtime_when_every_part_is_complete(self):
-        made = self.run_end_step({"part_a.jsonl": ["c1", "c2"], "part_b.jsonl": ["c1"]})
+        made, session = self.run_end_step(self.COMPLETE)
         self.assertEqual(made, ["flush", "unassign"])
+        self.assertTrue(session["every_part_complete"])
 
     def test_step_8_saves_but_leaves_the_runtime_on_when_a_part_is_short(self):
         # part_b is missing, and part_a's second line repeats a call, so it holds 1 of 2.
-        made = self.run_end_step({"part_a.jsonl": ["c1", "c1"]})
+        made, session = self.run_end_step({"part_a.jsonl": ["c1", "c1"]})
         self.assertEqual(made, ["flush"])
+        self.assertFalse(session["every_part_complete"])
 
     def test_step_8_still_saves_when_a_line_was_cut_off_and_leaves_the_runtime_on(self):
-        made = self.run_end_step(
-            {"part_a.jsonl": ["c1", "c2"], "part_b.jsonl": ["c1"]}, extra_line='{"case_id": "c'
-        )
+        made, _ = self.run_end_step(self.COMPLETE, extra_line='{"case_id": "c')
         self.assertEqual(made, ["flush"])
 
+    def test_step_8_records_the_units_and_cost_at_the_typed_rate(self):
+        # Half an hour at 6.73 units an hour is 3.365 units, $0.34 at $0.10 a unit.
+        _, session = self.run_end_step(self.COMPLETE, rate=6.73, balance=337.74, started=1800)
+        self.assertAlmostEqual(session["hours"], 0.5, places=2)
+        self.assertAlmostEqual(session["units"], 3.365, places=2)
+        self.assertAlmostEqual(session["cost_usd"], 0.34, places=2)
+        self.assertAlmostEqual(session["balance_after_expected"], 334.37, places=1)
+        self.assertEqual(session["units_per_hour_typed"], 6.73)
+        # Step 1 first ran 2 minutes after the runtime started.
+        self.assertEqual(session["minutes_from_runtime_start_to_step_1"], 2.0)
+
+    def test_step_8_says_what_was_not_typed_or_not_recorded(self):
+        _, session = self.run_end_step(self.COMPLETE)
+        self.assertEqual(session["units_per_hour_typed"], "not typed")
+        self.assertEqual(session["balance_before_typed"], "not typed")
+        self.assertEqual(session["units"], "not recorded")
+        self.assertAlmostEqual(session["hours"], 0.5, places=2)  # the hours need no typing
+        _, session = self.run_end_step(self.COMPLETE, rate=6.73, started=None)
+        self.assertEqual(session["runtime_start_utc"], "not recorded")
+        self.assertEqual(session["units"], "not recorded")
+
+    def test_step_1_names_the_session_file_and_leaves_the_cost_fields_untyped(self):
+        scope = self.settings_scope()
+        self.assertEqual(scope["SESSION_NAME"], "session_heuristics_every_order.json")
+        self.assertEqual((scope["BALANCE_BEFORE"], scope["UNITS_PER_HOUR"]), (0.0, 0.0))
+
+    @unittest.skipUnless(Path("/proc/1/stat").exists(), "needs Linux's /proc")
+    def test_step_1_reads_when_the_runtime_started(self):
+        import time
+
+        started = self.settings_scope()["runtime_start"]()
+        self.assertIsNotNone(started)
+        self.assertLess(started, time.time())
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,4 +12,5 @@ openai
 pandas
 pyarrow
 pyreadr
+python-docx
 requests

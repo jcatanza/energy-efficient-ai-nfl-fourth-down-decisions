@@ -64,6 +64,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **The next largest rises change no verdict.** Qwen3.5-9B rises by 0.14 with its reasoning on in system C (0.58 to 0.72) and with its reasoning off in system D (0.03 to 0.17). With its reasoning off it rises by 0.11 in C (0.55 to 0.66). Llama 3.1 8B rises by 0.08 or 0.09 in each of B, C and D. The figures of 24 of the 35 rows do not change.
 - **System H cannot change.** It has one value per play and no reply. It stays in the Holm count, so the count is Table 4's 35.
 - **Table 4 itself is unchanged.** The page sets the rebuilt rows beside it. A test checks that the page's "as it stands" figures and verdicts equal the committed Table 4.
+- **Joseph Catanzarite's decision (20 November).** Table 4 keeps its figures from valid replies, because the hypotheses ask how well a model decides when it answers. The paper reports this check beside Table 4 and names the one verdict that changes.
 - **The results index is rebuilt as revision 4:** 47 pages and 155 tables, 38 of them with a CSV file.
 
 ### 61. System G's and the heuristics trials' replies join the table of all replies and the repeated-reason count

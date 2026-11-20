@@ -2,10 +2,11 @@
 
 Every figure of real_mix/score_real_mix.py averages valid replies only: an empty or malformed
 reply is left out, not counted as the worst action. A reviewer may ask whether that choice
-flatters a model that often fails to answer. This check answers the question with Table 4's
-own code. It takes the same scored replies, gives each invalid one the win probability that
-the play's worst offered action gives up (score_trial's "worst_pp"), and rebuilds Table 4's
-35 rows and their Holm adjustment unchanged in every other way.
+makes a model that often fails to answer look better than it is. This check answers the
+question with Table 4's own code. It takes the same scored replies, gives each invalid one
+the win probability that the play's worst offered action gives up (score_trial's
+"worst_pp"), and rebuilds Table 4's 35 rows and their Holm adjustment unchanged in every
+other way.
 
 For example, a play offers a try for a first down (0 given up), a field goal (1.8) and a punt
 (4.0). A valid reply that picks the field goal scores 1.8. An empty reply is left out of

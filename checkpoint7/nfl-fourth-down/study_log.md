@@ -57,7 +57,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 [`real_mix/invalid_as_worst.py`](real_mix/invalid_as_worst.py) writes [`results/invalid_as_worst.md`](results/invalid_as_worst.md). It is the second step of the plan for the methodology's gaps, which Joseph Catanzarite approved on 19 November.
 
-- **Why.** Table 4 averages valid replies only, so an empty or malformed reply is left out. A reviewer may ask whether that choice flatters a model that often fails to answer.
+- **Why.** Table 4 averages valid replies only, so an empty or malformed reply is left out. A reviewer may ask whether that choice makes a model that often fails to answer look better than it is.
 - **How.** The script takes Table 4's own scored replies and gives each invalid one the win probability that its play's worst offered action gives up. Say a play offers a try for a first down (0 points given up), a field goal (1.8) and a punt (4.0): an empty reply there scores 4.0. Table 4's own code then rebuilds its 35 rows and their Holm adjustment.
 - **559 invalid replies lie behind Table 4,** out of 74,646: 254 empty and 305 not JSON.
 - **One verdict changes.** Qwen3.5-9B with its reasoning on, in system B, rises from 0.73 (0.61 to 0.85) to 1.11 (0.97 to 1.26) points and is no longer reliable after Holm. Only 2,081 of its 2,256 replies there are valid (92.2%), the lowest share of any row.

@@ -51,6 +51,22 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **System G:** a small model with system C's prompt plus three things from Lu Zhu's code: each action's expected points, the need to take risk and the capacity to absorb risk, each label low, neutral or high (entry 45). Its condition is named `risk`.
 - **System H:** the program that follows the six heuristics of the heuristics page, [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54). Earlier entries, the file and function names and some results pages call its heuristics "rules". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 
+## 20 November 2026
+
+### 61. System G's and the heuristics trials' replies join the table of all replies and the repeated-reason count
+
+[`all_replies/build_all_replies.py`](all_replies/build_all_replies.py) and [`reasons/repeated.py`](reasons/repeated.py) now read the run files of system G and of the two heuristics trials. This closes open items 24 and 27.
+
+- **Two files hold the table.** The new file [`results/all_replies_g_heuristics.csv`](results/all_replies_g_heuristics.csv) has the same columns as [`results/all_replies.csv`](results/all_replies.csv). It holds 63,168 rows from 40 run files, 62,989 of them valid replies, in 27 MB. One file would be about 70 MB, over the 50 MB at which GitHub warns, so Joseph Catanzarite chose two files on 20 November. The first file is unchanged, byte for byte. [`results/all_replies_runs.md`](results/all_replies_runs.md) counts each file's runs in its own section.
+- **The system column gains G, B+H and C+H.** One function, `system_of` in [`scores_200/score_200.py`](scores_200/score_200.py), now names every system for both scripts. A test checks that it covers every condition the runner knows.
+- **The count now covers every condition.** [`results/repeated_reasons_between.md`](results/repeated_reasons_between.md) adds G's and the heuristics trials' replies in the usual order, from the file lists their scorers read. Over all 300 plays, Qwen 2.5 7B repeats a reason word for word in 844 of its 5,399 valid replies (15.6%), and in 1,113 (20.6%) with the numbers masked. Over systems B to D alone, the figures were 400 of 2,700 (14.8%) and 487 (18.0%).
+- **A third table counts each system on its own.** Its cells for systems B to F add up to the earlier figures. Qwen 2.5 7B's repeats in systems B, C and D are 93, 168 and 139, which add up to its earlier 400. Gemma 3 4B's add up to 46, Qwen3.5-9B's with its reasoning off to 15, and GPT-5.6 Sol's to 4, as before.
+- **Qwen 2.5 7B repeats most in system G:** 276 of its 899 valid replies there, word for word (30.7%).
+- **Three models reuse templates in "B plus the heuristics".** With the numbers masked, they repeat far more in "B plus the heuristics" than in their other systems. Gemma 4 26B A4B repeats 227 of 895 (25.4%), against 68 in "C plus the heuristics" and 4 or fewer in systems B, C, D and G. Qwen3.5-9B with its reasoning off repeats 127 of 898 (14.1%), and Gemma 3 4B 122 of 900 (13.6%).
+- **Not yet read.** A heuristic applies to many plays by design, so a reason that quotes one can repeat and still fit each play. No one has read a sample of these repeated reasons yet, so the count cannot say whether they quote the heuristics or ignore the play.
+- **Four models repeat no reason in any system:** Granite 4.2 8B, gpt-oss-20b, Qwen3.5-9B with its reasoning on, and Claude Opus 5.5.
+- **The results index is rebuilt as revision 3,** because both pages gained a table: 154 tables in all.
+
 ## 19 November 2026
 
 ### 60. The Colab notebook records its own cost and ends its own runtime
@@ -809,7 +825,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 | Reasoning models on all 1,847 plays of 2026 | about $24 |
 | Large models on all 1,847 plays | about $121; not recommended, because their ranges already lie far under 1.0 |
 
-## Open items (listed 13 November 2026, updated 17 November)
+## Open items (listed 13 November 2026, updated 20 November)
 
 1. Done on 12 November: the 200-play rationales are judged (entry 26).
 2. Done on 12 November: sheet 3 is labeled and scored (entry 30). Joseph decided on 13 November that gpt-oss-120b stays the judge, as the evidence of entry 30 supports. He also decided that the bar of 45 of 50 stays as written for sheets 1 and 2 as drawn. The bar first appears in commit 81d8ca4 of 9 November, the commit that also holds sheet 1's labels, so git cannot show that the bar came first.
@@ -834,10 +850,10 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 21. Done on 14 November: the Tev1 notebook ran on a Colab L4, the pilot and then the full run, and [`colab/score_tev1.py`](colab/score_tev1.py) scores it (entry 42).
 22. Save the tables of the other 31 results pages as CSV files, once Lu Zhu names the tables the paper needs (entry 39).
 23. Done on 17 November: the run of Qwen3.5-9B with reasoning on in every order is scored, and its files are in [`real_mix/score_real_mix.py`](real_mix/score_real_mix.py). Its three rows of Table 4 now rest on every order (entry 51).
-24. Run system G on all 300 plays, in every order (entries 44 to 48). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46), and so is Qwen 2.5 7B on Colab (entry 48). Qwen3.5-9B, with its reasoning on and off, is done and scored too (entry 53), so all ten G rows are in. Still open: the G files join the table of all replies and the repeated-reason count. G keeps its own page, with three Holm counts of its own (entries 47 and 49), and Table 4 keeps its 35 rows.
+24. Run system G on all 300 plays, in every order (entries 44 to 48). Lu Zhu wrote its rules, and its inputs and prompts are built (entry 45). The seven OpenRouter models are done and scored (entry 46), and so is Qwen 2.5 7B on Colab (entry 48). Qwen3.5-9B, with its reasoning on and off, is done and scored too (entry 53), so all ten G rows are in. Done on 20 November: the G files joined the table of all replies and the repeated-reason count (entry 61). G keeps its own page, with three Holm counts of its own (entries 47 and 49), and Table 4 keeps its 35 rows.
 25. Done on 17 November for C minus B and D minus B: model by model, in one shared Holm count of 20 (entries 50 and 52). Done on 17 November for a small model in C against a large model in E: an equivalence test of each of the ten models against Claude Opus 5.5 in E, with a margin of 0.25 points, in one Holm count of 10 (entry 55).
 26. Done on 17 November: the heuristics trials are prepared and run on the eight OpenRouter models, and scored on 19 November (entries 54 and 56).
-27. The heuristics trials' files join the table of all replies and the repeated-reason count, as G's still must (open item 24). All nine models' runs are in: the eight OpenRouter models (entry 56) and Qwen 2.5 7B on Colab (entry 59).
+27. Done on 20 November: the heuristics trials' files joined the table of all replies and the repeated-reason count, with G's (entry 61). All nine models' runs are in: the eight OpenRouter models (entry 56) and Qwen 2.5 7B on Colab (entry 59).
 
 ## Where earlier decisions are recorded
 

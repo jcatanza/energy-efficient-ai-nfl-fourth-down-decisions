@@ -117,6 +117,22 @@ SYSTEM = {
     "reasoning": {"none": "B", "components": "C", "full": "D"},
     "large": {"none": "E", "components": "F"},
 }
+# The systems that only small models answer, by condition (run_trial.EXTRA_CONDITIONS): system G
+# (study log entry 45) and the two heuristics trials, "B plus the heuristics" and "C plus the
+# heuristics" (entry 54).
+EXTRA_SYSTEMS = {"risk": "G", "heuristics_b": "B+H", "heuristics_c": "C+H"}
+
+
+def system_of(model_id, condition):
+    """The system a call answers in: E and F for the large models; B, C, D, G, B+H and C+H for
+    the rest."""
+    if condition in EXTRA_SYSTEMS:
+        if model_id in LARGE:
+            raise ValueError(f"{model_id} is a large model, and {condition} is not its condition")
+        return EXTRA_SYSTEMS[condition]
+    return SYSTEM["large" if model_id in LARGE else "small"][condition]
+
+
 GROUP_NAMES = {
     "small": "All seven small non-reasoning models, the three retired ones included",
     "reasoning": "Five small reasoning models",

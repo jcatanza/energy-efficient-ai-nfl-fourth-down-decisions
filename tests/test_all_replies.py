@@ -1,7 +1,8 @@
 """
 Tests for all_replies/build_all_replies.py, which gathers every model reply of the NFL
-fourth-down study into results/all_replies.csv. The unit tests use hand-made records in a
-temporary folder; the last class reads the committed run files.
+fourth-down study into results/all_replies.csv and, for system G and the heuristics trials,
+results/all_replies_g_heuristics.csv. The unit tests use hand-made records in a temporary
+folder; the last class reads the committed run files.
 
 Run from the repo root:
     python -m unittest discover -s tests -v
@@ -91,6 +92,15 @@ class RowsTest(unittest.TestCase):
         self.assertEqual(ar.system_of(large, "components"), "F")
         self.assertEqual(ar.system_of("m/small", "full"), "D")
         self.assertEqual(ar.system_of("qwen/qwen3.5-9b#reasoning-off", "none"), "B")
+        self.assertEqual(ar.system_of("m/small", "risk"), "G")
+        self.assertEqual(ar.system_of("m/small", "heuristics_b"), "B+H")
+        self.assertEqual(ar.system_of("m/small", "heuristics_c"), "C+H")
+        # Every extra condition the runner knows has its system, and no large model answers one.
+        import run_trial as rt  # on the path since build_all_replies put the study folder there
+
+        self.assertEqual(set(ar.s2.EXTRA_SYSTEMS), set(rt.EXTRA_CONDITIONS))
+        with self.assertRaises(ValueError):
+            ar.system_of(large, "risk")
 
     def test_qwen_s_openrouter_rows_get_their_own_run_name(self):
         (row,) = self.rows([record(model=ar.s2.QWEN)], run_file="trial_200.jsonl")
@@ -143,18 +153,17 @@ class CommittedFilesTest(unittest.TestCase):
         }
         named = (
             {f for f, _, _ in ar.RUNS}
+            | {f for f, _, _ in ar.RUNS_G_H}
             | set(ar.COPIED_INTO)
             | ar.NOT_REPLIES
-            | ar.G_PENDING
-            | ar.HEURISTICS_PENDING
         )
-        self.assertLessEqual(found, named)
-        # Every file named is there, except the Colab files still to come.
+        self.assertEqual(found, named)
+        # The second file's runs are exactly G's and the heuristics trials' files.
         self.assertEqual(
-            named - found,
-            {n for n in ar.HEURISTICS_PENDING if n.endswith("_qwen_colab.jsonl")}
-            - found,
+            {f for f, _, _ in ar.RUNS_G_H}, ar.G_RUN_FILES | ar.HEURISTICS_RUN_FILES
         )
+        self.assertEqual(len(ar.G_RUN_FILES), 24)
+        self.assertEqual(len(ar.HEURISTICS_RUN_FILES), 16)
 
     def test_the_left_out_files_hold_the_same_calls_as_their_copies(self):
         for old, new in ar.COPIED_INTO.items():
@@ -177,17 +186,51 @@ class CommittedFilesTest(unittest.TestCase):
         self.assertEqual(len(old), ar.s2.STUDY_PLAYS)
         self.assertEqual({k: new[k] for k in old}, old)
 
-    def test_the_committed_csv_and_counts_are_what_the_build_gives(self):
-        rows, records = ar.build()
+    def test_the_committed_csv_files_and_counts_are_what_the_build_gives(self):
+        rows, records, rows_g_h, records_g_h = ar.build_both()
         ar.check(rows)
-        text = io.StringIO(newline="")
-        w = csv.DictWriter(text, fieldnames=ar.FIELDS)
-        w.writeheader()
-        w.writerows(rows)
-        self.assertEqual(text.getvalue(), ar.OUT_CSV.read_bytes().decode("utf-8"))
+        for got, path in ((rows, ar.OUT_CSV), (rows_g_h, ar.OUT_CSV_G_H)):
+            text = io.StringIO(newline="")
+            w = csv.DictWriter(text, fieldnames=ar.FIELDS)
+            w.writeheader()
+            w.writerows(got)
+            self.assertEqual(text.getvalue(), path.read_bytes().decode("utf-8"), path.name)
         self.assertEqual(
-            ar.report(rows, records), ar.OUT_MD.read_text(encoding="utf-8")
+            ar.report(rows, records, rows_g_h, records_g_h),
+            ar.OUT_MD.read_text(encoding="utf-8"),
         )
+        # The second file holds systems G, B+H and C+H only, and no row of the first.
+        self.assertEqual({r["system"] for r in rows_g_h}, {"G", "B+H", "C+H"})
+        self.assertFalse({r["system"] for r in rows} & {"G", "B+H", "C+H"})
+        # Qwen 2.5 7B's heuristics run on Colab: all 4,512 calls valid (study log entry 59).
+        colab = [r for r in rows_g_h if r["run_file"].startswith("trial_heuristics_")
+                 and r["run_file"].endswith("_qwen_colab.jsonl")]
+        self.assertEqual((len(colab), sum(r["outcome"] == "ok" for r in colab)), (4512, 4512))
+
+    def test_the_second_file_s_rows_are_what_the_g_and_heuristics_scorers_read(self):
+        """The first file is checked against the scorers' CSV files; G's and the heuristics
+        trials' scorers write none, so this compares the rows with what their loader gives."""
+        from collections import Counter
+
+        sys.path.insert(0, str(ar.STUDY / "real_mix"))
+        import score_real_mix as srm
+
+        def cell(v):
+            return ar.as_text(v)
+
+        rows_g_h, _ = ar.build(ar.RUNS_G_H)
+        ours = Counter(
+            (r["model_id"], r["case_id"], r["condition"], cell(r["seed"]), r["outcome"],
+             cell(r["chosen"]), cell(r["win_prob_given_up_pp"]))
+            for r in rows_g_h
+        )
+        theirs = Counter()
+        for run_file, plays_name, _ in ar.RUNS_G_H:
+            key = ar.st.load_key(ar.KEYS[plays_name])
+            for s in srm.load_files([run_file], key):
+                theirs[(s["model_id"], s["case_id"], s["condition"], cell(s["seed"]),
+                        s["outcome"], cell(s["chosen"]), cell(s["deficit_pp"]))] += 1
+        self.assertEqual(ours, theirs)
 
 
 if __name__ == "__main__":

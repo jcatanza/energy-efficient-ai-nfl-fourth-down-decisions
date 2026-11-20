@@ -36,7 +36,7 @@ PAGE = STUDY / "results" / "system_g_scores.md"
 class GFileTests(unittest.TestCase):
     def test_the_all_replies_list_names_the_files_the_scorer_reads(self):
         read = {name for names in g.G_FILES.values() for name in names}
-        self.assertEqual(read, ar.G_PENDING)
+        self.assertEqual(read, ar.G_RUN_FILES)
 
     def test_g_is_planned_for_the_ten_models_of_systems_b_to_d(self):
         models = g.g_models()

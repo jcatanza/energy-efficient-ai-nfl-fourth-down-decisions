@@ -1,9 +1,14 @@
-"""Gather every model reply of the NFL fourth-down study into one CSV file.
+"""Gather every model reply of the NFL fourth-down study into two CSV files.
 
 Lu Zhu asked on 13 November 2026 for the raw results of the experiments in one CSV file. This
 script writes results/all_replies.csv, with one row per model call from every run file a scorer
 reads, and results/all_replies_runs.md, which counts each run's rows. all_replies/README.md
 says what each column holds.
+
+System G's replies and the heuristics trials' replies go in a second file with the same
+columns, results/all_replies_g_heuristics.csv. One file would be about 70 MB, over the 50 MB at
+which GitHub warns, so Joseph Catanzarite chose two files on 20 November 2026. The first file
+keeps systems B to F, unchanged.
 
 Each row takes the last record written for its call, as the scorers do: a repeated call leaves
 its earlier failed record in the run file, and those earlier records are not rows here. Each
@@ -39,6 +44,7 @@ import score_200 as s2  # noqa: E402
 
 RESULTS = STUDY / "results"
 OUT_CSV = RESULTS / "all_replies.csv"
+OUT_CSV_G_H = RESULTS / "all_replies_g_heuristics.csv"
 OUT_MD = RESULTS / "all_replies_runs.md"
 STUDY_50, TEST_200, BETWEEN_100 = (
     "50 study plays",
@@ -77,33 +83,40 @@ NOT_REPLIES = {
     "nli.jsonl",
     "date_test.jsonl",
 }
-# System G's run files (condition "risk", study log entries 46, 48 and 53): the seven OpenRouter
-# models', Qwen 2.5 7B's from Colab (ending in _qwen_colab) and Qwen3.5-9B's (ending in _qwen).
-# Every G run is in. The files are not in RUNS yet: they join it, and so the table of all
-# replies and the repeated-reason count, in a change of their own (open item 24). Until then
-# real_mix/score_system_g.py alone reads them.
-G_PENDING = {
-    f"trial_g_{plays}_{order}{host}.jsonl"
-    for plays, orders in (
-        ("200", ("usual", "reversed", "rotation2", "rotation3")),
-        ("between", ("usual", "reordered", "rotation2", "rotation3")),
+# The rows of the second file, results/all_replies_g_heuristics.csv: system G's run files
+# (condition "risk", study log entries 46, 48 and 53) and the heuristics trials' (conditions
+# heuristics_b and heuristics_c, entries 54, 56 and 59). The OpenRouter models share one file per
+# part; Qwen 2.5 7B's files from Colab end in _qwen_colab, and Qwen3.5-9B's G files, with its
+# reasoning on and off, end in _qwen. The reversed file of the 200 holds only the two-action
+# plays, which is all that order needs.
+G_H_ORDERS = {
+    "usual": "usual order",
+    "reversed": "actions in reverse order",
+    "reordered": "actions in reverse order",
+    "rotation2": "actions in rotation 2",
+    "rotation3": "actions in rotation 3",
+}
+G_H_HOSTS = {"": "", "_qwen_colab": ", Qwen 2.5 7B on Colab", "_qwen": ", Qwen3.5-9B"}
+G_H_TRIALS = (
+    ("g", "System G", ("", "_qwen_colab", "_qwen")),
+    ("heuristics", "Heuristics trials", ("", "_qwen_colab")),
+)
+RUNS_G_H = tuple(
+    (
+        f"trial_{trial}_{plays}_{order}{host}.jsonl",
+        plays_name,
+        f"{trial_name}, {G_H_ORDERS[order]}{G_H_HOSTS[host]}",
+    )
+    for trial, trial_name, hosts in G_H_TRIALS
+    for plays, plays_name, orders in (
+        ("200", TEST_200, ("usual", "reversed", "rotation2", "rotation3")),
+        ("between", BETWEEN_100, ("usual", "reordered", "rotation2", "rotation3")),
     )
     for order in orders
-    for host in ("", "_qwen_colab", "_qwen")
-}
-# The heuristics trials' run files (conditions heuristics_b and heuristics_c, study log entries 54
-# and 56): the eight OpenRouter models' replies, one file per part, and Qwen 2.5 7B's from Colab
-# (ending in _qwen_colab) once its run is in. Like G's files, they join RUNS in a change of their
-# own; until then real_mix/score_heuristics.py alone reads them.
-HEURISTICS_PENDING = {
-    f"trial_heuristics_{plays}_{order}{host}.jsonl"
-    for plays, orders in (
-        ("200", ("usual", "reversed", "rotation2", "rotation3")),
-        ("between", ("usual", "reordered", "rotation2", "rotation3")),
-    )
-    for order in orders
-    for host in ("", "_qwen_colab")
-}
+    for host in hosts
+)
+G_RUN_FILES = {f for f, _, _ in RUNS_G_H if f.startswith("trial_g_")}
+HEURISTICS_RUN_FILES = {f for f, _, _ in RUNS_G_H if f.startswith("trial_heuristics_")}
 RUNS = (
     ("trial_reason_first.jsonl", STUDY_50, "Reason before choice"),
     ("trial_large_pilot.jsonl", STUDY_50, "Large models, pilot"),
@@ -342,9 +355,7 @@ SCORED = {
 }
 
 
-def system_of(model_id, condition):
-    """The system letter: E and F for the large models, B, C and D for the rest."""
-    return s2.SYSTEM["large" if model_id in s2.LARGE else "small"][condition]
+system_of = s2.system_of  # E and F for the large models; B, C, D, G, B+H and C+H for the rest
 
 
 def load_plays(path):
@@ -394,18 +405,31 @@ def count_records(run_file):
         return sum(1 for line in f if line.strip())
 
 
-def build():
+def build(runs=RUNS):
     """Every run's rows, and for each run file the count of records it holds."""
     keys = {path: load_plays(path) for path in set(KEYS.values())}
     rows, records = [], {}
-    for run_file, plays_name, run_name in RUNS:
+    for run_file, plays_name, run_name in runs:
         rows += rows_of_run(run_file, plays_name, run_name, *keys[KEYS[plays_name]])
         records[run_file] = count_records(run_file)
+    stop_if_twice(rows)
+    return rows, records
+
+
+def stop_if_twice(rows):
+    """Stop the build if any call appears twice among the rows."""
     seen = Counter(call_of(r) for r in rows)
     twice = [c for c, n in seen.items() if n > 1]
     if twice:
         raise ValueError(f"{len(twice)} calls appear twice, for example {twice[0]}")
-    return rows, records
+
+
+def build_both():
+    """The rows and record counts of both files. A call may not appear in both."""
+    rows, records = build(RUNS)
+    rows_g_h, records_g_h = build(RUNS_G_H)
+    stop_if_twice(rows + rows_g_h)
+    return rows, records, rows_g_h, records_g_h
 
 
 def call_of(row):
@@ -481,15 +505,9 @@ def check(rows):
         raise ValueError("the rows disagree with the scorers:\n" + "\n".join(problems))
 
 
-def report(rows, records):
-    """The Markdown count of each run's rows."""
+def run_table(rows):
+    """The Markdown table of each run's rows, in the order the runs are read."""
     out = [
-        "# Every model reply of the study, by run",
-        "",
-        "Written by `all_replies/build_all_replies.py`. `results/all_replies.csv` holds one row "
-        "per call; `all_replies/README.md` says what each column holds.",
-        "A valid reply is one whose outcome is `ok`.",
-        "",
         "| Plays | Run | Run file | Models | Plays asked | Rows (calls) | Valid replies |",
         "|---|---|---|---|---|---|---|",
     ]
@@ -502,23 +520,50 @@ def report(rows, records):
             f"| {len({r['case_id'] for r in g})} | {len(g):,} "
             f"| {sum(r['outcome'] == 'ok' for r in g):,} |"
         )
+    return out
+
+
+def totals(rows, records, n_files):
+    """The lines that sum up one file's rows: rows, outcomes and the earlier records left out."""
     valid = sum(r["outcome"] == "ok" for r in rows)
     outcomes = Counter(r["outcome"] for r in rows)
     calls = Counter(r["run_file"] for r in rows)
     left_out = {f: n - calls[f] for f, n in records.items() if n > calls[f]}
-    out += [
+    out = [
         "",
-        f"In all: {len(rows):,} rows from {len(RUNS)} run files, {valid:,} of them valid "
+        f"In all: {len(rows):,} rows from {n_files} run files, {valid:,} of them valid "
         f"replies, from {len({r['model_id'] for r in rows})} model names.",
         "",
         "Outcomes: "
         + ", ".join(f"`{k}` {v:,}" for k, v in sorted(outcomes.items()))
         + ".",
+    ]
+    if left_out:
+        out += [
+            "",
+            "A repeated call leaves its earlier failed attempt in the run file. These earlier "
+            f"records are not rows: {sum(left_out.values()):,} in all, in "
+            + ", ".join(f"`{f}` ({n:,})" for f, n in left_out.items())
+            + ".",
+        ]
+    return out
+
+
+def report(rows, records, rows_g_h, records_g_h):
+    """The Markdown count of each run's rows, for both files."""
+    out = [
+        "# Every model reply of the study, by run",
         "",
-        "A repeated call leaves its earlier failed attempt in the run file. These earlier "
-        f"records are not rows: {sum(left_out.values()):,} in all, in "
-        + ", ".join(f"`{f}` ({n:,})" for f, n in left_out.items())
-        + ".",
+        "Written by `all_replies/build_all_replies.py`. `results/all_replies.csv` holds one row "
+        "per call of systems B to F, and `results/all_replies_g_heuristics.csv` one row per call "
+        "of system G and the heuristics trials; `all_replies/README.md` says what each column "
+        "holds.",
+        "A valid reply is one whose outcome is `ok`.",
+        "",
+        "## Systems B to F: results/all_replies.csv",
+        "",
+        *run_table(rows),
+        *totals(rows, records, len(RUNS)),
         "",
         "Two run files are not read, because each of their calls is already a row: "
         + "; ".join(
@@ -526,6 +571,11 @@ def report(rows, records):
             for old, new in COPIED_INTO.items()
         )
         + ".",
+        "",
+        "## System G and the heuristics trials: results/all_replies_g_heuristics.csv",
+        "",
+        *run_table(rows_g_h),
+        *totals(rows_g_h, records_g_h, len(RUNS_G_H)),
     ]
     return "\n".join(out) + "\n"
 
@@ -538,11 +588,15 @@ def write_csv(rows, path):
 
 
 def main():
-    rows, records = build()
+    rows, records, rows_g_h, records_g_h = build_both()
     check(rows)
     write_csv(rows, OUT_CSV)
-    OUT_MD.write_text(report(rows, records), encoding="utf-8")
-    print(f"wrote {len(rows):,} rows to {OUT_CSV} and the counts to {OUT_MD}")
+    write_csv(rows_g_h, OUT_CSV_G_H)
+    OUT_MD.write_text(report(rows, records, rows_g_h, records_g_h), encoding="utf-8")
+    print(
+        f"wrote {len(rows):,} rows to {OUT_CSV}, {len(rows_g_h):,} rows to {OUT_CSV_G_H} "
+        f"and the counts to {OUT_MD}"
+    )
 
 
 if __name__ == "__main__":

@@ -37,7 +37,7 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-20-2026-rev02"  # the UTC date, month first, and the revision
+REVISION = "11-20-2026-rev03"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
 DATE_TEXT = "20 November 2026"  # the same UTC date as REVISION, written out
@@ -179,7 +179,8 @@ PAGES = {
         "section": f"{RESULTS}: the checks of the reasons; full tables, {APPENDICES}",
         "writer": "reasons/repeated.py --plays between",
         "holds": "Reasons repeated word for word on different plays, exact and with numbers "
-        "masked, with the retired models left out.",
+        "masked, in every system from B to F, G and the two heuristics trials, with the retired "
+        "models left out; the last table counts each system on its own.",
     },
     "judge_200_scores.md": {
         "status": "Current",
@@ -283,8 +284,9 @@ PAGES = {
         "plays": "Every run of the study",
         "section": f"{APPENDICES}: the data",
         "writer": "all_replies/build_all_replies.py",
-        "holds": "Every model reply of the study, by run; results/all_replies.csv holds one "
-        "row per call. System G's and the heuristics trials' replies join it later.",
+        "holds": "Every model reply of the study, by run, one row per call in two files: "
+        "results/all_replies.csv for systems B to F, and results/all_replies_g_heuristics.csv "
+        "for system G and the two heuristics trials.",
     },
     "reason_first_scores.md": {
         "status": "Current",

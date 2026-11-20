@@ -63,7 +63,7 @@ class PlanTests(unittest.TestCase):
 
     def test_the_all_replies_list_names_the_files_the_scorer_reads(self):
         read = {name for names in h.FILES.values() for name in names}
-        self.assertEqual(read, ar.HEURISTICS_PENDING)
+        self.assertEqual(read, ar.HEURISTICS_RUN_FILES)
         self.assertEqual(
             {n for names in h.OPENROUTER_FILES.values() for n in names}, set(PART_CALLS)
         )

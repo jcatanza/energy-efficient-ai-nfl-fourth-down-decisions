@@ -97,13 +97,13 @@ class QwenNotebookTests(unittest.TestCase):
         sys.path.insert(0, str(NFL / "all_replies"))
         import build_all_replies as ar
 
-        colab = {n for n in ar.G_PENDING if n.endswith("_qwen_colab.jsonl")}
+        colab = {n for n in ar.G_RUN_FILES if n.endswith("_qwen_colab.jsonl")}
         self.assertEqual({p[2] for p in parts}, colab)
         names = {p[2].replace("_qwen_colab", "") for p in parts}
         # Qwen3.5-9B's OpenRouter G files add "_qwen" to the same names (study log entry 53).
         qwen35 = {n.replace(".jsonl", "_qwen.jsonl") for n in names}
-        self.assertLessEqual(qwen35, ar.G_PENDING)
-        self.assertEqual(names, ar.G_PENDING - colab - qwen35)
+        self.assertLessEqual(qwen35, ar.G_RUN_FILES)
+        self.assertEqual(names, ar.G_RUN_FILES - colab - qwen35)
 
     def test_the_heuristics_run_set_matches_the_case_files_and_openrouter(self):
         import json
@@ -136,7 +136,7 @@ class QwenNotebookTests(unittest.TestCase):
         sys.path.insert(0, str(NFL / "all_replies"))
         import build_all_replies as ar
 
-        colab = {n for n in ar.HEURISTICS_PENDING if n.endswith("_qwen_colab.jsonl")}
+        colab = {n for n in ar.HEURISTICS_RUN_FILES if n.endswith("_qwen_colab.jsonl")}
         self.assertEqual({p[2] for p in parts}, colab)
 
     def test_only_the_g_and_heuristics_run_sets_name_their_systems(self):

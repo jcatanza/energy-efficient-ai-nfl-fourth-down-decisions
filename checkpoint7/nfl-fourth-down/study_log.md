@@ -53,6 +53,19 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 20 November 2026
 
+### 62. Invalid replies counted as the worst action: one of Table 4's 35 verdicts changes
+
+[`real_mix/invalid_as_worst.py`](real_mix/invalid_as_worst.py) writes [`results/invalid_as_worst.md`](results/invalid_as_worst.md). It is the second step of the plan for the methodology's gaps, which Joseph Catanzarite approved on 19 November.
+
+- **Why.** Table 4 averages valid replies only, so an empty or malformed reply is left out. A reviewer may ask whether that choice flatters a model that often fails to answer.
+- **How.** The script takes Table 4's own scored replies and gives each invalid one the win probability that its play's worst offered action gives up. Say a play offers a try for a first down (0 points given up), a field goal (1.8) and a punt (4.0): an empty reply there scores 4.0. Table 4's own code then rebuilds its 35 rows and their Holm adjustment.
+- **559 invalid replies lie behind Table 4,** out of 74,646: 254 empty and 305 not JSON.
+- **One verdict changes.** Qwen3.5-9B with its reasoning on, in system B, rises from 0.73 (0.61 to 0.85) to 1.11 (0.97 to 1.26) points and is no longer reliable after Holm. Only 2,081 of its 2,256 replies there are valid (92.2%), the lowest share of any row.
+- **The next largest rises change no verdict.** Qwen3.5-9B rises by 0.14 with its reasoning on in system C (0.58 to 0.72) and with its reasoning off in system D (0.03 to 0.17). With its reasoning off it rises by 0.11 in C (0.55 to 0.66). Llama 3.1 8B rises by 0.08 or 0.09 in each of B, C and D. The figures of 24 of the 35 rows do not change.
+- **System H cannot change.** It has one value per play and no reply. It stays in the Holm count, so the count is Table 4's 35.
+- **Table 4 itself is unchanged.** The page sets the rebuilt rows beside it. A test checks that the page's "as it stands" figures and verdicts equal the committed Table 4.
+- **The results index is rebuilt as revision 4:** 47 pages and 155 tables, 38 of them with a CSV file.
+
 ### 61. System G's and the heuristics trials' replies join the table of all replies and the repeated-reason count
 
 [`all_replies/build_all_replies.py`](all_replies/build_all_replies.py) and [`reasons/repeated.py`](reasons/repeated.py) now read the run files of system G and of the two heuristics trials. This closes open items 24 and 27.

@@ -37,7 +37,7 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-20-2026-rev03"  # the UTC date, month first, and the revision
+REVISION = "11-20-2026-rev04"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
 DATE_TEXT = "20 November 2026"  # the same UTC date as REVISION, written out
@@ -70,6 +70,15 @@ PAGES = {
         "holds": "Each model+system's win probability given up, re-averaged to the real mix "
         "of 2026 plays, and Table 4, the reliability test that counts: 35 rows under one "
         "Holm count.",
+    },
+    "invalid_as_worst.md": {
+        "status": "Current",
+        "plays": P300,
+        "section": f"{METHOD}: invalid replies; {RESULTS}: Table 4",
+        "writer": "real_mix/invalid_as_worst.py",
+        "holds": "Table 4's 35 rows rebuilt with each invalid reply counted as its play's worst "
+        "action, beside Table 4 as it stands, with the share of valid replies behind each row "
+        "and whether its verdict changes.",
     },
     "table4_checks.md": {
         "status": "Current",

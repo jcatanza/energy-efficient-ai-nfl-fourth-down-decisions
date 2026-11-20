@@ -30,7 +30,8 @@ class CommittedCsvFilesTest(unittest.TestCase):
         files = expected_files()
         # 35 since 15 November 2026: real_mix_scores.md gained Table 4, the reliability test that counts.
         # 37 since 19 November 2026: trees_table4.md adds its two tables (settings and figures).
-        self.assertEqual(len(files), 37)
+        # 38 since 20 November 2026: invalid_as_worst.md adds its one table (the rows).
+        self.assertEqual(len(files), 38)
         for name, text in files.items():
             path = tc.TABLES / name
             self.assertTrue(path.exists(), name)

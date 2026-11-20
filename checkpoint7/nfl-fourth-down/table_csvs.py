@@ -47,6 +47,7 @@ PAGES = {
     "real_mix_scores.md": "real_mix/score_real_mix.py",
     "tev1_scores.md": "colab/score_tev1.py",
     "trees_table4.md": "ml_baseline/score_trees_table4.py",
+    "invalid_as_worst.md": "real_mix/invalid_as_worst.py",
 }
 
 # One script, one page: the CSV names and the clean-up of old files rely on it.

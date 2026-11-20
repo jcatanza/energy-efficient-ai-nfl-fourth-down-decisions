@@ -89,6 +89,31 @@ class TrialFileTests(unittest.TestCase):
             conds = {r["condition"] for r in latest.values()}
             self.assertEqual(conds, {"heuristics_b", "heuristics_c"}, name)
 
+    def test_qwen_on_colab_has_every_call_and_every_reply_is_valid(self):
+        """Study log entry 59: 4,512 calls at commit ac677bc, every one valid."""
+        total = 0
+        for name, calls in PART_CALLS.items():
+            path = ar.RESULTS / name.replace(".jsonl", f"{h.COLAB_SUFFIX}.jsonl")
+            latest = {}
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    latest[rt.job_key(r)] = r
+            recs = list(latest.values())
+            self.assertEqual(len(recs), calls, path.name)
+            self.assertEqual(
+                {r["model_id"] for r in recs}, {"qwen/qwen-2.5-7b-instruct"}, path.name
+            )
+            self.assertEqual({r["outcome"] for r in recs}, {"ok"}, path.name)
+            self.assertEqual(
+                {r["condition"] for r in recs}, {"heuristics_b", "heuristics_c"}, path.name
+            )
+            self.assertEqual(
+                {r["code_version"]["commit"][:7] for r in recs}, {"ac677bc"}, path.name
+            )
+            total += len(recs)
+        self.assertEqual(total, 4512)
+
 
 class SystemHChoiceTests(unittest.TestCase):
     def test_system_h_takes_an_offered_action_whose_deficit_is_its_value(self):
@@ -161,9 +186,18 @@ class CommittedFiguresTests(unittest.TestCase):
             "System H itself gives up **0.22 (0.13 to 0.32)** on the same 300 plays",
             "| Granite 4.2 8B | -0.82 (-1.00 to -0.65) | p < 0.001 | yes (p < 0.002) |",
             "| Gemma 3 4B | +0.41 (+0.26 to +0.56) | p < 0.001 | yes (p < 0.002) |",
-            "| gpt-oss-20b | +0.03 (+0.01 to +0.06) | p = 0.008 | yes (p = 0.042) |",
-            "| Gemma 4 26B A4B | +0.00 (-0.07 to +0.08) | p = 0.999 | no (p = 1.000) |",
-            "Models still to come: Qwen 2.5 7B.",
+            # Study log entry 59: Qwen 2.5 7B is in, so no test enters a count at p = 1.
+            "| gpt-oss-20b | +0.03 (+0.01 to +0.06) | p = 0.008 | yes (p = 0.034) |",
+            "| Gemma 4 26B A4B | +0.00 (-0.07 to +0.08) | p = 0.999 | no (p = 0.999) |",
+            "| Llama 3.1 8B | -0.18 (-0.33 to -0.02) | p = 0.028 | no (p = 0.085) |",
+            "| Qwen 2.5 7B | 2.57 (2.40 to 2.76) | **0.74 (0.58 to 0.91)** | 0 | yes (p = 0.002) "
+            "| yes (p = 0.007) | 1,552 of 2,256 (68.8%) |",
+            "| Qwen 2.5 7B | -1.84 (-2.02 to -1.65) | p < 0.001 | yes (p < 0.002) |",
+            "| Qwen 2.5 7B | +0.52 (+0.34 to +0.70) | p < 0.001 | yes (p < 0.002) |",
+            "| Qwen 2.5 7B | 0.91 (0.74 to 1.07) | **0.38 (0.28 to 0.48)** | 0 | yes (p < 0.001) "
+            "| yes (p < 0.001) | 1,814 of 2,256 (80.4%) |",
+            "| Qwen 2.5 7B | -0.53 (-0.71 to -0.34) | p < 0.001 | yes (p < 0.002) |",
+            "Every model is in, so no test enters a count at p = 1.",
         ):
             self.assertIn(line, text)
 

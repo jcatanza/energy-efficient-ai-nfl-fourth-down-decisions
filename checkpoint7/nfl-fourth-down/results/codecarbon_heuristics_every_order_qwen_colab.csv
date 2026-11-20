@@ -1,0 +1,2 @@
+timestamp,duration,energy_consumed,gpu_energy,cpu_energy,ram_energy,gpu_power,cpu_power,ram_power,gpu_model,cpu_model,tracking_mode,codecarbon_version
+2026-11-19T12:20:39,327.11158173299987,0.028586169017441224,0.024709367267478,0.00043951318458984844,0.003437288565373344,272.2963722476365,4.839657686078356,38.0,1 x NVIDIA A100-SXM4-40GB,Intel(R) Xeon(R) CPU @ 2.20GHz,machine,3.3.2

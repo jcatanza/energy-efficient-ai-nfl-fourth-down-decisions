@@ -1,0 +1,4 @@
+Inputs,Benchmark,"Plain mean, 200 test plays","Plain mean, 100 between plays","Re-averaged, close and clear (figure)","Re-averaged, close and clear (range low)","Re-averaged, close and clear (range high)",Re-averaged with between plays (figure),Re-averaged with between plays (range low),Re-averaged with between plays (range high),Whole range under 1.0,"Best action chosen, between plays","Best action chosen, 300 plays"
+System B inputs,Gradient-boosted trees,0.09,0.07,0.09,0.06,0.13,0.07,0.04,0.11,yes,98%,92%
+System C inputs,Gradient-boosted trees,0.08,0.09,0.11,0.06,0.16,0.09,0.05,0.14,yes,97%,92%
+Game situation,System H (the six heuristics),0.26,0.21,0.22,0.11,0.36,0.22,0.13,0.32,yes,-,-

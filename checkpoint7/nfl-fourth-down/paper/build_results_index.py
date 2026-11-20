@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-19-2026-rev01"  # the UTC date, month first, and the revision
+REVISION = "11-20-2026-rev02"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "19 November 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "20 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude Sonnet as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -142,6 +142,15 @@ PAGES = {
         "writer": "ml_baseline/ml_baseline.py",
         "holds": "Logistic regression and gradient-boosted trees as a trained baseline: their "
         "training plays, settings and scores.",
+    },
+    "trees_table4.md": {
+        "status": "Current",
+        "plays": "Trained on 3,355 plays of 2025; scored on the 200 test plays and the 100 "
+        "between plays",
+        "section": f"{RESULTS}: the baselines",
+        "writer": "ml_baseline/score_trees_table4.py",
+        "holds": "The gradient-boosted trees, a benchmark that joins no Holm count, re-averaged "
+        "on Table 4's 300 plays with system B's and system C's inputs, beside System H.",
     },
     "ml_baseline_time.md": {
         "status": "Current",

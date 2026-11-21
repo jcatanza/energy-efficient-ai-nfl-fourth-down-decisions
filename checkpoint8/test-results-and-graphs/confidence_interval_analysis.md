@@ -1,18 +1,22 @@
-# Paired uncertainty analysis with fixed play-category weights
+# Confidence intervals for comparisons against Test A
 
-`confidence_interval_analysis.csv` reports one row per model, comparison, and resampling
-method: ten models × C-B/G-B/G-C × game/play = 60 rows. Input is `differences_analysis.csv`.
-No new LLM calls are made, and input files are unchanged. All effect sizes and interval
-bounds are in win-probability **percentage points**; negative favors C/G.
+Only B-A, C-A, D-A and E-A are tested. Negative values favor B/C/D/E over A. The notebook
+plots A-B, A-C, A-D and A-E by reversing estimates and interval endpoints, so positive
+means improvement. A-A is the zero reference, not an extra hypothesis test. No comparisons
+against B/C/D are performed, and F and large baselines are excluded.
 
-Rebuild:
+There are **38 available model/comparison pairs and 76 results** across game- and play-level
+resampling. The full grid has 80 slots, but reasoning-on Qwen's D/E comparisons are missing
+(two pairs × two methods), not zero-valued. The single Holm family covers all 76 reported
+results. `planned_result_slots` records 80, while `holm_family_size` records 76.
 
 ```sh
-python3 checkpoint8/confidence_interval_analysis.py
+python3 checkpoint8/test-results-and-graphs/confidence_interval_analysis.py
 ```
 
-Default: 100,000 accepted resamples per result, with deterministic seeds saved in the CSV.
-The environment requires pandas and numpy. Sampling is batched to limit memory usage.
+Each result uses 100,000 accepted resamples and reproducible seeds. The retained point
+estimates, ordinary 95% intervals and raw p-values are unchanged from the broader analysis.
+Holm-adjusted p-values and Bonferroni intervals are recomputed for the smaller family.
 
 ## Fixed-mix estimand
 
@@ -43,32 +47,19 @@ Different models/comparisons can consequently use different subsets of plays.
 These analyze game/play sampling uncertainty conditional on the observed model replies.
 They do not resample repeated LLM calls or add uncertainty about nfl4th's reference itself.
 
-## Confidence intervals and testing
+## Intervals and significance
 
-- `ci95_lower_pp` / `ci95_upper_pp`: ordinary, pointwise 95% **basic bootstrap** intervals.
-  If theta is the observed fixed-mix difference and q are bootstrap quantiles, bounds are
-  `[2*theta - q(.975), 2*theta - q(.025)]`. These are not Holm-adjusted intervals.
-- `p_value_bootstrap`: approximate two-sided, equal-tail null-centered bootstrap p-value.
-  The null distribution is the bootstrap estimates minus theta; compare theta against it.
-  The smaller tail count gets a plus-one correction and is doubled, capped at 1. Thus
-  the minimum reported raw p-value is 2/100001, not zero. Very small p-values have limited
-  Monte Carlo resolution; `bootstrap_null_tail_count` makes this visible.
-- `p_value_holm`: Holm step-down adjustment over **all 60 reported results**, combining both
-  resampling methods to avoid selecting whichever gives significance. `significant_holm_0_05`
-  indicates the adjusted p-value is below .05. This is a conservative exploratory family,
-  distinct from checkpoint7's pre-existing families and methods.
+- `ci95_lower_pp` / `ci95_upper_pp`: pointwise 95% basic-bootstrap intervals, not Holm-adjusted.
+- `p_value_bootstrap`: approximate two-sided equal-tail null-centered bootstrap test, with
+  a plus-one correction. The smallest raw p is 2/100001; tail counts are recorded.
+- `p_value_holm`: Holm adjustment across the 76 available results. `significant_holm_0_05`
+  requires adjusted p < .05. Correlation among comparisons does not invalidate Holm itself.
 - `simultaneous_ci_lower_pp` / `simultaneous_ci_upper_pp`: conservative nominal 95%
-  familywise **Bonferroni** intervals, using basic-bootstrap individual confidence
-  `1 - .05/60 = .9991666667`. These are explicitly NOT called Holm intervals. Holm adjusts
-  p-values; naively changing interval levels using their observed Holm rank does not produce
-  valid simultaneous intervals. Bonferroni intervals can include zero even when Holm rejects.
+  Bonferroni familywise basic-bootstrap intervals, using individual confidence 1-.05/76.
+  These are not Holm intervals; about 33 draws fall in each extreme tail at 100,000 resamples.
+  Their Monte Carlo precision is lower than that of pointwise intervals.
 
-Both bootstrap p-values and intervals are approximations, not exact finite-sample guarantees.
-The simultaneous bounds use tail probabilities .0004167/.9995833, corresponding to about
-42 bootstrap draws per extreme tail with 100,000 draws, so they are less Monte Carlo stable
-than the pointwise intervals. More resamples can be requested with `--resamples` if needed.
-Statistical significance is not a measure of practical effect size.
-
-Method references: [R p.adjust documentation](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html)
-describes Holm familywise p-value adjustment; [R boot.ci documentation](https://stat.ethz.ch/R-manual/R-devel/library/boot/html/boot.ci.html)
-distinguishes basic, percentile, and other bootstrap interval methods.
+Bootstrap inference is approximate. A pointwise interval can exclude zero without passing
+Holm, and Bonferroni intervals can include zero even when Holm rejects. The analysis assesses
+sampled games/plays conditional on observed valid replies; it does not resample LLM calls or
+model uncertainty in nfl4th. Significant differences need not be practically large.

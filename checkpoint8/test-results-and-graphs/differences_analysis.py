@@ -6,9 +6,10 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "test-results-and-graphs/model_performance.csv"
+SOURCE = HERE / "model_performance.csv"
 OUTPUT = HERE / "differences_analysis.csv"
-SCENARIOS = ("B", "C", "G")
+SCENARIOS = ("A", "B", "C", "D", "E")
+COMPARISONS = {f"{test}-A": (test, "A") for test in SCENARIOS if test != "A"}
 REQUIRED = {2: {"usual", "reversed"}, 3: {"usual", "rotation_2", "rotation_3"}}
 
 
@@ -76,7 +77,7 @@ def build():
     # Colab's usual-only run). Do not require all scenarios: retain independently usable pairs.
     excluded = int(output[[f"{s}_loss_pp" for s in SCENARIOS]].isna().all(axis=1).sum())
     output = output.loc[output[[f"{s}_loss_pp" for s in SCENARIOS]].notna().any(axis=1)].copy()
-    for comparison, treatment, baseline in [("C-B", "C", "B"), ("G-B", "G", "B"), ("G-C", "G", "C")]:
+    for comparison, (treatment, baseline) in COMPARISONS.items():
         output[comparison] = output[f"{treatment}_loss_pp"] - output[f"{baseline}_loss_pp"]
         expected_valid = output[f"{treatment}_complete"] & output[f"{baseline}_complete"]
         assert output[comparison].notna().equals(expected_valid)
@@ -87,12 +88,12 @@ def build():
     output.to_csv(temporary, index=False, encoding="utf-8-sig", na_rep="", float_format="%.12g")
     restored = pd.read_csv(temporary, encoding="utf-8-sig")
     assert len(restored) == len(output)
-    for column in ["C-B", "G-B", "G-C"]:
+    for column in COMPARISONS:
         assert np.allclose(restored[column], output[column], equal_nan=True)
     temporary.replace(OUTPUT)
     print(json.dumps({"output": str(OUTPUT), "model_play_rows": len(output),
                       "models": output["model_label"].nunique(), "columns": len(output.columns),
-                      "valid_differences": {c: int(output[c].notna().sum()) for c in ["C-B", "G-B", "G-C"]},
+                      "valid_differences": {c: int(output[c].notna().sum()) for c in COMPARISONS},
                       "excluded_without_balanced_scores": excluded}, indent=2))
     return output
 

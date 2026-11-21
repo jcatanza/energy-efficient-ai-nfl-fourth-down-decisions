@@ -15,7 +15,8 @@ def boolean(s):
     return s.astype(str).str.lower().eq("true")
 
 data = df.loc[
-    ~boolean(df["model_retired"])
+    df["scenario"].isin(["A", "B", "C", "F", "Large Models Baseline 1", "Large Models Baseline 2"])
+    & ~boolean(df["model_retired"])
     & ~df["run_file"].str.contains("usual_rerun", regex=False, na=False)
     & ~(df["model_id"].eq("qwen/qwen-2.5-7b-instruct")
         & df["run_file"].eq("trial_200.jsonl"))
@@ -95,9 +96,10 @@ per_play.to_csv(OUT / "position_bias_per_play.csv", index=False)
 B = 10000
 rng = np.random.default_rng(20261116)
 results = []
-# Append G after the original groups to preserve B-D's seeded bootstrap draws.
+# Preserve the historical bootstrap order; only reporting labels change.
 groups = sorted(per_play.groupby(["model", "scenario", "n_actions"]),
-                key=lambda item: (item[0][1] == "G", item[0]))
+                key=lambda item: (item[0][1] == "C", item[0][0],
+                    {"A": "B", "B": "C", "F": "D", "C": "G"}[item[0][1]], item[0][2]))
 for (model, scenario, n), group in groups:
     game_stats = group.groupby("game_id")[METRICS].agg(["sum", "count"])
     sums = np.column_stack([game_stats[(m, "sum")].to_numpy() for m in METRICS])
@@ -115,8 +117,8 @@ for (model, scenario, n), group in groups:
     results.append(row)
 
 summary = pd.DataFrame(results)
-# G is a later, separate experiment. Preserve the existing B-D test family.
-summary["test_family"] = np.where(summary["scenario"].eq("G"), "G", "B-D")
+# Test C is the later experiment. Preserve the original test families.
+summary["test_family"] = np.where(summary["scenario"].eq("C"), "Test C", "Tests A, B, F")
 summary["p_holm_approx"] = np.nan
 for family, group in summary.groupby("test_family"):
     idx = np.argsort(group["p_approx"].to_numpy())
@@ -193,7 +195,7 @@ for (scenario, n), panel in order_summary.groupby(["scenario", "n_actions"]):
         ax.set_ylabel("")
         ax.grid(axis="x", alpha=.2)
     counts = panel.groupby("model")["plays"].first()
-    fig.suptitle(f"Scenario {scenario}, {n} options: matched order comparison\n"
+    fig.suptitle(f"Test {scenario}, {n} options: matched order comparison\n"
                  f"Matched plays per model: {counts.min()}–{counts.max()} (descriptive; valid complete sets only)")
     fig.tight_layout()
     fig.savefig(OUT / f"position_bias_orders_{scenario}_{n}.png", dpi=160, bbox_inches="tight")

@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+from scenario_labels import LEGACY_TO_NEW, LABELS
 ROOT = next(p for p in HERE.parents if (p / "checkpoint7/nfl-fourth-down").is_dir())
 STUDY = ROOT / "checkpoint7" / "nfl-fourth-down"
 sys.path.insert(0, str(STUDY))
@@ -77,6 +78,44 @@ def qwen_g_metadata(results):
     return metadata
 
 
+def qwen_heuristics_metadata(results):
+    """Reported Colab session cost and saved monitor/CodeCarbon data, entry 59."""
+    paths = sorted(results.glob("trial_heuristics_*_qwen_colab.jsonl"))
+    if not paths:
+        return {}
+    sys.path.insert(0, str(STUDY / "colab"))
+    from qwen_colab_run_figures import figures
+
+    measurements = figures(results / "monitor_heuristics_every_order_qwen_colab.csv", paths)
+    rename = {
+        "calls": "calls", "valid replies": "valid_replies", "seconds of calls": "inference_time_s",
+        "idle power (W)": "idle_power_w", "mean power during calls (W)": "mean_power_during_run_w",
+        "energy during calls (Wh)": "energy_wh", "energy above idle (Wh)": "energy_above_idle_wh",
+        "peak card memory (MiB)": "peak_gpu_memory_mib", "peak system memory (MiB)": "peak_system_memory_mib",
+        "tokens in per call": "input_tokens_per_call", "tokens out per call": "output_tokens_per_call",
+        "median latency per call (s)": "latency_median_s",
+    }
+    metadata = {new: measurements.get(old) for old, new in rename.items()}
+    valid = metadata["valid_replies"]
+    metadata.update({
+        "compute_units": 10.65, "cost_usd": 10.65 * .10,
+        "cost_usd_per_valid_decision": 10.65 * .10 / valid,
+        "cost_scope": "Whole Colab session including setup and idle time; study log entry 59",
+        "energy_scope": "During calls only; computed from saved GPU monitor",
+        "job_compute_units_estimate": 2.0, "job_cost_estimate_usd": .20,
+        "job_cost_estimate_usd_per_valid_decision": .20 / valid,
+        "job_cost_estimate_source": "Approximate job share approved in study log entry 59",
+        "runtime": {"card": "A100"},
+    })
+    for metric in ("energy_wh", "energy_above_idle_wh"):
+        if isinstance(metadata.get(metric), (int, float)):
+            metadata[metric + "_per_valid_decision"] = metadata[metric] / valid
+    carbon = results / "codecarbon_heuristics_every_order_qwen_colab.csv"
+    with carbon.open(newline="", encoding="utf-8-sig") as handle:
+        metadata["codecarbon_report"] = list(csv.DictReader(handle))
+    return metadata
+
+
 def flatten(value, prefix):
     """Expose nested object fields as CSV columns; keep lists as JSON cells."""
     result = {}
@@ -103,8 +142,13 @@ def build():
     # Keep legacy column order even when direct G rows have extra fields.
     fields = list(source[0])
     add_g_rows(source, results)
+    # G is already loaded directly above, preserving existing run labels/row order.
+    # Read only the new heuristic conditions from the upstream companion CSV.
+    with (results / "all_replies_g_heuristics.csv").open(newline="", encoding="utf-8-sig") as handle:
+        source.extend(r for r in csv.DictReader(handle) if r["system"] in ("B+H", "C+H"))
     g_inputs = json.loads((STUDY / "system_g/g_inputs.json").read_text())["cases"]
     g_metadata = qwen_g_metadata(results)
+    h_metadata = qwen_heuristics_metadata(results)
     keys = {}
     for name in ("cases_200", "cases_between"):
         data = json.loads((STUDY / name / "key.json").read_text())
@@ -163,10 +207,22 @@ def build():
                 "checkpoint7/nfl-fourth-down/study_log.md entry 48"
             )
             row.update(flatten(g_metadata, "run_metadata"))
+        if filename.startswith("trial_heuristics_") and "qwen_colab" in filename:
+            row["run_metadata_source"] = (
+                "checkpoint7/nfl-fourth-down/results/monitor_heuristics_every_order_qwen_colab.csv; "
+                "checkpoint7/nfl-fourth-down/results/codecarbon_heuristics_every_order_qwen_colab.csv; "
+                "checkpoint7/nfl-fourth-down/study_log.md entry 59"
+            )
+            row.update(flatten(h_metadata, "run_metadata"))
         if filename.startswith("colab_gemma4/"):
             metadata_file = results / "colab_gemma4/run_info_awq-4bit_full.json"
             row["run_metadata_source"] = str(metadata_file.relative_to(ROOT))
             row.update(flatten(json.loads(metadata_file.read_text()), "run_metadata"))
+        row["legacy_system"] = row["system"]
+        row["legacy_run"] = row["run"]
+        row["system"] = LEGACY_TO_NEW[row["legacy_system"]]
+        row["scenario_label"] = LABELS[row["system"]]
+        row["run"] = row["scenario_label"] + " | " + Path(filename).stem
         exported.append(row)
     assert len(exported) == len(source) - sum(excluded.values())
     assert len({(r["source_file"], r["model_id"], r["case_id"], r["condition"], r["seed"]) for r in exported}) == len(exported)

@@ -11,7 +11,11 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "differences_analysis.csv"
 OUTPUT = HERE / "confidence_interval_analysis.csv"
 CATEGORIES = ("close", "between", "clear")
-COMPARISONS = {"C-B": ("C", "B"), "G-B": ("G", "B"), "G-C": ("G", "C")}
+TESTS = ("A", "B", "C", "D", "E")
+COMPARISONS = {f"{test}-A": (test, "A") for test in TESTS if test != "A"}
+LEGACY_TESTS = {"A": "B", "B": "C", "C": "G", "D": "B+H", "E": "C+H"}
+LEGACY_COMPARISONS = {name: f"{LEGACY_TESTS[t]}-{LEGACY_TESTS[b]}"
+                      for name, (t, b) in COMPARISONS.items()}
 ALPHA = 0.05
 BASE_SEED = 20261118
 
@@ -97,11 +101,18 @@ def build(repetitions=100000):
     assert not data.duplicated(["model_id", "model_label", "case_id"]).any()
     groups = list(data.groupby(["model_id", "model_label"], sort=True))
     # One family across models, comparisons AND methods: no choosing the more favorable method.
-    family_size = len(groups) * len(COMPARISONS) * 2
+    eligible_pairs = sum(int(model[c].notna().any()) for _, model in groups for c in COMPARISONS)
+    family_size = eligible_pairs * 2
+    planned_family_size = len(groups) * len(COMPARISONS) * 2
+    skipped = []
     rows = []
     for (model_id, model_label), model in groups:
         for comparison, (treatment, baseline) in COMPARISONS.items():
             frame = model.loc[model[comparison].notna()].copy()
+            if frame.empty:
+                skipped.append({"model": model_label, "comparison": comparison,
+                                "reason": "No usable matched scenario pair"})
+                continue
             assert frame["case_kind"].isin(CATEGORIES).all()
             assert frame["game_id"].notna().all()
             observed = fixed_mix_mean(frame, comparison)
@@ -110,7 +121,7 @@ def build(repetitions=100000):
             assert np.isclose(observed, treatment_mean - baseline_mean, atol=1e-9)
             counts = frame["case_kind"].value_counts()
             for method in ("game", "play"):
-                label = f"{BASE_SEED}|{model_id}|{model_label}|{comparison}|{method}"
+                label = f"{BASE_SEED}|{model_id}|{model_label}|{LEGACY_COMPARISONS[comparison]}|{method}"
                 seed = int.from_bytes(hashlib.sha256(label.encode()).digest()[:8], "little")
                 samples, diagnostics = bootstrap(frame, comparison, method, repetitions, seed)
                 ci_low, ci_high = basic_interval(samples, observed, ALPHA)
@@ -125,6 +136,7 @@ def build(repetitions=100000):
                     "model_id": model_id, "model_label": model_label,
                     "model_parameters_billions": model["model_parameters_billions"].iloc[0],
                     "comparison": comparison, "resampling_level": method,
+                    "legacy_comparison": LEGACY_COMPARISONS[comparison],
                     "matched_plays": len(frame), "matched_games": frame["game_id"].nunique(),
                     **{f"n_{c}": int(counts.get(c, 0)) for c in CATEGORIES},
                     **{f"weight_{c}": 1 / 3 for c in CATEGORIES},
@@ -141,7 +153,8 @@ def build(repetitions=100000):
                     "simultaneous_ci_method": "Bonferroni basic bootstrap; nominal 95% familywise",
                     "simultaneous_individual_confidence": 1 - ALPHA / family_size,
                     "holm_family_size": family_size,
-                    "holm_family": "all models x three comparisons x both resampling methods",
+                    "planned_result_slots": planned_family_size,
+                    "holm_family": "all available comparisons against Test A x both resampling methods",
                     "resamples_used": repetitions, "bootstrap_seed": str(seed),
                     **diagnostics,
                 })
@@ -165,6 +178,7 @@ def build(repetitions=100000):
     temporary.replace(OUTPUT)
     print(json.dumps({"output": str(OUTPUT), "rows": len(output), "resamples_per_row": repetitions,
                       "holm_family_size": family_size,
+                      "unavailable_model_comparisons": skipped,
                       "significant_by_method": output.groupby("resampling_level")["significant_holm_0_05"].sum().to_dict()}, indent=2))
     return output
 

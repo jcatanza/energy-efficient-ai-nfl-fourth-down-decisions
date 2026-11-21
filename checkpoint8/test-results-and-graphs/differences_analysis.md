@@ -1,52 +1,22 @@
-# Aggregated paired differences
+# Paired differences against Test A
 
-`differences_analysis.csv` has one row per model/play, with B, C and G scenario scores
-and `C-B`, `G-B`, `G-C` differences in win-probability percentage points. Negative
-differences favor C/G. Scores use the original nfl4th reference and valid replies only.
+`differences_analysis.csv` contains 3,000 model/play rows, with valid-only position-balanced
+scores for Tests A-E. Only four differences are calculated: **B-A, C-A, D-A and E-A**.
+Negative values mean the other test has lower loss than A. The figures reverse signs to
+show A-B, A-C, A-D and A-E, so positive values mean improvement. A-A is identically zero
+and represented by the zero line rather than a separate test. F and large baselines are excluded.
 
-Current coverage: 3,000 model/play rows across ten models, with 2,997 usable C-B pairs,
-2,997 G-B pairs and 3,000 G-C pairs. Three Qwen3.5-9B reasoning-on plays lack a valid
-B reply in some required order, leaving their B score and B comparisons blank.
+Average valid repetitions within each play/order, then average required orders equally.
+Two actions need usual/reversed; three actions need usual and both rotations. At least one
+valid reply is required in every required order. Missing scores and pairs remain blank.
+There are 2,997 usable B-A and C-A pairs and 2,700 D-A and E-A pairs. Reasoning-on Qwen
+lacks D/E runs and has three plays without a usable A score. No comparisons against B/C/D
+are included. Earlier scenario scores and the retained pairwise estimates are unchanged.
 
-Rebuild from the repository root:
+Each scenario retains `*_loss_pp`, `*_complete`, `*_valid_orders`, `*_total_calls`,
+`*_valid_calls`, `*_invalid_calls`. Invalid calls never enter means. Metadata supports
+case- and game-level analysis. The CI script weights close, between and clear means equally.
 
 ```sh
-python3 checkpoint8/differences_analysis.py
+python3 checkpoint8/test-results-and-graphs/differences_analysis.py
 ```
-
-Input: `checkpoint8/test-results-and-graphs/model_performance.csv`. This file retains
-the same call-level scores as the full export, without response text. No raw input is changed.
-
-## Aggregation
-
-1. Apply the same run selection as `graphs.ipynb`: current models, primary runs, Qwen's
-   Colab replacement, and no dedicated usual-order rerun. Separate Gemma's 4-bit variant.
-2. Retain two-option usual/reversed orders and three-option usual/rotation_2/rotation_3.
-   Extra three-option reversals are not part of this balanced calculation.
-3. Exclude invalid replies, then average remaining repetitions for each model/play/scenario/order.
-4. Average those order means equally. Require at least one valid reply in every required
-   order; otherwise leave that scenario's score blank. No matching by seed across scenarios
-   is required after averaging repetitions separately.
-5. Subtract the scenario averages for each play. A difference is blank if either scenario
-   has no usable balanced score. A genuine zero difference is recorded as zero.
-
-These are per-play differences, **not call-level differences**. They are the appropriate
-inputs for an equally weighted paired-play analysis; game-clustered resampling can use
-`game_id`. No real-game-mix weights, confidence intervals, p-values or Holm adjustments
-are applied in this CSV. Matched-pair subsets can differ between the three comparisons.
-
-## Coverage fields
-
-`B_loss_pp`, `C_loss_pp`, `G_loss_pp` are the scenario averages. Each scenario also has:
-
-- `*_complete`: every required order has at least one valid reply.
-- `*_valid_orders`: number of orders with a valid reply.
-- `*_total_calls`, `*_valid_calls`, `*_invalid_calls`: counts within the selected required
-  orders, before dropping incomplete scenario scores. Invalid calls never enter the average.
-
-Models/cases with no complete scenario at all are omitted. This excludes Gemma's
-usual-only 4-bit Colab configuration from balanced comparisons. Model size, case type,
-action count, game/play IDs, and nfl4th's best action/probability are retained for grouping
-and uncertainty analysis. Missing scenario scores are not replaced by penalties or zeros.
-
-The full call export has had the earlier three call-level difference columns removed.

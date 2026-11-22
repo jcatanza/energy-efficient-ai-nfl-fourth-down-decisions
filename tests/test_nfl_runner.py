@@ -383,7 +383,7 @@ class Resume(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "sub" / "r.jsonl"
             orig = rt.post_once
-            rt.post_once = lambda payload, key, url: body(reply())
+            rt.post_once = lambda payload, key, url, timeout: body(reply())
             try:
                 seen = rt.run(jobs, path, "KEY-NOT-USED", workers=3)
             finally:
@@ -399,10 +399,11 @@ class Resume(unittest.TestCase):
     def test_run_sends_to_the_named_server_and_records_it(self):
         jobs = rt.plan(rt.load_cases()[:1], rt.MODELS[:1], ("none",), (1,))
         local = "http://localhost:8000/v1/chat/completions"
-        urls = []
+        urls, waits = [], []
 
-        def fake(payload, key, url):
+        def fake(payload, key, url, timeout):
             urls.append(url)
+            waits.append(timeout)
             return body(reply())
 
         with tempfile.TemporaryDirectory() as d:
@@ -411,12 +412,46 @@ class Resume(unittest.TestCase):
             rt.post_once = fake
             try:
                 rt.run(jobs, path, "NOT-USED", workers=1, url=local)
+                # A run given a longer wait passes it to every attempt (study log entry 63).
+                rt.run(jobs, Path(d) / "r2.jsonl", "NOT-USED", workers=1, url=local, timeout=3600)
             finally:
                 rt.post_once = orig
-            self.assertEqual(urls, [local])
+            self.assertEqual(urls, [local, local])
+            self.assertEqual(waits, [rt.REQUEST_TIMEOUT_S, 3600])
             rec = json.loads(path.read_text())
             self.assertEqual(rec["server"], local)
             self.assertIsNone(rec["decoding_params"]["provider"])
+
+    def test_post_once_waits_as_long_as_it_is_told(self):
+        import requests
+        from unittest import mock
+
+        class Resp:
+            status_code, ok, headers, text = 200, True, {}, ""
+
+            def json(self):
+                return body(reply())
+
+        with mock.patch.object(requests, "post", return_value=Resp()) as post:
+            rt.post_once({"model": "m"}, "KEY", "http://x/v1")
+            rt.post_once({"model": "m"}, "KEY", "http://x/v1", 3600)
+        self.assertEqual([c.kwargs["timeout"] for c in post.call_args_list], [300, 3600])
+        self.assertEqual(rt.REQUEST_TIMEOUT_S, 300)  # the default every earlier run used
+
+    def test_the_timeout_option_takes_seconds_and_refuses_zero(self):
+        import subprocess
+
+        def dry(*extra):
+            return subprocess.run(
+                [sys.executable, "run_trial.py", "--dry-run", "--limit", "1", *extra],
+                cwd=RUN_DIR, capture_output=True, text=True,
+            )
+
+        self.assertEqual(dry("--timeout", "3600").returncode, 0)
+        for bad in ("0", "nan", "inf"):
+            refused = dry("--timeout", bad)
+            self.assertEqual(refused.returncode, 2, bad)
+            self.assertIn("--timeout must be more than 0 seconds", refused.stderr)
 
     def test_local_server_gets_no_provider_pin(self):
         sent = []
@@ -503,7 +538,7 @@ class OpenRouterTimes(unittest.TestCase):
         jobs = rt.plan(rt.load_cases()[:2], rt.MODELS[:1], ("none",), (1,))
         replies = iter(range(len(jobs)))
         originals = rt.post_once, rt.get_generation, rt.GENERATION_WAITS_S
-        rt.post_once = lambda payload, key, u: dict(
+        rt.post_once = lambda payload, key, u, timeout: dict(
             body(reply()), id=f"gen-{next(replies)}"
         )
         rt.get_generation = get

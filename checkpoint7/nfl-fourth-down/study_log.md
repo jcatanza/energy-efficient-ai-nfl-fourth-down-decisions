@@ -49,7 +49,31 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 | F | A large model | As in C |
 
 - **System G:** a small model with system C's prompt plus three things from Lu Zhu's code: each action's expected points, the need to take risk and the capacity to absorb risk, each label low, neutral or high (entry 45). Its condition is named `risk`.
-- **System H:** the program that follows the six heuristics of the heuristics page, [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54). Earlier entries, the file and function names and some results pages call its heuristics "rules". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
+- **System H:** the program that follows the six heuristic rules of [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54). Earlier entries, the file and function names and some results pages call its heuristic rules "rules" or "heuristics". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
+- **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
+
+## 22 November 2026
+
+### 63. Qwen3.5-9B with its reasoning on joins the heuristic-rules trials, on Colab: the notebook
+
+[`colab/make_qwen35_notebook.py`](colab/make_qwen35_notebook.py) writes `colab/nfl_qwen35_reasoning_colab.ipynb`, the notebook Joseph Catanzarite runs. The run itself is still to come.
+
+- **Why.** Nine models have answered B+H and C+H (entries 56 and 59). The plan of 17 November left out Qwen3.5-9B with its reasoning on, because it needed 9.4 hours per trial on OpenRouter (entry 54). Lu Zhu noticed the gap, and Joseph Catanzarite approved the run on 22 November.
+- **Joseph's decision: Colab, not OpenRouter (22 November).** He first chose OpenRouter, where this model's runs in systems B to D and G took place (entries 51 and 53). A pilot there wrote 11 replies, all valid, at a median of 144 seconds a call. He then moved the run: "let's pivot to Colab for these runs because it's faster and also we get CodeCarbon metrics." The pilot's replies are not used.
+- **A limit on questions 2 and 5.** These two questions compare a trial with system B or C play by play ([`results/heuristics_scores.md`](results/heuristics_scores.md)). This model's B and C replies came through OpenRouter, almost all from DeepInfra. Its trial replies will come from vLLM on a Colab card. Both hosts serve the same 16-bit weights at temperature 0.7 with the same seeds. Their software differs, though, and the same seed draws different replies on different servers. So part of each difference may come from the change of host, and the paper must say so beside this model's rows. Questions 1 and 4 score each trial alone. Question 3 compares B+H with System H, which uses no host.
+- **The runner waits longer for a local server.** Each attempt waits 300 seconds for the server to send anything. On OpenRouter, 429 of the 4,968 calls of this model's every-order run of systems B to D took longer, the longest 1,377 seconds, and all of them came back. OpenRouter keeps the connection alive while a model thinks, but vLLM sends nothing until a reply is complete. On Colab the 300 seconds would therefore cap each whole reply. At 64 calls at once, a reply of 16,000 tokens may take about 6 minutes, by an estimate, not a measurement. So [`run_trial.py`](run_trial.py) gains `--timeout`. Its default stays 300, so no other run changes, and the notebook passes 3,600.
+- **What the notebook changes.** It reuses the Qwen 2.5 7B notebook's steps (entries 48, 59 and 60): the fetch, the installs, the run with the card monitor and CodeCarbon, the summary and step 8. It changes six things:
+  - the weights: `Qwen/Qwen3.5-9B` at revision c202236, in bfloat16, the precision of the OpenRouter hosts;
+  - the server: vLLM 0.31.0 with its qwen3 reasoning parser, which puts the thinking in its own field;
+  - the window: 20,480 tokens, since the longest prompt is 472 tokens and a reply may take 16,000;
+  - the pace: 64 calls at once, since about 60 to 80 replies of average length fit in the card's memory, by the model's layer sizes;
+  - failed calls: step 6 makes a second pass that resends them, and step 8 counts a call as done only when its latest record is a reply;
+  - the names: results go to `MyDrive/thea_runs/nfl_qwen35_reasoning/`, in files ending `_qwen35_reasoning_colab.jsonl`.
+- **The preflight checks the thinking.** Its three calls must each get a reply. At least one must carry thinking text, and no answer may hold a `</think>` tag. Otherwise the notebook stops before the run.
+- **What the run records.** The records hold tokens in and out and the time of each call. The card monitor records power and memory, and CodeCarbon records energy. `server_qwen35_reasoning.json` names the card, the vLLM version, the weights' revision and the server's settings, and step 8's session file records the cost. The run cannot record the time to the first token, because the runner does not stream. If vLLM does not report reasoning tokens apart from the reply, the scoring counts them from the thinking text with the model's tokenizer.
+- **Checked before the run.** Hugging Face lists the weights at 19.31 GB, with the architecture `Qwen3_5ForConditionalGeneration`. vLLM 0.31.0 lists that architecture, registers the qwen3 parser and has `--language-model-only`. The chat template starts the thinking unless `enable_thinking` is false, and the runner sends it as true. The notebook has not run anywhere yet, since this computer has no graphics card.
+- **The estimate.** This model wrote 4,348 tokens a reply on average in G and 5,224 in its every-order run of B to D, so the run writes about 20 to 24 million tokens. At an estimated 2,000 to 3,000 tokens a second, the calls take about 2 to 3.5 hours, after about half an hour of setup. At 6.73 units an hour, that is about 17 to 27 compute units, or $1.70 to $2.70.
+- **Next.** Joseph runs the notebook on an A100. The scoring then adds the tenth model to the trials' page, and each of the five questions' Holm counts grows from nine to ten (open item 28).
 
 ## 20 November 2026
 
@@ -839,7 +863,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 | Reasoning models on all 1,847 plays of 2026 | about $24 |
 | Large models on all 1,847 plays | about $121; not recommended, because their ranges already lie far under 1.0 |
 
-## Open items (listed 13 November 2026, updated 20 November)
+## Open items (listed 13 November 2026, updated 22 November)
 
 1. Done on 12 November: the 200-play rationales are judged (entry 26).
 2. Done on 12 November: sheet 3 is labeled and scored (entry 30). Joseph decided on 13 November that gpt-oss-120b stays the judge, as the evidence of entry 30 supports. He also decided that the bar of 45 of 50 stays as written for sheets 1 and 2 as drawn. The bar first appears in commit 81d8ca4 of 9 November, the commit that also holds sheet 1's labels, so git cannot show that the bar came first.
@@ -868,6 +892,7 @@ The 200-play files record these billed costs: $0.20 for the small non-reasoning 
 25. Done on 17 November for C minus B and D minus B: model by model, in one shared Holm count of 20 (entries 50 and 52). Done on 17 November for a small model in C against a large model in E: an equivalence test of each of the ten models against Claude Opus 5.5 in E, with a margin of 0.25 points, in one Holm count of 10 (entry 55).
 26. Done on 17 November: the heuristics trials are prepared and run on the eight OpenRouter models, and scored on 19 November (entries 54 and 56).
 27. Done on 20 November: the heuristics trials' files joined the table of all replies and the repeated-reason count, with G's (entry 61). All nine models' runs are in: the eight OpenRouter models (entry 56) and Qwen 2.5 7B on Colab (entry 59).
+28. Run Qwen3.5-9B with its reasoning on in B+H and C+H on Colab, then score it with Holm counts of ten (entry 63). Its files must also join the table of all replies and the repeated-reason count. The paper must state the change of host beside its rows for questions 2 and 5.
 
 ## Where earlier decisions are recorded
 

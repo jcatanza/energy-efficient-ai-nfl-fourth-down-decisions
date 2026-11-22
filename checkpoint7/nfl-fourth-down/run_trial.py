@@ -19,6 +19,12 @@ An invalid reply (not "ok") is a result of its own and is never retried. Only fa
 retried: timeouts, HTTP 429 and HTTP 5xx, with a wait between attempts. A call that still fails
 is recorded as call_error, and --resume repeats it.
 
+Each attempt waits up to 300 seconds for the server to send something (--timeout changes it).
+OpenRouter keeps the connection alive while a model thinks, so there the limit only stops a
+silent connection: Qwen3.5-9B's replies of up to 1,377 seconds came back. A local vLLM server
+sends nothing until the reply is complete, so there the limit caps the whole reply, and a
+reasoning model needs a longer one (study log entry 63).
+
 Results go to one JSON Lines file, one record per call, appended as each call finishes. So a
 stopped run loses nothing, and --resume sends only the calls that have no record yet.
 A repeated call leaves its failed record in the file, so score with latest_records(), which
@@ -303,9 +309,10 @@ def build_payload(job):
     return payload
 
 
-def post_once(payload, api_key, url=OPENROUTER_URL):
+def post_once(payload, api_key, url=OPENROUTER_URL, timeout=REQUEST_TIMEOUT_S):
     """One HTTP attempt to url (OpenRouter unless --server names another).
 
+    timeout is the longest wait, in seconds, for the server to send anything.
     Raises RetryableError for transient failures, PermanentError otherwise.
     """
     import requests
@@ -315,9 +322,7 @@ def post_once(payload, api_key, url=OPENROUTER_URL):
         "Content-Type": "application/json",
     }
     try:
-        resp = requests.post(
-            url, headers=headers, json=payload, timeout=REQUEST_TIMEOUT_S
-        )
+        resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
     except (requests.Timeout, requests.ConnectionError) as e:
         raise RetryableError(type(e).__name__)
     if resp.status_code == 429 or resp.status_code >= 500:
@@ -565,12 +570,20 @@ def add_times(output, times):
     return added
 
 
-def run(jobs, output, api_key, workers=DEFAULT_WORKERS, url=OPENROUTER_URL):
+def run(
+    jobs,
+    output,
+    api_key,
+    workers=DEFAULT_WORKERS,
+    url=OPENROUTER_URL,
+    timeout=REQUEST_TIMEOUT_S,
+):
     """Send the jobs on several threads and append each record to output as it arrives.
 
     Each record notes the server it came from, so replies from OpenRouter and from a
     Colab copy of a model are never mixed up. After the last call on OpenRouter, OpenRouter's
-    own times for each call are added to its record (add_times).
+    own times for each call are added to its record (add_times). timeout is each attempt's
+    wait, in seconds (post_once).
     """
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -578,7 +591,7 @@ def run(jobs, output, api_key, workers=DEFAULT_WORKERS, url=OPENROUTER_URL):
     version = code_version()
 
     def post(payload):
-        return post_once(payload, api_key, url)
+        return post_once(payload, api_key, url, timeout)
 
     seen = Counter()
 
@@ -661,7 +674,17 @@ def main():
         help="the chat-completions address to call; for a local vLLM copy of a model,"
         " such as http://localhost:8000/v1/chat/completions (no key needed)",
     )
+    ap.add_argument(
+        "--timeout",
+        type=float,
+        default=REQUEST_TIMEOUT_S,
+        help="seconds each attempt waits for the server to send anything"
+        f" (default {REQUEST_TIMEOUT_S}); a local vLLM server sends nothing until the"
+        " reply is complete, so a reasoning model there needs more",
+    )
     args = ap.parse_args()
+    if not (0 < args.timeout < float("inf")):  # also refuses nan
+        ap.error("--timeout must be more than 0 seconds")
 
     conditions = (
         tuple(dict.fromkeys(args.conditions)) if args.conditions else CONDITIONS
@@ -705,7 +728,7 @@ def main():
         key = load_key(args.key_file)
     else:
         key = "NOT-USED"  # a local vLLM server asks for no key
-    seen = run(jobs, out, key, args.workers, url=args.server)
+    seen = run(jobs, out, key, args.workers, url=args.server, timeout=args.timeout)
     print(f"finished: {dict(seen)}")
 
 

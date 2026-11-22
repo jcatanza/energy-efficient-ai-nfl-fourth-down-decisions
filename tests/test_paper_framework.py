@@ -75,7 +75,7 @@ class FrameworkTests(unittest.TestCase):
         self.assertIn(abstract[0], [p.text for p in self.doc.paragraphs])
 
     def test_the_byline_follows_the_revision(self):
-        self.assertTrue(fw.BYLINE.endswith("22 November 2026 (UTC), revision 3."))
+        self.assertTrue(fw.BYLINE.endswith("22 November 2026 (UTC), revision 4."))
         self.assertIn(fw.BYLINE, [p.text for p in self.doc.paragraphs])
 
     def test_an_outline_without_a_table_of_sections_stops_the_build(self):

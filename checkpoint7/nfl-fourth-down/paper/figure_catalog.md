@@ -3,33 +3,32 @@
 Written by `paper/build_figure_catalog.py`; edit the captions there, not here.
 
 Every figure in the repository, as a reference for the paper. Each entry says what the figure shows, the data behind it, the script that draws it, the documents that use it, and whether it is current or superseded. Current figures come first. The catalog names every system by the study's letters, A to H, B+H and C+H. Since 21 November 2026, Lu Zhu's figure files and the labels inside her images use letters of her own, so each entry's title gives the system the figure shows.
-There are 23 figures: 18 current and 5 superseded.
+There are 22 figures: 17 current and 5 superseded.
 
 | # | Figure | Status |
 |---|---|---|
 | 1 | Figure 4: win probability given up against model size | Current |
 | 2 | Figure 5: win probability given up against cost | Current |
 | 3 | Small models in systems B, C, G, B+H and C+H | Current |
-| 4 | Small models in B+H | Current |
-| 5 | Small models in C+H | Current |
-| 6 | Small models in system D | Current |
-| 7 | Each small model's improvement over system B, in C, G, B+H and C+H | Current |
-| 8 | The two large models in systems E and F | Current |
-| 9 | Preference for the first position, 2-action plays | Current |
-| 10 | Preference for the first position, 3-action plays | Current |
-| 11 | Accuracy and loss by order of the actions, system B, 2-action plays | Current |
-| 12 | Accuracy and loss by order of the actions, system B, 3-action plays | Current |
-| 13 | Accuracy and loss by order of the actions, system C, 2-action plays | Current |
-| 14 | Accuracy and loss by order of the actions, system C, 3-action plays | Current |
-| 15 | Accuracy and loss by order of the actions, system G, 2-action plays | Current |
-| 16 | Accuracy and loss by order of the actions, system G, 3-action plays | Current |
-| 17 | Accuracy and loss by order of the actions, system D, 2-action plays | Current |
-| 18 | Accuracy and loss by order of the actions, system D, 3-action plays | Current |
-| 19 | Figure 4 of the Phase 3 report: size, on the 200 plays | Superseded by Figure 4 from Table 4 |
-| 20 | Figure 5 of the Phase 3 report: cost, on the 200 plays | Superseded by Figure 5 from Table 4 |
-| 21 | Figure 1 of the Phase 2 report: size, on the 50 plays | Superseded by Figure 4 from Table 4 |
-| 22 | Figure 2 of the Phase 2 report: cost, on the 50 plays | Superseded by Figure 5 from Table 4 |
-| 23 | Figure 3 of the Phase 2 report: close and clear plays | Superseded: Table 4 weights close, between and clear plays by the real mix |
+| 4 | Invalid replies of the small models | Current |
+| 5 | Small models in system D | Current |
+| 6 | Each small model's improvement over system B, in C, G, B+H and C+H | Current |
+| 7 | The two large models in systems E and F | Current |
+| 8 | Preference for the first position, 2-action plays | Current |
+| 9 | Preference for the first position, 3-action plays | Current |
+| 10 | Accuracy and loss by order of the actions, system B, 2-action plays | Current |
+| 11 | Accuracy and loss by order of the actions, system B, 3-action plays | Current |
+| 12 | Accuracy and loss by order of the actions, system C, 2-action plays | Current |
+| 13 | Accuracy and loss by order of the actions, system C, 3-action plays | Current |
+| 14 | Accuracy and loss by order of the actions, system G, 2-action plays | Current |
+| 15 | Accuracy and loss by order of the actions, system G, 3-action plays | Current |
+| 16 | Accuracy and loss by order of the actions, system D, 2-action plays | Current |
+| 17 | Accuracy and loss by order of the actions, system D, 3-action plays | Current |
+| 18 | Figure 4 of the Phase 3 report: size, on the 200 plays | Superseded by Figure 4 from Table 4 |
+| 19 | Figure 5 of the Phase 3 report: cost, on the 200 plays | Superseded by Figure 5 from Table 4 |
+| 20 | Figure 1 of the Phase 2 report: size, on the 50 plays | Superseded by Figure 4 from Table 4 |
+| 21 | Figure 2 of the Phase 2 report: cost, on the 50 plays | Superseded by Figure 5 from Table 4 |
+| 22 | Figure 3 of the Phase 2 report: close and clear plays | Superseded: Table 4 weights close, between and clear plays by the real mix |
 
 ## 1. Figure 4: win probability given up against model size
 
@@ -57,36 +56,25 @@ There are 23 figures: 18 current and 5 superseded.
 
 ![Small models in systems B, C, G, B+H and C+H](../../../checkpoint8/test-results-and-graphs/model_performance_tests_A_to_E.png)
 
-- **What it shows:** Each small model's mean win probability lost in the five systems, largest model first. Qwen3.5-9B with its reasoning on has no B+H or C+H bars, because it has not answered those trials. Replaces `model_performance_BCDG.png`, deleted on 21 November.
+- **What it shows:** Each small model's mean win probability lost in the five systems, largest model first. Qwen3.5-9B with its reasoning on has no B+H or C+H bars, because the figure predates its run of those trials on 22 November. Replaces `model_performance_BCDG.png`, deleted on 21 November.
 - **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv`, one row per call: both play sets, balanced for the order of the actions, valid replies only. Plays count equally, not by the real 2026 mix, so the figures differ from Table 4's.
 - **Drawn by:** `checkpoint8/test-results-and-graphs/graphs.ipynb`, by Lu Zhu, cell 7
 - **Used in:** Lu Zhu's graphs notebook.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/model_performance_tests_A_to_E.png`
 
-## 4. Small models in B+H
+## 4. Invalid replies of the small models
 
-![Small models in B+H](../../../checkpoint8/test-results-and-graphs/model_performance_D.png)
+![Invalid replies of the small models](../../../checkpoint8/test-results-and-graphs/invalid-results-rates.png)
 
-- **What it shows:** Each small model's mean win probability lost in B+H, best first, with its valid calls and plays. A line marks 1.0, which the figure says is not a test.
-- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv`, one row per call: both play sets, balanced for the order of the actions, valid replies only. Plays count equally, not by the real 2026 mix, so the figures differ from Table 4's.
-- **Drawn by:** `checkpoint8/test-results-and-graphs/graphs.ipynb`, by Lu Zhu, cell 4, which shows one such chart per test. No code in the repository saves this file.
+- **What it shows:** Each small model's share of invalid replies, its failed calls over all its calls, in systems B, C, G, B+H, C+H and D together. Qwen3.5-9B with its reasoning on counts 9,024 calls, without its B+H and C+H run of 22 November. A last bar shows the 4-bit run of Gemma 4 26B A4B on Colab, 1,800 calls scored in study log entry 29. Lu Zhu added it on 22 November, when she deleted `model_performance_D.png` and `model_performance_E.png`, the charts of B+H and C+H alone.
+- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv`, one row per call, invalid replies included.
+- **Drawn by:** `checkpoint8/test-results-and-graphs/graphs.ipynb`, by Lu Zhu, cell 8. No code in the repository saves this file.
 - **Used in:** Lu Zhu's graphs notebook.
 - **Status:** Current
-- **File:** `checkpoint8/test-results-and-graphs/model_performance_D.png`
+- **File:** `checkpoint8/test-results-and-graphs/invalid-results-rates.png`
 
-## 5. Small models in C+H
-
-![Small models in C+H](../../../checkpoint8/test-results-and-graphs/model_performance_E.png)
-
-- **What it shows:** Each small model's mean win probability lost in C+H, best first, with its valid calls and plays. A line marks 1.0, which the figure says is not a test.
-- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv`, one row per call: both play sets, balanced for the order of the actions, valid replies only. Plays count equally, not by the real 2026 mix, so the figures differ from Table 4's.
-- **Drawn by:** `checkpoint8/test-results-and-graphs/graphs.ipynb`, by Lu Zhu, cell 4, which shows one such chart per test. No code in the repository saves this file.
-- **Used in:** Lu Zhu's graphs notebook.
-- **Status:** Current
-- **File:** `checkpoint8/test-results-and-graphs/model_performance_E.png`
-
-## 6. Small models in system D
+## 5. Small models in system D
 
 ![Small models in system D](../../../checkpoint8/test-results-and-graphs/model_performance_small_baseline.png)
 
@@ -97,7 +85,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/model_performance_small_baseline.png`
 
-## 7. Each small model's improvement over system B, in C, G, B+H and C+H
+## 6. Each small model's improvement over system B, in C, G, B+H and C+H
 
 ![Each small model's improvement over system B, in C, G, B+H and C+H](../../../checkpoint8/test-results-and-graphs/model_improvement_A_reference.png)
 
@@ -108,7 +96,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/model_improvement_A_reference.png`
 
-## 8. The two large models in systems E and F
+## 7. The two large models in systems E and F
 
 ![The two large models in systems E and F](../../../checkpoint8/test-results-and-graphs/model_performance_large_baselines.png)
 
@@ -119,7 +107,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/model_performance_large_baselines.png`
 
-## 9. Preference for the first position, 2-action plays
+## 8. Preference for the first position, 2-action plays
 
 ![Preference for the first position, 2-action plays](../../../checkpoint8/test-results-and-graphs/position_bias/position_bias_2_options.png)
 
@@ -130,7 +118,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/position_bias/position_bias_2_options.png`
 
-## 10. Preference for the first position, 3-action plays
+## 9. Preference for the first position, 3-action plays
 
 ![Preference for the first position, 3-action plays](../../../checkpoint8/test-results-and-graphs/position_bias/position_bias_3_options.png)
 
@@ -141,7 +129,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/position_bias/position_bias_3_options.png`
 
-## 11. Accuracy and loss by order of the actions, system B, 2-action plays
+## 10. Accuracy and loss by order of the actions, system B, 2-action plays
 
 ![Accuracy and loss by order of the actions, system B, 2-action plays](../../../checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_A_2.png)
 
@@ -152,7 +140,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_A_2.png`
 
-## 12. Accuracy and loss by order of the actions, system B, 3-action plays
+## 11. Accuracy and loss by order of the actions, system B, 3-action plays
 
 ![Accuracy and loss by order of the actions, system B, 3-action plays](../../../checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_A_3.png)
 
@@ -163,7 +151,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_A_3.png`
 
-## 13. Accuracy and loss by order of the actions, system C, 2-action plays
+## 12. Accuracy and loss by order of the actions, system C, 2-action plays
 
 ![Accuracy and loss by order of the actions, system C, 2-action plays](../../../checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_B_2.png)
 
@@ -174,7 +162,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_B_2.png`
 
-## 14. Accuracy and loss by order of the actions, system C, 3-action plays
+## 13. Accuracy and loss by order of the actions, system C, 3-action plays
 
 ![Accuracy and loss by order of the actions, system C, 3-action plays](../../../checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_B_3.png)
 
@@ -185,7 +173,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_B_3.png`
 
-## 15. Accuracy and loss by order of the actions, system G, 2-action plays
+## 14. Accuracy and loss by order of the actions, system G, 2-action plays
 
 ![Accuracy and loss by order of the actions, system G, 2-action plays](../../../checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_C_2.png)
 
@@ -196,7 +184,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_C_2.png`
 
-## 16. Accuracy and loss by order of the actions, system G, 3-action plays
+## 15. Accuracy and loss by order of the actions, system G, 3-action plays
 
 ![Accuracy and loss by order of the actions, system G, 3-action plays](../../../checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_C_3.png)
 
@@ -207,7 +195,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_C_3.png`
 
-## 17. Accuracy and loss by order of the actions, system D, 2-action plays
+## 16. Accuracy and loss by order of the actions, system D, 2-action plays
 
 ![Accuracy and loss by order of the actions, system D, 2-action plays](../../../checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_F_2.png)
 
@@ -218,7 +206,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_F_2.png`
 
-## 18. Accuracy and loss by order of the actions, system D, 3-action plays
+## 17. Accuracy and loss by order of the actions, system D, 3-action plays
 
 ![Accuracy and loss by order of the actions, system D, 3-action plays](../../../checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_F_3.png)
 
@@ -229,7 +217,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Current
 - **File:** `checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_F_3.png`
 
-## 19. Figure 4 of the Phase 3 report: size, on the 200 plays
+## 18. Figure 4 of the Phase 3 report: size, on the 200 plays
 
 ![Figure 4 of the Phase 3 report: size, on the 200 plays](../../../checkpoint7/nfl-fourth-down/figures/fig4_size_200.png)
 
@@ -240,7 +228,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Superseded by Figure 4 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig4_size_200.png`
 
-## 20. Figure 5 of the Phase 3 report: cost, on the 200 plays
+## 19. Figure 5 of the Phase 3 report: cost, on the 200 plays
 
 ![Figure 5 of the Phase 3 report: cost, on the 200 plays](../../../checkpoint7/nfl-fourth-down/figures/fig5_cost_200.png)
 
@@ -251,7 +239,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Superseded by Figure 5 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig5_cost_200.png`
 
-## 21. Figure 1 of the Phase 2 report: size, on the 50 plays
+## 20. Figure 1 of the Phase 2 report: size, on the 50 plays
 
 ![Figure 1 of the Phase 2 report: size, on the 50 plays](../../../checkpoint7/nfl-fourth-down/figures/fig1_size.png)
 
@@ -262,7 +250,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Superseded by Figure 4 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig1_size.png`
 
-## 22. Figure 2 of the Phase 2 report: cost, on the 50 plays
+## 21. Figure 2 of the Phase 2 report: cost, on the 50 plays
 
 ![Figure 2 of the Phase 2 report: cost, on the 50 plays](../../../checkpoint7/nfl-fourth-down/figures/fig2_cost.png)
 
@@ -273,7 +261,7 @@ There are 23 figures: 18 current and 5 superseded.
 - **Status:** Superseded by Figure 5 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig2_cost.png`
 
-## 23. Figure 3 of the Phase 2 report: close and clear plays
+## 22. Figure 3 of the Phase 2 report: close and clear plays
 
 ![Figure 3 of the Phase 2 report: close and clear plays](../../../checkpoint7/nfl-fourth-down/figures/fig3_kind.png)
 

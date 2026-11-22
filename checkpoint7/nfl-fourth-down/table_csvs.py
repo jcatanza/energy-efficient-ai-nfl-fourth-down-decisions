@@ -18,7 +18,9 @@ every page that uses it. Such a column becomes four: "(figure)", "(range low)",
 "(range high)" and "(reliable)", which says yes or no. A column is split when any of its
 cells has a 95% range or bold, or its heading says "percentage points lost". Range columns
 appear only where a cell has a range, and the reliable column only in a table that uses
-bold. Every other cell keeps its text, without the Markdown marks.
+bold. A figure in italics, "_0.22 (0.13 to 0.32)_", is a benchmark's: the paper states no
+verdict for it, so its reliable column says "-" (study log entry 64). Every other cell keeps its
+text, without the Markdown marks.
 
 Each registered script calls write() right after it writes its page. Run this file to
 write the CSVs of every registered page from the pages as they stand:
@@ -159,6 +161,13 @@ def column_parts(title, column, bold_table):
 
 def split_cell(cell, parts):
     text = plain(cell)
+    # An italic figure is a benchmark's, shown for reference with no test.
+    reference = (
+        len(text) > 2 and text.startswith("_") and text.endswith("_")
+        and FIGURE.match(text[1:-1]) is not None
+    )
+    if reference:
+        text = text[1:-1]
     match = FIGURE.match(text)
     if not match:
         return [text] + [""] * (len(parts) - 1)
@@ -169,7 +178,7 @@ def split_cell(cell, parts):
         "figure": figure,
         "range low": low or "",
         "range high": high or "",
-        "reliable": "yes" if cell.strip().startswith("**") else "no",
+        "reliable": "-" if reference else "yes" if cell.strip().startswith("**") else "no",
     }
     return [values[p] for p in parts]
 

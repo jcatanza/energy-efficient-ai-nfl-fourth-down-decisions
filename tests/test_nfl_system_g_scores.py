@@ -44,8 +44,9 @@ class GFileTests(unittest.TestCase):
         self.assertIn("qwen/qwen-2.5-7b-instruct", models)
         self.assertIn("qwen/qwen3.5-9b#reasoning-off", models)
         self.assertFalse(set(models) & set(g.srm.rt.RETIRED))
-        # G's own Holm count (17 November 2026): its ten rows and expected points alone.
-        self.assertEqual(g.HOLM_ROWS, len(models) + 1)
+        # G's own Holm count: its ten rows. Expected points alone, a benchmark, has no test
+        # since 22 November 2026 (study log entry 64); until then it was the eleventh.
+        self.assertEqual(g.HOLM_ROWS, len(models))
         # Each comparison has one test for each of those models.
         self.assertEqual(g.DIFF_ROWS, len(models))
 
@@ -187,13 +188,13 @@ class CommittedPageTests(unittest.TestCase):
             "| Llama 3.1 8B | **0.84 (0.73 to 0.95)** | **0.82 (0.71 to 0.94)** "
             "| 0 | yes (p = 0.001) | yes (p = 0.001) | 1,655 of 2,240 (73.9%) |",
             "| Granite 4.2 8B | **0.68 (0.57 to 0.80)** | **0.20 (0.14 to 0.26)** "
-            "| 0 | yes (p < 0.001) | yes (p < 0.002) | 2,239 of 2,255 (99.3%) |",
-            "| Expected points alone (no model) | - | **0.18 (0.12 to 0.25)** | 0 "
-            "| yes (p < 0.001) | yes (p < 0.002) | - |",
-            "The Holm count holds 11 rows",
+            "| 0 | yes (p < 0.001) | yes (p < 0.001) | 2,239 of 2,255 (99.3%) |",
+            # A benchmark: its figure in italics, with no test and no verdict.
+            "| Expected points alone (no model) | - | _0.18 (0.12 to 0.25)_ | 0 | - | - | - |",
+            "The Holm count holds 10 tests",
             "That action is nfl4th's best action on 262 of them.",
             # The check of separate counts (study log entry 50).
-            "One Holm count over Table 4's 35 tests and these 11, 46 in all, would change "
+            "One Holm count over Table 4's 34 tests and these 10, 44 in all, would change "
             "no verdict.",
             # Table 2: G minus C.
             "| Granite 4.2 8B | -0.49 (-0.61 to -0.37) | p < 0.001 | yes (p < 0.002) |",
@@ -205,7 +206,7 @@ class CommittedPageTests(unittest.TestCase):
             "| Gemma 4 26B A4B | -0.01 (-0.06 to +0.03) | p = 0.550 | no (p = 0.550) |",
             # Qwen3.5-9B, the last G rows (study log entry 53).
             "| Qwen3.5-9B, reasoning on | **0.58 (0.49 to 0.68)** | **0.22 (0.17 to 0.28)** "
-            "| 0 | yes (p < 0.001) | yes (p < 0.002) | 2,148 of 2,226 (96.5%) |",
+            "| 0 | yes (p < 0.001) | yes (p < 0.001) | 2,148 of 2,226 (96.5%) |",
             "| Qwen3.5-9B, reasoning on | -0.36 (-0.47 to -0.26) | p < 0.001 | yes (p < 0.002) |",
             "| Qwen3.5-9B, reasoning on | +0.04 (+0.02 to +0.07) | p = 0.002 | yes (p = 0.007) |",
             "| Qwen3.5-9B, reasoning off (control) | +0.10 (+0.04 to +0.17) | p = 0.001 "
@@ -213,8 +214,9 @@ class CommittedPageTests(unittest.TestCase):
             "Every G row is in, so no test enters a count at p = 1.",
         ):
             self.assertIn(line, text)
-        # Nine models and expected points alone: 11 x 0.0001 = 0.0011 prints "p < 0.002".
-        self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.002) |"), 10)
+        # Nine models with no redraw at 1.0: 10 x 0.0001 = 0.0010 prints "p < 0.001".
+        self.assertEqual(text.count("| yes (p < 0.001) | yes (p < 0.001) |"), 9)
+        self.assertNotIn("**0.18 (0.12 to 0.25)**", text)  # the benchmark is never bold
         self.assertNotIn("over 45", text)
         self.assertNotIn("still to come", text)
         # Beyond luck after Holm: G improves on C for eight models, and eight give up more than

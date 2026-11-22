@@ -61,18 +61,21 @@ class FrameworkTests(unittest.TestCase):
 
     def test_notes_start_with_their_section_name(self):
         texts = [p.text for p in self.doc.paragraphs]
-        starts = [texts[i + 1].split()[0] for i, t in enumerate(texts)
-                  if t == "Notes from the outline:"]
-        self.assertEqual(
-            starts, ["Methodology", "Results", "Discussion", "Limitations", "Next", "Appendices"]
-        )
+        firsts = [texts[i + 1] for i, t in enumerate(texts) if t == "Notes from the outline:"]
+        names = ["Methodology", "The JSON Case Format and System G", "Results", "Discussion",
+                 "Limitations", "Next Steps", "Appendices"]
+        self.assertEqual(len(firsts), len(names))
+        for first, name in zip(firsts, names):
+            self.assertTrue(first.startswith(name + " "), (name, first[:60]))
+        # Section 5 says the labels proposal waits for the team (Joseph, 22 November 2026).
+        self.assertIn("A labels proposal for the paper is pending acceptance by the team", firsts[1])
 
     def test_the_abstract_draft_is_carried_over(self):
         abstract = fw.paragraphs(fw.sections_of(self.outline)["Draft abstract"])
         self.assertIn(abstract[0], [p.text for p in self.doc.paragraphs])
 
     def test_the_byline_follows_the_revision(self):
-        self.assertTrue(fw.BYLINE.endswith("20 November 2026 (UTC), revision 1."))
+        self.assertTrue(fw.BYLINE.endswith("22 November 2026 (UTC), revision 3."))
         self.assertIn(fw.BYLINE, [p.text for p in self.doc.paragraphs])
 
     def test_an_outline_without_a_table_of_sections_stops_the_build(self):

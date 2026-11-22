@@ -152,7 +152,9 @@ class WeightedFigureTests(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_NUMPY, "numpy is needed for the game redraws")
 class SystemHTests(unittest.TestCase):
-    """System H joins Table 4 and the Holm count (Joseph Catanzarite, 16 November 2026)."""
+    """System H is shown in Table 4 for reference, with no test and no place in the Holm count
+    (Joseph Catanzarite, 22 November 2026; study log entry 64). From 16 to 22 November it was
+    tested and counted."""
 
     def test_values_reproduce_its_committed_2026_score(self):
         """One value per play: 0.26 on the 200 test plays and 0.21 on the 100 between plays,
@@ -163,8 +165,8 @@ class SystemHTests(unittest.TestCase):
             got = [v for c, v in values.items() if c.startswith(prefix)]
             self.assertEqual(round(sum(got) / len(got), 2), expected)
 
-    def test_its_row_counts_toward_holm(self):
-        """With System H, Holm counts one more row, and H sits last."""
+    def test_its_row_is_shown_but_not_counted_toward_holm(self):
+        """With System H, the table gains its row, but Holm counts only the model+systems."""
         model, cond = "mistralai/ministral-8b-2512", "components"
         other, ocond = "google/gemma-3-4b-it", "components"
 
@@ -173,19 +175,21 @@ class SystemHTests(unittest.TestCase):
 
         balanced = {(model, cond): (fig(0.01), "0"), (other, ocond): (fig(0.03), "0")}
         _, without = rm.reliability_table(balanced, {})
-        _, with_h = rm.reliability_table(balanced, {}, fig(0.005))
+        table, with_h = rm.reliability_table(balanced, {}, fig(0.005))
         self.assertEqual([len(without), len(with_h)], [2, 3])
         self.assertEqual(with_h[-1][0], rm.SYSTEM_H)
-        # Holm over 2 rows: 0.01 x 2 = 0.02, then max(0.02, 0.03 x 1) = 0.03.
-        adj = {row[0]: row[4] for row in without}
-        self.assertAlmostEqual(adj[model], 0.02)
-        self.assertAlmostEqual(adj[other], 0.03)
-        # Holm over 3 rows: H's 0.005 is the smallest, so it is scaled by 3; the others keep
-        # their adjusted values, because H sorts ahead of them.
-        adj = {row[0]: row[4] for row in with_h}
-        self.assertAlmostEqual(adj[rm.SYSTEM_H], 0.015)
-        self.assertAlmostEqual(adj[model], 0.02)
-        self.assertAlmostEqual(adj[other], 0.03)
+        self.assertEqual(rm.tested(with_h), with_h[:2])
+        # Holm over the 2 model+systems either way: 0.01 x 2 = 0.02, then max(0.02, 0.03 x 1).
+        for rows in (without, with_h):
+            adj = {row[0]: row[4] for row in rows}
+            self.assertAlmostEqual(adj[model], 0.02)
+            self.assertAlmostEqual(adj[other], 0.03)
+        # System H has no adjusted p-value and no verdict, and its figure is in italics.
+        self.assertTrue(math.isnan(with_h[-1][4]))
+        self.assertIn(
+            "| System H | H | no model: one value per play | _0.50 (0.40 to 0.60)_ | - | - | - |",
+            table,
+        )
 
     def test_it_passes_and_no_redraw_reaches_the_critical_value(self):
         """Re-averaged with the between plays: 0.22 (0.13 to 0.32). No redraw reaches 1.0,
@@ -316,8 +320,9 @@ class Table4ChecksTests(unittest.TestCase):
             "for a figure with a value in every game | 106 |",
             "The games in all are 93 + 68 - 55 = 106",
             "| Llama 3.1 8B | C | every order | **0.84 (0.73 to 0.95)** | 28 of 10,000 | 0.0028 |",
-            "| System H | H | no model: one value per play | **0.22 (0.13 to 0.32)** | 0 of 10,000 "
-            "| under 0.0001 |",
+            # System H, a benchmark: its redraws for reference, with no p-value.
+            "| System H | H | no model: one value per play | _0.22 (0.13 to 0.32)_ | 0 of 10,000 "
+            "| - |",
             "| Model+systems with every order | 30 |",
             "| Smallest change | -0.64 |",
             "| Median change | 0.00 |",
@@ -330,7 +335,8 @@ class Table4ChecksTests(unittest.TestCase):
         self.assertEqual(text.count(" * |"), 4)
         # 21 since study log entry 51: Qwen3.5-9B with reasoning on in B, balanced for order,
         # has no redraw at or above 1.0 point (1 of 10,000 in the usual order alone).
-        self.assertEqual(text.count("| 0 of 10,000 | under 0.0001 |"), 21)
+        # 20 since entry 64: System H's row is a reference figure with no test, so no p-value.
+        self.assertEqual(text.count("| 0 of 10,000 | under 0.0001 |"), 20)
         self.assertNotIn("| 0.0000 |", text)
 
 

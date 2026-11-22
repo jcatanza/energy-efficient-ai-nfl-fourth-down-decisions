@@ -5,7 +5,7 @@ Win probability given up is in percentage points per play; 0 means nfl4th's best
 
 ## The result
 
-Table 4 averages valid replies only. Here each invalid reply instead scores the win probability that its play's worst offered action gives up, and Table 4's 35 rows and their Holm adjustment are rebuilt in the same way. One verdict changes: Qwen3.5-9B, reasoning on (system B).
+Table 4 averages valid replies only. Here each invalid reply instead scores the win probability that its play's worst offered action gives up, and Table 4's 34 model+systems and their Holm adjustment are rebuilt in the same way. One verdict changes: Qwen3.5-9B, reasoning on (system B).
 
 Invalid replies behind Table 4's rows, by kind: empty 254, not_json 305.
 
@@ -47,6 +47,6 @@ Invalid replies behind Table 4's rows, by kind: empty 254, not_json 305.
 | Claude Opus 5.5 | F | usual order only | 900 of 900 (100.0%) | 0.16 (0.11 to 0.23) | 0.16 (0.11 to 0.23) | yes | yes |
 | GPT-5.6 Sol | E | usual order only | 900 of 900 (100.0%) | 0.25 (0.17 to 0.34) | 0.25 (0.17 to 0.34) | yes | yes |
 | GPT-5.6 Sol | F | usual order only | 900 of 900 (100.0%) | 0.28 (0.19 to 0.37) | 0.28 (0.19 to 0.37) | yes | yes |
-| System H | H | no model: one value per play | - | 0.22 (0.13 to 0.32) | 0.22 (0.13 to 0.32) | yes | yes |
+| System H | H | no model: one value per play | - | _0.22 (0.13 to 0.32)_ | _0.22 (0.13 to 0.32)_ | - | - |
 
-"Valid replies" counts the replies each row rests on: every order on both sets of plays, or the usual order only, as Table 4 says. System H has one value per play and no reply, so its row cannot change; it stays in the Holm count of 35. Ranges and Holm are as in Table 4: each 95% range redraws whole games 10,000 times, and a row is reliable if, and only if, its adjusted p-value, or that value's upper bound, is under 0.025.
+"Valid replies" counts the replies each row rests on: every order on both sets of plays, or the usual order only, as Table 4 says. System H has one value per play and no reply, so its row cannot change. It is a benchmark, so, as in Table 4, it has no verdict and stays out of the Holm count of 34. Ranges and Holm are as in Table 4: each 95% range redraws whole games 10,000 times, and a row is reliable if, and only if, its adjusted p-value, or that value's upper bound, is under 0.025.

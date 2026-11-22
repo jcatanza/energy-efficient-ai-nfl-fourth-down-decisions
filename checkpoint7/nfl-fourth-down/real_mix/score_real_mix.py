@@ -41,15 +41,16 @@ The fourth is the reliability test that counts (Joseph Catanzarite, 15 November 
 model+system still in the study, the figure balanced for order and re-averaged with the between
 plays, or, where a model did not answer every order, the usual-order figure re-averaged with
 the between plays. Its one-sided p-value is the share of redraws at or above the critical
-value. The Holm adjustment runs over all the rows of that table, and a model+system is
+value. The Holm adjustment runs over that table's model+systems, and a model+system is
 reliable if, and only if, its adjusted p-value is under 0.025 (study log, open item 11).
 
-Table 4 also holds System H, the program that follows the six heuristics of the heuristics page with no
-language model (rules_page/, study log entries 34 and 35). It has one value per play: the
-win probability given up by the action rules_choice() picks. Its figure has no reply-to-reply
-chance, but it moves with the plays sampled, so Joseph Catanzarite ruled on 16 November 2026 that
-it is tested and counted by Holm like the model+systems. System A, nfl4th's own best action,
-gives up exactly 0 on every play, so it needs no test and is not a row.
+Table 4 also shows System H, the program that follows the six heuristic rules with no language
+model (rules_page/, study log entries 34 and 35). It has one value per play: the win probability
+given up by the action rules_choice() picks. It is a benchmark that tests no hypothesis, so the
+paper states no verdict for it, and since 22 November 2026 its row shows its figure and 95% range for reference, with no test and no
+verdict, and the Holm adjustment counts only the model+systems (Joseph Catanzarite; study log
+entry 64). From 16 to 22 November it was tested and counted like the model+systems. System A,
+nfl4th's own best action, gives up exactly 0 on every play, so it needs no test and is not a row.
 
     python real_mix/score_real_mix.py
 """
@@ -341,6 +342,12 @@ def cell(fig, bold_if_reliable=True):
     return f"**{text}**" if bold_if_reliable and hi < st.CRITICAL_VALUE_PP else text
 
 
+def reference_cell(fig):
+    """A benchmark's figure: in italics, never bold, because a benchmark has no test."""
+    text = cell(fig, False)
+    return text if text == "no data" else f"_{text}_"
+
+
 def figures_for(values, groups, games, counts):
     """The re-averaged figures over close and clear, and over all six groups when present."""
     have = set(groups)
@@ -555,7 +562,7 @@ def adjusted_text(q, bound):
     """An adjusted p-value as Table 4 prints it.
 
     Where a count of 0 enters the Holm adjustment, only an upper bound is known, so the table
-    prints that bound, rounded up to three decimals: 35 x 0.0001 = 0.0035 prints "p < 0.004".
+    prints that bound, rounded up to three decimals: 34 x 0.0001 = 0.0034 prints "p < 0.004".
     """
     if math.isnan(q) or q == bound:
         return sc.p_text(q)
@@ -565,13 +572,15 @@ def adjusted_text(q, bound):
 
 
 def reliability_table(balanced_six, usual_six, system_h=None):
-    """Table 4: the reliability test that counts, with the Holm adjustment over its rows.
+    """Table 4: the reliability test that counts, with the Holm adjustment over its model+systems.
 
     Each model+system still in the study takes its figure balanced for order and re-averaged
     with the between plays when it has one, and otherwise its usual-order figure re-averaged
-    with the between plays. System H, when given, joins as the last row and counts toward
-    Holm. Returns the table and its rows, for the tests. Each row ends with its adjusted
-    p-value, or that value's upper bound where a count of 0 enters the adjustment.
+    with the between plays. System H, when given, joins as the last row: a benchmark, shown with
+    its figure and range but with no test, no verdict and no place in the Holm count (study log
+    entry 64). Returns the table and its rows, for the tests. Each model+system's row ends with
+    its adjusted p-value, or that value's upper bound where a count of 0 enters the adjustment;
+    System H's row ends with NaN.
     """
     rows = []
     for group, model, cond, system in model_systems():
@@ -579,8 +588,6 @@ def reliability_table(balanced_six, usual_six, system_h=None):
             rows.append((model, system, "every order", *balanced_six[(model, cond)]))
         elif (model, cond) in usual_six:
             rows.append((model, system, "usual order only", *usual_six[(model, cond)]))
-    if system_h is not None:
-        rows.append((SYSTEM_H, "H", "no model: one value per play", system_h, "-"))
     adjusted = st.holm([fig[3] for _, _, _, fig, _ in rows])
     # Holm over the upper bounds gives each adjusted value's upper bound; the verdict uses it.
     bounds = st.holm([p_upper(fig) for _, _, _, fig, _ in rows])
@@ -595,13 +602,22 @@ def reliability_table(balanced_six, usual_six, system_h=None):
             f"{'yes' if fig[3] < sc.RELIABLE_ALPHA else 'no'} ({sc.p_text(fig[3])})"
         )
         after = f"{'yes' if qb < sc.RELIABLE_ALPHA else 'no'} ({adjusted_text(q, qb)})"
-        name = SYSTEM_H if model == SYSTEM_H else sc.NAMES[model]
         lines.append(
-            f"| {name} | {system} | {orders} | {cell(fig)} | {left} | {before} | {after} |"
+            f"| {sc.NAMES[model]} | {system} | {orders} | {cell(fig)} | {left} | {before} | {after} |"
         )
-    return "\n".join(lines), [
-        (m, s, o, f, q) for (m, s, o, f, _), q in zip(rows, bounds)
-    ]
+    out = [(m, s, o, f, q) for (m, s, o, f, _), q in zip(rows, bounds)]
+    if system_h is not None:
+        # A benchmark: its figure for reference, not bold, with no test and no verdict.
+        lines.append(
+            f"| {SYSTEM_H} | H | no model: one value per play | {reference_cell(system_h)} | - | - | - |"
+        )
+        out.append((SYSTEM_H, "H", "no model: one value per play", system_h, math.nan))
+    return "\n".join(lines), out
+
+
+def tested(t4_rows):
+    """Table 4's rows that the Holm adjustment counts: the model+systems, without System H."""
+    return [row for row in t4_rows if row[0] != SYSTEM_H]
 
 
 # ---------------------------------------------------------------- main
@@ -643,7 +659,7 @@ def report(results=RESULTS):
         balanced_six, usual_six, system_h_figure(info, counts)
     )
     n_every = sum(1 for r in t4_rows if r[2] == "every order")
-    n_models = sum(1 for r in t4_rows if r[0] != SYSTEM_H)
+    n_models = len(tested(t4_rows))
     kind_cc, kind_all = by_kind(counts, CLOSE_CLEAR), by_kind(counts, ALL_SIX)
     total = sum(counts[g] for g in ALL_SIX)
     group_line = ", ".join(
@@ -661,7 +677,7 @@ Real 2026 plays in games not nearly decided: {total:,}. By kind: close {kind_all
 
 "Close and clear, re-averaged" weights the four close and clear groups by their real counts ({", ".join(f"{counts[g]:,}" for g in CLOSE_CLEAR)}); "by kind alone" weights close and clear {kind_cc["close"]:,} to {kind_cc["clear"]:,}. Every model has this figure, so it is the one to compare models by. "With between plays" adds the two between groups; every model still in the study answered the between plays. The retired models (Llama 3.2 1B, Llama 3.2 3B and Command R7B) are left out of every table.
 
-Tables 1 to 3 come before the Holm adjustment. Table 4 holds the reliability test that counts, adjusted by Holm over its {len(t4_rows)} rows: {n_models} model+systems and System H.
+Tables 1 to 3 come before the Holm adjustment. Table 4 holds the reliability test that counts, adjusted by Holm over its {n_models} model+systems. Its last row, System H, is a benchmark shown for reference, with no test.
 
 ## Table 1. Every model and system, usual order of the actions
 
@@ -683,7 +699,7 @@ Gap of 2 points or more but under 5, from 100 plays. "Usual order" has one value
 
 ## Table 4. The reliability test that counts
 
-For each model+system still in the study: the figure balanced for order and re-averaged with the between plays ({n_every} of {n_models}), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six heuristics of the heuristics page with no language model: one value per play, re-averaged in the same way. Its figure has no reply-to-reply chance, but it moves with the plays sampled, so it is tested and counted like the model+systems (Joseph Catanzarite, 16 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above {st.CRITICAL_VALUE_PP} point. When no redraw reaches it, the p-value is not 0 but under 1 over the redraws kept, so an adjusted value that rests on such a row is known only as an upper bound: {len(t4_rows)} x {1 / N_BOOT:g} = {len(t4_rows) / N_BOOT:g} prints as "{adjusted_text(0.0, len(t4_rows) / N_BOOT)}". The Holm adjustment counts all {len(t4_rows)} rows, and a row is reliable if, and only if, its adjusted p-value is under {sc.RELIABLE_ALPHA} (Joseph Catanzarite, 15 November 2026).
+For each model+system still in the study: the figure balanced for order and re-averaged with the between plays ({n_every} of {n_models}), or, where the model did not answer every order, the usual-order figure re-averaged with the between plays. "Plays left out" counts the plays with no valid reply in some order, which the balanced figure cannot use. Each figure averages valid replies only; an empty or malformed reply is left out, not counted as the worst action. The last row is System H, the program that follows the six heuristic rules with no language model: one value per play, re-averaged in the same way. It is a benchmark that tests no hypothesis, so the paper states no verdict for it: its row gives its figure and 95% range for reference, with no test and no verdict, and it does not enter the Holm count (Joseph Catanzarite, 22 November 2026). System A, nfl4th's own best action, gives up exactly 0 on every play and needs no test. The one-sided p-value is the share of redraws at or above {st.CRITICAL_VALUE_PP} point. When no redraw reaches it, the p-value is not 0 but under 1 over the redraws kept, so an adjusted value that rests on such a row is known only as an upper bound: {n_models} x {1 / N_BOOT:g} = {n_models / N_BOOT:g} prints as "{adjusted_text(0.0, n_models / N_BOOT)}". The Holm adjustment counts the {n_models} model+systems, and a model+system is reliable if, and only if, its adjusted p-value is under {sc.RELIABLE_ALPHA} (Joseph Catanzarite, 15 November 2026).
 
 {t4}
 """

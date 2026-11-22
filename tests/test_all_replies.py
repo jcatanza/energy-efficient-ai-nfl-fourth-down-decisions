@@ -163,7 +163,7 @@ class CommittedFilesTest(unittest.TestCase):
             {f for f, _, _ in ar.RUNS_G_H}, ar.G_RUN_FILES | ar.HEURISTICS_RUN_FILES
         )
         self.assertEqual(len(ar.G_RUN_FILES), 24)
-        self.assertEqual(len(ar.HEURISTICS_RUN_FILES), 16)
+        self.assertEqual(len(ar.HEURISTICS_RUN_FILES), 24)  # 16, then 24 since entry 65
 
     def test_the_left_out_files_hold_the_same_calls_as_their_copies(self):
         for old, new in ar.COPIED_INTO.items():

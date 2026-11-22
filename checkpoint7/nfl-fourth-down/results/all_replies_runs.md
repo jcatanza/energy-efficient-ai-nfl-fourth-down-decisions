@@ -111,23 +111,31 @@ Two run files are not read, because each of their calls is already a row: `trial
 | 100 between plays | System G, actions in rotation 3, Qwen3.5-9B | `trial_g_between_rotation3_qwen.jsonl` | 2 | 50 | 300 | 300 |
 | 200 test plays | Heuristics trials, usual order | `trial_heuristics_200_usual.jsonl` | 8 | 200 | 9,600 | 9,580 |
 | 200 test plays | Heuristics trials, usual order, Qwen 2.5 7B on Colab | `trial_heuristics_200_usual_qwen_colab.jsonl` | 1 | 200 | 1,200 | 1,200 |
+| 200 test plays | Heuristics trials, usual order, Qwen3.5-9B with its reasoning on, on Colab | `trial_heuristics_200_usual_qwen35_reasoning_colab.jsonl` | 1 | 200 | 1,200 | 1,182 |
 | 200 test plays | Heuristics trials, actions in reverse order | `trial_heuristics_200_reversed.jsonl` | 8 | 98 | 4,704 | 4,694 |
 | 200 test plays | Heuristics trials, actions in reverse order, Qwen 2.5 7B on Colab | `trial_heuristics_200_reversed_qwen_colab.jsonl` | 1 | 98 | 588 | 588 |
+| 200 test plays | Heuristics trials, actions in reverse order, Qwen3.5-9B with its reasoning on, on Colab | `trial_heuristics_200_reversed_qwen35_reasoning_colab.jsonl` | 1 | 98 | 588 | 582 |
 | 200 test plays | Heuristics trials, actions in rotation 2 | `trial_heuristics_200_rotation2.jsonl` | 8 | 102 | 4,896 | 4,880 |
 | 200 test plays | Heuristics trials, actions in rotation 2, Qwen 2.5 7B on Colab | `trial_heuristics_200_rotation2_qwen_colab.jsonl` | 1 | 102 | 612 | 612 |
+| 200 test plays | Heuristics trials, actions in rotation 2, Qwen3.5-9B with its reasoning on, on Colab | `trial_heuristics_200_rotation2_qwen35_reasoning_colab.jsonl` | 1 | 102 | 612 | 604 |
 | 200 test plays | Heuristics trials, actions in rotation 3 | `trial_heuristics_200_rotation3.jsonl` | 8 | 102 | 4,896 | 4,890 |
 | 200 test plays | Heuristics trials, actions in rotation 3, Qwen 2.5 7B on Colab | `trial_heuristics_200_rotation3_qwen_colab.jsonl` | 1 | 102 | 612 | 612 |
+| 200 test plays | Heuristics trials, actions in rotation 3, Qwen3.5-9B with its reasoning on, on Colab | `trial_heuristics_200_rotation3_qwen35_reasoning_colab.jsonl` | 1 | 102 | 612 | 607 |
 | 100 between plays | Heuristics trials, usual order | `trial_heuristics_between_usual.jsonl` | 8 | 100 | 4,800 | 4,795 |
 | 100 between plays | Heuristics trials, usual order, Qwen 2.5 7B on Colab | `trial_heuristics_between_usual_qwen_colab.jsonl` | 1 | 100 | 600 | 600 |
+| 100 between plays | Heuristics trials, usual order, Qwen3.5-9B with its reasoning on, on Colab | `trial_heuristics_between_usual_qwen35_reasoning_colab.jsonl` | 1 | 100 | 600 | 595 |
 | 100 between plays | Heuristics trials, actions in reverse order | `trial_heuristics_between_reordered.jsonl` | 8 | 50 | 2,400 | 2,396 |
 | 100 between plays | Heuristics trials, actions in reverse order, Qwen 2.5 7B on Colab | `trial_heuristics_between_reordered_qwen_colab.jsonl` | 1 | 50 | 300 | 300 |
+| 100 between plays | Heuristics trials, actions in reverse order, Qwen3.5-9B with its reasoning on, on Colab | `trial_heuristics_between_reordered_qwen35_reasoning_colab.jsonl` | 1 | 50 | 300 | 296 |
 | 100 between plays | Heuristics trials, actions in rotation 2 | `trial_heuristics_between_rotation2.jsonl` | 8 | 50 | 2,400 | 2,394 |
 | 100 between plays | Heuristics trials, actions in rotation 2, Qwen 2.5 7B on Colab | `trial_heuristics_between_rotation2_qwen_colab.jsonl` | 1 | 50 | 300 | 300 |
+| 100 between plays | Heuristics trials, actions in rotation 2, Qwen3.5-9B with its reasoning on, on Colab | `trial_heuristics_between_rotation2_qwen35_reasoning_colab.jsonl` | 1 | 50 | 300 | 295 |
 | 100 between plays | Heuristics trials, actions in rotation 3 | `trial_heuristics_between_rotation3.jsonl` | 8 | 50 | 2,400 | 2,399 |
 | 100 between plays | Heuristics trials, actions in rotation 3, Qwen 2.5 7B on Colab | `trial_heuristics_between_rotation3_qwen_colab.jsonl` | 1 | 50 | 300 | 300 |
+| 100 between plays | Heuristics trials, actions in rotation 3, Qwen3.5-9B with its reasoning on, on Colab | `trial_heuristics_between_rotation3_qwen35_reasoning_colab.jsonl` | 1 | 50 | 300 | 296 |
 
-In all: 63,168 rows from 40 run files, 62,989 of them valid replies, from 10 model names.
+In all: 67,680 rows from 48 run files, 67,446 of them valid replies, from 10 model names.
 
-Outcomes: `call_error` 37, `empty` 53, `not_json` 89, `ok` 62,989.
+Outcomes: `call_error` 37, `empty` 108, `not_json` 89, `ok` 67,446.
 
 A repeated call leaves its earlier failed attempt in the run file. These earlier records are not rows: 4,797 in all, in `trial_g_200_usual.jsonl` (86), `trial_g_200_rotation3.jsonl` (16), `trial_g_between_rotation3.jsonl` (2), `trial_heuristics_200_usual.jsonl` (479), `trial_heuristics_200_reversed.jsonl` (588), `trial_heuristics_200_rotation2.jsonl` (612), `trial_heuristics_200_rotation3.jsonl` (613), `trial_heuristics_between_usual.jsonl` (601), `trial_heuristics_between_reordered.jsonl` (600), `trial_heuristics_between_rotation2.jsonl` (600), `trial_heuristics_between_rotation3.jsonl` (600).

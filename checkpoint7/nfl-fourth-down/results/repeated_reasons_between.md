@@ -16,7 +16,7 @@ A reply counts when its reason also appears on at least one other play of the sa
 | gpt-5.6-sol | 600 | 0 (0.0%) | 9 (1.5%) |
 | gpt-oss-20b | 1795 | 0 (0.0%) | 0 (0.0%) |
 | qwen-2.5-7b-instruct | 1800 | 179 (9.9%) | 224 (12.4%) |
-| qwen3.5-9b | 1140 | 0 (0.0%) | 0 (0.0%) |
+| qwen3.5-9b | 1735 | 0 (0.0%) | 0 (0.0%) |
 | qwen3.5-9b#reasoning-off | 1776 | 42 (2.4%) | 85 (4.8%) |
 
 ## All 300 plays: the 200 test plays and the 100 between plays
@@ -33,7 +33,7 @@ A reply counts when its reason also appears on at least one other play of the sa
 | gpt-5.6-sol | 1800 | 4 (0.2%) | 61 (3.4%) |
 | gpt-oss-20b | 5358 | 0 (0.0%) | 0 (0.0%) |
 | qwen-2.5-7b-instruct | 5399 | 844 (15.6%) | 1113 (20.6%) |
-| qwen3.5-9b | 3535 | 0 (0.0%) | 0 (0.0%) |
+| qwen3.5-9b | 5312 | 0 (0.0%) | 0 (0.0%) |
 | qwen3.5-9b#reasoning-off | 5334 | 126 (2.4%) | 309 (5.8%) |
 
 ## All 300 plays, each system on its own
@@ -52,5 +52,5 @@ Each cell counts one system's valid replies alone: the exact repeats, then the r
 | gpt-5.6-sol | - | - | - | - | - | - | 4 / 21 of 900 | 0 / 40 of 900 |
 | gpt-oss-20b | 0 / 0 of 897 | 0 / 0 of 897 | 0 / 0 of 900 | 0 / 0 of 871 | 0 / 0 of 897 | 0 / 0 of 896 | - | - |
 | qwen-2.5-7b-instruct | 93 / 132 of 900 | 168 / 208 of 900 | 139 / 147 of 900 | 276 / 300 of 899 | 87 / 156 of 900 | 81 / 170 of 900 | - | - |
-| qwen3.5-9b | 0 / 0 of 858 | 0 / 0 of 890 | 0 / 0 of 896 | 0 / 0 of 891 | - | - | - | - |
+| qwen3.5-9b | 0 / 0 of 858 | 0 / 0 of 890 | 0 / 0 of 896 | 0 / 0 of 891 | 0 / 0 of 885 | 0 / 0 of 892 | - | - |
 | qwen3.5-9b#reasoning-off | 15 / 37 of 886 | 0 / 16 of 887 | 0 / 24 of 873 | 8 / 34 of 895 | 74 / 127 of 898 | 29 / 69 of 895 | - | - |

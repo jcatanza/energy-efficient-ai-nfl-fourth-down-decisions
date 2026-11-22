@@ -12,12 +12,13 @@ over the six groups by their real 2026 counts, with a 95% range that redraws who
 times.
 
 The plan of 17 November 2026 (revision 2, approved by Joseph Catanzarite) fixed five questions
-before the runs. Each supports its own claim, so each has its own Holm count of nine tests, one
-for each model of systems B to D except Qwen3.5-9B with its reasoning on, which the plan leaves
-out:
+before the runs. Each supports its own claim, so each has its own Holm count of tests. The plan
+named nine models, every model of systems B to D except Qwen3.5-9B with its reasoning on. That
+model ran on 22 November (study log entries 63 and 65), so each count now holds ten tests, one
+for each model of systems B to D:
 
 1. Is each model reliable in "B plus the heuristics"? One-sided, at level 0.025, as in Table 4.
-   System H's own test stays in Table 4.
+   System H is a benchmark that tests no hypothesis, so it gets no test (entry 64).
 2. Do the heuristics help in B? Each play's value in "B plus the heuristics" minus its value in
    B. A negative difference means the heuristics help.
 3. Does a model in "B plus the heuristics" match System H? Each play's value minus System H's
@@ -48,8 +49,7 @@ import score_system_g as sg  # noqa: E402
 
 sc, st = srm.sc, srm.st
 OUT_MD = srm.RESULTS / "heuristics_scores.md"
-COUNT = 9  # each question's own Holm count: one test for each model the plan names
-LEFT_OUT = "qwen/qwen3.5-9b"  # with its reasoning on; the plan leaves it out (entry 54)
+COUNT = 10  # each question's own Holm count: one test for each model of systems B to D
 # Each trial: its condition, the system it adds the heuristics to, and that system's condition.
 TRIALS = {
     "B": ("heuristics_b", "none"),
@@ -76,17 +76,24 @@ OPENROUTER_FILES = {
     ),
 }
 # Qwen 2.5 7B's files from Colab carry the same names with "_qwen_colab" added
-# (colab/make_qwen_notebook.py, run set "heuristics trials, every order").
+# (colab/make_qwen_notebook.py, run set "heuristics trials, every order"), and Qwen3.5-9B's, with
+# its reasoning on, with "_qwen35_reasoning_colab" (colab/make_qwen35_notebook.py, entry 65).
 COLAB_SUFFIX = "_qwen_colab"
+QWEN35_SUFFIX = "_qwen35_reasoning_colab"
 FILES = {
-    order: names + tuple(n.replace(".jsonl", f"{COLAB_SUFFIX}.jsonl") for n in names)
+    order: names
+    + tuple(
+        n.replace(".jsonl", f"{suffix}.jsonl")
+        for suffix in (COLAB_SUFFIX, QWEN35_SUFFIX)
+        for n in names
+    )
     for order, names in OPENROUTER_FILES.items()
 }
 
 
 def models():
-    """The nine models the plan names: system G's ten without Qwen3.5-9B's reasoning on."""
-    return [m for m in sg.g_models() if m != LEFT_OUT]
+    """The ten models of systems B to D, system G's ten."""
+    return sg.g_models()
 
 
 def system_h_choices(key_paths=(sc.KEY_200, srm.KEY_BETWEEN)):
@@ -264,11 +271,11 @@ def report(results=srm.RESULTS):
 
 Written by `real_mix/score_heuristics.py`; the method is in its opening comment. Each cell is the win probability given up, in percentage points, re-averaged to the real mix of 2026 plays; lower is better.
 
-The replies are in the `results/trial_heuristics_*.jsonl` files. In a file name, "200" marks the 200 test plays and "between" the 100 between plays, so a "200" file and its "between" file together cover all 300 plays. A name ending in `_qwen_colab` holds Qwen 2.5 7B's replies from Colab.
+The replies are in the `results/trial_heuristics_*.jsonl` files. In a file name, "200" marks the 200 test plays and "between" the 100 between plays, so a "200" file and its "between" file together cover all 300 plays. A name ending in `_qwen_colab` holds Qwen 2.5 7B's replies from Colab, and one ending in `_qwen35_reasoning_colab` holds Qwen3.5-9B's, with its reasoning on, from Colab.
 
-The plan of 17 November 2026 fixed the five questions below before the runs. Each has its own Holm count of {COUNT} tests, one for each model of systems B to D except Qwen3.5-9B with its reasoning on, which the plan leaves out. {still_to_come}
+The plan of 17 November 2026 fixed the five questions below before the runs. It named nine models and left out Qwen3.5-9B with its reasoning on, which ran later, on 22 November. Each question now has its own Holm count of {COUNT} tests, one for each model of systems B to D. {still_to_come}
 
-System H itself gives up {srm.cell(h_fig)} on the same 300 plays; its own reliability test stays in Table 4.
+System H, a benchmark that tests no hypothesis, gives up {srm.reference_cell(h_fig)} on the same 300 plays, for reference, with no test.
 
 ## Question 1. Is each model reliable in "B plus the heuristics"?
 

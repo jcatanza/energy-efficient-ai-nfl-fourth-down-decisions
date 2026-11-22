@@ -85,9 +85,10 @@ NOT_REPLIES = {
 }
 # The rows of the second file, results/all_replies_g_heuristics.csv: system G's run files
 # (condition "risk", study log entries 46, 48 and 53) and the heuristics trials' (conditions
-# heuristics_b and heuristics_c, entries 54, 56 and 59). The OpenRouter models share one file per
-# part; Qwen 2.5 7B's files from Colab end in _qwen_colab, and Qwen3.5-9B's G files, with its
-# reasoning on and off, end in _qwen. The reversed file of the 200 holds only the two-action
+# heuristics_b and heuristics_c, entries 54, 56, 59 and 65). The OpenRouter models share one file
+# per part; Qwen 2.5 7B's files from Colab end in _qwen_colab, Qwen3.5-9B's G files, with its
+# reasoning on and off, end in _qwen, and its heuristics files from Colab, with its reasoning on,
+# end in _qwen35_reasoning_colab. The reversed file of the 200 holds only the two-action
 # plays, which is all that order needs.
 G_H_ORDERS = {
     "usual": "usual order",
@@ -96,10 +97,15 @@ G_H_ORDERS = {
     "rotation2": "actions in rotation 2",
     "rotation3": "actions in rotation 3",
 }
-G_H_HOSTS = {"": "", "_qwen_colab": ", Qwen 2.5 7B on Colab", "_qwen": ", Qwen3.5-9B"}
+G_H_HOSTS = {
+    "": "",
+    "_qwen_colab": ", Qwen 2.5 7B on Colab",
+    "_qwen": ", Qwen3.5-9B",
+    "_qwen35_reasoning_colab": ", Qwen3.5-9B with its reasoning on, on Colab",
+}
 G_H_TRIALS = (
     ("g", "System G", ("", "_qwen_colab", "_qwen")),
-    ("heuristics", "Heuristics trials", ("", "_qwen_colab")),
+    ("heuristics", "Heuristics trials", ("", "_qwen_colab", "_qwen35_reasoning_colab")),
 )
 RUNS_G_H = tuple(
     (

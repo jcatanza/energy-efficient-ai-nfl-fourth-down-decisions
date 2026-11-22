@@ -1,0 +1,16 @@
+{
+  "run_set": "heuristic rules, every order, reasoning on",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "runtime_start_utc": "2026-11-22T05:57:12+00:00",
+  "first_step_1_utc": "2026-11-22T06:02:46+00:00",
+  "minutes_from_runtime_start_to_step_1": 5.6,
+  "runtime_end_utc": "2026-11-22T06:26:01+00:00",
+  "hours": 0.4802,
+  "units_per_hour_typed": 6.73,
+  "units": 3.232,
+  "cost_usd": 0.323,
+  "unit_price_usd": 0.1,
+  "balance_before_typed": 609.64,
+  "balance_after_expected": 606.41,
+  "every_part_complete": true
+}

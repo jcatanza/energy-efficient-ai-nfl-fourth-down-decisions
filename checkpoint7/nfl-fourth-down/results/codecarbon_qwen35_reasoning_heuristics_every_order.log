@@ -1,0 +1,8 @@
+offline tracker init
+Multiple instances of codecarbon are allowed to run at the same time.
+We saw that you have a Intel(R) Xeon(R) CPU @ 2.20GHz but we don't know it. Please help us add it, see https://docs.codecarbon.io/latest/how-to/troubleshooting/#unknown-cpu-model
+We will use the default power consumption of 4 W per thread for your 12 CPU, so 48W.
+No CPU tracking mode found. Falling back on estimation based on TDP for CPU. 
+ Linux OS detected: Please ensure RAPL files exist, and are readable, at /sys/class/powercap/intel-rapl/subsystem to measure CPU
+
+No CPU tracking mode found. Falling back on CPU load mode.

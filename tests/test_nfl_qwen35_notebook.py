@@ -98,7 +98,10 @@ class Qwen35NotebookTests(unittest.TestCase):
         sys.path.insert(0, str(NFL / "all_replies"))
         import build_all_replies as ar
 
-        self.assertFalse(set(names) & ar.HEURISTICS_RUN_FILES)
+        colab_7b = {n for n in ar.HEURISTICS_RUN_FILES if n.endswith("_qwen_colab.jsonl")}
+        self.assertFalse(set(names) & colab_7b)
+        # Since study log entry 65 the scorers read this run's files.
+        self.assertLessEqual(set(names), ar.HEURISTICS_RUN_FILES)
         self.assertTrue(all(n.endswith("_qwen35_reasoning_colab.jsonl") for n in names))
         self.assertIn('/nfl_qwen35_reasoning"', self.code[1])
         self.assertEqual(self.settings["MONITOR_NAME"], "monitor_qwen35_reasoning_heuristics_every_order.csv")

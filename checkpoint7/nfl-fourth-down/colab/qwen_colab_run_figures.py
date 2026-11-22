@@ -22,6 +22,17 @@ seconds (study log entry 59):
     python colab/qwen_colab_run_figures.py results/monitor_heuristics_every_order_qwen_colab.csv \\
         results/trial_heuristics_*_qwen_colab.jsonl \\
         --codecarbon results/codecarbon_heuristics_every_order_qwen_colab.csv
+
+A restarted run's monitor covers only the calls after the restart, so energy and memory are
+"not recorded" whenever the monitor's samples do not span every call counted. --since counts
+only the calls sent at or after a UTC time, such as the restarted runtime's start in the session
+file. Qwen3.5-9B's heuristics run on Colab restarted once (study log entry 65):
+
+    python colab/qwen_colab_run_figures.py \\
+        results/monitor_qwen35_reasoning_heuristics_every_order.csv \\
+        results/trial_heuristics_*_qwen35_reasoning_colab.jsonl \\
+        --since 2026-11-22T05:57:12+00:00 \\
+        --codecarbon results/codecarbon_qwen35_reasoning_heuristics_every_order.csv
 """
 
 import argparse
@@ -39,6 +50,9 @@ import colab_metrics as cm  # noqa: E402
 import score_trial as st  # noqa: E402
 
 IDLE_S = 60  # the notebook's run step waits this long before the first call
+# The monitor samples about once a second and stops as the last call ends, so its last sample
+# can fall a fraction of a second before that end (0.35 s in Qwen 2.5 7B's heuristics run).
+END_SLACK_S = 2
 NOT_RECORDED = "not recorded"
 
 
@@ -52,9 +66,14 @@ def mean_of(recs, field):
     return statistics.fmean(vals) if vals else NOT_RECORDED
 
 
-def figures(monitor, record_paths):
+def figures(monitor, record_paths, since=None):
+    """The run's figures. since, a UTC time as seconds, keeps only the calls sent at or after it."""
     samples = cm.read_monitor(monitor)
     recs = records(record_paths)
+    if since is not None:
+        recs = [r for r in recs if datetime.fromisoformat(r["timestamp"]).timestamp() >= since]
+        if not recs:
+            raise ValueError("no call was sent at or after the --since time")
     starts = [datetime.fromisoformat(r["timestamp"]).timestamp() for r in recs]
     ends = [s + (r.get("elapsed_s") or 0) for s, r in zip(starts, recs)]
     first, last = min(starts), max(ends)
@@ -64,10 +83,21 @@ def figures(monitor, record_paths):
         "valid replies": valid,
         "seconds of calls": last - first,
     }
-    # Energy needs readings both before the calls (idle) and during them.
-    idle = cm.mean_power(samples, samples[0]["time"], samples[0]["time"] + IDLE_S)
+    # Energy needs readings both before the calls (idle) and during all of them. A monitor that
+    # starts after the first call, as in a restarted run, covers only part of the calls.
+    # The idle window, the monitor's first 60 seconds, must also end before the first call.
+    covered = (
+        bool(samples)
+        and samples[0]["time"] + IDLE_S <= first
+        and samples[-1]["time"] >= last - END_SLACK_S
+    )
+    idle = (
+        cm.mean_power(samples, samples[0]["time"], samples[0]["time"] + IDLE_S)
+        if samples
+        else None
+    )
     during = cm.energy(samples, first, last)
-    if idle is None or during is None:
+    if not covered or idle is None or during is None:
         out["energy"] = NOT_RECORDED
     else:
         watt_hours, seconds = during
@@ -87,7 +117,7 @@ def figures(monitor, record_paths):
         ("peak card memory (MiB)", "gpu_mem_mib"),
         ("peak system memory (MiB)", "sys_mem_used_mib"),
     ):
-        value = cm.peak(samples, [(first, last)], field)
+        value = cm.peak(samples, [(first, last)], field) if covered else None
         out[name] = NOT_RECORDED if value is None else value
     answered = [r for r in recs if r["outcome"] != "call_error"]
     out["tokens in per call"] = mean_of(answered, "input_tokens")
@@ -142,8 +172,19 @@ def main(argv=None):
     ap.add_argument(
         "--codecarbon", metavar="CSV", help="also compare CodeCarbon's figures, if it ran"
     )
+    ap.add_argument(
+        "--since",
+        metavar="UTC",
+        help="count only the calls sent at or after this time, such as 2026-11-22T05:57:12+00:00",
+    )
     args = ap.parse_args(argv)
-    found = figures(args.monitor, args.records)
+    since = None
+    if args.since:
+        when = datetime.fromisoformat(args.since)
+        if when.tzinfo is None:
+            raise SystemExit("--since needs a time zone, such as +00:00")
+        since = when.timestamp()
+    found = figures(args.monitor, args.records, since)
     if args.codecarbon:
         found.update(codecarbon_check(args.monitor, args.codecarbon))
     for name, value in found.items():

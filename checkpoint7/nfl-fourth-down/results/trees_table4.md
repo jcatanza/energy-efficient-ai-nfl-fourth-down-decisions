@@ -24,9 +24,9 @@ The gradient-boosted trees of `ml_baseline/ml_baseline.py`, trained on the 2025 
 
 Each re-averaged figure counts each group of plays as often as in real 2026 games, from the builders' records, as Table 4 does. Each 95% range redraws whole games 10,000 times, with the seed of `ml_baseline/`, and no redraw left a group empty. The plain mean on the 200 test plays repeats `results/ml_baseline_scores.md`. System H's re-averaged figure with the between plays is its Table 4 figure.
 
-The trees are a benchmark. They learn nfl4th's best actions and are scored against nfl4th's estimates, so their figure is partly circular. They join no Holm count: Table 4 keeps its 35 rows, and no verdict in it changes. "Whole range under 1.0" says only whether the 95% range lies under the critical value of 1.0 point; it is not a test.
+The trees are a benchmark. They learn nfl4th's best actions and are scored against nfl4th's estimates, so their figure is partly circular. They join no Holm count: Table 4's count keeps its 34 model+systems, and no verdict in it changes. "Whole range under 1.0" says only whether the 95% range lies under the critical value of 1.0 point; it is not a test.
 
-System H, also a benchmark, is a row of Table 4 and counts toward its Holm adjustment (Joseph Catanzarite, 16 November 2026). If the trees' two rows were counted in the same way, Holm would count 37 rows, and of Table 4's 35 verdicts none would change. The check rebuilds Table 4's rows with their unrounded p-values (`holm_check` in the script).
+System H, also a benchmark, is shown in Table 4 for reference, with no test, and stays out of its Holm count (Joseph Catanzarite, 22 November 2026; it counted from 16 to 22 November). If the trees' two rows joined the count, Holm would count 36 tests, and of Table 4's 34 verdicts none would change. The check rebuilds Table 4's rows with their unrounded p-values (`holm_check` in the script).
 
 ## Versions
 

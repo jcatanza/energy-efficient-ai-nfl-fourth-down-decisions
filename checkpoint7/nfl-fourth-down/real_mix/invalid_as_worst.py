@@ -5,8 +5,8 @@ reply is left out, not counted as the worst action. A reviewer may ask whether t
 makes a model that often fails to answer look better than it is. This check answers the
 question with Table 4's own code. It takes the same scored replies, gives each invalid one
 the win probability that the play's worst offered action gives up (score_trial's
-"worst_pp"), and rebuilds Table 4's 35 rows and their Holm adjustment unchanged in every
-other way.
+"worst_pp"), and rebuilds Table 4's 34 model+systems and their Holm adjustment unchanged in
+every other way.
 
 For example, a play offers a try for a first down (0 given up), a field goal (1.8) and a punt
 (4.0). A valid reply that picks the field goal scores 1.8. An empty reply is left out of
@@ -14,14 +14,15 @@ Table 4; here it scores 4.0, the punt's figure, the most that play can cost.
 
 The page gives each row of Table 4 twice, as it stands and with invalid replies counted as the
 worst action, with the share of valid replies behind it and whether its verdict changes.
-System H has one value per play and no reply, so its row cannot change; it stays in the Holm
-count so that the count is Table 4's.
+System H has one value per play and no reply, so its row cannot change. It is a benchmark, so,
+as in Table 4, it has no verdict and no place in the Holm count (study log entry 64).
 
     python real_mix/invalid_as_worst.py
 
 It writes results/invalid_as_worst.md and its table as a CSV file (table_csvs.py).
 """
 
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -86,6 +87,9 @@ def name_of(model):
 
 
 def verdict(q):
+    """A row's verdict after Holm; System H, a benchmark with no test, has none."""
+    if math.isnan(q):
+        return "-"
     return "yes" if q < rm.sc.RELIABLE_ALPHA else "no"
 
 
@@ -97,7 +101,7 @@ def compare(before, after):
 
 
 def report(pairs, outcomes):
-    n_rows = len(pairs)
+    n_rows = sum(1 for b, _ in pairs if b[0] != rm.SYSTEM_H)
     changed = [b for b, a in pairs if verdict(b[4]) != verdict(a[4])]
     lines = [
         "| Model | System | Orders asked | Valid replies | Table 4 as it stands (95% range) "
@@ -113,8 +117,10 @@ def report(pairs, outcomes):
             if c is None
             else f"{c['ok']:,} of {sum(c.values()):,} ({c['ok'] / sum(c.values()):.1%})"
         )
+        # A benchmark's figures are in italics, as in Table 4: for reference, with no test.
+        show = rm.reference_cell if m == rm.SYSTEM_H else (lambda f: rm.cell(f, False))
         lines.append(
-            f"| {name} | {s} | {o} | {share} | {rm.cell(fb, False)} | {rm.cell(fa, False)} "
+            f"| {name} | {s} | {o} | {share} | {show(fb)} | {show(fa)} "
             f"| {verdict(qb)} | {verdict(qa)} |"
         )
     kinds = Counter()
@@ -136,7 +142,7 @@ Win probability given up is in percentage points per play; 0 means nfl4th's best
 
 ## The result
 
-Table 4 averages valid replies only. Here each invalid reply instead scores the win probability that its play's worst offered action gives up, and Table 4's {n_rows} rows and their Holm adjustment are rebuilt in the same way. {changed_text}
+Table 4 averages valid replies only. Here each invalid reply instead scores the win probability that its play's worst offered action gives up, and Table 4's {n_rows} model+systems and their Holm adjustment are rebuilt in the same way. {changed_text}
 
 Invalid replies behind Table 4's rows, by kind: {kinds_text}.
 
@@ -144,7 +150,7 @@ Invalid replies behind Table 4's rows, by kind: {kinds_text}.
 
 {chr(10).join(lines)}
 
-"Valid replies" counts the replies each row rests on: every order on both sets of plays, or the usual order only, as Table 4 says. System H has one value per play and no reply, so its row cannot change; it stays in the Holm count of {n_rows}. Ranges and Holm are as in Table 4: each 95% range redraws whole games 10,000 times, and a row is reliable if, and only if, its adjusted p-value, or that value's upper bound, is under {rm.sc.RELIABLE_ALPHA}.
+"Valid replies" counts the replies each row rests on: every order on both sets of plays, or the usual order only, as Table 4 says. System H has one value per play and no reply, so its row cannot change. It is a benchmark, so, as in Table 4, it has no verdict and stays out of the Holm count of {n_rows}. Ranges and Holm are as in Table 4: each 95% range redraws whole games 10,000 times, and a row is reliable if, and only if, its adjusted p-value, or that value's upper bound, is under {rm.sc.RELIABLE_ALPHA}.
 """
 
 

@@ -185,10 +185,11 @@ class FigureTests(unittest.TestCase):
         text = tt.OUT_MD.read_text(encoding="utf-8")
         for figure in ("0.07 (0.04 to 0.11)", "0.09 (0.05 to 0.14)", "0.22 (0.13 to 0.32)"):
             self.assertIn(figure, text)
-        self.assertIn("Table 4 keeps its 35 rows", text)
-        # holm_check: with the trees' two rows, Holm would count 37, and no verdict changes.
-        self.assertIn("Holm would count 37 rows", text)
-        self.assertIn("of Table 4's 35 verdicts none would change", text)
+        self.assertIn("Table 4's count keeps its 34 model+systems", text)
+        # holm_check: with the trees' two rows, Holm would count 36 (34 + 2; System H left the
+        # count in study log entry 64), and no verdict changes.
+        self.assertIn("Holm would count 36 tests", text)
+        self.assertIn("of Table 4's 34 verdicts none would change", text)
 
     def test_system_h_keeps_its_table_4_figure(self):
         """The comparison row: 0.22 (0.13 to 0.32), the System H row of Table 4."""

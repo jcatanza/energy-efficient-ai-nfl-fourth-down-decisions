@@ -33,4 +33,4 @@ Claude Opus 5.5,E,usual order only,900 of 900 (100.0%),0.16,0.10,0.23,0.16,0.10,
 Claude Opus 5.5,F,usual order only,900 of 900 (100.0%),0.16,0.11,0.23,0.16,0.11,0.23,yes,yes
 GPT-5.6 Sol,E,usual order only,900 of 900 (100.0%),0.25,0.17,0.34,0.25,0.17,0.34,yes,yes
 GPT-5.6 Sol,F,usual order only,900 of 900 (100.0%),0.28,0.19,0.37,0.28,0.19,0.37,yes,yes
-System H,H,no model: one value per play,-,0.22,0.13,0.32,0.22,0.13,0.32,yes,yes
+System H,H,no model: one value per play,-,0.22,0.13,0.32,0.22,0.13,0.32,-,-

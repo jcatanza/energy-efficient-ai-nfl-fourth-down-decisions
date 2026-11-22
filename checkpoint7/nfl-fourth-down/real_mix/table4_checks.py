@@ -123,17 +123,24 @@ def redraws_part(t4_rows):
         f"Each row gives Table 4's figure and how many redraws fall at or above "
         f"{st.CRITICAL_VALUE_PP} point. That count over the redraws kept is the p-value "
         "before the Holm adjustment; Table 4 gives the adjusted value. When no redraw reaches it, "
-        "the p-value is not 0 but under 1 over the redraws kept.",
+        "the p-value is not 0 but under 1 over the redraws kept. System H is a benchmark that tests "
+        "no hypothesis: its row counts its redraws for reference, with no test and no p-value "
+        "(study log entry 64).",
         "",
         "| Model | System | Orders asked | Figure (95% range) | Redraws at or above "
         f"{st.CRITICAL_VALUE_PP} | p-value before Holm |",
         "|---|---|---|---|---|---|",
     ]
     for model, system, orders, fig, _ in t4_rows:
-        name = rm.SYSTEM_H if model == rm.SYSTEM_H else sc.NAMES[model]
         n, kept = redraws_at_or_above(fig)
+        if model == rm.SYSTEM_H:  # a benchmark: no test, so no bold and no p-value
+            lines.append(
+                f"| {rm.SYSTEM_H} | {system} | {orders} | {rm.reference_cell(fig)} "
+                f"| {n:,} of {kept:,} | - |"
+            )
+            continue
         lines.append(
-            f"| {name} | {system} | {orders} | {rm.cell(fig)} | {n:,} of {kept:,} "
+            f"| {sc.NAMES[model]} | {system} | {orders} | {rm.cell(fig)} | {n:,} of {kept:,} "
             f"| {p_value_cell(n, kept, fig[3])} |"
         )
     return "\n".join(lines)

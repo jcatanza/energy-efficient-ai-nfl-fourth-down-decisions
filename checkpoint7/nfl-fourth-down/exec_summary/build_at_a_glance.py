@@ -620,7 +620,8 @@ def report(rows, chooser_rows, between, between_rows):
         "after the adjustment is under 0.025; a bold figure is necessary for that, not "
         "sufficient. The verdicts after the adjustment, over the "
         f"{len(rm.model_systems())} model+systems still in the "
-        "study and System H, are in `results/real_mix_scores.md`, Table 4 (study log entry 44).",
+        "study, are in `results/real_mix_scores.md`, Table 4. System H, a benchmark, is shown "
+        "there for reference, with no test (study log entry 64).",
         "- Every prompt here lists trying for a first down first. Ministral 8B in system C "
         "passes here. It fails after the Holm adjustment over the plain figures, and with the "
         "order of the actions balanced before re-averaging (study log entries 19 and 26).",

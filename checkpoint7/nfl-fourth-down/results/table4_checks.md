@@ -17,7 +17,7 @@ The games in all are 93 + 68 - 55 = 106, because the games that give plays to bo
 
 ## 2. The redraws behind each row of Table 4
 
-Each row gives Table 4's figure and how many redraws fall at or above 1.0 point. That count over the redraws kept is the p-value before the Holm adjustment; Table 4 gives the adjusted value. When no redraw reaches it, the p-value is not 0 but under 1 over the redraws kept.
+Each row gives Table 4's figure and how many redraws fall at or above 1.0 point. That count over the redraws kept is the p-value before the Holm adjustment; Table 4 gives the adjusted value. When no redraw reaches it, the p-value is not 0 but under 1 over the redraws kept. System H is a benchmark that tests no hypothesis: its row counts its redraws for reference, with no test and no p-value (study log entry 64).
 
 | Model | System | Orders asked | Figure (95% range) | Redraws at or above 1.0 | p-value before Holm |
 |---|---|---|---|---|---|
@@ -55,7 +55,7 @@ Each row gives Table 4's figure and how many redraws fall at or above 1.0 point.
 | Claude Opus 5.5 | F | usual order only | **0.16 (0.11 to 0.23)** | 0 of 10,000 | under 0.0001 |
 | GPT-5.6 Sol | E | usual order only | **0.25 (0.17 to 0.34)** | 0 of 10,000 | under 0.0001 |
 | GPT-5.6 Sol | F | usual order only | **0.28 (0.19 to 0.37)** | 0 of 10,000 | under 0.0001 |
-| System H | H | no model: one value per play | **0.22 (0.13 to 0.32)** | 0 of 10,000 | under 0.0001 |
+| System H | H | no model: one value per play | _0.22 (0.13 to 0.32)_ | 0 of 10,000 | - |
 
 ## 3. How much balancing for order changes each figure
 

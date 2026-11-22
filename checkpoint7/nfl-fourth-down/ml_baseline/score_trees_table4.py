@@ -25,7 +25,8 @@ redraws of whole games that Table 4 uses (score_real_mix.figures_for). System H'
 computed the same way, sits beside them for comparison.
 
 The trees are a benchmark: they learn nfl4th's choices, and nfl4th's estimates score them. So
-they join no Holm count, and Table 4's count of 35 rows stays as it is. The table says whether
+they join no Holm count, as System H no longer does (study log entry 64), and Table 4's count of
+34 model+systems stays as it is. The table says whether
 each 95% range lies wholly under the critical value of 1.0 point, and gives no p-value.
 
     export NFL_DATA=~/data/thea-nfl
@@ -166,8 +167,9 @@ def check_against_committed(t4_rows, path=TABLE4_CSV):
             for r in csv.DictReader(fh)
         ]
     alpha = rm.sc.RELIABLE_ALPHA
+    # System H, a benchmark with no test, has no verdict: "-" in the table, NaN in the rows.
     rebuilt = [
-        (row_name(m), s, f"{fig[0]:.2f}", "yes" if q < alpha else "no")
+        (row_name(m), s, f"{fig[0]:.2f}", "-" if math.isnan(q) else "yes" if q < alpha else "no")
         for m, s, _, fig, q in t4_rows
     ]
     if rebuilt != committed:
@@ -179,7 +181,7 @@ def check_against_committed(t4_rows, path=TABLE4_CSV):
 
 
 def holm_check(tree_figs, results=rm.RESULTS):
-    """Table 4's row count, and the rows whose verdict would change if the trees joined Holm.
+    """Table 4's Holm count, and the rows whose verdict would change if the trees joined it.
 
     Table 4's rows are rebuilt as score_real_mix.report builds them, with their unrounded
     p-values, and checked against the committed Table 4 (results/tables/), so a change to how
@@ -195,6 +197,7 @@ def holm_check(tree_figs, results=rm.RESULTS):
         balanced_six, usual_six, rm.system_h_figure(info, counts)
     )
     check_against_committed(t4_rows)
+    t4_rows = rm.tested(t4_rows)  # the model+systems; System H is not tested
     base = [rm.p_upper(fig) for _, _, _, fig, _ in t4_rows]
     if not all(same_p(a, b) for a, b in zip(rm.st.holm(base), (r[4] for r in t4_rows))):
         raise ValueError("Table 4's adjusted p-values do not rebuild")
@@ -310,9 +313,9 @@ The gradient-boosted trees of `ml_baseline/ml_baseline.py`, trained on the {ml.T
 
 Each re-averaged figure counts each group of plays as often as in real 2026 games, from the builders' records, as Table 4 does. Each 95% range redraws whole games {ml.N_BOOT:,} times, with the seed of `ml_baseline/`, and {dropped_text}. The plain mean on the 200 test plays repeats `results/ml_baseline_scores.md`. System H's re-averaged figure with the between plays is its Table 4 figure.
 
-The trees are a benchmark. They learn nfl4th's best actions and are scored against nfl4th's estimates, so their figure is partly circular. They join no Holm count: Table 4 keeps its {n_rows} rows, and no verdict in it changes. "Whole range under 1.0" says only whether the 95% range lies under the critical value of 1.0 point; it is not a test.
+The trees are a benchmark. They learn nfl4th's best actions and are scored against nfl4th's estimates, so their figure is partly circular. They join no Holm count: Table 4's count keeps its {n_rows} model+systems, and no verdict in it changes. "Whole range under 1.0" says only whether the 95% range lies under the critical value of 1.0 point; it is not a test.
 
-System H, also a benchmark, is a row of Table 4 and counts toward its Holm adjustment (Joseph Catanzarite, 16 November 2026). If the trees' two rows were counted in the same way, Holm would count {n_rows + len(chosen)} rows, and of Table 4's {n_rows} verdicts {changed_text}. The check rebuilds Table 4's rows with their unrounded p-values (`holm_check` in the script).
+System H, also a benchmark, is shown in Table 4 for reference, with no test, and stays out of its Holm count (Joseph Catanzarite, 22 November 2026; it counted from 16 to 22 November). If the trees' two rows joined the count, Holm would count {n_rows + len(chosen)} tests, and of Table 4's {n_rows} verdicts {changed_text}. The check rebuilds Table 4's rows with their unrounded p-values (`holm_check` in the script).
 
 ## Versions
 

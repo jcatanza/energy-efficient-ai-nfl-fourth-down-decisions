@@ -78,6 +78,15 @@ class SplittingTest(unittest.TestCase):
             ],
         )
 
+    def test_an_italic_figure_is_a_reference_with_no_verdict(self):
+        # Study log entry 64: a benchmark's figure is shown in italics, with no test.
+        rows = tc.table_rows(
+            ["Model", "Given up (95% range)"],
+            [["Gemma 4", "**0.22 (0.16 to 0.28)**"], ["System H", "_0.22 (0.13 to 0.32)_"]],
+        )
+        self.assertEqual(rows[1], ["Gemma 4", "0.22", "0.16", "0.28", "yes"])
+        self.assertEqual(rows[2], ["System H", "0.22", "0.13", "0.32", "-"])
+
     def test_a_table_without_bold_gets_no_reliable_column(self):
         rows = tc.table_rows(
             ["Model", "C minus B (95% range)"], [["A", "-0.68 (-1.13 to -0.26)"]]

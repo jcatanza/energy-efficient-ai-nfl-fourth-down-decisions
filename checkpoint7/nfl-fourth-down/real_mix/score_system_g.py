@@ -6,14 +6,15 @@ model+system whose G run holds every play in every order, with the method of Tab
 (score_real_mix.py): one value per play, the mean of its per-order means, re-averaged over the
 six groups by their real 2026 counts, with a 95% range that redraws whole games 10,000 times.
 
-System G is a separate experiment, so its tests are counted apart from Table 4's 35 rows
-(Joseph Catanzarite, 17 November 2026). Each of its three questions supports its own claim, so
-each has its own Holm count:
+System G is a separate experiment, so its tests are counted apart from Table 4's 34
+model+systems (Joseph Catanzarite, 17 November 2026). Each of its three questions supports its
+own claim, so each has its own Holm count:
 
-1. Is each model reliable in G? Eleven rows: ten G rows, one for each model in systems B to D,
-   and expected points alone, a reference with no model that takes the action with the
-   highest expected points on every play. A row is reliable when its adjusted one-sided p-value
-   is under 0.025, as in Table 4.
+1. Is each model reliable in G? Ten tests, one G row for each model in systems B to D. A row is
+   reliable when its adjusted one-sided p-value is under 0.025, as in Table 4. Expected points
+   alone, a benchmark with no model that takes the action with the highest expected points on
+   every play, follows as a last row for reference, with no test and no place in the count
+   (Joseph Catanzarite, 22 November 2026; study log entry 64; until then it was the eleventh).
 2. Does G improve on C? Ten tests, one for each model: each play's G value minus its C value,
    on the plays both have, re-averaged in the same way. A negative difference means G gives up
    less win probability than C.
@@ -50,7 +51,7 @@ import score_real_mix as srm  # noqa: E402
 sc, st = srm.sc, srm.st
 CONDITION, SYSTEM = "risk", "G"
 OUT_MD = srm.RESULTS / "system_g_scores.md"
-HOLM_ROWS = 11  # G's own count: ten G rows and expected points alone
+HOLM_ROWS = 10  # G's own count: the ten G rows (expected points alone is a benchmark, untested)
 RULE = "Expected points alone (no model)"
 # Each order's G replies. The 200 test plays and the between plays share one file list per order;
 # the reversed file of the 200 holds only the two-action plays, which is all that order needs.
@@ -257,12 +258,11 @@ def report(g_results=srm.RESULTS):
             (model, c_fig, g_fig, len(g_missing), follows_top(g_orders, model, top))
         )
 
-    # Table 1's Holm count: the finished G rows, expected points alone, and p = 1 for each G
-    # row still missing. A NaN p-value would drop out of the count, so a row without one stops
-    # the page.
-    figs = [row[2] for row in done] + [ep_fig]
+    # Table 1's Holm count: the finished G rows and p = 1 for each G row still missing. Expected
+    # points alone is a benchmark, so it has no test and stays out of the count. A NaN p-value
+    # would drop out of the count, so a row without one stops the page.
+    figs = [row[2] for row in done]
     no_p = [sc.NAMES[row[0]] for row in done if math.isnan(row[2][3])]
-    no_p += [RULE] if math.isnan(ep_fig[3]) else []
     if no_p:
         raise ValueError(f"rows with no p-value: {', '.join(no_p)}")
     if len(figs) + len(waiting) != HOLM_ROWS:
@@ -297,10 +297,10 @@ def report(g_results=srm.RESULTS):
             f"| {sc.NAMES[model]} | {srm.cell(c_fig)} | {srm.cell(g_fig)} "
             f"| {left} | {before} | {after} | {share} |"
         )
-    before, after = verdicts(ep_fig, *adjusted[len(done)])
+    # The benchmark row: its figure for reference, not bold, with no test and no verdict.
     lines.append(
-        f"| {RULE} | - | {srm.cell(ep_fig)} | {len(n_actions) - ep_plays} "
-        f"| {before} | {after} | - |"
+        f"| {RULE} | - | {srm.reference_cell(ep_fig)} | {len(n_actions) - ep_plays} "
+        f"| - | - | - |"
     )
     table_2 = difference_table(
         against_c, len(waiting) + len(done) - len(against_c), "G minus C"
@@ -309,16 +309,15 @@ def report(g_results=srm.RESULTS):
         against_rule, len(waiting), "G minus expected points alone"
     )
 
-    # The check of separate counts: Table 4's rows as its page counts them, and G's rows in the
-    # order of Table 1's count.
+    # The check of separate counts: Table 4's tests as its page counts them (the model+systems,
+    # without System H), and G's tests in the order of Table 1's count.
     _, t4_rows = srm.reliability_table(
         balanced_six, usual_six, srm.system_h_figure(info, counts)
     )
     t4_upper = [
-        (f"{sc.NAMES.get(m, m)} in {s}", srm.p_upper(f)) for m, s, _, f, _ in t4_rows
+        (f"{sc.NAMES[m]} in {s}", srm.p_upper(f)) for m, s, _, f, _ in srm.tested(t4_rows)
     ]
     g_upper = [(f"{sc.NAMES[row[0]]} in G", srm.p_upper(row[2])) for row in done]
-    g_upper += [(RULE, srm.p_upper(ep_fig))]
     g_upper += [(f"{sc.NAMES[m]} in G", 1.0) for m in waiting]
     n_one, changed = one_count(t4_upper, g_upper)
     one_count_line = (
@@ -359,15 +358,15 @@ Written by `real_mix/score_system_g.py`; the method is in its opening comment. E
 
 The replies are in the `results/trial_g_*.jsonl` files. In a file name, "200" marks the 200 test plays and "between" the 100 between plays, so a "200" file and its "between" file together cover all 300 plays. A name ending in `_qwen_colab` holds Qwen 2.5 7B's replies from Colab, and one ending in `_qwen` holds Qwen3.5-9B's, with its reasoning on and off.
 
-System G is a separate experiment, so its tests are counted apart from Table 4's 35 rows (Joseph Catanzarite, 17 November 2026). Each of the three tables below answers its own question, so each has its own Holm count. {still_to_come}
+System G is a separate experiment, so its tests are counted apart from Table 4's 34 model+systems (Joseph Catanzarite, 17 November 2026). Each of the three tables below answers its own question, so each has its own Holm count. {still_to_come}
 
 ## Table 1. Is each model reliable in system G?
 
-A bold cell's whole 95% range lies under {st.CRITICAL_VALUE_PP} point. The Holm count holds {HOLM_ROWS} rows: ten G rows, one for each model in systems B to D, and expected points alone. A row is reliable when its adjusted p-value is under {sc.RELIABLE_ALPHA}.
+A bold cell's whole 95% range lies under {st.CRITICAL_VALUE_PP} point. The Holm count holds {HOLM_ROWS} tests: one G row for each model in systems B to D. A row is reliable when its adjusted p-value is under {sc.RELIABLE_ALPHA}. The last row, expected points alone, is a benchmark that tests no hypothesis: it gives its figure and range for reference, with no test (Joseph Catanzarite, 22 November 2026).
 
 {chr(10).join(lines)}
 
-The last row, expected points alone, uses no model: it takes the action with the highest expected points on each of the {ep_plays} plays. That action is nfl4th's best action on {ep_best} of them. The last column counts, over every order, the valid G replies that chose that same action.
+Expected points alone uses no model: it takes the action with the highest expected points on each of the {ep_plays} plays. That action is nfl4th's best action on {ep_best} of them. The last column counts, over every order, the valid G replies that chose that same action.
 
 {one_count_line}
 

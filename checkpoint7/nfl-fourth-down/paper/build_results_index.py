@@ -37,7 +37,7 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-22-2026-rev05"  # the UTC date, month first, and the revision
+REVISION = "11-22-2026-rev06"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
 DATE_TEXT = "22 November 2026"  # the same UTC date as REVISION, written out
@@ -427,7 +427,7 @@ PAGES = {
 FIGURE_SECTIONS = {
     "checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png": f"{RESULTS}: H3",
     "checkpoint7/nfl-fourth-down/figures/fig5_cost_table4.png": f"{RESULTS}: H3",
-    # Lu Zhu's figures since 21 November 2026 (commit 6781b17), named by her test letters.
+    # Lu Zhu's figures since 21 November 2026 (commit 6781b17).
     "checkpoint8/test-results-and-graphs/model_performance_tests_A_to_E.png": RESULTS,
     "checkpoint8/test-results-and-graphs/model_performance_D.png": RESULTS,
     "checkpoint8/test-results-and-graphs/model_performance_E.png": RESULTS,
@@ -441,7 +441,7 @@ FIGURE_SECTIONS = {
     "checkpoint8/test-results-and-graphs/position_bias/position_bias_3_options.png": f"{DISCUSSION}: the order effect",
     **{
         f"checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_{t}_{n}.png": APPENDICES
-        for t in "ABCF"  # Lu Zhu's Tests A, B, C and F: systems B, C, G and D
+        for t in "ABCF"  # the files' letters for systems B, C, G and D
         for n in (2, 3)
     },
     "checkpoint7/nfl-fourth-down/figures/fig4_size_200.png": NOT_CITED,

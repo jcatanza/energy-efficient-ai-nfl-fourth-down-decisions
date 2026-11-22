@@ -75,8 +75,27 @@ class FrameworkTests(unittest.TestCase):
         self.assertIn(abstract[0], [p.text for p in self.doc.paragraphs])
 
     def test_the_byline_follows_the_revision(self):
-        self.assertTrue(fw.BYLINE.endswith("22 November 2026 (UTC), revision 4."))
+        self.assertTrue(fw.BYLINE.endswith("22 November 2026 (UTC), revision 5."))
         self.assertIn(fw.BYLINE, [p.text for p in self.doc.paragraphs])
+
+    def test_the_title_is_the_outline_working_title(self):
+        # Joseph Catanzarite chose the working title on 22 November 2026 (outline revision 13).
+        title = (
+            "Can a Small Language Model Match a Large Language Model on NFL Fourth-Down "
+            "Decisions With More Information in Its Prompt?"
+        )
+        self.assertEqual(fw.working_title(self.outline), title)
+        first = self.doc.paragraphs[0]
+        self.assertEqual((first.style.name, first.text), ("Title", title))
+
+    def test_an_outline_without_one_working_title_stops_the_build(self):
+        with self.assertRaises(ValueError):
+            fw.build_document(self.outline.replace("**Working title:**", "Title:"))
+        line = "**Working title:** " + fw.working_title(self.outline)
+        with self.assertRaises(ValueError):
+            fw.build_document(self.outline.replace(line, line + "\n\n" + line))
+        with self.assertRaises(ValueError):
+            fw.working_title("**Working title:** Can *Gemma 4* Match?")
 
     def test_an_outline_without_a_table_of_sections_stops_the_build(self):
         with self.assertRaises(ValueError):

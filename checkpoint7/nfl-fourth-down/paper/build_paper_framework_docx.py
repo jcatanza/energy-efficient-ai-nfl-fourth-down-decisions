@@ -24,8 +24,8 @@ import docx
 from docx.shared import Pt, RGBColor
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "paper_outline_preliminary_11-22-2026-rev12.md"
-REVISION = "11-22-2026-rev04"  # the UTC date, month first, and the revision
+SOURCE = HERE / "paper_outline_preliminary_11-22-2026-rev13.md"
+REVISION = "11-22-2026-rev05"  # the UTC date, month first, and the revision
 OUT = HERE / f"paper_framework_{REVISION}.docx"
 DATE_TEXT = "22 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
@@ -44,6 +44,18 @@ TEXT_FIXES = {
 }
 
 INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))")
+
+
+def working_title(text):
+    """The paper's working title, from the outline's "**Working title:**" line."""
+    found = re.findall(r"^\*\*Working title:\*\* (.+)$", text, flags=re.MULTILINE)
+    if len(found) != 1:
+        raise ValueError("the outline needs exactly one line that starts '**Working title:**'")
+    title = found[0].strip()
+    # The title becomes a plain heading, so Markdown marks would show as typed.
+    if re.search(r"[*_`]", title):
+        raise ValueError(f"the working title must be plain text: {title}")
+    return title
 
 
 def sections_of(text):
@@ -202,7 +214,7 @@ def build_document(text):
     props.created = props.modified = FIXED_TIME
     props.revision = int(REVISION.rsplit("rev", 1)[1])
 
-    doc.add_heading("[Working title, to be agreed]", level=0)
+    doc.add_heading(working_title(text), level=0)
     outline_rev = int(re.search(r"rev(\d+)", SOURCE.name).group(1))
     doc.add_paragraph(
         "This framework for the NFL fourth-down paper is built from the preliminary paper "

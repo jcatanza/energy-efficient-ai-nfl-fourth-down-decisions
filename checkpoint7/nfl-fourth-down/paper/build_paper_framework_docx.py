@@ -24,8 +24,8 @@ import docx
 from docx.shared import Pt, RGBColor
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "paper_outline_preliminary_11-22-2026-rev11.md"
-REVISION = "11-22-2026-rev03"  # the UTC date, month first, and the revision
+SOURCE = HERE / "paper_outline_preliminary_11-22-2026-rev12.md"
+REVISION = "11-22-2026-rev04"  # the UTC date, month first, and the revision
 OUT = HERE / f"paper_framework_{REVISION}.docx"
 DATE_TEXT = "22 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (

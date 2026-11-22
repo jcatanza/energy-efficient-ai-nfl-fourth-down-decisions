@@ -40,6 +40,7 @@ TABLE4_DATA = (
 # (checkpoint8/test-results-and-graphs/scenario_labels.py). The catalog names only the study's
 # systems (Joseph Catanzarite, 22 November 2026); this maps a file's letter to its system.
 FILE_LETTER_TO_SYSTEM = {"A": "B", "B": "C", "C": "G", "D": "B+H", "E": "C+H", "F": "D"}
+# No figure has used D or E since 22 November, when Lu Zhu deleted those charts (ef73857).
 LU_DATA = (
     f"`{LU}/model_performance.csv`, one row per call: both play sets, balanced for the order "
     "of the actions, valid replies only. Plays count equally, not by the real 2026 mix, so the "
@@ -61,25 +62,6 @@ def position_orders(letter, n):
         "data": f"`{POSITION}/position_bias_order_comparison.csv`.",
         "drawn_by": f"`{POSITION}/position_bias.ipynb` and `position_bias.py`, by Lu Zhu",
         "used_in": "Written by Lu Zhu's position-bias notebook; her page does not show it.",
-        "status": "Current",
-    }
-
-
-def lu_one_system(letter):
-    system = FILE_LETTER_TO_SYSTEM[letter]
-    return {
-        "path": f"{LU}/model_performance_{letter}.png",
-        "title": f"Small models in {system}",
-        "shows": (
-            f"Each small model's mean win probability lost in {system}, best first, with its "
-            "valid calls and plays. A line marks 1.0, which the figure says is not a test."
-        ),
-        "data": LU_DATA,
-        "drawn_by": (
-            f"{GRAPHS}, cell 4, which shows one such chart per test. No code in the "
-            "repository saves this file."
-        ),
-        "used_in": "Lu Zhu's graphs notebook.",
         "status": "Current",
     }
 
@@ -117,16 +99,31 @@ FIGURES = [
         "title": "Small models in systems B, C, G, B+H and C+H",
         "shows": (
             "Each small model's mean win probability lost in the five systems, largest model "
-            "first. Qwen3.5-9B with its reasoning on has no B+H or C+H bars, because it has not "
-            "answered those trials. Replaces `model_performance_BCDG.png`, deleted on 21 November."
+            "first. Qwen3.5-9B with its reasoning on has no B+H or C+H bars, because the figure "
+            "predates its run of those trials on 22 November. Replaces `model_performance_BCDG.png`, deleted on 21 November."
         ),
         "data": LU_DATA,
         "drawn_by": f"{GRAPHS}, cell 7",
         "used_in": "Lu Zhu's graphs notebook.",
         "status": "Current",
     },
-    lu_one_system("D"),
-    lu_one_system("E"),
+    {
+        "path": f"{LU}/invalid-results-rates.png",
+        "title": "Invalid replies of the small models",
+        "shows": (
+            "Each small model's share of invalid replies, its failed calls over all its calls, "
+            "in systems B, C, G, B+H, C+H and D together. Qwen3.5-9B with its reasoning on "
+            "counts 9,024 calls, without its B+H and C+H run of 22 November. A last bar shows the "
+            "4-bit run of Gemma 4 26B A4B on Colab, 1,800 calls scored in study log entry 29. "
+            "Lu Zhu "
+            "added it on 22 November, when she deleted `model_performance_D.png` and "
+            "`model_performance_E.png`, the charts of B+H and C+H alone."
+        ),
+        "data": f"`{LU}/model_performance.csv`, one row per call, invalid replies included.",
+        "drawn_by": f"{GRAPHS}, cell 8. No code in the repository saves this file.",
+        "used_in": "Lu Zhu's graphs notebook.",
+        "status": "Current",
+    },
     {
         "path": f"{LU}/model_performance_small_baseline.png",
         "title": "Small models in system D",

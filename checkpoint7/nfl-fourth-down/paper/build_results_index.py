@@ -37,7 +37,7 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-22-2026-rev08"  # the UTC date, month first, and the revision
+REVISION = "11-22-2026-rev09"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
 DATE_TEXT = "22 November 2026"  # the same UTC date as REVISION, written out
@@ -429,8 +429,8 @@ FIGURE_SECTIONS = {
     "checkpoint7/nfl-fourth-down/figures/fig5_cost_table4.png": f"{RESULTS}: H3",
     # Lu Zhu's figures since 21 November 2026 (commit 6781b17).
     "checkpoint8/test-results-and-graphs/model_performance_tests_A_to_E.png": RESULTS,
-    "checkpoint8/test-results-and-graphs/model_performance_D.png": RESULTS,
-    "checkpoint8/test-results-and-graphs/model_performance_E.png": RESULTS,
+    # Lu Zhu deleted her B+H and C+H charts on 22 November (commit ef73857) and added this one.
+    "checkpoint8/test-results-and-graphs/invalid-results-rates.png": f"{METHOD}: invalid replies",
     "checkpoint8/test-results-and-graphs/model_performance_small_baseline.png": f"{RESULTS}: the baselines",
     "checkpoint8/test-results-and-graphs/model_improvement_A_reference.png": (
         f"{RESULTS}: H2, system G and the heuristic-rules trials"

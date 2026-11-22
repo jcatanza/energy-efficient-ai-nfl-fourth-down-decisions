@@ -1,10 +1,12 @@
 """Draw Figures 4 and 5 again from Table 4, into figures/*.png.
 
-  fig4_size_table4.png   win probability given up against model size: the ten small models of
-                         the study in systems B and C, in order of size within two groups;
-  fig5_cost_table4.png   win probability given up against cost per 1,000 decisions, for every
+  fig4_size_table4.png   win probability given up against model size: all twelve models, the
+                         ten small ones in systems B and C, in order of size within two groups,
+                         then the two large ones in systems E and F, in a third group, because
+                         Anthropic and OpenAI do not publish their sizes;
+  fig5_cost_table4.png   win probability given up against cost per 1,000 decisions: every
                          language model billed through OpenRouter, in systems B and C, or E and F
-                         for a large model.
+                         for a large model, in order of cost, then Qwen 2.5 7B in a last slot.
 
 Each point and its 95% range is the model+system's row of Table 4 (real_mix/score_real_mix.py,
 reliability_table): all 300 plays of 2026, re-averaged to the real mix of plays, balanced for
@@ -12,10 +14,11 @@ the order of the actions where every order was asked, and otherwise its usual-or
 three retired models are left out, as in Table 4.
 
 Each cost comes from the same calls as its Table 4 figure: every order where the figure is
-balanced, else the usual order. Qwen 2.5 7B's runs were on Colab, with no bill, so Figure 5
-leaves it out.
+balanced, else the usual order. Qwen 2.5 7B's runs were on Colab, which bills the card's time,
+not each call, so Figure 5 draws it in a last slot of its own, after a divider, with no cost.
+Neither figure invents the value it lacks: a size for a large model, or a cost for Qwen 2.5 7B.
 
-Both figures mark the critical value and System H, the program that follows the six heuristics
+Both figures mark the critical value and System H, the program that follows the heuristic rules
 with no language model, whose figure is Table 4's last row. The 200-play figures marked the
 gradient-boosted trees instead; the trees have no figure on Table 4's 300 plays, so they are
 not drawn here. The style, colors and markers are those of figures/make_figures_200.py, which
@@ -134,25 +137,29 @@ def reference_lines(ax, h_fig):
         color=mf.MUTED,
         linewidth=1,
         linestyle=(0, (1, 2)),
-        label=f"System H, the six heuristics, no language model, {h_fig[0]:.2f}",
+        label=f"System H, the heuristic rules, no language model, {h_fig[0]:.2f}",
     )
 
 
 def size_order():
     """[(kind, model)]: the models that answer without reasoning, then the reasoning models,
-    each group in order of size."""
+    each group in order of size, then the large models, whose sizes are not published."""
 
     def by_size(ms):
         return sorted(ms, key=lambda m: f200.FACTS[m.split("#")[0]]["parameters"])
 
     plain = models_of("small") + [CONTROL]
     reasoning = [m for m in models_of("reasoning") if m != CONTROL]
-    return [("small", m) for m in by_size(plain)] + [
-        ("reasoning", m) for m in by_size(reasoning)
-    ]
+    return (
+        [("small", m) for m in by_size(plain)]
+        + [("reasoning", m) for m in by_size(reasoning)]
+        + [("large", m) for m in models_of("large")]
+    )
 
 
 def size_label(m):
+    if m in models_of("large"):
+        return f"{NAMES[m]}\nsize not\npublished"
     f = f200.FACTS[m.split("#")[0]]
     text = f"{SHORT[m]}\n{f['parameters'] / 1e9:.1f} B"
     if f.get("active_parameters"):
@@ -173,7 +180,7 @@ TABLE4_NOTE = (
 
 def fig_size(figs, h_fig, plt):
     order = size_order()
-    fig, ax = plt.subplots(figsize=(13, 6.0), dpi=150)
+    fig, ax = plt.subplots(figsize=(14.5, 6.0), dpi=150)
     fig.patch.set_facecolor(mf.SURFACE)
     dodge = {"none": -0.15, "components": 0.15}
     for cond in CONDS:
@@ -186,16 +193,27 @@ def fig_size(figs, h_fig, plt):
                     f200.COLOR[cond],
                     f200.MARKER[kind],
                 )
-    n_plain = sum(1 for kind, _ in order if kind == "small")
-    split_at = n_plain - 0.5
-    ax.axvline(split_at, color=mf.GRID, linewidth=1)
+    kinds = [kind for kind, _ in order]
+    splits = [kinds.count("small") - 0.5, len(kinds) - kinds.count("large") - 0.5]
+    for x in sorted(set(splits)):
+        if -0.5 < x < len(kinds) - 0.5:  # no divider at an edge, where a group is empty
+            ax.axvline(x, color=mf.GRID, linewidth=1)
     top = max(figs[(m, c)][0][2] for _, m in order for c in CONDS if (m, c) in figs)
     ax.set_ylim(0, top * 1.1)
-    for x, text in (
-        ((split_at - 0.5) / 2, "Models that answer without reasoning"),
-        ((split_at + len(order) - 0.5) / 2, "Small reasoning models"),
+    edges = [-0.5, *splits, len(order) - 0.5]
+    for (lo, hi), text in zip(
+        zip(edges, edges[1:]),
+        (
+            "Models that answer without reasoning",
+            "Small reasoning models",
+            "Large models,\nsize not published",
+        ),
     ):
-        ax.text(x, top * 1.06, text, ha="center", va="top", fontsize=8.5, color=mf.INK)
+        if hi == lo:  # an empty group gets no heading
+            continue
+        ax.text(
+            (lo + hi) / 2, top * 1.06, text, ha="center", va="top", fontsize=8.5, color=mf.INK
+        )
     ax.set_xticks(range(len(order)))
     ax.set_xticklabels([size_label(m) for _, m in order], fontsize=7)
     ax.set_xlim(-0.6, len(order) - 0.4)
@@ -210,21 +228,26 @@ def fig_size(figs, h_fig, plt):
     reference_lines(ax, h_fig)
     f200.legend(
         ax,
-        [(c, f200.LABEL[c].split(" (")[0]) for c in CONDS],
-        ("small", "reasoning"),
+        [(c, f200.LABEL[c]) for c in CONDS],
+        ("small", "reasoning", "large"),
         box=True,
         loc="upper right",
-        bbox_to_anchor=(1.0, 0.9),  # below the group names, clear of every range
+        bbox_to_anchor=(1.0, 0.86),  # below the group names, clear of every range
     )
     ax.set_title(
-        "Figure 4. Small models by size, without and with the success probabilities for "
+        "Figure 4. Every model by size, without and with the success probabilities for "
         "1st down and field goal attempts",
         fontsize=10,
         color=mf.INK,
         loc="left",
     )
-    footnote(fig, TABLE4_NOTE)
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    footnote(
+        fig,
+        TABLE4_NOTE + "\nAnthropic and OpenAI do not publish the sizes of "
+        + " and ".join(plain_name(m) for m in models_of("large"))
+        + ", so the large models stand in a group of their own, in systems E and F.",
+    )
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     return fig
 
 
@@ -244,14 +267,38 @@ def billed(figs, usage):
     return sorted(out, key=lambda gm: usage[(gm[1], "none")]["dollars"])
 
 
+def unbilled(figs, usage):
+    """[(kind, model)] for every model in Table 4 that billed() leaves out: Qwen 2.5 7B, whose
+    runs were on Colab. Figure 5 draws them after a divider, with no cost."""
+    shown = {m for _, m in billed(figs, usage)}
+    out = [
+        (g, m)
+        for g in ("small", "reasoning", "large")
+        for m in models_of(g)
+        if m not in shown and all((m, c) in figs for c in CONDS)
+    ]
+    for _, m in out:
+        # Only a Colab run may lack a bill; any other missing cost is a fault in the data.
+        if not all(usage[(m, c)]["colab"] for c in CONDS):
+            raise ValueError(f"{m} has no cost but did not run on Colab")
+    return out
+
+
+def plain_name(m):
+    return NAMES[m].replace("\n", " ")
+
+
 def fig_cost(figs, usage, h_fig, plt):
-    """One slot per billed model, in order of its cost without numbers (B or E).
+    """One slot per billed model, in order of its cost without numbers (B or E), then one
+    slot per model with no bill, after a divider.
 
     The slots show the order of the costs, not their distances; each tick prints the cost
     per 1,000 decisions without and with the success probabilities.
     """
-    slots = billed(figs, usage)
-    fig, ax = plt.subplots(figsize=(15, 6.2), dpi=150)
+    paid = billed(figs, usage)
+    free = unbilled(figs, usage)
+    slots = paid + free
+    fig, ax = plt.subplots(figsize=(15.5, 6.2), dpi=150)
     fig.patch.set_facecolor(mf.SURFACE)
     dodge = {"none": -0.15, "components": 0.15}
     for i, (kind, m) in enumerate(slots):
@@ -268,13 +315,16 @@ def fig_cost(figs, usage, h_fig, plt):
         [
             f"{NAMES[m]}\n{f200.dollars(usage[(m, 'none')]['dollars'])}"
             f"\n{f200.dollars(usage[(m, 'components')]['dollars'])}"
-            for _, m in slots
-        ],
+            for _, m in paid
+        ]
+        + [f"{NAMES[m]}\nColab,\nno bill" for _, m in free],
         fontsize=7,
     )
     ax.set_xlim(-0.6, len(slots) - 0.4)
     top = max(figs[(m, c)][0][2] for _, m in slots for c in CONDS)
     ax.set_ylim(0, top * 1.08)
+    if free:
+        ax.axvline(len(paid) - 0.5, color=mf.GRID, linewidth=1)
     mf._style(ax, "Win probability given up\n(percentage points, less is better)")
     ax.grid(axis="x", visible=False)
     ax.set_xlabel(
@@ -289,21 +339,29 @@ def fig_cost(figs, usage, h_fig, plt):
         [(c, f200.LABEL[c]) for c in CONDS],
         ("small", "reasoning", "large"),
         box=True,
-        loc="upper right",
+        loc="upper center",  # over the low ranges in mid-figure, clear of the last slot
     )
     ax.set_title(
-        "Figure 5. Win probability given up, with the models in order of cost",
+        "Figure 5. Win probability given up, with the billed models in order of cost",
         fontsize=10,
         color=mf.INK,
         loc="left",
     )
-    spend = [usage[(m, c)]["dollars"] for _, m in slots for c in CONDS]
+    spend = [usage[(m, c)]["dollars"] for _, m in paid for c in CONDS]
     footnote(
         fig,
         TABLE4_NOTE + " Each cost comes from the same calls.\n"
         "Cost counts the language model's bill only; systems C and F also need nfl4th's success "
-        "probabilities, computed on a laptop with no bill. Qwen 2.5 7B is left out: its runs were "
-        "on Colab, with no bill.\n"
+        "probabilities, computed on a laptop with no bill."
+        + (
+            " "
+            + " and ".join(plain_name(m) for _, m in free)
+            + ", after the divider, ran on Colab, which bills the card's time, not each call, "
+            "so it has no cost per decision."
+            if free
+            else ""
+        )
+        + "\n"
         f"The slots show the order of the costs, not their distances: the costs run from "
         f"\\${min(spend):.3f} to \\${max(spend):.2f} per 1,000 decisions.",
     )

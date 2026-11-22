@@ -54,6 +54,17 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 22 November 2026
 
+### 66. Figures 4 and 5 show all twelve models
+
+On 22 November 2026 Joseph Catanzarite asked why Figure 4 showed ten models and Figure 5 eleven, when the study has twelve. Both figures now show all twelve. Neither invents the value it lacks, and every point is still its row of Table 4. The script that draws them is [`figures/make_figures_table4.py`](figures/make_figures_table4.py).
+
+- **Figure 4 adds the two large models in a third group.** Anthropic and OpenAI do not publish the sizes of Claude Opus 5.5 and GPT-5.6 Sol. So the two follow the small models, in systems E and F, under the heading "Large models, size not published". The old figure left them out and did not say why.
+- **Figure 5 adds Qwen 2.5 7B in a last slot, after a divider.** Its runs were on Colab, which bills the card's time, not each call, so it has no cost per 1,000 decisions. Its tick says "Colab, no bill". The billed models keep their order and their costs.
+- **Qwen 2.5 7B gets no cost from its Colab time.** Its every-order run of 4,968 calls used 1.12 compute units, about $0.11 (entry 43). That run does not hold every call behind its Table 4 figures, and an hour of a rented card is not a bill per call.
+- **Both legends now say "heuristic rules".** They said "the six heuristics", the term replaced on 21 November.
+- **Checks.** Before the change, the script redrew both committed figures byte for byte. The tests now check that Figure 4 holds all twelve models, with the large ones last and no size. They also check that Figure 5's last slot holds Qwen 2.5 7B. The figure catalog's captions say the same.
+- **The results index is rebuilt as revision 10,** because it repeats the catalog's captions. Revision 9 stays as the record.
+
 ### 65. Qwen3.5-9B with its reasoning on answers B+H and C+H on Colab, so all ten models are in
 
 The figures are in [`results/heuristics_scores.md`](results/heuristics_scores.md), written by [`real_mix/score_heuristics.py`](real_mix/score_heuristics.py). Each of the five questions of entry 54 now has a Holm count of 10, one test for each model of systems B to D. Entry 63 set that count before this run.

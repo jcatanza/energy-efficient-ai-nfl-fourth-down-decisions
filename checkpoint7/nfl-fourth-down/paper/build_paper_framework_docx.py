@@ -24,8 +24,8 @@ import docx
 from docx.shared import Pt, RGBColor
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "paper_outline_preliminary_11-22-2026-rev13.md"
-REVISION = "11-22-2026-rev05"  # the UTC date, month first, and the revision
+SOURCE = HERE / "paper_outline_preliminary_11-22-2026-rev14.md"
+REVISION = "11-22-2026-rev06"  # the UTC date, month first, and the revision
 OUT = HERE / f"paper_framework_{REVISION}.docx"
 DATE_TEXT = "22 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
@@ -230,8 +230,9 @@ def build_document(text):
         "Grey text holds the outline's notes for the section. Replace it with the section's "
         "prose.",
         f"Write the draft where \"{PLACEHOLDER}\" stands.",
-        "The page budgets assume ACL 2027's limit of 8 pages for a long paper. The team has not "
-        "yet chosen the venue, and another venue changes only the budgets.",
+        "The page budgets follow AAAI-27's format, which the EMC2-12 workshop uses: 7 pages of "
+        "content, and up to 2 more pages for references only. Ian confirms the venue on 25 "
+        "November.",
     ):
         doc.add_paragraph(line, style="List Bullet")
 

@@ -56,22 +56,30 @@ class FigureDataTests(unittest.TestCase):
         h = by_name[("System H", "H")]
         self.assertEqual(f"{self.h_fig[0]:.2f}", h[f"{col} (figure)"])
 
-    def test_figure_4_shows_the_ten_small_models_in_b_and_c(self):
+    def test_figure_4_shows_all_twelve_models(self):
         order = ft.size_order()
         models = [m for _, m in order]
-        self.assertEqual(len(models), 10)
-        self.assertEqual(len(set(models)), 10)
+        self.assertEqual(len(models), 12)
+        self.assertEqual(set(models), {m for m, _ in self.figs})
         for m in models:
             for cond in ft.CONDS:
                 self.assertIn((m, cond), self.figs, m)
         # Qwen3.5-9B with its reasoning off sits with the models that do not reason.
         self.assertIn(("small", ft.CONTROL), order)
         self.assertIn(("reasoning", "qwen/qwen3.5-9b"), order)
+        # The ten small models come first; the two large ones last, with no size.
+        kinds = [kind for kind, _ in order]
+        self.assertEqual(kinds[-2:], ["large", "large"])
+        self.assertNotIn("large", kinds[:-2])
+        for _, m in order[-2:]:
+            self.assertTrue(ft.size_label(m).endswith("size not\npublished"), m)
 
-    def test_figure_5_leaves_out_only_the_unbilled_colab_model(self):
+    def test_figure_5_shows_every_model_and_bills_all_but_the_colab_one(self):
         slots = [m for _, m in ft.billed(self.figs, self.usage)]
         every = {m for m, _ in self.figs}
         self.assertEqual(every - set(slots), {QWEN_25})
+        # The model with no bill still has its slot, after the billed ones.
+        self.assertEqual(ft.unbilled(self.figs, self.usage), [("small", QWEN_25)])
         self.assertIn("anthropic/claude-opus-5.5", slots)
         costs = [self.usage[(m, "none")]["dollars"] for m in slots]
         self.assertEqual(costs, sorted(costs))  # in order of cost without numbers

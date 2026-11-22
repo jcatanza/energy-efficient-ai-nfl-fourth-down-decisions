@@ -54,6 +54,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 22 November 2026
 
+### 67. Figures 4 and 5 lose their numbers, and their legends say what each prompt holds
+
+On 22 November 2026 Joseph Catanzarite ruled that notes to the team should not number a table or figure. The paper's tables and figures are not yet chosen. The two images went to Lu Zhu with such a note, so they follow the same rule. The study's records keep the names Figure 4, Figure 5 and Table 4.
+
+- **The titles lose their numbers.** They begin "Every model by size" and "Win probability given up", without "Figure 4." or "Figure 5.".
+- **The footnotes no longer name Table 4.** Each point and range is now "the model+system's main result".
+- **The legends say what each prompt holds.** "No numbers" becomes "Game situation only", and the second line says "Plus the success probabilities for a 1st down and a field goal". Figure 4's title uses the same words. The letters stay in brackets. Figure 5's axis label changes to match. The 200-play figures of the Phase 3 report keep their old labels, which [`figures/make_figures_200.py`](figures/make_figures_200.py) still draws.
+- **A new test guards the rule.** It reads the two figures' titles, legends and footnotes from the script and fails on any table or figure number. It failed when "Figure 4." was put back into a title.
+
 ### 66. Figures 4 and 5 show all twelve models
 
 On 22 November 2026 Joseph Catanzarite asked why Figure 4 showed ten models and Figure 5 eleven, when the study has twelve. Both figures now show all twelve. Neither invents the value it lacks, and every point is still its row of Table 4. The script that draws them is [`figures/make_figures_table4.py`](figures/make_figures_table4.py).

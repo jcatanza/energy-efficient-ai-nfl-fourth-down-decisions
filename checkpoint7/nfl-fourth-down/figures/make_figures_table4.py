@@ -8,6 +8,9 @@
                          language model billed through OpenRouter, in systems B and C, or E and F
                          for a large model, in order of cost, then Qwen 2.5 7B in a last slot.
 
+The titles carry no figure numbers, because the paper's figures are not yet chosen; the
+names Figure 4 and Figure 5 stay only in the study's records.
+
 Each point and its 95% range is the model+system's row of Table 4 (real_mix/score_real_mix.py,
 reliability_table): all 300 plays of 2026, re-averaged to the real mix of plays, balanced for
 the order of the actions where every order was asked, and otherwise its usual-order figure. The
@@ -171,8 +174,14 @@ def footnote(fig, text):
     fig.text(0.01, 0.01, text, fontsize=6.8, color=mf.MUTED, ha="left", va="bottom")
 
 
+# The images name no table or figure number, because the paper's numbering is not chosen yet.
+# The legend says what each prompt holds, as the team's results table does.
+LABEL = {
+    "none": "Game situation only (B, or E for a large model)",
+    "components": "Plus the success probabilities for a 1st down\nand a field goal (C, or F)",
+}
 TABLE4_NOTE = (
-    "Each point and range is the model+system's row of Table 4: all 300 plays of 2026, "
+    "Each point and range is the model+system's main result: all 300 plays of 2026, "
     "re-averaged to the real mix of plays, balanced for the order of the actions where every "
     "order was asked."
 )
@@ -228,15 +237,15 @@ def fig_size(figs, h_fig, plt):
     reference_lines(ax, h_fig)
     f200.legend(
         ax,
-        [(c, f200.LABEL[c]) for c in CONDS],
+        [(c, LABEL[c]) for c in CONDS],
         ("small", "reasoning", "large"),
         box=True,
         loc="upper right",
         bbox_to_anchor=(1.0, 0.86),  # below the group names, clear of every range
     )
     ax.set_title(
-        "Figure 4. Every model by size, without and with the success probabilities for "
-        "1st down and field goal attempts",
+        "Every model by size, without and with the success probabilities for a 1st down and "
+        "a field goal",
         fontsize=10,
         color=mf.INK,
         loc="left",
@@ -289,8 +298,8 @@ def plain_name(m):
 
 
 def fig_cost(figs, usage, h_fig, plt):
-    """One slot per billed model, in order of its cost without numbers (B or E), then one
-    slot per model with no bill, after a divider.
+    """One slot per billed model, in order of its cost with the game situation only (B or E),
+    then one slot per model with no bill, after a divider.
 
     The slots show the order of the costs, not their distances; each tick prints the cost
     per 1,000 decisions without and with the success probabilities.
@@ -329,20 +338,20 @@ def fig_cost(figs, usage, h_fig, plt):
     ax.grid(axis="x", visible=False)
     ax.set_xlabel(
         "Model, in order of cost. Under each name, the billed cost per 1,000 decisions in US "
-        "dollars: upper, without numbers; lower, with the success probabilities",
+        "dollars: upper, game situation only; lower, with the success probabilities",
         color=mf.INK,
         fontsize=9.5,
     )
     reference_lines(ax, h_fig)
     f200.legend(
         ax,
-        [(c, f200.LABEL[c]) for c in CONDS],
+        [(c, LABEL[c]) for c in CONDS],
         ("small", "reasoning", "large"),
         box=True,
         loc="upper center",  # over the low ranges in mid-figure, clear of the last slot
     )
     ax.set_title(
-        "Figure 5. Win probability given up, with the billed models in order of cost",
+        "Win probability given up, with the billed models in order of cost",
         fontsize=10,
         color=mf.INK,
         loc="left",

@@ -74,8 +74,19 @@ class FrameworkTests(unittest.TestCase):
         abstract = fw.paragraphs(fw.sections_of(self.outline)["Draft abstract"])
         self.assertIn(abstract[0], [p.text for p in self.doc.paragraphs])
 
+    def test_the_budgets_fill_aaai_s_seven_pages(self):
+        # Outline revision 14 moved the budgets to AAAI-27's format (Joseph, 22 November 2026):
+        # 7 pages of content, with the appendices and references outside them.
+        rows = fw.section_rows(fw.sections_of(self.outline)["The sections"])
+        numeric = [float(r[3]) for r in rows if re.fullmatch(r"\d+(\.\d+)?", r[3])]
+        self.assertEqual(len(numeric), 9)
+        self.assertAlmostEqual(sum(numeric), 7.0)
+        bullets = [p.text for p in self.doc.paragraphs if p.style.name == "List Bullet"]
+        self.assertTrue(any("AAAI-27's format" in b and "7 pages" in b for b in bullets))
+        self.assertFalse(any("8 pages" in b for b in bullets))
+
     def test_the_byline_follows_the_revision(self):
-        self.assertTrue(fw.BYLINE.endswith("22 November 2026 (UTC), revision 5."))
+        self.assertTrue(fw.BYLINE.endswith("22 November 2026 (UTC), revision 6."))
         self.assertIn(fw.BYLINE, [p.text for p in self.doc.paragraphs])
 
     def test_the_title_is_the_outline_working_title(self):

@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-20-2026-rev04"  # the UTC date, month first, and the revision
+REVISION = "11-22-2026-rev05"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "20 November 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "22 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude Sonnet as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -427,14 +427,21 @@ PAGES = {
 FIGURE_SECTIONS = {
     "checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png": f"{RESULTS}: H3",
     "checkpoint7/nfl-fourth-down/figures/fig5_cost_table4.png": f"{RESULTS}: H3",
-    "checkpoint8/test-results-and-graphs/model_performance_BCDG.png": RESULTS,
-    "checkpoint8/test-results-and-graphs/model_improvement_BC_BG.png": f"{RESULTS}: H2 and system G",
-    "checkpoint8/test-results-and-graphs/model_performance_EF.png": RESULTS,
+    # Lu Zhu's figures since 21 November 2026 (commit 6781b17), named by her test letters.
+    "checkpoint8/test-results-and-graphs/model_performance_tests_A_to_E.png": RESULTS,
+    "checkpoint8/test-results-and-graphs/model_performance_D.png": RESULTS,
+    "checkpoint8/test-results-and-graphs/model_performance_E.png": RESULTS,
+    "checkpoint8/test-results-and-graphs/model_performance_small_baseline.png": f"{RESULTS}: the baselines",
+    "checkpoint8/test-results-and-graphs/model_improvement_A_reference.png": (
+        f"{RESULTS}: H2, system G and the heuristic-rules trials"
+    ),
+    # Lu Zhu calls systems E and F baselines; the study treats them as H1's large models.
+    "checkpoint8/test-results-and-graphs/model_performance_large_baselines.png": RESULTS,
     "checkpoint8/test-results-and-graphs/position_bias/position_bias_2_options.png": f"{DISCUSSION}: the order effect",
     "checkpoint8/test-results-and-graphs/position_bias/position_bias_3_options.png": f"{DISCUSSION}: the order effect",
     **{
-        f"checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_{s}_{n}.png": APPENDICES
-        for s in "BCDG"
+        f"checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_{t}_{n}.png": APPENDICES
+        for t in "ABCF"  # Lu Zhu's Tests A, B, C and F: systems B, C, G and D
         for n in (2, 3)
     },
     "checkpoint7/nfl-fourth-down/figures/fig4_size_200.png": NOT_CITED,

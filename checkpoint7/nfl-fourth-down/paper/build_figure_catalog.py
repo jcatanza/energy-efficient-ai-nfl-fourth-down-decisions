@@ -36,18 +36,52 @@ TABLE4_DATA = (
 )
 
 
-def position_orders(system, n):
+# Since 21 November 2026 (commit 6781b17) Lu Zhu's figures name the systems by her own test
+# letters (checkpoint8/test-results-and-graphs/scenario_labels.py). The study's letters:
+LU_TEST_TO_SYSTEM = {"A": "B", "B": "C", "C": "G", "D": "B+H", "E": "C+H", "F": "D"}
+LU_DATA = (
+    f"`{LU}/model_performance.csv`, one row per call: both play sets, balanced for the order "
+    "of the actions, valid replies only. Plays count equally, not by the real 2026 mix, so the "
+    "figures differ from Table 4's."
+)
+GRAPHS = f"`{LU}/graphs.ipynb`, by Lu Zhu"
+
+
+def position_orders(test, n):
+    system = LU_TEST_TO_SYSTEM[test]
     return {
-        "path": f"{POSITION}/position_bias_orders_{system}_{n}.png",
-        "title": f"Accuracy and loss by order of the actions, system {system}, {n}-action plays",
+        "path": f"{POSITION}/position_bias_orders_{test}_{n}.png",
+        "title": (
+            f"Accuracy and loss by order of the actions, system {system} "
+            f"(Lu Zhu's Test {test}), {n}-action plays"
+        ),
         "shows": (
             f"For system {system} and plays with {n} actions, each model's accuracy and decision "
             "loss in each order of the actions, on the plays and seeds valid in every order. "
             "Descriptive: it does not test a preference for the first position."
         ),
-        "data": f"`{POSITION}/position_bias_order_comparison.csv` (cell 4 of the notebook).",
-        "drawn_by": f"`{POSITION}/position_bias.ipynb`, by Lu Zhu",
-        "used_in": "Listed among the outputs of Lu Zhu's position-bias page, not shown there.",
+        "data": f"`{POSITION}/position_bias_order_comparison.csv`.",
+        "drawn_by": f"`{POSITION}/position_bias.ipynb` and `position_bias.py`, by Lu Zhu",
+        "used_in": "Written by Lu Zhu's position-bias notebook; her page does not show it.",
+        "status": "Current",
+    }
+
+
+def lu_one_test(test):
+    system = LU_TEST_TO_SYSTEM[test]
+    return {
+        "path": f"{LU}/model_performance_{test}.png",
+        "title": f"Small models in {system} (Lu Zhu's Test {test})",
+        "shows": (
+            f"Each small model's mean win probability lost in {system}, best first, with its "
+            "valid calls and plays. A line marks 1.0, which the figure says is not a test."
+        ),
+        "data": LU_DATA,
+        "drawn_by": (
+            f"{GRAPHS}, cell 4, which shows one such chart per test. No code in the "
+            "repository saves this file."
+        ),
+        "used_in": "Lu Zhu's graphs notebook.",
         "status": "Current",
     }
 
@@ -81,42 +115,63 @@ FIGURES = [
         "status": "Current",
     },
     {
-        "path": f"{LU}/model_performance_BCDG.png",
-        "title": "Small models in systems B, C, D and G",
-        "shows": "Each small model's mean win probability lost in systems B, C, D and G.",
-        "data": (
-            f"`{LU}/model_performance.csv`, one row per call: both play sets, balanced for the "
-            "order of the actions, valid replies only. Plays count equally, not by the real 2026 "
-            "mix, so the figures differ from Table 4's."
-        ),
-        "drawn_by": f"`{LU}/graphs.ipynb`, by Lu Zhu",
-        "used_in": "Lu Zhu's graphs notebook.",
-        "status": "Current",
-    },
-    {
-        "path": f"{LU}/model_improvement_BC_BG.png",
-        "title": "Each small model's improvement over system B, in C and in G",
+        "path": f"{LU}/model_performance_tests_A_to_E.png",
+        "title": "Small models in systems B, C, G, B+H and C+H (Lu Zhu's Tests A to E)",
         "shows": (
-            "How much less win probability each small model gives up in system C and in system G "
-            "than in system B, with 95% intervals and Holm-adjusted significance marks."
+            "Each small model's mean win probability lost in the five systems, largest model "
+            "first. Qwen3.5-9B with its reasoning on has no B+H or C+H bars, because it has not "
+            "answered those trials. Replaces `model_performance_BCDG.png`, deleted on 21 November."
         ),
-        "data": (
-            f"`{LU}/confidence_interval_analysis.csv`: balanced for order, valid replies only, "
-            "with close, between and clear plays weighted one third each."
+        "data": LU_DATA,
+        "drawn_by": f"{GRAPHS}, cell 7",
+        "used_in": "Lu Zhu's graphs notebook.",
+        "status": "Current",
+    },
+    lu_one_test("D"),
+    lu_one_test("E"),
+    {
+        "path": f"{LU}/model_performance_small_baseline.png",
+        "title": "Small models in system D (Lu Zhu's Small Models Baseline, Test F)",
+        "shows": (
+            "Each small model's mean win probability lost in system D, whose prompt holds "
+            "nfl4th's win probability after each action, largest model first."
         ),
-        "drawn_by": f"`{LU}/graphs.ipynb`, by Lu Zhu",
+        "data": LU_DATA,
+        "drawn_by": f"{GRAPHS}, cell 5",
         "used_in": "Lu Zhu's graphs notebook.",
         "status": "Current",
     },
     {
-        "path": f"{LU}/model_performance_EF.png",
-        "title": "The two large models in systems E and F",
-        "shows": "Claude Opus 5.5's and GPT-5.6 Sol's mean win probability lost in E and F.",
+        "path": f"{LU}/model_improvement_A_reference.png",
+        "title": "Each small model's improvement over system B, in C, G, B+H and C+H",
+        "shows": (
+            "How much less win probability each small model gives up in each system than in "
+            "system B, with pointwise 95% intervals; Lu Zhu labels the four comparisons A-B to "
+            "A-E. Filled markers have a Holm-adjusted p under 0.05 within her own count of 76 "
+            "results, which is not one of the study's Holm counts, so the marks are not the "
+            "study's verdicts. Replaces `model_improvement_BC_BG.png`, deleted on 21 November."
+        ),
+        "data": (
+            f"`{LU}/confidence_interval_analysis.csv`, rows that redraw plays: balanced for "
+            "order, valid replies only, with close, between and clear plays weighted one third "
+            "each."
+        ),
+        "drawn_by": f"{GRAPHS}, cell 12",
+        "used_in": "Lu Zhu's graphs notebook.",
+        "status": "Current",
+    },
+    {
+        "path": f"{LU}/model_performance_large_baselines.png",
+        "title": "The two large models in systems E and F (Lu Zhu's Large Models Baselines 1 and 2)",
+        "shows": (
+            "Claude Opus 5.5's and GPT-5.6 Sol's mean win probability lost in E and F. Replaces "
+            "`model_performance_EF.png`, deleted on 21 November."
+        ),
         "data": (
             f"`{LU}/model_performance.csv`: both play sets, the usual order only, because the "
-            "large models answered only that order."
+            "large models answered only that order; valid replies only."
         ),
-        "drawn_by": f"`{LU}/graphs.ipynb`, by Lu Zhu",
+        "drawn_by": f"{GRAPHS}, cell 6",
         "used_in": "Lu Zhu's graphs notebook.",
         "status": "Current",
     },
@@ -127,11 +182,12 @@ FIGURES = [
             "Lift: how much more often a model picks the same action on the same play when that "
             "action is listed first rather than later, in percentage points. Three panels: all "
             "offered actions, nfl4th's best action, and the other actions. Each dot is one model "
-            "in one system, with a 95% interval that redraws whole games."
+            "in one system, with a 95% interval that redraws whole games. The systems are B, C, "
+            "G and D, labeled with Lu Zhu's Tests A, B, C and F."
         ),
         "data": f"`{POSITION}/position_bias.csv`, from the runs in every order of the actions.",
-        "drawn_by": f"`{POSITION}/position_bias.ipynb`, by Lu Zhu",
-        "used_in": "Lu Zhu's position-bias page, `position_bias.md`, as a primary graph.",
+        "drawn_by": f"`{POSITION}/position_bias.ipynb` and `position_bias.py`, by Lu Zhu",
+        "used_in": "Written by Lu Zhu's position-bias notebook; her page does not show it.",
         "status": "Current",
     },
     {
@@ -139,11 +195,12 @@ FIGURES = [
         "title": "Preference for the first position, 3-action plays",
         "shows": "As the 2-action figure, for plays with three actions.",
         "data": f"`{POSITION}/position_bias.csv`, from the runs in every order of the actions.",
-        "drawn_by": f"`{POSITION}/position_bias.ipynb`, by Lu Zhu",
-        "used_in": "Lu Zhu's position-bias page, `position_bias.md`, as a primary graph.",
+        "drawn_by": f"`{POSITION}/position_bias.ipynb` and `position_bias.py`, by Lu Zhu",
+        "used_in": "Written by Lu Zhu's position-bias notebook; her page does not show it.",
         "status": "Current",
     },
-    *[position_orders(s, n) for s in ("B", "C", "D", "G") for n in (2, 3)],
+    # Lu Zhu's Tests A, B, C and F: systems B, C, G and D.
+    *[position_orders(t, n) for t in ("A", "B", "C", "F") for n in (2, 3)],
     {
         "path": "checkpoint7/nfl-fourth-down/figures/fig4_size_200.png",
         "title": "Figure 4 of the Phase 3 report: size, on the 200 plays",
@@ -237,7 +294,9 @@ FIELDS = (
 INTRO = (
     "Every figure in the repository, as a reference for the paper. Each entry says what the "
     "figure shows, the data behind it, the script that draws it, the documents that use it, and "
-    "whether it is current or superseded. Current figures come first."
+    "whether it is current or superseded. Current figures come first. Since 21 November 2026, "
+    "Lu Zhu's figures name the systems by her own test letters: her Tests A to F are systems "
+    "B, C, G, B+H, C+H and D, and her Large Models Baselines 1 and 2 are systems E and F."
 )
 
 

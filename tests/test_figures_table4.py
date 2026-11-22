@@ -106,5 +106,30 @@ class FigureDataTests(unittest.TestCase):
                 self.assertEqual(n, usual, (m, cond))
 
 
+class FigureTextTests(unittest.TestCase):
+    """The images go to the team before the paper's tables and figures are numbered, so no
+    title, legend or footnote may name a table or figure number (study log entry 67)."""
+
+    def test_no_text_in_the_images_names_a_table_or_figure_number(self):
+        import ast
+        import re
+
+        tree = ast.parse((STUDY / "figures" / "make_figures_table4.py").read_text("utf-8"))
+        texts = []
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and any(
+                getattr(t, "id", "") in ("TABLE4_NOTE", "LABEL") for t in node.targets
+            ):
+                texts += [n.value for n in ast.walk(node) if isinstance(n, ast.Constant)]
+            if isinstance(node, ast.FunctionDef) and node.name in ("fig_size", "fig_cost"):
+                body = node.body[1:] if ast.get_docstring(node) else node.body
+                for stmt in body:
+                    texts += [n.value for n in ast.walk(stmt) if isinstance(n, ast.Constant)]
+        texts = [t for t in texts if isinstance(t, str)]
+        self.assertTrue(any("Every model by size" in t for t in texts))  # the walk saw the titles
+        for t in texts:
+            self.assertIsNone(re.search(r"\b(Table|Figure) \d", t), t)
+
+
 if __name__ == "__main__":
     unittest.main()

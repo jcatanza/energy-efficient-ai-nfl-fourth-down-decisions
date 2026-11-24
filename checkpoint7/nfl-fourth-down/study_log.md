@@ -52,6 +52,18 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **System H:** the program that follows the six heuristic rules of [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54), and since 22 November its row in Table 4 has no test (entry 64). Earlier entries, the file and function names and some results pages call its heuristic rules "rules" or "heuristics". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
 
+## 23 November 2026
+
+### 68. The framework moves to AAAI-27's format, then to Teams as revision 7
+
+On 22 November 2026 outline revision 14 and framework revision 6 moved the paper's page budgets to AAAI-27's format, which the EMC2-12 workshop uses. That format allows 7 pages of content, and up to 2 more pages for references only. Joseph Catanzarite accepted each changed passage first, and Ian confirms the venue on 25 November. Meanwhile the team had edited framework revision 5 on Teams.
+
+On 23 November Joseph made the 21 edits from revision 5 to revision 6 by hand in the Teams copy. Then he downloaded it and asked for it to replace revision 6. It is now [`paper/paper_framework_11-23-2026-rev07.docx`](paper/paper_framework_11-23-2026-rev07.docx), byte for byte the downloaded file.
+
+- **The team edits the framework on Teams from now on.** [`paper/build_paper_framework_docx.py`](paper/build_paper_framework_docx.py) cannot build revision 7, which holds images and the team's own text. Revision 6, the builder and outline revision 14 stay as the record, and a test still rebuilds revision 6 byte for byte. Nobody updates the outline to match revision 7.
+- **Revision 7 has five numbered sections.** They are Introduction, Methodology, Results, Discussion and Conclusions, followed by Appendices and References. Introduction now holds Related Work, and Conclusions holds the notes on limitations. The sections on the pipeline, on the JSON case format and System G, and on next steps are gone. The writer lines give no page budgets, and Results holds five images.
+- **Eleven of the 21 edits appear word for word.** The other ten belonged to paragraphs that the Teams copy reworded or removed. For example, its budget line says that the team settles the venue at the meeting of 25 November.
+
 ## 22 November 2026
 
 ### 67. Figures 4 and 5 lose their numbers, and their legends say what each prompt holds

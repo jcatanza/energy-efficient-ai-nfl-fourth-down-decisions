@@ -85,6 +85,18 @@ class FrameworkTests(unittest.TestCase):
         self.assertTrue(any("AAAI-27's format" in b and "7 pages" in b for b in bullets))
         self.assertFalse(any("8 pages" in b for b in bullets))
 
+    def test_revision_7_is_the_teams_copy_byte_for_byte(self):
+        # Joseph downloaded the Teams copy on 23 November 2026, and it became the framework of
+        # record (study log entry 68). The builder never writes it, and nothing may replace it.
+        import hashlib
+
+        rev07 = PAPER / "paper_framework_11-23-2026-rev07.docx"
+        self.assertNotEqual(fw.OUT, rev07)
+        self.assertEqual(
+            hashlib.sha256(rev07.read_bytes()).hexdigest(),
+            "1eebd1f4050a67dc6b5d0f614b17f4b75c69040be55a5aca2fb8c903c4b5972d",
+        )
+
     def test_the_byline_follows_the_revision(self):
         self.assertTrue(fw.BYLINE.endswith("22 November 2026 (UTC), revision 6."))
         self.assertIn(fw.BYLINE, [p.text for p in self.doc.paragraphs])

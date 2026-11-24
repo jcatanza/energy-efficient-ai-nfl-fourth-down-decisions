@@ -37,12 +37,12 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-22-2026-rev10"  # the UTC date, month first, and the revision
+REVISION = "11-24-2026-rev11"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "22 November 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "24 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
-    "Joseph Catanzarite, with Claude Sonnet as research partner. "
+    "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
 )
 
@@ -126,15 +126,15 @@ PAGES = {
         "plays": "The 2026 plays: the 200 test plays, the 100 between plays and all 300",
         "section": f"{RESULTS}: the baselines",
         "writer": "rules_page/score_rules_2026.py",
-        "holds": "System H, the program that follows the six heuristics, and other ways of "
+        "holds": "System H, the program that follows the six heuristic rules, and other ways of "
         "choosing that use no language model, scored once on the 2026 plays.",
     },
     "rules_evidence.md": {
         "status": "Current",
         "plays": "The 2014 to 2025 seasons; no 2026 play",
-        "section": f"{APPENDICES}: System H's six heuristics",
+        "section": f"{APPENDICES}: System H's six heuristic rules",
         "writer": "rules_page/rules_evidence.py",
-        "holds": "The six heuristics checked on seasons they were not written from.",
+        "holds": "The six heuristic rules checked on seasons they were not written from.",
     },
     "risk_label_tables.md": {
         "status": "Current",
@@ -465,9 +465,17 @@ DOCUMENTS = [
         "and the pages behind them.",
     },
     {
+        "path": f"{S7}/paper/methodology_section_11-22-2026-rev11.md",
+        "title": "Methodology, draft 11",
+        "status": "Current",
+        "section": METHOD,
+        "holds": "The methodology draft: the score, the plays, the systems, the reliability "
+        "test and the Holm counts, with the benchmarks outside the counts.",
+    },
+    {
         "path": f"{S7}/paper/methodology_section_11-17-2026-rev10.md",
         "title": "Methodology, draft 10",
-        "status": "Current",
+        "status": "Superseded by methodology_section_11-22-2026-rev11.md",
         "section": METHOD,
         "holds": "The methodology draft: the score, the plays, the systems, the reliability "
         "test and the Holm counts.",
@@ -490,24 +498,33 @@ DOCUMENTS = [
         "path": f"{S7}/rules_page/system_h_2026-11-15.md",
         "title": "System H: A Heuristics-based Decision Method",
         "status": "Current",
-        "section": f"{APPENDICES}: System H's six heuristics",
-        "holds": "The six heuristics System H follows, and its result on the 2026 plays.",
+        "section": f"{APPENDICES}: System H's six heuristic rules",
+        "holds": "The six heuristic rules System H follows, and its result on the 2026 plays.",
     },
     {
         "path": f"{S8}/final_report_results.md",
         "title": "Consolidated decision results (Lu Zhu)",
         "status": "Current",
         "section": f"{APPENDICES}: the data",
-        "holds": "final_report_results.csv: 122,478 decision calls from 66 run files, one "
-        "row each.",
+        "holds": "final_report_results.csv, which final_report_results.py writes and the "
+        "repo does not keep: 167,598 decision calls from 90 run files, one row each.",
     },
     {
         "path": f"{S8}/model_performance.md",
         "title": "Model performance CSV (Lu Zhu)",
         "status": "Current",
         "section": RESULTS,
-        "holds": "model_performance.csv, the compact version of the consolidated results "
-        "that the graphs are drawn from.",
+        "holds": "model_performance.csv, which model_performance.py writes and the repo no "
+        "longer keeps: the compact version of the consolidated results that the graphs are "
+        "drawn from.",
+    },
+    {
+        "path": f"{S8}/computational_effeciency_analysis/computational_effeciency_analysis.md",
+        "title": "Computational efficiency analysis (Lu Zhu)",
+        "status": "Current",
+        "section": f"{RESULTS}: H3, efficiency",
+        "holds": "Time per decision, tokens, reasoning tokens and cost per call for 144,126 "
+        "calls in 493 groups, and six Colab session rows with energy and memory.",
     },
     {
         "path": f"{S8}/differences_analysis.md",

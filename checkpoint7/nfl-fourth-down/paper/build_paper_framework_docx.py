@@ -11,6 +11,10 @@ The build is byte for byte repeatable: the file's dates are fixed and its zip en
 fixed time, so tests/test_paper_framework.py can check that the committed file equals a fresh
 build.
 
+Since 23 November 2026 the team edits the framework on Teams, and this script no longer builds
+the current one. Revision 7, paper_framework_11-23-2026-rev07.docx, is the Teams copy, and
+revision 6 stays as the record of what the outline built (study log entry 68).
+
     python paper/build_paper_framework_docx.py
 """
 

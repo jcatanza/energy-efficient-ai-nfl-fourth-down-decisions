@@ -3,8 +3,8 @@
 The index lists each results page of results/ with every table on it, each figure of the figure
 reference (build_figure_catalog.FIGURES), and each document that holds results. Every entry
 names its file, the plays it rests on, whether it is current, the paper section it serves (the
-sections of the preliminary paper outline) and the script that writes it. It writes three
-versions of one index, beside this script:
+sections of framework revision 7, the framework of record) and the script that writes it. It
+writes three versions of one index, beside this script:
 
   results-tables-documents-and-figures-index_<date>-<rev>.md    a page that reads on GitHub;
   results-tables-documents-and-figures-index_<date>-<rev>.html  the same page, self-contained;
@@ -37,7 +37,7 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-24-2026-rev11"  # the UTC date, month first, and the revision
+REVISION = "11-24-2026-rev12"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
 DATE_TEXT = "24 November 2026"  # the same UTC date as REVISION, written out
@@ -46,13 +46,15 @@ BYLINE = (
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
 )
 
-# The sections of the preliminary paper outline.
-METHOD = "3. Methodology"
-SYSTEM_G = "6. The JSON Case Format and System G"
-RESULTS = "9. Results"
-DISCUSSION = "10. Discussion"
-LIMITS = "11. Limitations"
-APPENDICES = "13. Appendices"
+# The sections of framework revision 7, the framework of record (study log entry 70). It has
+# no section of its own for System G, whose part Lu Zhu writes inside Methodology, and its
+# Conclusions hold the notes on limitations.
+METHOD = "2. Methodology"
+SYSTEM_G = "2. Methodology: System G"
+RESULTS = "3. Results"
+DISCUSSION = "4. Discussion"
+LIMITS = "5. Conclusions"
+APPENDICES = "Appendices"
 NOT_CITED = "None: cite the newer page"
 
 P300 = "300: the 200 test plays and the 100 between plays"
@@ -269,14 +271,14 @@ PAGES = {
     "nimble_scores.md": {
         "status": "Current",
         "plays": P200,
-        "section": f"{APPENDICES}: appendix D, the decision models",
+        "section": f"{APPENDICES}: the decision models",
         "writer": "colab/score_nimble.py",
         "holds": "Nimble, a published decision model, and its base model on the 2026 plays.",
     },
     "tev1_scores.md": {
         "status": "Current",
         "plays": P200,
-        "section": f"{APPENDICES}: appendix D, the decision models",
+        "section": f"{APPENDICES}: the decision models",
         "writer": "colab/score_tev1.py",
         "holds": "Tev1, a published decision model, and its base models on the 2026 plays.",
     },
@@ -791,7 +793,8 @@ def intro_lines():
         "Every results page, every table on those pages, every figure and every document of "
         "the NFL fourth-down study that holds results the paper can use. Each entry names its "
         "file, the plays it rests on, whether it is current, the paper section it serves and "
-        "the script that writes it. The sections are those of the preliminary paper outline.",
+        "the script that writes it. The sections are those of framework revision 7, which the "
+        "team edits on Teams.",
         f"It lists {c['pages']} results pages ({c['current pages']} current) holding "
         f"{c['tables']} tables; {c['csv']} of the tables also have a CSV file in "
         f"`results/tables/`. It also lists {c['figures']} figures and {c['documents']} "

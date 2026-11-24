@@ -54,6 +54,23 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 24 November 2026
 
+### 70. The results index follows framework revision 7's sections, in revision 12
+
+On 24 November 2026 Joseph Catanzarite decided that the results index names the sections of framework revision 7, the framework of record (entry 68), instead of the outline's. Each entry's paper section moves as follows.
+
+| Section in index revision 11 (the outline) | Section in index revision 12 (framework revision 7) |
+|---|---|
+| 3. Methodology | 2. Methodology |
+| 6. The JSON Case Format and System G | 2. Methodology: System G |
+| 9. Results | 3. Results |
+| 10. Discussion | 4. Discussion |
+| 11. Limitations | 5. Conclusions |
+| 13. Appendices | Appendices |
+
+Revision 7 has no section of its own for System G, so those entries point to Lu Zhu's part of Methodology. Its Conclusions hold the notes on limitations. Its heading reads "5 Conclusions", and the index writes "5. Conclusions", like the other numbered headings. The index is rebuilt as revision 12, and revision 11 stays as the record.
+
+- **The test of framework revision 7 now runs without python-docx.** Sourcery, an automatic reviewer on GitHub, noted on pull request #141 that the checksum test sat in a group skipped when python-docx is missing. The checksum test now has its own group, and only the check that imports the builder still needs python-docx.
+
 ### 69. Lu Zhu's efficiency analysis joins the results index, revision 11
 
 On 24 November 2026 Lu Zhu's commit 8d508be added a computational efficiency analysis to her folder. It gives the time per decision, tokens, reasoning tokens and cost per call over 144,126 calls, and energy and memory for six Colab sessions. The same commit stopped keeping `model_performance.csv` in the repo, because her script writes it. The results index stops its build when a page in her folder has no entry, so five of its tests failed until this change.

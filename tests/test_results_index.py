@@ -31,7 +31,7 @@ class CommittedIndexTests(unittest.TestCase):
     def test_the_file_names_carry_the_base_name_the_date_and_the_revision(self):
         for ext, path in ri.OUT.items():
             self.assertEqual(
-                path.name, f"results-tables-documents-and-figures-index_11-22-2026-rev10.{ext}"
+                path.name, f"results-tables-documents-and-figures-index_11-24-2026-rev11.{ext}"
             )
 
 
@@ -105,7 +105,9 @@ class CheckTests(unittest.TestCase):
                 ri.check()
 
     def test_the_byline_follows_the_revision(self):
-        self.assertTrue(ri.BYLINE.endswith("22 November 2026 (UTC), revision 10."))
+        self.assertTrue(ri.BYLINE.endswith("24 November 2026 (UTC), revision 11."))
+        # Joseph Catanzarite ruled on 24 November 2026 that the research partner is "Claude".
+        self.assertTrue(ri.BYLINE.startswith("Joseph Catanzarite, with Claude as research partner."))
 
     def test_current_pages_come_first(self):
         order = [ri.is_current(ri.PAGES[p]["status"]) for p in ri.page_order()]

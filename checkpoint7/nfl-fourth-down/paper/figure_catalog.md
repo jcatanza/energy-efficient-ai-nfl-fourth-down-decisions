@@ -56,8 +56,8 @@ There are 22 figures: 17 current and 5 superseded.
 
 ![Small models in systems B, C, G, B+H and C+H](../../../checkpoint8/test-results-and-graphs/model_performance_tests_A_to_E.png)
 
-- **What it shows:** Each small model's mean win probability lost in the five systems, largest model first. Qwen3.5-9B with its reasoning on has no B+H or C+H bars, because the figure predates its run of those trials on 22 November. Replaces `model_performance_BCDG.png`, deleted on 21 November.
-- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv`, one row per call: both play sets, balanced for the order of the actions, valid replies only. Plays count equally, not by the real 2026 mix, so the figures differ from Table 4's.
+- **What it shows:** Each small model's mean win probability lost in the five systems, largest model first. Lu Zhu redrew it on 24 November (8d508be) to add the B+H and C+H bars of Qwen3.5-9B with its reasoning on, from its run of 22 November. Replaces `model_performance_BCDG.png`, deleted on 21 November.
+- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv` (written by `model_performance.py`; not kept in the repo), one row per call: both play sets, balanced for the order of the actions, valid replies only. Plays count equally, not by the real 2026 mix, so the figures differ from Table 4's.
 - **Drawn by:** `checkpoint8/test-results-and-graphs/graphs.ipynb`, by Lu Zhu, cell 7
 - **Used in:** Lu Zhu's graphs notebook.
 - **Status:** Current
@@ -68,7 +68,7 @@ There are 22 figures: 17 current and 5 superseded.
 ![Invalid replies of the small models](../../../checkpoint8/test-results-and-graphs/invalid-results-rates.png)
 
 - **What it shows:** Each small model's share of invalid replies, its failed calls over all its calls, in systems B, C, G, B+H, C+H and D together. Qwen3.5-9B with its reasoning on counts 9,024 calls, without its B+H and C+H run of 22 November. A last bar shows the 4-bit run of Gemma 4 26B A4B on Colab, 1,800 calls scored in study log entry 29. Lu Zhu added it on 22 November, when she deleted `model_performance_D.png` and `model_performance_E.png`, the charts of B+H and C+H alone.
-- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv`, one row per call, invalid replies included.
+- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv` (written by `model_performance.py`; not kept in the repo), one row per call, invalid replies included.
 - **Drawn by:** `checkpoint8/test-results-and-graphs/graphs.ipynb`, by Lu Zhu, cell 8. No code in the repository saves this file.
 - **Used in:** Lu Zhu's graphs notebook.
 - **Status:** Current
@@ -79,7 +79,7 @@ There are 22 figures: 17 current and 5 superseded.
 ![Small models in system D](../../../checkpoint8/test-results-and-graphs/model_performance_small_baseline.png)
 
 - **What it shows:** Each small model's mean win probability lost in system D, whose prompt holds nfl4th's win probability after each action, largest model first.
-- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv`, one row per call: both play sets, balanced for the order of the actions, valid replies only. Plays count equally, not by the real 2026 mix, so the figures differ from Table 4's.
+- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv` (written by `model_performance.py`; not kept in the repo), one row per call: both play sets, balanced for the order of the actions, valid replies only. Plays count equally, not by the real 2026 mix, so the figures differ from Table 4's.
 - **Drawn by:** `checkpoint8/test-results-and-graphs/graphs.ipynb`, by Lu Zhu, cell 5
 - **Used in:** Lu Zhu's graphs notebook.
 - **Status:** Current
@@ -101,7 +101,7 @@ There are 22 figures: 17 current and 5 superseded.
 ![The two large models in systems E and F](../../../checkpoint8/test-results-and-graphs/model_performance_large_baselines.png)
 
 - **What it shows:** Claude Opus 5.5's and GPT-5.6 Sol's mean win probability lost in E and F. Replaces `model_performance_EF.png`, deleted on 21 November.
-- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv`: both play sets, the usual order only, because the large models answered only that order; valid replies only.
+- **Data:** `checkpoint8/test-results-and-graphs/model_performance.csv` (written by `model_performance.py`; not kept in the repo): both play sets, the usual order only, because the large models answered only that order; valid replies only.
 - **Drawn by:** `checkpoint8/test-results-and-graphs/graphs.ipynb`, by Lu Zhu, cell 6
 - **Used in:** Lu Zhu's graphs notebook.
 - **Status:** Current

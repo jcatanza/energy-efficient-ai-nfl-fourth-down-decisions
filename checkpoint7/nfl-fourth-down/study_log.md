@@ -52,6 +52,19 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **System H:** the program that follows the six heuristic rules of [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54), and since 22 November its row in Table 4 has no test (entry 64). Earlier entries, the file and function names and some results pages call its heuristic rules "rules" or "heuristics". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
 
+## 24 November 2026
+
+### 69. Lu Zhu's efficiency analysis joins the results index, revision 11
+
+On 24 November 2026 Lu Zhu's commit 8d508be added a computational efficiency analysis to her folder. It gives the time per decision, tokens, reasoning tokens and cost per call over 144,126 calls, and energy and memory for six Colab sessions. The same commit stopped keeping `model_performance.csv` in the repo, because her script writes it. The results index stops its build when a page in her folder has no entry, so five of its tests failed until this change.
+
+- **The index lists her new page.** It is [`computational_effeciency_analysis.md`](../../checkpoint8/test-results-and-graphs/computational_effeciency_analysis/computational_effeciency_analysis.md), and it serves the efficiency part of Results (H3).
+- **Two entries now say that the repo does not keep their CSV files.** [`final_report_results.py`](../../checkpoint8/test-results-and-graphs/final_report_results.py) writes `final_report_results.csv`, and [`model_performance.py`](../../checkpoint8/test-results-and-graphs/model_performance.py) writes `model_performance.csv`. The first entry's count was out of date, and it now gives her page's 167,598 calls from 90 run files. The figure catalog's three mentions of `model_performance.csv` say the same.
+- **One catalog caption is corrected.** The same commit redrew [`model_performance_tests_A_to_E.png`](../../checkpoint8/test-results-and-graphs/model_performance_tests_A_to_E.png) with the B+H and C+H bars of Qwen3.5-9B with its reasoning on, 0.24 in each. The catalog still said the figure lacked them.
+- **Methodology draft 11 replaces draft 10 as the current draft.** The index still listed draft 10.
+- **The index says "six heuristic rules"** in its five places that said "six heuristics", the term replaced on 21 November.
+- **The index is rebuilt as revision 11.** Its byline names the research partner "Claude", as Joseph Catanzarite ruled on 24 November 2026. Revision 10 stays as the record.
+
 ## 23 November 2026
 
 ### 68. The framework moves to AAAI-27's format, then to Teams as revision 7

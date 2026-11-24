@@ -29,6 +29,9 @@ FOLDERS = (
     ROOT / "checkpoint8" / "test-results-and-graphs",
 )
 LU = "checkpoint8/test-results-and-graphs"
+# Lu Zhu's model_performance.py writes this file, and since 8d508be (24 November 2026) the repo
+# does not keep it.
+PERF_CSV = f"`{LU}/model_performance.csv` (written by `model_performance.py`; not kept in the repo)"
 POSITION = f"{LU}/position_bias"
 TABLE4_DATA = (
     "Table 4: all 300 plays of 2026, re-averaged to the real mix of plays, balanced for the "
@@ -42,7 +45,7 @@ TABLE4_DATA = (
 FILE_LETTER_TO_SYSTEM = {"A": "B", "B": "C", "C": "G", "D": "B+H", "E": "C+H", "F": "D"}
 # No figure has used D or E since 22 November, when Lu Zhu deleted those charts (ef73857).
 LU_DATA = (
-    f"`{LU}/model_performance.csv`, one row per call: both play sets, balanced for the order "
+    f"{PERF_CSV}, one row per call: both play sets, balanced for the order "
     "of the actions, valid replies only. Plays count equally, not by the real 2026 mix, so the "
     "figures differ from Table 4's."
 )
@@ -103,8 +106,8 @@ FIGURES = [
         "title": "Small models in systems B, C, G, B+H and C+H",
         "shows": (
             "Each small model's mean win probability lost in the five systems, largest model "
-            "first. Qwen3.5-9B with its reasoning on has no B+H or C+H bars, because the figure "
-            "predates its run of those trials on 22 November. Replaces `model_performance_BCDG.png`, deleted on 21 November."
+            "first. Lu Zhu redrew it on 24 November (8d508be) to add the B+H and C+H bars of "
+            "Qwen3.5-9B with its reasoning on, from its run of 22 November. Replaces `model_performance_BCDG.png`, deleted on 21 November."
         ),
         "data": LU_DATA,
         "drawn_by": f"{GRAPHS}, cell 7",
@@ -123,7 +126,7 @@ FIGURES = [
             "added it on 22 November, when she deleted `model_performance_D.png` and "
             "`model_performance_E.png`, the charts of B+H and C+H alone."
         ),
-        "data": f"`{LU}/model_performance.csv`, one row per call, invalid replies included.",
+        "data": f"{PERF_CSV}, one row per call, invalid replies included.",
         "drawn_by": f"{GRAPHS}, cell 8. No code in the repository saves this file.",
         "used_in": "Lu Zhu's graphs notebook.",
         "status": "Current",
@@ -167,7 +170,7 @@ FIGURES = [
             "`model_performance_EF.png`, deleted on 21 November."
         ),
         "data": (
-            f"`{LU}/model_performance.csv`: both play sets, the usual order only, because the "
+            f"{PERF_CSV}: both play sets, the usual order only, because the "
             "large models answered only that order; valid replies only."
         ),
         "drawn_by": f"{GRAPHS}, cell 6",

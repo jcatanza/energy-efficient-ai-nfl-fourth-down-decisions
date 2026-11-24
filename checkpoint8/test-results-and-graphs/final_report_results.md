@@ -1,9 +1,10 @@
 # Consolidated call results
 
-`final_report_results.csv` contains 163,086 calls from 82 source run files, with 147 columns.
-It retains all calls, including 2,397 failed/invalid replies, full response/reasoning text,
+`final_report_results.csv` contains 167,598 calls from 90 source run files, with 147 columns.
+It retains all calls, including 2,452 failed/invalid replies, full response/reasoning text,
 reported token/cost/timing fields, source provenance, reference values and available Colab metadata.
-Only reporting labels changed; response records, losses, validity and costs did not change.
+The November 22 update adds 4,512 reasoning-on Qwen3.5-9B heuristic calls: 2,256 each in
+Tests D and E, including 55 invalid replies. Earlier response records and scores are retained.
 
 ## Current labels
 

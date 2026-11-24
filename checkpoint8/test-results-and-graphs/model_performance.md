@@ -1,6 +1,6 @@
 # Model performance table and figures
 
-`model_performance.csv` contains 163,086 calls and 72 columns, including all raw decision/loss,
+`model_performance.csv` contains 167,598 calls and 72 columns, including all raw decision/loss,
 validity, available cost/token/timing fields and model facts needed for plotting. No rationale,
 prompt text or reasoning text is included. A score of zero means no loss relative to nfl4th's
 best offered action; lower is better. Probability columns use 0–1; loss columns use percentage points.
@@ -34,7 +34,7 @@ expected points for actions, not expected points conditional on success.
 - Invalid-response rates show only overall failed/total across all selected small-model calls
   in A–F; large-model calls are excluded. Extra order variants and failures stay in that denominator.
 - Fonts are enlarged. Counts differ across models, including a separate 4-bit Colab configuration.
-- The CI analysis now covers the four comparisons against Test A under both resampling methods, with Holm adjustment across 76 available results. Existing CI figures retain their displayed comparison subset and use the updated adjusted p-values.
+- The CI analysis covers the four comparisons against Test A under both resampling methods, with Holm adjustment across 80 available results. The November 22 update includes reasoning-on Qwen in Tests D/E. Existing CI figures retain their displayed comparison subset and use the updated adjusted p-values.
 
 Performance averaging: valid repetitions within order, required orders within play, eligible plays
 with equal weight. Two-option plays need usual/reversed; three-option plays need usual and both

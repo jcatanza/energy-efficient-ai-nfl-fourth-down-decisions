@@ -9,9 +9,10 @@ and represented by the zero line rather than a separate test. F and large baseli
 Average valid repetitions within each play/order, then average required orders equally.
 Two actions need usual/reversed; three actions need usual and both rotations. At least one
 valid reply is required in every required order. Missing scores and pairs remain blank.
-There are 2,997 usable B-A and C-A pairs and 2,700 D-A and E-A pairs. Reasoning-on Qwen
-lacks D/E runs and has three plays without a usable A score. No comparisons against B/C/D
-are included. Earlier scenario scores and the retained pairwise estimates are unchanged.
+There are 2,997 usable pairs for each comparison. The November 22 update adds reasoning-on
+Qwen's D/E runs. That model still has three plays without a usable A score, so its four
+comparisons each use 297 matched plays. No comparisons against B/C/D are included.
+Earlier scenario scores and previously available pairwise estimates are unchanged.
 
 Each scenario retains `*_loss_pp`, `*_complete`, `*_valid_orders`, `*_total_calls`,
 `*_valid_calls`, `*_invalid_calls`. Invalid calls never enter means. Metadata supports

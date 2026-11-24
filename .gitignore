@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 
 /checkpoint8/test-results-and-graphs/final_report_results.csv
+/checkpoint8/test-results-and-graphs/model_performance.csv

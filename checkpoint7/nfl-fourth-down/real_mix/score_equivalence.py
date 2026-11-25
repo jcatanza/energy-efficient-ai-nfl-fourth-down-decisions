@@ -1,10 +1,16 @@
-"""H1's equivalence test: each small model in system C against Claude Opus 5.5 in system E.
+"""H1's equivalence test: each small model in system C against Claude Opus 5.5 in system F.
 
 H1 says that small models match large ones. A difference test that finds nothing does not show
 that two figures are the same, so a match needs an equivalence test (methodology section 3.4).
 For each of the ten models still in the study, the test takes, play by play, the model's value
-in system C minus Claude Opus 5.5's value in system E, on the plays both have. A positive
+in system C minus Claude Opus 5.5's value in system F, on the plays both have. A positive
 difference means the small model gives up more win probability than Claude Opus 5.5.
+
+System F gives Claude Opus 5.5 the same inputs as system C: the game situation and the two
+success probabilities. Ian's directive asks for the comparison "under equivalent conditions",
+so H1 pairs system C with system F (Joseph Catanzarite, 25 November 2026; study log entry 71).
+From 17 to 25 November the test paired system C with system E, the game situation alone. That
+pairing stays as a check, on results/equivalence_c_against_e.md, and its verdicts are the same.
 
 For example, a model that gives up 0.30 points on a play where Claude Opus 5.5 gives up 0.10
 has a difference of +0.20 on that play.
@@ -45,17 +51,27 @@ import score_system_g as sg  # noqa: E402
 from score_paired import listed  # noqa: E402
 
 sc, st = srm.sc, srm.st
-OUT_MD = srm.RESULTS / "equivalence_c_against_e.md"
 LARGE = "anthropic/claude-opus-5.5"
-LARGE_COND = "none"  # system E for the large models
+LARGE_COND = "components"  # system F for the large models: H1's test from 25 November 2026
+CHECK_COND = "none"  # system E for the large models: the check, H1's test until 25 November
 SMALL_COND = "components"  # system C for the small models
+PAGES = {
+    LARGE_COND: srm.RESULTS / "equivalence_c_against_f.md",
+    CHECK_COND: srm.RESULTS / "equivalence_c_against_e.md",
+}
+OUT_MD = PAGES[LARGE_COND]
 MARGIN = 0.25  # points of win probability per play
-HOLM_TESTS = 10  # H1's one count: each model in C against Claude Opus 5.5 in E
+HOLM_TESTS = 10  # H1's one count: each model in C against Claude Opus 5.5 in F
 
 
 def models():
     """The ten models of systems B to D still in the study (the ones score_system_g uses)."""
     return sg.g_models()
+
+
+def large_system(large_cond):
+    """The letter of Claude Opus 5.5's system: F for "components", E for "none"."""
+    return sc.SYSTEM["large"][large_cond]
 
 
 def usual_values(rows, model, cond):
@@ -96,11 +112,13 @@ def equivalence(a_values, b_values, info, counts, margin=MARGIN):
     return point, float(lo), float(hi), max(p_below, p_above), dropped
 
 
-def tests(usual_rows, info, counts):
+def tests(usual_rows, info, counts, large_cond=LARGE_COND):
     """(model, equivalence tuple, plays compared) for each of the ten models, in table order."""
-    large = usual_values(usual_rows, LARGE, LARGE_COND)
+    large = usual_values(usual_rows, LARGE, large_cond)
     if not large:
-        raise ValueError(f"no valid replies from {sc.NAMES[LARGE]} in system E")
+        raise ValueError(
+            f"no valid replies from {sc.NAMES[LARGE]} in system {large_system(large_cond)}"
+        )
     out = []
     for model in models():
         small = usual_values(usual_rows, model, SMALL_COND)
@@ -109,7 +127,7 @@ def tests(usual_rows, info, counts):
     return out
 
 
-def equivalence_table(rows):
+def equivalence_table(rows, large_cond=LARGE_COND):
     """The table of the ten tests under one Holm count, and each row's verdict.
 
     As in Table 4, Holm runs over the p-values and over their upper bounds; the verdict uses
@@ -128,7 +146,8 @@ def equivalence_table(rows):
     exact = st.holm([e[3] for _, e, _ in rows])
     bounds = st.holm([srm.p_upper(e) for _, e, _ in rows])
     lines = [
-        "| Model | C minus Claude Opus 5.5 in E (95% range) | Plays compared "
+        f"| Model | C minus Claude Opus 5.5 in {large_system(large_cond)} (95% range) "
+        "| Plays compared "
         f"| Before Holm (p) | Matches after Holm over {HOLM_TESTS}, at worst (adjusted p) |",
         "|---|---|---|---|---|",
     ]
@@ -145,38 +164,67 @@ def equivalence_table(rows):
     return "\n".join(lines), verdicts
 
 
-def summary(verdicts):
+def summary(verdicts, large_cond=LARGE_COND):
     """Which models match after Holm, which only before it, and which do not match."""
     after = [sc.NAMES[m] for m, _, _, a in verdicts if a]
     before_only = [sc.NAMES[m] for m, _, b, a in verdicts if b and not a]
     neither = [sc.NAMES[m] for m, _, b, _ in verdicts if not b]
     return (
-        f"Of the {len(verdicts)} models in system C, these match Claude Opus 5.5 in system E "
-        f"after the Holm adjustment: {listed(after)}. These match before it only: "
-        f"{listed(before_only)}. These do not match: {listed(neither)}."
+        f"Of the {len(verdicts)} models in system C, these match Claude Opus 5.5 in system "
+        f"{large_system(large_cond)} after the Holm adjustment: {listed(after)}. These match "
+        f"before it only: {listed(before_only)}. These do not match: {listed(neither)}."
     )
 
 
-def report(results=srm.RESULTS):
+def heading(large_cond):
+    """The page's title and its sentence on which inputs Claude Opus 5.5 had."""
+    if large_cond == LARGE_COND:
+        return (
+            "# H1's equivalence test: each small model in system C against Claude Opus 5.5 "
+            "in system F",
+            "System F gives Claude Opus 5.5 the same inputs as system C: the game situation "
+            "and the two success probabilities. H1 uses this pairing from 25 November 2026, "
+            "because Ian's directive asks for the comparison under equivalent conditions "
+            "(study log entry 71). The check against system E is on "
+            "[`equivalence_c_against_e.md`](equivalence_c_against_e.md).",
+        )
+    if large_cond == CHECK_COND:
+        return (
+            "# The check on H1's equivalence test: each small model in system C against "
+            "Claude Opus 5.5 in system E",
+            "System E gives Claude Opus 5.5 the game situation alone. H1's test used this "
+            "pairing from 17 to 25 November 2026; it now uses system F, on "
+            "[`equivalence_c_against_f.md`](equivalence_c_against_f.md) (study log entry 71).",
+        )
+    raise ValueError(f"no page for Claude Opus 5.5's condition {large_cond!r}")
+
+
+def report(results=srm.RESULTS, large_cond=LARGE_COND):
+    title, inputs = heading(large_cond)
     key, info = srm.load_info()
     counts = srm.real_counts()
     _, _, both_orders = srm.load_orders(key, results)
-    table, verdicts = equivalence_table(tests(both_orders["usual"], info, counts))
-    return f"""# H1's equivalence test: each small model in system C against Claude Opus 5.5 in system E
+    table, verdicts = equivalence_table(
+        tests(both_orders["usual"], info, counts, large_cond), large_cond
+    )
+    return f"""{title}
 
 Written by `real_mix/score_equivalence.py`; the method is in its opening comment. Each cell is a difference in the win probability given up, in percentage points per play, re-averaged to the real mix of 2026 plays. A positive difference means the small model gives up more than Claude Opus 5.5.
 
+{inputs}
+
 Both sides use the usual order only, because the large models answered only that order, and each difference uses the plays where both have a valid reply (of 300). A model matches when its difference lies inside -{MARGIN} to +{MARGIN} points. The test is the pair of one-sided tests used for equivalence, each at level {sc.RELIABLE_ALPHA}, and its p-value is the larger of the two. The claim is that the best of the small models matches, so the {HOLM_TESTS} tests share one Holm count, and a model matches when its adjusted p-value is under {sc.RELIABLE_ALPHA}.
 
-{summary(verdicts)}
+{summary(verdicts, large_cond)}
 
 {table}
 """
 
 
 def main():
-    OUT_MD.write_text(report(), encoding="utf-8")
-    print(f"wrote {OUT_MD}")
+    for large_cond, page in PAGES.items():
+        page.write_text(report(large_cond=large_cond), encoding="utf-8")
+        print(f"wrote {page}")
 
 
 if __name__ == "__main__":

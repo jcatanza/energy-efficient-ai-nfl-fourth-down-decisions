@@ -1,6 +1,6 @@
 """
 Offline tests for real_mix/score_equivalence.py, H1's equivalence test of each small model in
-system C against Claude Opus 5.5 in system E.
+system C against Claude Opus 5.5 in system F, and its check against system E (study log entry 71).
 
 The scorer takes each side's per-play values in the usual order, re-averages the differences to
 the real mix of 2026 plays, runs the pair of one-sided tests at a margin of 0.25 points, and
@@ -29,7 +29,8 @@ try:
 except ImportError:
     HAVE_NUMPY = False
 
-PAGE = STUDY / "results" / "equivalence_c_against_e.md"
+PAGE = STUDY / "results" / "equivalence_c_against_f.md"
+CHECK_PAGE = STUDY / "results" / "equivalence_c_against_e.md"
 USUAL_CSV = (
     STUDY
     / "results"
@@ -64,12 +65,22 @@ class CountTests(unittest.TestCase):
         self.assertEqual(len(eq.models()), 10)
         self.assertEqual(eq.HOLM_TESTS, len(eq.models()))
 
-    def test_the_sides_are_system_c_and_claude_opus_in_system_e(self):
+    def test_the_sides_are_system_c_and_claude_opus_in_system_f(self):
         self.assertEqual(eq.sc.SYSTEM["small"][eq.SMALL_COND], "C")
         self.assertEqual(eq.sc.SYSTEM["reasoning"][eq.SMALL_COND], "C")
-        self.assertEqual(eq.sc.SYSTEM["large"][eq.LARGE_COND], "E")
+        self.assertEqual(eq.sc.SYSTEM["large"][eq.LARGE_COND], "F")
+        self.assertEqual(eq.large_system(eq.LARGE_COND), "F")
         self.assertIn(eq.LARGE, eq.sc.LISTED["large"])
         self.assertEqual(eq.MARGIN, 0.25)
+
+    def test_the_check_is_claude_opus_in_system_e_on_its_own_page(self):
+        self.assertEqual(eq.large_system(eq.CHECK_COND), "E")
+        self.assertEqual(eq.PAGES, {eq.LARGE_COND: PAGE, eq.CHECK_COND: CHECK_PAGE})
+        self.assertEqual(eq.OUT_MD, PAGE)
+
+    def test_a_condition_with_no_page_stops_the_report(self):
+        with self.assertRaises(ValueError):
+            eq.heading("full")
 
     def test_the_tests_must_add_up_to_ten(self):
         with self.assertRaises(ValueError):
@@ -187,10 +198,27 @@ class CommittedPageTests(unittest.TestCase):
     def test_the_committed_page_equals_a_fresh_build(self):
         self.assertEqual(eq.report(), PAGE.read_text(encoding="utf-8"))
 
+    def test_the_committed_check_page_equals_a_fresh_build(self):
+        self.assertEqual(
+            eq.report(large_cond=eq.CHECK_COND), CHECK_PAGE.read_text(encoding="utf-8")
+        )
+
 
 class CommittedFiguresTests(unittest.TestCase):
     def test_the_committed_page_holds_the_figures_the_study_log_quotes(self):
         text = PAGE.read_text(encoding="utf-8")
+        for line in (
+            "| Gemma 4 26B A4B | +0.06 (-0.00 to +0.14) | 300 | yes (p < 0.001) "
+            "| yes (p < 0.001) |",
+            "| Ministral 8B | +0.28 (+0.16 to +0.41) | 300 | no (p = 0.698) "
+            "| no (p = 1.000) |",
+            "| Qwen3.5-9B, reasoning off (control) | +0.28 (+0.18 to +0.39) | 300 "
+            "| no (p = 0.716) | no (p = 1.000) |",
+        ):
+            self.assertIn(line, text)
+
+    def test_the_check_page_keeps_the_figures_of_entry_55(self):
+        text = CHECK_PAGE.read_text(encoding="utf-8")
         for line in (
             "| Gemma 4 26B A4B | +0.06 (+0.01 to +0.13) | 300 | yes (p < 0.001) "
             "| yes (p < 0.001) |",
@@ -210,18 +238,19 @@ class CommittedFiguresTests(unittest.TestCase):
         with open(USUAL_CSV, encoding="utf-8", newline="") as f:
             col = "With between plays, re-averaged (figure)"
             fig = {(r["Model"], r["System"]): float(r[col]) for r in csv.DictReader(f)}
-        large = fig[("Claude Opus 5.5", "E")]
-        checked = 0
-        for line in PAGE.read_text(encoding="utf-8").splitlines():
-            cells = [c.strip() for c in line.split("|")[1:-1]]
-            if len(cells) != 5 or cells[2] != "300":
-                continue
-            point = float(cells[1].split()[0])
-            self.assertAlmostEqual(
-                point, fig[(cells[0], "C")] - large, delta=0.011, msg=line
-            )
-            checked += 1
-        self.assertEqual(checked, 10)
+        for page, system in ((PAGE, "F"), (CHECK_PAGE, "E")):
+            large = fig[("Claude Opus 5.5", system)]
+            checked = 0
+            for line in page.read_text(encoding="utf-8").splitlines():
+                cells = [c.strip() for c in line.split("|")[1:-1]]
+                if len(cells) != 5 or cells[2] != "300":
+                    continue
+                point = float(cells[1].split()[0])
+                self.assertAlmostEqual(
+                    point, fig[(cells[0], "C")] - large, delta=0.011, msg=line
+                )
+                checked += 1
+            self.assertEqual(checked, 10, msg=page.name)
 
 
 if __name__ == "__main__":

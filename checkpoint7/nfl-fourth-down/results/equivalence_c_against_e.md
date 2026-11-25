@@ -1,6 +1,8 @@
-# H1's equivalence test: each small model in system C against Claude Opus 5.5 in system E
+# The check on H1's equivalence test: each small model in system C against Claude Opus 5.5 in system E
 
 Written by `real_mix/score_equivalence.py`; the method is in its opening comment. Each cell is a difference in the win probability given up, in percentage points per play, re-averaged to the real mix of 2026 plays. A positive difference means the small model gives up more than Claude Opus 5.5.
+
+System E gives Claude Opus 5.5 the game situation alone. H1's test used this pairing from 17 to 25 November 2026; it now uses system F, on [`equivalence_c_against_f.md`](equivalence_c_against_f.md) (study log entry 71).
 
 Both sides use the usual order only, because the large models answered only that order, and each difference uses the plays where both have a valid reply (of 300). A model matches when its difference lies inside -0.25 to +0.25 points. The test is the pair of one-sided tests used for equivalence, each at level 0.025, and its p-value is the larger of the two. The claim is that the best of the small models matches, so the 10 tests share one Holm count, and a model matches when its adjusted p-value is under 0.025.
 

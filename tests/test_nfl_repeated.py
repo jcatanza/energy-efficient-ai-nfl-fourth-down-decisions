@@ -112,15 +112,43 @@ class BetweenCountTests(unittest.TestCase):
     def test_committed_page_counts_g_and_the_heuristics_trials(self):
         text = rp.OUT_MD_BETWEEN.read_text(encoding="utf-8")
         by_system = text.split("## All 300 plays, each system on its own")[1]
-        self.assertIn("| Model | B | C | D | G | B+H | C+H | E | F |", by_system)
+        self.assertIn(
+            "| Model | B | C | D | G | G without labels | B+H | C+H | E | F |", by_system
+        )
         # Qwen 2.5 7B: its 400 repeats of systems B, C and D (93, 168 and 139) are unchanged,
-        # and G adds 276 of 899 (study log entry 61).
+        # G adds 276 of 899 (study log entry 61) and G without labels 152 of 900 (entry 72).
         self.assertIn(
             "| qwen-2.5-7b-instruct | 93 / 132 of 900 | 168 / 208 of 900 | 139 / 147 of 900 "
-            "| 276 / 300 of 899 | 87 / 156 of 900 | 81 / 170 of 900 | - | - |",
+            "| 276 / 300 of 899 | 152 / 212 of 900 | 87 / 156 of 900 | 81 / 170 of 900 | - | - |",
             by_system,
         )
+        # G without labels counts in the table of systems only, so the pooled figure the paper
+        # quotes stays (entry 72).
         self.assertIn("| qwen-2.5-7b-instruct | 5399 | 844 (15.6%) | 1113 (20.6%) |", text)
+
+    def test_extra_replies_count_in_the_table_of_systems_only(self):
+        base = [
+            dict(self.rec("x/m", c, f"Reason {c}."), condition="none") for c in ("c01", "c02")
+        ]
+        extra = [
+            dict(self.rec("x/m", c, "Same reason."), condition="risk_no_labels")
+            for c in ("c01", "c02")
+        ]
+        systems = {"none": "B", "risk_no_labels": "G without labels"}
+        with_extra = rp.report_between(
+            base, [], retired=(), system_of=lambda m, c: systems[c], extra=extra
+        )
+        without = rp.report_between(base, [], retired=(), system_of=lambda m, c: systems[c])
+        pooled = "## All 300 plays, each system on its own"
+        # The two pooled tables are the same; only the opening sentence and the last table say
+        # more.
+        first = "## The 100 between plays"
+        self.assertEqual(
+            with_extra.split(first)[1].split(pooled)[0], without.split(first)[1].split(pooled)[0]
+        )
+        self.assertIn("counts only in the last table", with_extra.split(first)[0])
+        self.assertIn("G without labels", with_extra.split(pooled)[1])
+        self.assertNotIn("G without labels", without.split(pooled)[1])
 
 
 if __name__ == "__main__":

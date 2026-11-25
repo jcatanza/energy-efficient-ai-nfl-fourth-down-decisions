@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-24-2026-rev12"  # the UTC date, month first, and the revision
+REVISION = "11-25-2026-rev13"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "24 November 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "25 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -90,13 +90,21 @@ PAGES = {
         "holds": "The games behind the two sets of plays, the redraws behind each row of "
         "Table 4, and how much balancing for the order of the actions changes each figure.",
     },
-    "equivalence_c_against_e.md": {
+    "equivalence_c_against_f.md": {
         "status": "Current",
         "plays": P300,
         "section": f"{RESULTS}: H1",
         "writer": "real_mix/score_equivalence.py",
         "holds": "H1's equivalence test: each small model in system C against Claude Opus 5.5 "
-        "in system E, within 0.25 points per play.",
+        "in system F, the same inputs, within 0.25 points per play.",
+    },
+    "equivalence_c_against_e.md": {
+        "status": "Current",
+        "plays": P300,
+        "section": f"{RESULTS}: H1",
+        "writer": "real_mix/score_equivalence.py",
+        "holds": "The check on H1's equivalence test: the same test against Claude Opus 5.5 "
+        "in system E, the game situation alone, H1's test until 25 November 2026.",
     },
     "paired_comparisons.md": {
         "status": "Current",
@@ -467,9 +475,18 @@ DOCUMENTS = [
         "and the pages behind them.",
     },
     {
+        "path": f"{S7}/paper/methodology_section_11-25-2026-rev12.md",
+        "title": "Methodology, draft 12",
+        "status": "Current",
+        "section": METHOD,
+        "holds": "The methodology draft: the score, the plays, the systems, the reliability "
+        "test and the Holm counts, with the benchmarks outside the counts, and H1 against "
+        "Claude Opus 5.5 in system F.",
+    },
+    {
         "path": f"{S7}/paper/methodology_section_11-22-2026-rev11.md",
         "title": "Methodology, draft 11",
-        "status": "Current",
+        "status": "Superseded by methodology_section_11-25-2026-rev12.md",
         "section": METHOD,
         "holds": "The methodology draft: the score, the plays, the systems, the reliability "
         "test and the Holm counts, with the benchmarks outside the counts.",

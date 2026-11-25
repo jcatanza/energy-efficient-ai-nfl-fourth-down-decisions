@@ -2,9 +2,9 @@
 Offline tests for system G: system C's prompt plus Lu Zhu's expected points and risk labels.
 
 system_g/build_g_inputs.py builds G's inputs from checkpoint8/risk_assessment and writes a
-"risk" prompt into every case file. These tests check that the committed files equal a fresh
-rebuild, that the 200 test plays match Lu's own test_cases.json, and that the runner sends G
-only when asked.
+"risk" prompt into every case file, and a "risk_no_labels" prompt that leaves out the two risk
+labels. These tests check that the committed files equal a fresh rebuild, that the 200 test
+plays match Lu's own test_cases.json, and that the runner sends either prompt only when asked.
 
 Run from the repo root:
     python -m unittest discover -s tests -v
@@ -121,18 +121,65 @@ class SystemGPromptTests(unittest.TestCase):
             g.risk_prompt(case, next(iter(self.blocks.values())))
 
 
+LABELS_HEAD = "\n\nRisk assessment from fixed rules:"
+
+
+class NoLabelsPromptTests(unittest.TestCase):
+    """G without its two risk labels (25 November 2026): the expected points alone."""
+
+    def setUp(self):
+        self.blocks = json.loads(g.G_INPUTS.read_text(encoding="utf-8"))["cases"]
+
+    def test_every_case_file_holds_a_no_labels_prompt_equal_to_a_fresh_build(self):
+        n = 0
+        for path in g.CASE_FILES:
+            for case in load(path):
+                expected = g.no_labels_prompt(case, self.blocks[case["case_id"]])
+                self.assertEqual(
+                    case["prompts"][g.NO_LABELS], expected, (path.name, case["case_id"])
+                )
+                n += 1
+        self.assertEqual(n, 854)
+
+    def test_the_no_labels_prompt_is_the_risk_prompt_without_the_labels(self):
+        for path in g.CASE_FILES:
+            for case in load(path):
+                risk, bare = case["prompts"]["risk"], case["prompts"][g.NO_LABELS]
+                labels = risk[risk.index(LABELS_HEAD) : risk.index(g.REPLY)]
+                self.assertIn("- Need to take risk: ", labels)
+                self.assertIn("- Capacity to absorb risk: ", labels)
+                self.assertEqual(risk.replace(labels, "", 1), bare, (path.name, case["case_id"]))
+
+    def test_the_no_labels_prompt_names_neither_label(self):
+        for path in g.CASE_FILES:
+            for case in load(path):
+                bare = case["prompts"][g.NO_LABELS]
+                self.assertIn("\nExpected points definition: ", bare)
+                for words in ("risk assessment", "need to take risk", "capacity to absorb"):
+                    self.assertNotIn(words, bare.lower(), (path.name, case["case_id"]))
+
+    def test_play_c33_holds_the_approved_lines_without_the_labels(self):
+        c33 = next(
+            c for c in load(STUDY / "cases_200" / "cases.json") if c["case_id"] == "c33"
+        )
+        lines = C33_LINES[: C33_LINES.index(LABELS_HEAD)] + g.REPLY
+        self.assertIn(lines, c33["prompts"][g.NO_LABELS])
+
+
 class RunnerConditionTests(unittest.TestCase):
     def test_g_runs_only_when_named(self):
-        self.assertNotIn("risk", rt.CONDITIONS)
-        self.assertIn("risk", rt.EXTRA_CONDITIONS)
+        for cond in ("risk", g.NO_LABELS):
+            self.assertNotIn(cond, rt.CONDITIONS)
+            self.assertIn(cond, rt.EXTRA_CONDITIONS)
 
     def test_the_runner_loads_and_plans_g_from_every_case_file(self):
-        for path in g.CASE_FILES:
-            cases = rt.load_cases(path, ("risk",))
-            jobs = rt.plan(cases, rt.ACTIVE_MODELS[:1], ("risk",), (1,))
-            self.assertEqual(len(jobs), len(cases))
-            self.assertTrue(all(j["condition"] == "risk" for j in jobs))
-            self.assertEqual(jobs[0]["prompt"], cases[0]["prompts"]["risk"])
+        for cond in ("risk", g.NO_LABELS):
+            for path in g.CASE_FILES:
+                cases = rt.load_cases(path, (cond,))
+                jobs = rt.plan(cases, rt.ACTIVE_MODELS[:1], (cond,), (1,))
+                self.assertEqual(len(jobs), len(cases))
+                self.assertTrue(all(j["condition"] == cond for j in jobs))
+                self.assertEqual(jobs[0]["prompt"], cases[0]["prompts"][cond])
 
     def test_a_file_without_g_prompts_is_refused_for_g(self):
         import tempfile

@@ -101,7 +101,7 @@ def report(by_model, title="Reasons repeated on different plays"):
     return "\n".join(lines) + "\n"
 
 
-SYSTEM_ORDER = ("B", "C", "D", "G", "B+H", "C+H", "E", "F")
+SYSTEM_ORDER = ("B", "C", "D", "G", "G without labels", "B+H", "C+H", "E", "F")
 
 
 def by_system_table(records, system_of, retired=frozenset()):

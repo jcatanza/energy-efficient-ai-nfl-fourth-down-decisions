@@ -119,13 +119,18 @@ SYSTEM = {
 }
 # The systems that only small models answer, by condition (run_trial.EXTRA_CONDITIONS): system G
 # (study log entry 45) and the two heuristics trials, "B plus the heuristics" and "C plus the
-# heuristics" (entry 54).
-EXTRA_SYSTEMS = {"risk": "G", "heuristics_b": "B+H", "heuristics_c": "C+H"}
+# heuristics" (entry 54), and G without its two risk labels (Joseph Catanzarite, 25 November 2026).
+EXTRA_SYSTEMS = {
+    "risk": "G",
+    "heuristics_b": "B+H",
+    "heuristics_c": "C+H",
+    "risk_no_labels": "G without labels",
+}
 
 
 def system_of(model_id, condition):
-    """The system a call answers in: E and F for the large models; B, C, D, G, B+H and C+H for
-    the rest."""
+    """The system a call answers in: E and F for the large models; B, C, D, G, "G without
+    labels", B+H and C+H for the rest."""
     if condition in EXTRA_SYSTEMS:
         if model_id in LARGE:
             raise ValueError(f"{model_id} is a large model, and {condition} is not its condition")

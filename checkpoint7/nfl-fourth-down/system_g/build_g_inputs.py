@@ -22,10 +22,15 @@ order, as a fourth condition named "risk".
 3. The prompts. In every case file, the "risk" prompt is that file's system C prompt with G's
    lines added after the success chances. The expected-points lines follow the order of the
    actions in that file, so the order files stay balanced. Rerun this script after
-   cases/build_cases.py or position/make_reordered.py, because it rebuilds every "risk" prompt
-   from the file's current system C prompt.
+   cases/build_cases.py or position/make_reordered.py, because it rebuilds every "risk" prompt,
+   and every "risk_no_labels" prompt of part 4, from the file's current system C prompt.
 
        python system_g/build_g_inputs.py      # standard library only
+
+4. G without the labels. Joseph Catanzarite asked on 25 November 2026 to split G's change from
+   system C into the part from the expected points and the part from the two labels. The
+   "risk_no_labels" prompt is the "risk" prompt with the risk-assessment lines left out: system
+   C's prompt plus the expected points and their definition. The script writes both prompts.
 """
 
 import argparse
@@ -44,6 +49,7 @@ sys.path.insert(0, str(RISK / "game_status_risk"))
 import build_json_cases as lu  # noqa: E402
 
 CONDITION = "risk"
+NO_LABELS = "risk_no_labels"  # G's prompt without the two risk labels (part 4 above)
 LU_CSV_200 = RISK / "nfl_fourth_down_cases.csv"
 LU_JSON_200 = RISK / "test_cases.json"
 BETWEEN_CSV = HERE / "between_cases_with_ep.csv"
@@ -110,42 +116,64 @@ def g_inputs():
     return {**test, **between}
 
 
-def g_lines(actions, block):
-    """The lines G adds to system C's prompt, in the order of the play's actions."""
+def points_lines(actions, block):
+    """The expected-points lines and their definition, in the order of the play's actions.
+
+    Both G prompts carry these lines; the "risk" prompt adds the two labels after them.
+    """
     points = block["expected_points_by_action"]
     if set(points) != set(actions):
         raise ValueError(
             f"expected points for {sorted(points)}, actions {sorted(actions)}"
         )
     lines = [f"- Expected points after {AFTER[a]}: {points[a]:.2f}" for a in actions]
-    need, capacity = block["need_to_take_risk"], block["capacity_to_absorb_risk"]
     return (
         "\n".join(lines)
         + f"\n\nExpected points definition: {block['expected_points_definition']}"
+    )
+
+
+def g_lines(actions, block):
+    """The lines G adds to system C's prompt, in the order of the play's actions."""
+    need, capacity = block["need_to_take_risk"], block["capacity_to_absorb_risk"]
+    return (
+        points_lines(actions, block)
         + "\n\nRisk assessment from fixed rules:"
         + f"\n- Need to take risk: {need['level']}. {need['reason']}"
         + f"\n- Capacity to absorb risk: {capacity['level']}. {capacity['reason']}"
     )
 
 
-def risk_prompt(case, block):
-    """System C's prompt with G's lines added after the success chances."""
+def with_lines(case, lines):
+    """System C's prompt with the given lines added after the success chances."""
     prompt = case["prompts"]["components"]
     if prompt.count(ESTIMATES) != 1 or prompt.count(REPLY) != 1:
         raise ValueError(f"{case['case_id']}: unexpected system C prompt")
     if prompt.index(ESTIMATES) > prompt.index(REPLY):
         raise ValueError(f"{case['case_id']}: estimates after the reply format")
     head, tail = prompt.split(REPLY)
-    return f"{head}\n{g_lines(case['actions'], block)}{REPLY}{tail}"
+    return f"{head}\n{lines}{REPLY}{tail}"
+
+
+def risk_prompt(case, block):
+    """System C's prompt with G's lines added after the success chances."""
+    return with_lines(case, g_lines(case["actions"], block))
+
+
+def no_labels_prompt(case, block):
+    """System C's prompt with the expected points alone: G's prompt without the two labels."""
+    return with_lines(case, points_lines(case["actions"], block))
 
 
 def add_prompts(blocks, files=CASE_FILES):
-    """Write the "risk" prompt into every case file; returns the number of prompts written."""
+    """Write both G prompts into every case file; returns the number of plays written."""
     written = 0
     for path in files:
         document = json.loads(path.read_text(encoding="utf-8"))
         for case in document["cases"]:
-            case["prompts"][CONDITION] = risk_prompt(case, blocks[case["case_id"]])
+            block = blocks[case["case_id"]]
+            case["prompts"][CONDITION] = risk_prompt(case, block)
+            case["prompts"][NO_LABELS] = no_labels_prompt(case, block)
             written += 1
         path.write_text(
             json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -179,7 +207,8 @@ def main(argv=None):
     )
     n = add_prompts(blocks)
     print(
-        f"wrote {G_INPUTS.relative_to(STUDY)} ({len(blocks)} plays) and {n} risk prompts"
+        f"wrote {G_INPUTS.relative_to(STUDY)} ({len(blocks)} plays) and, for {n} cases,"
+        f" a {CONDITION} and a {NO_LABELS} prompt"
     )
 
 

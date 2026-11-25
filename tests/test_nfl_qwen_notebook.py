@@ -139,10 +139,30 @@ class QwenNotebookTests(unittest.TestCase):
         colab = {n for n in ar.HEURISTICS_RUN_FILES if n.endswith("_qwen_colab.jsonl")}
         self.assertEqual({p[2] for p in parts}, colab)
 
+    def test_the_g_without_labels_run_set_mirrors_g_and_holds_its_prompts(self):
+        import json
+
+        parts = self.run_sets()["system G without labels, every order"]
+        g_parts = self.run_sets()["system G, every order"]
+        self.assertEqual(len(parts), len(g_parts))
+        total = 0
+        for (cases_file, two_only, name, expected), g in zip(parts, g_parts):
+            # The same plays, orders and call counts as system G, in files of their own.
+            self.assertEqual((cases_file, two_only, expected), g[:2] + g[3:], name)
+            self.assertEqual(name, g[2].replace("trial_g_", "trial_g_no_labels_", 1))
+            data = json.loads((NFL / cases_file).read_text())
+            cases = data if isinstance(data, list) else data["cases"]
+            if two_only:
+                cases = [c for c in cases if len(c["actions"]) == 2]
+            self.assertTrue(all("risk_no_labels" in c["prompts"] for c in cases), cases_file)
+            total += expected
+        self.assertEqual(total, 2256)
+
     def test_only_the_g_and_heuristics_run_sets_name_their_systems(self):
         settings = self.code[0].replace('"%s"' % COMMIT, '"x"')
         for run_set, conditions in (
             ("system G, every order", ["--conditions", "risk"]),
+            ("system G without labels, every order", ["--conditions", "risk_no_labels"]),
             (
                 "heuristics trials, every order",
                 ["--conditions", "heuristics_b", "heuristics_c"],
@@ -171,7 +191,7 @@ class QwenNotebookTests(unittest.TestCase):
         scope = self.settings_scope()
         self.assertEqual(scope["CODECARBON_VERSION"], mq.CODECARBON_VERSION)
         self.assertTrue(scope["USE_CODECARBON"])
-        self.assertEqual(scope["CODECARBON_NAME"], "codecarbon_heuristics_every_order")
+        self.assertEqual(scope["CODECARBON_NAME"], "codecarbon_g_no_labels_every_order")
         install = self.code[2]
         self.assertIn('f"codecarbon=={CODECARBON_VERSION}"', install)
         # A failed CodeCarbon install turns it off instead of stopping the run.
@@ -308,7 +328,7 @@ class QwenNotebookTests(unittest.TestCase):
 
     def test_step_1_names_the_session_file_and_leaves_the_cost_fields_untyped(self):
         scope = self.settings_scope()
-        self.assertEqual(scope["SESSION_NAME"], "session_heuristics_every_order.json")
+        self.assertEqual(scope["SESSION_NAME"], "session_g_no_labels_every_order.json")
         self.assertEqual((scope["BALANCE_BEFORE"], scope["UNITS_PER_HOUR"]), (0.0, 0.0))
 
     @unittest.skipUnless(Path("/proc/1/stat").exists(), "needs Linux's /proc")

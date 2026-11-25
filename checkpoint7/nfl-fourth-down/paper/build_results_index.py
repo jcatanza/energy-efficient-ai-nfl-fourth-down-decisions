@@ -37,7 +37,7 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-25-2026-rev13"  # the UTC date, month first, and the revision
+REVISION = "11-25-2026-rev14"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
 DATE_TEXT = "25 November 2026"  # the same UTC date as REVISION, written out
@@ -121,6 +121,15 @@ PAGES = {
         "writer": "real_mix/score_system_g.py",
         "holds": "System G's three questions, each with its own Holm count: is each model "
         "reliable in G, does G improve on C, and does G match expected points alone.",
+    },
+    "g_without_labels_scores.md": {
+        "status": "Current",
+        "plays": P300,
+        "section": f"{SYSTEM_G}; {RESULTS}",
+        "writer": "real_mix/score_g_no_labels.py",
+        "holds": "System G without its two risk labels, three questions with their own Holm "
+        "counts: is each model reliable in it, do the expected points help (it minus C), and "
+        "do the two risk labels help (G minus it).",
     },
     "heuristics_scores.md": {
         "status": "Current",
@@ -303,9 +312,10 @@ PAGES = {
         "plays": "Every run of the study",
         "section": f"{APPENDICES}: the data",
         "writer": "all_replies/build_all_replies.py",
-        "holds": "Every model reply of the study, by run, one row per call in two files: "
-        "results/all_replies.csv for systems B to F, and results/all_replies_g_heuristics.csv "
-        "for system G and the two heuristics trials.",
+        "holds": "Every model reply of the study, by run, one row per call in three files: "
+        "results/all_replies.csv for systems B to F, results/all_replies_g_heuristics.csv for "
+        "system G and the two heuristics trials, and results/all_replies_g_no_labels.csv for "
+        "G without its two risk labels.",
     },
     "reason_first_scores.md": {
         "status": "Current",
@@ -498,6 +508,15 @@ DOCUMENTS = [
         "section": METHOD,
         "holds": "The methodology draft: the score, the plays, the systems, the reliability "
         "test and the Holm counts.",
+    },
+    {
+        "path": f"{S7}/paper/paper_outline_preliminary_11-22-2026-rev14.md",
+        "title": "Preliminary paper outline, revision 14",
+        "status": "Superseded by framework revision 7, the framework of record since 24 "
+        "November 2026 (study log entry 68)",
+        "section": "Every section",
+        "holds": "The last outline of the paper, a record: its H1 still pairs system C with "
+        "Claude Opus 5.5 in system E, as H1 did until 25 November 2026.",
     },
     {
         "path": f"{S7}/paper/figure_catalog.md",

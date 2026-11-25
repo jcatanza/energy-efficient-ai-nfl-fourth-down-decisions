@@ -1,4 +1,4 @@
-"""Gather every model reply of the NFL fourth-down study into two CSV files.
+"""Gather every model reply of the NFL fourth-down study into three CSV files.
 
 Lu Zhu asked on 13 November 2026 for the raw results of the experiments in one CSV file. This
 script writes results/all_replies.csv, with one row per model call from every run file a scorer
@@ -8,7 +8,9 @@ says what each column holds.
 System G's replies and the heuristics trials' replies go in a second file with the same
 columns, results/all_replies_g_heuristics.csv. One file would be about 70 MB, over the 50 MB at
 which GitHub warns, so Joseph Catanzarite chose two files on 20 November 2026. The first file
-keeps systems B to F, unchanged.
+keeps systems B to F, unchanged. The replies of G without its two risk labels (condition
+risk_no_labels, 25 November 2026) go in a third file, results/all_replies_g_no_labels.csv, so the
+second file, which Lu Zhu's scripts read, keeps its rows unchanged.
 
 Each row takes the last record written for its call, as the scorers do: a repeated call leaves
 its earlier failed record in the run file, and those earlier records are not rows here. Each
@@ -45,6 +47,7 @@ import score_200 as s2  # noqa: E402
 RESULTS = STUDY / "results"
 OUT_CSV = RESULTS / "all_replies.csv"
 OUT_CSV_G_H = RESULTS / "all_replies_g_heuristics.csv"
+OUT_CSV_G_NO_LABELS = RESULTS / "all_replies_g_no_labels.csv"
 OUT_MD = RESULTS / "all_replies_runs.md"
 STUDY_50, TEST_200, BETWEEN_100 = (
     "50 study plays",
@@ -123,6 +126,15 @@ RUNS_G_H = tuple(
 )
 G_RUN_FILES = {f for f, _, _ in RUNS_G_H if f.startswith("trial_g_")}
 HEURISTICS_RUN_FILES = {f for f, _, _ in RUNS_G_H if f.startswith("trial_heuristics_")}
+# The rows of the third file: G without its two risk labels, on the same parts, orders and hosts
+# as G, in the folder results/g_no_labels/ (real_mix/score_g_no_labels.py reads the same list).
+RUNS_G_NO_LABELS = tuple(
+    ("g_no_labels/" + f.replace("trial_g_", "trial_g_no_labels_", 1), plays_name,
+     run_name.replace("System G", "System G without labels", 1))
+    for f, plays_name, run_name in RUNS_G_H
+    if f in G_RUN_FILES
+)
+G_NO_LABELS_RUN_FILES = {f for f, _, _ in RUNS_G_NO_LABELS}
 RUNS = (
     ("trial_reason_first.jsonl", STUDY_50, "Reason before choice"),
     ("trial_large_pilot.jsonl", STUDY_50, "Large models, pilot"),
@@ -431,11 +443,12 @@ def stop_if_twice(rows):
 
 
 def build_both():
-    """The rows and record counts of both files. A call may not appear in both."""
+    """The rows and record counts of the three files. A call may not appear in two of them."""
     rows, records = build(RUNS)
     rows_g_h, records_g_h = build(RUNS_G_H)
-    stop_if_twice(rows + rows_g_h)
-    return rows, records, rows_g_h, records_g_h
+    rows_nl, records_nl = build(RUNS_G_NO_LABELS)
+    stop_if_twice(rows + rows_g_h + rows_nl)
+    return rows, records, rows_g_h, records_g_h, rows_nl, records_nl
 
 
 def call_of(row):
@@ -555,15 +568,16 @@ def totals(rows, records, n_files):
     return out
 
 
-def report(rows, records, rows_g_h, records_g_h):
-    """The Markdown count of each run's rows, for both files."""
+def report(rows, records, rows_g_h, records_g_h, rows_nl, records_nl):
+    """The Markdown count of each run's rows, for the three files."""
     out = [
         "# Every model reply of the study, by run",
         "",
         "Written by `all_replies/build_all_replies.py`. `results/all_replies.csv` holds one row "
-        "per call of systems B to F, and `results/all_replies_g_heuristics.csv` one row per call "
-        "of system G and the heuristics trials; `all_replies/README.md` says what each column "
-        "holds.",
+        "per call of systems B to F, `results/all_replies_g_heuristics.csv` one row per call "
+        "of system G and the heuristics trials, and `results/all_replies_g_no_labels.csv` one "
+        "row per call of G without its two risk labels; `all_replies/README.md` says what each "
+        "column holds.",
         "A valid reply is one whose outcome is `ok`.",
         "",
         "## Systems B to F: results/all_replies.csv",
@@ -582,6 +596,11 @@ def report(rows, records, rows_g_h, records_g_h):
         "",
         *run_table(rows_g_h),
         *totals(rows_g_h, records_g_h, len(RUNS_G_H)),
+        "",
+        "## G without its two risk labels: results/all_replies_g_no_labels.csv",
+        "",
+        *run_table(rows_nl),
+        *totals(rows_nl, records_nl, len(RUNS_G_NO_LABELS)),
     ]
     return "\n".join(out) + "\n"
 
@@ -594,14 +613,17 @@ def write_csv(rows, path):
 
 
 def main():
-    rows, records, rows_g_h, records_g_h = build_both()
+    rows, records, rows_g_h, records_g_h, rows_nl, records_nl = build_both()
     check(rows)
     write_csv(rows, OUT_CSV)
     write_csv(rows_g_h, OUT_CSV_G_H)
-    OUT_MD.write_text(report(rows, records, rows_g_h, records_g_h), encoding="utf-8")
+    write_csv(rows_nl, OUT_CSV_G_NO_LABELS)
+    OUT_MD.write_text(
+        report(rows, records, rows_g_h, records_g_h, rows_nl, records_nl), encoding="utf-8"
+    )
     print(
-        f"wrote {len(rows):,} rows to {OUT_CSV}, {len(rows_g_h):,} rows to {OUT_CSV_G_H} "
-        f"and the counts to {OUT_MD}"
+        f"wrote {len(rows):,} rows to {OUT_CSV}, {len(rows_g_h):,} rows to {OUT_CSV_G_H}, "
+        f"{len(rows_nl):,} rows to {OUT_CSV_G_NO_LABELS} and the counts to {OUT_MD}"
     )
 
 

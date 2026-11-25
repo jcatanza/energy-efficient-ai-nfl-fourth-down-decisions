@@ -1,13 +1,14 @@
-# Every model reply in two CSV files
+# Every model reply in three CSV files
 
-Two files hold one row for each call to a language model in the NFL fourth-down study. Lu Zhu asked for this table on 13 November 2026.
+Three files hold one row for each call to a language model in the NFL fourth-down study. Lu Zhu asked for this table on 13 November 2026.
 
 | File | What it holds |
 |---|---|
 | `results/all_replies.csv` | Systems B to F, every run |
 | `results/all_replies_g_heuristics.csv` | System G and the two heuristics trials, "B plus the heuristics" and "C plus the heuristics" |
+| `results/all_replies_g_no_labels.csv` | System G without its two risk labels (condition `risk_no_labels`, 25 November 2026) |
 
-Both files have the same columns. On 20 November 2026 they were 43 MB and 27 MB. One file would have been about 70 MB, over the 50 MB at which GitHub warns, so Joseph Catanzarite chose two files. `build_all_replies.py` builds both from the run files in `results/`, and `results/all_replies_runs.md` counts each run's rows, one section per file. To work with every reply, read both files and stack their rows.
+Both files have the same columns. On 20 November 2026 they were 43 MB and 27 MB. One file would have been about 70 MB, over the 50 MB at which GitHub warns, so Joseph Catanzarite chose two files. The replies of G without its two risk labels went in a third file on 25 November 2026, so the second file keeps its rows for the scripts that read it. `build_all_replies.py` builds all three from the run files in `results/`, and `results/all_replies_runs.md` counts each run's rows, one section per file. To work with every reply, read the three files and stack their rows.
 
 Here is one row, read in words. In the run "Gemma 4 26B A4B on Colab, 4-bit", the model saw play c01 in system B with seed 1. It chose a field goal, which is nfl4th's best action there, so the row gives up 0 points of win probability. The 600 valid system B rows of that run give up 0.35 points on average, the figure in `results/gemma4_colab_scores.md`.
 
@@ -32,7 +33,7 @@ The build checks itself against the scorers' own files. The small models' rows o
 | `best` | nfl4th's best action: the offered action with the highest win probability. |
 | `coach_action` | The action the coach chose in the real game. |
 | `model_id` | The model's OpenRouter name. `qwen/qwen3.5-9b#reasoning-off` is Qwen3.5-9B with its reasoning switched off, run as a control. A Colab run uses the same name as OpenRouter, and the run's name says Colab. `bespokelabs/bespoke-nimble-9b` is Nimble, and `qwen/qwen3.5-9b#adapter-off` is its base model with Nimble's adapter switched off. `togethercomputer/tev1-4b-experimental` and `togethercomputer/tev1-0.8b-experimental` are Tev1 4B and Tev1 0.8B, and `qwen/qwen3.5-4b#tev1-prompt` and `qwen/qwen3.5-0.8b#tev1-prompt` are their base models, given the same prompt. |
-| `system` | B, C or D for the small and reasoning models; E or F for Claude Opus 5.5 and GPT-5.6 Sol. In the second file, G for system G, and B+H and C+H for "B plus the heuristics" and "C plus the heuristics". |
+| `system` | B, C or D for the small and reasoning models; E or F for Claude Opus 5.5 and GPT-5.6 Sol. In the second file, G for system G, and B+H and C+H for "B plus the heuristics" and "C plus the heuristics". In the third file, "G without labels". |
 | `condition` | The code's name for what the prompt adds to the game situation. `none` (systems B and E) adds nothing. `components` (systems C and F) adds the chance of making the first down and of making the field goal. `full` (system D) adds nfl4th's win probability after each action. `risk` (system G) adds system C's probabilities, each action's expected points and the two risk labels. `heuristics_b` and `heuristics_c` add System H's six heuristics to the prompts of systems B and C. |
 | `seed` | The call's random seed, 1, 2 or 3. Nimble, the Tev1 models and their base models score each prompt once, with no sampling, so their rows all have seed 1. |
 | `outcome` | `ok` for a valid reply. Otherwise: `empty` (no text), `not_json` (no JSON object in the text), `missing_field` (no action or no reason), `bad_action` (an action the play does not offer), or `call_error` (the call failed after its retries). |

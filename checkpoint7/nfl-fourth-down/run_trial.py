@@ -88,9 +88,11 @@ CONDITIONS = ("none", "components", "full")
 # System G (Joseph Catanzarite, 16 November 2026): system C's prompt plus Lu Zhu's expected
 # points and risk labels, built by system_g/build_g_inputs.py. The two heuristics trials
 # (17 November 2026, study log entry 54): system B's or system C's prompt plus System H's
-# heuristics page, built by rules_page/build_heuristics_prompts.py. Each runs only when
-# --conditions names it, so a default run still sends systems B, C and D alone.
-EXTRA_CONDITIONS = ("risk", "heuristics_b", "heuristics_c")
+# heuristics page, built by rules_page/build_heuristics_prompts.py. G without its two risk
+# labels (Joseph Catanzarite, 25 November 2026): G's prompt with the expected points alone,
+# also built by system_g/build_g_inputs.py, to split G's change from system C into its two parts.
+# Each runs only when --conditions names it, so a default run still sends systems B, C and D alone.
+EXTRA_CONDITIONS = ("risk", "heuristics_b", "heuristics_c", "risk_no_labels")
 REQUEST_TIMEOUT_S = 300
 RETRY_DELAYS_S = (2, 4, 8, 16, 32, 64)
 MAX_RETRY_AFTER_S = 60

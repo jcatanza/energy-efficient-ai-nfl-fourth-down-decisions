@@ -1,6 +1,6 @@
 # Every model reply of the study, by run
 
-Written by `all_replies/build_all_replies.py`. `results/all_replies.csv` holds one row per call of systems B to F, and `results/all_replies_g_heuristics.csv` one row per call of system G and the heuristics trials; `all_replies/README.md` says what each column holds.
+Written by `all_replies/build_all_replies.py`. `results/all_replies.csv` holds one row per call of systems B to F, `results/all_replies_g_heuristics.csv` one row per call of system G and the heuristics trials, and `results/all_replies_g_no_labels.csv` one row per call of G without its two risk labels; `all_replies/README.md` says what each column holds.
 A valid reply is one whose outcome is `ok`.
 
 ## Systems B to F: results/all_replies.csv
@@ -139,3 +139,38 @@ In all: 67,680 rows from 48 run files, 67,446 of them valid replies, from 10 mod
 Outcomes: `call_error` 37, `empty` 108, `not_json` 89, `ok` 67,446.
 
 A repeated call leaves its earlier failed attempt in the run file. These earlier records are not rows: 4,797 in all, in `trial_g_200_usual.jsonl` (86), `trial_g_200_rotation3.jsonl` (16), `trial_g_between_rotation3.jsonl` (2), `trial_heuristics_200_usual.jsonl` (479), `trial_heuristics_200_reversed.jsonl` (588), `trial_heuristics_200_rotation2.jsonl` (612), `trial_heuristics_200_rotation3.jsonl` (613), `trial_heuristics_between_usual.jsonl` (601), `trial_heuristics_between_reordered.jsonl` (600), `trial_heuristics_between_rotation2.jsonl` (600), `trial_heuristics_between_rotation3.jsonl` (600).
+
+## G without its two risk labels: results/all_replies_g_no_labels.csv
+
+| Plays | Run | Run file | Models | Plays asked | Rows (calls) | Valid replies |
+|---|---|---|---|---|---|---|
+| 200 test plays | System G without labels, usual order | `g_no_labels/trial_g_no_labels_200_usual.jsonl` | 8 | 200 | 4,800 | 4,789 |
+| 200 test plays | System G without labels, usual order, Qwen 2.5 7B on Colab | `g_no_labels/trial_g_no_labels_200_usual_qwen_colab.jsonl` | 1 | 200 | 600 | 600 |
+| 200 test plays | System G without labels, usual order, Qwen3.5-9B | `g_no_labels/trial_g_no_labels_200_usual_qwen.jsonl` | 1 | 200 | 600 | 587 |
+| 200 test plays | System G without labels, actions in reverse order | `g_no_labels/trial_g_no_labels_200_reversed.jsonl` | 8 | 98 | 2,352 | 2,349 |
+| 200 test plays | System G without labels, actions in reverse order, Qwen 2.5 7B on Colab | `g_no_labels/trial_g_no_labels_200_reversed_qwen_colab.jsonl` | 1 | 98 | 294 | 294 |
+| 200 test plays | System G without labels, actions in reverse order, Qwen3.5-9B | `g_no_labels/trial_g_no_labels_200_reversed_qwen.jsonl` | 1 | 98 | 294 | 290 |
+| 200 test plays | System G without labels, actions in rotation 2 | `g_no_labels/trial_g_no_labels_200_rotation2.jsonl` | 8 | 102 | 2,448 | 2,445 |
+| 200 test plays | System G without labels, actions in rotation 2, Qwen 2.5 7B on Colab | `g_no_labels/trial_g_no_labels_200_rotation2_qwen_colab.jsonl` | 1 | 102 | 306 | 306 |
+| 200 test plays | System G without labels, actions in rotation 2, Qwen3.5-9B | `g_no_labels/trial_g_no_labels_200_rotation2_qwen.jsonl` | 1 | 102 | 306 | 301 |
+| 200 test plays | System G without labels, actions in rotation 3 | `g_no_labels/trial_g_no_labels_200_rotation3.jsonl` | 8 | 102 | 2,448 | 2,441 |
+| 200 test plays | System G without labels, actions in rotation 3, Qwen 2.5 7B on Colab | `g_no_labels/trial_g_no_labels_200_rotation3_qwen_colab.jsonl` | 1 | 102 | 306 | 306 |
+| 200 test plays | System G without labels, actions in rotation 3, Qwen3.5-9B | `g_no_labels/trial_g_no_labels_200_rotation3_qwen.jsonl` | 1 | 102 | 306 | 298 |
+| 100 between plays | System G without labels, usual order | `g_no_labels/trial_g_no_labels_between_usual.jsonl` | 8 | 100 | 2,400 | 2,397 |
+| 100 between plays | System G without labels, usual order, Qwen 2.5 7B on Colab | `g_no_labels/trial_g_no_labels_between_usual_qwen_colab.jsonl` | 1 | 100 | 300 | 300 |
+| 100 between plays | System G without labels, usual order, Qwen3.5-9B | `g_no_labels/trial_g_no_labels_between_usual_qwen.jsonl` | 1 | 100 | 300 | 294 |
+| 100 between plays | System G without labels, actions in reverse order | `g_no_labels/trial_g_no_labels_between_reordered.jsonl` | 8 | 50 | 1,200 | 1,199 |
+| 100 between plays | System G without labels, actions in reverse order, Qwen 2.5 7B on Colab | `g_no_labels/trial_g_no_labels_between_reordered_qwen_colab.jsonl` | 1 | 50 | 150 | 150 |
+| 100 between plays | System G without labels, actions in reverse order, Qwen3.5-9B | `g_no_labels/trial_g_no_labels_between_reordered_qwen.jsonl` | 1 | 50 | 150 | 146 |
+| 100 between plays | System G without labels, actions in rotation 2 | `g_no_labels/trial_g_no_labels_between_rotation2.jsonl` | 8 | 50 | 1,200 | 1,196 |
+| 100 between plays | System G without labels, actions in rotation 2, Qwen 2.5 7B on Colab | `g_no_labels/trial_g_no_labels_between_rotation2_qwen_colab.jsonl` | 1 | 50 | 150 | 150 |
+| 100 between plays | System G without labels, actions in rotation 2, Qwen3.5-9B | `g_no_labels/trial_g_no_labels_between_rotation2_qwen.jsonl` | 1 | 50 | 150 | 150 |
+| 100 between plays | System G without labels, actions in rotation 3 | `g_no_labels/trial_g_no_labels_between_rotation3.jsonl` | 8 | 50 | 1,200 | 1,194 |
+| 100 between plays | System G without labels, actions in rotation 3, Qwen 2.5 7B on Colab | `g_no_labels/trial_g_no_labels_between_rotation3_qwen_colab.jsonl` | 1 | 50 | 150 | 150 |
+| 100 between plays | System G without labels, actions in rotation 3, Qwen3.5-9B | `g_no_labels/trial_g_no_labels_between_rotation3_qwen.jsonl` | 1 | 50 | 150 | 147 |
+
+In all: 22,560 rows from 24 run files, 22,479 of them valid replies, from 10 model names.
+
+Outcomes: `empty` 44, `not_json` 37, `ok` 22,479.
+
+A repeated call leaves its earlier failed attempt in the run file. These earlier records are not rows: 2,906 in all, in `g_no_labels/trial_g_no_labels_200_usual.jsonl` (1,170), `g_no_labels/trial_g_no_labels_200_usual_qwen.jsonl` (6), `g_no_labels/trial_g_no_labels_200_reversed.jsonl` (286), `g_no_labels/trial_g_no_labels_200_rotation2.jsonl` (306), `g_no_labels/trial_g_no_labels_200_rotation2_qwen.jsonl` (1), `g_no_labels/trial_g_no_labels_200_rotation3.jsonl` (306), `g_no_labels/trial_g_no_labels_between_usual.jsonl` (300), `g_no_labels/trial_g_no_labels_between_usual_qwen.jsonl` (33), `g_no_labels/trial_g_no_labels_between_reordered.jsonl` (151), `g_no_labels/trial_g_no_labels_between_reordered_qwen.jsonl` (30), `g_no_labels/trial_g_no_labels_between_rotation2.jsonl` (150), `g_no_labels/trial_g_no_labels_between_rotation2_qwen.jsonl` (1), `g_no_labels/trial_g_no_labels_between_rotation3.jsonl` (162), `g_no_labels/trial_g_no_labels_between_rotation3_qwen.jsonl` (4).

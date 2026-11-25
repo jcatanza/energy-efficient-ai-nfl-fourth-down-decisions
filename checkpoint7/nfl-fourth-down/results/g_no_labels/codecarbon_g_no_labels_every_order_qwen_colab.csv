@@ -1,0 +1,2 @@
+timestamp,duration,energy_consumed,gpu_energy,cpu_energy,ram_energy,gpu_power,cpu_power,ram_power,gpu_model,cpu_model,tracking_mode,codecarbon_version
+2026-11-25T11:04:20,628.720260939,0.016144229306527244,0.011834117800619999,0.0008403450098350427,0.003469766496072229,68.07154992076592,4.815061825804898,20.0,1 x NVIDIA L4,Intel(R) Xeon(R) CPU @ 2.20GHz,machine,3.3.2

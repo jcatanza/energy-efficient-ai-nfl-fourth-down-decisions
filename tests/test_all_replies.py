@@ -14,6 +14,7 @@ import json
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 from unittest import mock
 
@@ -154,6 +155,7 @@ class CommittedFilesTest(unittest.TestCase):
         named = (
             {f for f, _, _ in ar.RUNS}
             | {f for f, _, _ in ar.RUNS_G_H}
+            | ar.G_NO_LABELS_RUN_FILES
             | set(ar.COPIED_INTO)
             | ar.NOT_REPLIES
         )
@@ -164,6 +166,14 @@ class CommittedFilesTest(unittest.TestCase):
         )
         self.assertEqual(len(ar.G_RUN_FILES), 24)
         self.assertEqual(len(ar.HEURISTICS_RUN_FILES), 24)  # 16, then 24 since entry 65
+        # The third file's runs are G's files with "g_no_labels" in place of "g", in a folder of
+        # their own, so no results/trial_g_*.jsonl holds another condition (entry 72).
+        self.assertEqual(
+            ar.G_NO_LABELS_RUN_FILES,
+            {"g_no_labels/" + f.replace("trial_g_", "trial_g_no_labels_", 1) for f in ar.G_RUN_FILES},
+        )
+        for path in ar.RESULTS.glob("trial_g_*.jsonl"):
+            self.assertFalse(path.name.startswith("trial_g_no_labels_"), path.name)
 
     def test_the_left_out_files_hold_the_same_calls_as_their_copies(self):
         for old, new in ar.COPIED_INTO.items():
@@ -187,25 +197,40 @@ class CommittedFilesTest(unittest.TestCase):
         self.assertEqual({k: new[k] for k in old}, old)
 
     def test_the_committed_csv_files_and_counts_are_what_the_build_gives(self):
-        rows, records, rows_g_h, records_g_h = ar.build_both()
+        rows, records, rows_g_h, records_g_h, rows_nl, records_nl = ar.build_both()
         ar.check(rows)
-        for got, path in ((rows, ar.OUT_CSV), (rows_g_h, ar.OUT_CSV_G_H)):
+        for got, path in (
+            (rows, ar.OUT_CSV),
+            (rows_g_h, ar.OUT_CSV_G_H),
+            (rows_nl, ar.OUT_CSV_G_NO_LABELS),
+        ):
             text = io.StringIO(newline="")
             w = csv.DictWriter(text, fieldnames=ar.FIELDS)
             w.writeheader()
             w.writerows(got)
             self.assertEqual(text.getvalue(), path.read_bytes().decode("utf-8"), path.name)
         self.assertEqual(
-            ar.report(rows, records, rows_g_h, records_g_h),
+            ar.report(rows, records, rows_g_h, records_g_h, rows_nl, records_nl),
             ar.OUT_MD.read_text(encoding="utf-8"),
         )
         # The second file holds systems G, B+H and C+H only, and no row of the first.
         self.assertEqual({r["system"] for r in rows_g_h}, {"G", "B+H", "C+H"})
         self.assertFalse({r["system"] for r in rows} & {"G", "B+H", "C+H"})
+        # The third file holds G without labels only, all ten models, 2,256 calls each.
+        self.assertEqual({r["system"] for r in rows_nl}, {"G without labels"})
+        per_model = Counter(r["model_id"] for r in rows_nl)
+        self.assertEqual((len(per_model), set(per_model.values())), (10, {2256}))
         # Qwen 2.5 7B's heuristics run on Colab: all 4,512 calls valid (study log entry 59).
         colab = [r for r in rows_g_h if r["run_file"].startswith("trial_heuristics_")
                  and r["run_file"].endswith("_qwen_colab.jsonl")]
         self.assertEqual((len(colab), sum(r["outcome"] == "ok" for r in colab)), (4512, 4512))
+
+    def test_the_third_file_s_rows_are_what_the_g_without_labels_scorer_reads(self):
+        sys.path.insert(0, str(ar.STUDY / "real_mix"))
+        import score_g_no_labels as nl
+
+        read = {name for names in nl.FILES.values() for name in names}
+        self.assertEqual(read, ar.G_NO_LABELS_RUN_FILES)
 
     def test_the_second_file_s_rows_are_what_the_g_and_heuristics_scorers_read(self):
         """The first file is checked against the scorers' CSV files; G's and the heuristics

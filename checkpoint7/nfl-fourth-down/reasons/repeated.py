@@ -101,7 +101,7 @@ def report(by_model, title="Reasons repeated on different plays"):
     return "\n".join(lines) + "\n"
 
 
-SYSTEM_ORDER = ("B", "C", "D", "G", "B+H", "C+H", "E", "F")
+SYSTEM_ORDER = ("B", "C", "D", "G", "G without labels", "B+H", "C+H", "E", "F")
 
 
 def by_system_table(records, system_of, retired=frozenset()):
@@ -132,9 +132,15 @@ def by_system_table(records, system_of, retired=frozenset()):
     return lines
 
 
-def report_between(records_200, records_between, retired=rt.RETIRED, names=None, system_of=None):
+def report_between(
+    records_200, records_between, retired=rt.RETIRED, names=None, system_of=None, extra=()
+):
     """The page of the between count: the between plays alone, then all 300 plays, and, given
-    system_of, all 300 plays again with each system counted on its own."""
+    system_of, all 300 plays again with each system counted on its own.
+
+    extra holds replies that count only in that last table: G without its two risk labels, so
+    the two pooled tables keep the figures the paper quotes (25 November 2026; study
+    log entry 72)."""
     left_out = sorted(names[m] if names else st.short(m) for m in retired)
     if len(left_out) > 1:
         left_out = [", ".join(left_out[:-1]) + " and " + left_out[-1]]
@@ -148,8 +154,9 @@ def report_between(records_200, records_between, retired=rt.RETIRED, names=None,
         "",
         "A reply counts when its reason also appears on at least one other play of the same "
         "table, over the model's valid replies in every condition, in the usual order of the "
-        "actions. Every condition includes system G and the two heuristics trials. "
-        '"Numbers masked" replaces every number first, so a template reused with new '
+        "actions. Every condition includes system G and the two heuristics trials"
+        + (", but G without its two risk labels counts only in the last table. " if extra else ". ")
+        +         '"Numbers masked" replaces every number first, so a template reused with new '
         "numbers also counts. In the table of all 300 plays, a reason given on a test play and "
         f"again on a between play counts as repeated. {retired_line}",
         "",
@@ -169,9 +176,15 @@ def report_between(records_200, records_between, retired=rt.RETIRED, names=None,
             "Each cell counts one system's valid replies alone: the exact repeats, then the "
             "repeats with numbers masked, of that system's valid replies. A reason given in two "
             "systems on different plays counts in the tables above but not here. B+H is "
-            '"B plus the heuristics" and C+H is "C plus the heuristics".',
+            '"B plus the heuristics" and C+H is "C plus the heuristics".'
+            + (
+                ' "G without labels", system G without its two risk labels, counts in this '
+                "table only, so the two tables above keep the main study's figures."
+                if extra
+                else ""
+            ),
             "",
-            *by_system_table(records_200 + records_between, system_of, retired),
+            *by_system_table(records_200 + records_between + list(extra), system_of, retired),
         ]
     return "\n".join(lines) + "\n"
 
@@ -197,6 +210,7 @@ def main():
         ]
         # System G's replies and the heuristics trials', in the usual order, from the file lists
         # their scorers read (study log entry 61).
+        import score_g_no_labels as nl
         import score_heuristics as sh
         import score_system_g as sg
 
@@ -207,9 +221,16 @@ def main():
                 records_between += st.load_latest(rm.RESULTS / name)
             else:
                 raise ValueError(f"{name} names neither the 200 test plays nor the between plays")
+        # G without its risk labels counts in the table of systems only (entry 72).
+        extra = []
+        for name in nl.FILES["usual"]:
+            if "_200_" not in name and "_between_" not in name:
+                raise ValueError(f"{name} names neither the 200 test plays nor the between plays")
+            extra += st.load_latest(rm.RESULTS / name)
         OUT_MD_BETWEEN.write_text(
             report_between(
-                records_200, records_between, names=sc.NAMES, system_of=sc.system_of
+                records_200, records_between, names=sc.NAMES, system_of=sc.system_of,
+                extra=extra,
             ),
             encoding="utf-8",
         )

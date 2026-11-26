@@ -50,8 +50,6 @@ KEEP = {
     "g_input.expected_points_by_action.try_for_first_down": "go_expected_points",
     "g_input.expected_points_by_action.field_goal": "field_goal_expected_points",
     "g_input.expected_points_by_action.punt": "punt_expected_points",
-    "g_input.need_to_take_risk.level": "need_to_take_risk",
-    "g_input.capacity_to_absorb_risk.level": "capacity_to_absorb_risk",
 }
 EXTRA = ["run_id", "action_order", "model_name", "model_family", "model_parameters_billions",
          "model_active_parameters_billions", "open_weights", "nfl4th_best_win_probability",

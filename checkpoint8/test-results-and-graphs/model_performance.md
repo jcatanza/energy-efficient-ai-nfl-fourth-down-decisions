@@ -1,6 +1,6 @@
 # Model performance table and figures
 
-`model_performance.csv` contains 167,598 calls and 72 columns, including all raw decision/loss,
+`model_performance.csv` contains 167,598 calls and 70 columns, including all raw decision/loss,
 validity, available cost/token/timing fields and model facts needed for plotting. No rationale,
 prompt text or reasoning text is included. A score of zero means no loss relative to nfl4th's
 best offered action; lower is better. Probability columns use 0–1; loss columns use percentage points.
@@ -11,7 +11,7 @@ best offered action; lower is better. Probability columns use 0–1; loss column
 |---|---|
 | B | Test A |
 | C | Test B |
-| G | Test C |
+| G without labels | Test C |
 | B+H | Test D |
 | C+H | Test E |
 | D | Test F — Small Models Baseline |
@@ -22,8 +22,7 @@ best offered action; lower is better. Probability columns use 0–1; loss column
 checkpoint7's original code. Model IDs, case IDs, source filenames and condition codes are unchanged.
 There is no new deterministic benchmark call series. F means the Small Models Baseline, not the
 second large-model baseline. Component probabilities cover conversion/field-goal success, not a
-separate punt-success probability. Test C also contains the original risk assessments and
-expected points for actions, not expected points conditional on success.
+separate punt-success probability. Test C also contains expected points for each action.
 
 ## Notebook
 
@@ -34,7 +33,7 @@ expected points for actions, not expected points conditional on success.
 - Invalid-response rates show only overall failed/total across all selected small-model calls
   in A–F; large-model calls are excluded. Extra order variants and failures stay in that denominator.
 - Fonts are enlarged. Counts differ across models, including a separate 4-bit Colab configuration.
-- The CI analysis covers the four comparisons against Test A under both resampling methods, with Holm adjustment across 80 available results. The November 22 update includes reasoning-on Qwen in Tests D/E. Existing CI figures retain their displayed comparison subset and use the updated adjusted p-values.
+- The CI analysis applies one Holm adjustment across 40 paired play-level tests against Test A.
 
 Performance averaging: valid repetitions within order, required orders within play, eligible plays
 with equal weight. Two-option plays need usual/reversed; three-option plays need usual and both

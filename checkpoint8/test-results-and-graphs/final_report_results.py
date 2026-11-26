@@ -12,49 +12,20 @@ ROOT = next(p for p in HERE.parents if (p / "checkpoint7/nfl-fourth-down").is_di
 STUDY = ROOT / "checkpoint7" / "nfl-fourth-down"
 sys.path.insert(0, str(STUDY))
 import run_trial as rt
-import score_trial as st
 
 
-def add_g_rows(source, results):
-    """Read G directly until upstream all_replies incorporates its pending runs."""
-    known = {r["run_file"] for r in source}
-    key = {}
-    facts = {}
-    for folder in ("cases_200", "cases_between"):
-        path = STUDY / folder / "key.json"
-        key.update(st.load_key(path))
-        facts.update({r["case_id"]: r for r in json.loads(path.read_text())["cases"]})
-    rename = {"deficit_pp": "win_prob_given_up_pp", "worst_pp": "worst_offered_pp",
-              "match": "picked_best"}
-    for path in sorted(results.glob("trial_g_*.jsonl")):
-        if path.name in known or "pilot" in path.name:
-            continue
-        raw_records = list(rt.latest_records(path).values())
-        assert all(r["condition"] == "risk" for r in raw_records), path
-        for raw, scored in zip(raw_records, st.score_calls(raw_records, key)):
-            reference = facts[raw["case_id"]]
-            row = {
-                "plays": "100 between plays" if "between" in path.name else "200 test plays",
-                "run": "System G, " + ("Qwen 2.5 7B on Colab" if "qwen_colab" in path.name else "OpenRouter"),
-                "run_file": path.name, "system": "G",
-                "game_id": reference["game_id"], "play_id": reference["play_id"],
-                **reference["state"],
-                "actions_offered": " / ".join(sorted(reference["win_probability"])),
-                "coach_action": reference["coach_action"],
-                **{rename.get(k, k): v for k, v in scored.items()},
-            }
-            source.append(row)
+NO_LABELS_FOLDER = "g_no_labels"
+NO_LABELS_MONITOR = "monitor_g_no_labels_every_order_qwen_colab.csv"
 
 
-def qwen_g_metadata(results):
-    """Use the upstream monitor calculation; session cost is reported in log entry 48."""
-    paths = sorted(results.glob("trial_g_*_qwen_colab.jsonl"))
-    if not paths:
-        return {}
+def qwen_expected_points_metadata(results):
+    """Read the Test C monitor and the actual compute-unit balance change (entry 72)."""
+    results = results / NO_LABELS_FOLDER
+    paths = sorted(results.glob("trial_g_no_labels_*_qwen_colab.jsonl"))
     sys.path.insert(0, str(STUDY / "colab"))
     from qwen_colab_run_figures import figures
 
-    measurements = figures(results / "monitor_g_every_order_qwen_colab.csv", paths)
+    measurements = figures(results / NO_LABELS_MONITOR, paths)
     rename = {
         "calls": "calls", "valid replies": "valid_replies", "seconds of calls": "inference_time_s",
         "idle power (W)": "idle_power_w", "mean power during calls (W)": "mean_power_during_run_w",
@@ -66,12 +37,14 @@ def qwen_g_metadata(results):
     }
     metadata = {new: measurements.get(old) for old, new in rename.items()}
     valid = metadata["valid_replies"]
-    # Human-reported session consumption, not an API bill or per-call estimate.
-    metadata.update({"compute_units": 1.57, "cost_usd": 1.57 * 0.10,
-                     "cost_usd_per_valid_decision": 1.57 * 0.10 / valid,
-                     "cost_scope": "Entire Colab session including setup; reported in study log entry 48",
+    session = json.loads((results / "session_g_no_labels_every_order_qwen_colab.json").read_text())
+    units = 0.93
+    cost = units * session["unit_price_usd"]
+    metadata.update({"compute_units": units, "cost_usd": cost,
+                     "cost_usd_per_valid_decision": cost / valid,
+                     "cost_scope": "Entire Colab session; actual balance change in study log entry 72",
                      "energy_scope": "During calls only; computed from saved GPU monitor",
-                     "runtime": {"card": "A100"}})
+                     "runtime": {"card": session["gpu"]}})
     for metric in ("energy_wh", "energy_above_idle_wh"):
         if isinstance(metadata.get(metric), (int, float)):
             metadata[metric + "_per_valid_decision"] = metadata[metric] / valid
@@ -138,16 +111,14 @@ def cell(value):
 def build():
     results = STUDY / "results"
     with (results / "all_replies.csv").open(newline="", encoding="utf-8") as handle:
-        source = list(csv.DictReader(handle))
-    # Keep legacy column order even when direct G rows have extra fields.
+        source = [r for r in csv.DictReader(handle) if r["condition"] != "risk"]
     fields = list(source[0])
-    add_g_rows(source, results)
-    # G is already loaded directly above, preserving existing run labels/row order.
-    # Read only the new heuristic conditions from the upstream companion CSV.
+    with (results / "all_replies_g_no_labels.csv").open(newline="", encoding="utf-8-sig") as handle:
+        source.extend(csv.DictReader(handle))
     with (results / "all_replies_g_heuristics.csv").open(newline="", encoding="utf-8-sig") as handle:
         source.extend(r for r in csv.DictReader(handle) if r["system"] in ("B+H", "C+H"))
     g_inputs = json.loads((STUDY / "system_g/g_inputs.json").read_text())["cases"]
-    g_metadata = qwen_g_metadata(results)
+    g_metadata = qwen_expected_points_metadata(results)
     h_metadata = qwen_heuristics_metadata(results)
     keys = {}
     for name in ("cases_200", "cases_between"):
@@ -199,12 +170,13 @@ def build():
             if isinstance(value, dict):
                 row.update(flatten(value, key))
         row.update(flatten(reference, "reference"))
-        if raw["condition"] == "risk":
-            row.update(flatten(g_inputs[raw["case_id"]], "g_input"))
-        if filename.startswith("trial_g_") and "qwen_colab" in filename:
+        if raw["condition"] == "risk_no_labels":
+            row.update(flatten(g_inputs[raw["case_id"]]["expected_points_by_action"],
+                               "g_input.expected_points_by_action"))
+        if filename.startswith(NO_LABELS_FOLDER + "/") and filename.endswith("_qwen_colab.jsonl"):
             row["run_metadata_source"] = (
-                "checkpoint7/nfl-fourth-down/results/monitor_g_every_order_qwen_colab.csv; "
-                "checkpoint7/nfl-fourth-down/study_log.md entry 48"
+                str((results / NO_LABELS_FOLDER / NO_LABELS_MONITOR).relative_to(ROOT))
+                + "; checkpoint7/nfl-fourth-down/study_log.md entry 72"
             )
             row.update(flatten(g_metadata, "run_metadata"))
         if filename.startswith("trial_heuristics_") and "qwen_colab" in filename:

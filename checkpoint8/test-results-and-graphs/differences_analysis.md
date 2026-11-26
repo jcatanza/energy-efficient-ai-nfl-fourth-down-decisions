@@ -16,7 +16,7 @@ Earlier scenario scores and previously available pairwise estimates are unchange
 
 Each scenario retains `*_loss_pp`, `*_complete`, `*_valid_orders`, `*_total_calls`,
 `*_valid_calls`, `*_invalid_calls`. Invalid calls never enter means. Metadata supports
-case- and game-level analysis. The CI script weights close, between and clear means equally.
+paired play-level analysis. The CI script weights close, between and clear means equally.
 
 ```sh
 python3 checkpoint8/test-results-and-graphs/differences_analysis.py

@@ -1,14 +1,14 @@
 """Checkpoint8 reporting labels. Checkpoint7 condition codes and files stay unchanged."""
 
 LEGACY_TO_NEW = {
-    "B": "A", "C": "B", "G": "C", "B+H": "D", "C+H": "E", "D": "F",
+    "B": "A", "C": "B", "G without labels": "C", "B+H": "D", "C+H": "E", "D": "F",
     "E": "Large Models Baseline 1", "F": "Large Models Baseline 2",
 }
 NEW_TO_LEGACY = {new: old for old, new in LEGACY_TO_NEW.items()}
 LABELS = {
     "A": "Test A — Game status",
     "B": "Test B — Game status + success probabilities",
-    "C": "Test C — Game status + success probabilities + expected points and risk assessments",
+    "C": "Test C — Game status + success probabilities + expected points",
     "D": "Test D — Game status + six rules",
     "E": "Test E — Game status + success probabilities + six rules",
     "F": "Small Models Baseline",

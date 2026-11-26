@@ -44,7 +44,7 @@ MONITOR_FIELDS = {
 }
 SESSIONS = {
     "qwen25_l4": ("monitor_every_order_qwen_colab", "NVIDIA L4", 1.12, 43),
-    "qwen25_risk": ("monitor_g_every_order_qwen_colab", "NVIDIA A100", 1.57, 48),
+    "qwen25_expected_points": ("g_no_labels/monitor_g_no_labels_every_order_qwen_colab", "NVIDIA L4", 0.93, 72),
     "qwen25_rules": ("monitor_heuristics_every_order_qwen_colab", "NVIDIA A100", 10.65, 59),
     "qwen35_rules_first": (None, "NVIDIA A100-SXM4-40GB", 17.45, 65),
     "qwen35_rules_restart": (
@@ -59,8 +59,8 @@ def session_id(filename, timestamp, restart):
     if filename.endswith("_qwen35_reasoning_colab.jsonl"):
         return "qwen35_rules_restart" if timestamp >= restart else "qwen35_rules_first"
     if filename.endswith("_qwen_colab.jsonl"):
-        if filename.startswith("trial_g_"):
-            return "qwen25_risk"
+        if filename.startswith("g_no_labels/"):
+            return "qwen25_expected_points"
         if filename.startswith("trial_heuristics_"):
             return "qwen25_rules"
         if filename != "trial_200_qwen_colab.jsonl":
@@ -209,7 +209,11 @@ def hardware_summary(session, groups, facts, restart):
             for original, new in MONITOR_FIELDS.items():
                 if original in result and isinstance(result[original], (int, float)):
                     row[new] = result[original]
-    if session in ("qwen25_rules", "qwen35_rules_restart"):
+    if session == "qwen25_expected_points":
+        session_file = RESULTS / "g_no_labels/session_g_no_labels_every_order_qwen_colab.json"
+        sources.append(session_file)
+        row["session_hours"] = json.loads(session_file.read_text())["hours"]
+    if session in ("qwen25_expected_points", "qwen25_rules", "qwen35_rules_restart"):
         carbon = RESULTS / f"{monitor.replace('monitor_', 'codecarbon_', 1)}.csv"
         sources.append(carbon)
         with carbon.open(newline="") as handle:

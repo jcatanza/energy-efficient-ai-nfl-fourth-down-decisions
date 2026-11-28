@@ -7,12 +7,12 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 ## Terms
 
 - **Win probability given up:** the best action's chance of winning minus the chosen action's, in percentage points. 0 means the model chose nfl4th's best action.
-- **Critical value:** 1.0 percentage point. Before the Holm adjustment, a model+system passes the reliability test when its whole 95% range lies under it. That is necessary for reliability, not sufficient (see the Holm adjustment below).
+- **Critical value:** 1.0 percentage point. Before the Holm adjustment, a model+system passes the reliability test when its whole 95% range lies under it. That is necessary for reliability, not sufficient (see the Holm adjustment below). From 27 November 2026 a row of the paper's reliability test passes when its adjusted one-sided p-value, the share of redraws at or above 1.0, is under 0.05 (entry 73).
 
   The scope of 7 November 2026 set 1.0 as a provisional value. Joseph Catanzarite kept it on 10 November 2026, after the 50-play trial and before the study scored any of the 200 test plays. The reason comes from Brill, Yurko and Wyner, "Analytics, have some humility" (*The American Statistician*, 2025). When a play's two best actions differ by under 1 point, a fourth-down model usually cannot tell which is better. They find such a gap on 44% of fourth downs. Two limits go with the reason: they used their own model, not nfl4th, and their paper supports 1.0 without deriving it.
 - **Model+system:** one model answering in one system, such as Ministral 8B in system C. Joseph Catanzarite named it on 15 November 2026. Entry 19 calls it a model-and-system cell.
 - **Reliability test:** a statistical test. Its one-sided p-value is the share of game redraws at or above the critical value. Joseph named it on 15 November 2026; earlier entries call it the reliable check or the reliable test.
-- **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5).
+- **95% range:** the middle 95% of 10,000 averages, each computed on a random redraw of the plays. From 11 November the scripts redraw whole games instead of single plays (entry 5). From 27 November 2026 the paper's figures use 100,000 redraws of single plays within each kind (entry 73).
 - **Hand labels (a standing rule):** every hand-labeled set names who labeled it in [`hand_labels.json`](hand_labels.json). A test fails when a file holds filled hand labels and is missing there.
 - **Retired models (a standing rule):** a model that leaves the study's figures also leaves every new sample, hand-label sheet and judge check. Joseph Catanzarite set this rule on 12 November 2026, after 43 of his 150 hand labels turned out to be Llama 3.2 1B's reasons (entry 30). Sheets already drawn stay as drawn, and their scores leave the model out. [`run_trial.py`](run_trial.py) lists the retired models in `RETIRED`. Llama 3.2 1B was retired on 12 November, because its choices follow its random seed rather than the play (entry 11). Joseph took Llama 3.2 3B and Command R7B out of the study on 15 November 2026 (entry 43).
 
@@ -23,8 +23,8 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
   Llama 3.2 3B also cost the most time, because its host refused many calls. A range that includes the rule's figure is a rough check, not a paired test.
 - **Model size:** a model's total parameters, with the parameters it uses per token beside them. Joseph Catanzarite chose this measure on 16 November 2026. The two differ for a model that uses only part of itself per token: Gemma 4 26B A4B uses about 3.8 billion parameters per token.
-- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model+system is reliable if, and only if, its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. Table 4's adjustment counts the 34 model+systems of models still in the study (Joseph, 15 November 2026; entry 43). System G has its own count of 10, its ten model+systems (entry 47). A benchmark, such as System H or expected points alone, tests no hypothesis, so the paper states no verdict for it: it gets no test and no place in a count, and its row gives its figure and range for reference (Joseph, 22 November 2026; entry 64). From 16 to 22 November, Table 4's count also held System H (35, entry 44) and G's held expected points alone (11). Each of its two comparisons, G minus C and G minus expected points alone, has a count of ten (entry 49). H2's paired comparisons, C minus B and D minus B, will share one count, and the paper states the broad idea that extra information helps only as a conclusion, with no p-value (entry 50). The five questions of the heuristic-rules trials each have a count of ten, one for each model of systems B to D (entries 56 and 65). The Phase 2 report set this rule for differences; entry 19 extends it to the reliability test.
-- **Match (H1):** a small model matches a large one when an equivalence test puts its play-by-play difference inside -0.25 to +0.25 points, with an adjusted p-value under 0.025 (Joseph Catanzarite, 17 November 2026; entry 55). A difference test that finds nothing does not show a match. The large side is Claude Opus 5.5 in system F, with the same inputs as system C, from 25 November 2026 (entry 71).
+- **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model+system is reliable if, and only if, its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. Table 4's adjustment counts the 34 model+systems of models still in the study (Joseph, 15 November 2026; entry 43). System G has its own count of 10, its ten model+systems (entry 47). A benchmark, such as System H or expected points alone, tests no hypothesis, so the paper states no verdict for it: it gets no test and no place in a count, and its row gives its figure and range for reference (Joseph, 22 November 2026; entry 64). From 16 to 22 November, Table 4's count also held System H (35, entry 44) and G's held expected points alone (11). Each of its two comparisons, G minus C and G minus expected points alone, has a count of ten (entry 49). H2's paired comparisons, C minus B and D minus B, will share one count, and the paper states the broad idea that extra information helps only as a conclusion, with no p-value (entry 50). The five questions of the heuristic-rules trials each have a count of ten, one for each model of systems B to D (entries 56 and 65). The Phase 2 report set this rule for differences; entry 19 extends it to the reliability test. From 27 November 2026 every family's bar is 0.05, the reliability test's included, and the paper's families are those of entry 73.
+- **Match (H1):** a small model matches a large one when an equivalence test puts its play-by-play difference inside -0.25 to +0.25 points, with an adjusted p-value under 0.025 (Joseph Catanzarite, 17 November 2026; entry 55). A difference test that finds nothing does not show a match. The large side is Claude Opus 5.5 in system F, with the same inputs as system C, from 25 November 2026 (entry 71). From 27 November 2026 the bar is 0.05, the small model's value on a play is its mean over every designed order, and a small model matches only when it matches both large models in system F (entry 73).
 - **Colab runs (a standing rule):** from 12 November 2026, every Colab run records each of these where the runtime allows, and its results file says which it could not record. Joseph set the list, and he added its last three items later the same day.
   - tokens in and out per call
   - latency: the time from sending a request to receiving the whole reply, per call
@@ -52,6 +52,61 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **G without labels:** system G's prompt with its two risk-label lines left out, so system C's prompt plus each action's expected points (Joseph Catanzarite, 25 November 2026; entry 72). Its condition is named `risk_no_labels`. The paper's name for it is still to be settled.
 - **System H:** the program that follows the six heuristic rules of [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54), and since 22 November its row in Table 4 has no test (entry 64). Earlier entries, the file and function names and some results pages call its heuristic rules "rules" or "heuristics". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
+
+## 28 November 2026
+
+### 73. The paper's design is settled: equal weights, play-by-play redraws, every order, bars of 0.05
+
+On 25 November 2026 Joseph Catanzarite and Lu Zhu agreed on the analysis the paper reports. On 27 November Joseph settled the rest. The decisions are these.
+
+- **Equal weights.** Close, between and clear plays count one third each, and the 300 plays hold 100 of each kind. The real 2026 mix of entry 31 and later goes, because Lu did not accept it.
+- **Play-by-play redraws.** Each 95% range and p-value redraws plays one at a time within each kind, not whole games.
+- **100,000 redraws** for every figure, as in Lu's analysis. The earlier 10,000 came from [`ml_baseline/ml_baseline.py`](ml_baseline/ml_baseline.py) on 10 November and were never put to Joseph as a decision; he called them "a mistake".
+- **The risk labels leave the study.** Condition C is system C's prompt plus each action's expected points, the condition `risk_no_labels` of entry 72. System G with its labels is out of the design.
+- **System D is removed.** It gave each action's win probability, which is "essentially the answer key, not a test".
+- **Each condition is compared with Condition A only.** H2's 40 comparisons, ten models in Conditions B to E, are Lu's, in [`checkpoint8/test-results-and-graphs/confidence_interval_analysis.md`](../../checkpoint8/test-results-and-graphs/confidence_interval_analysis.md).
+- **Every Holm family's bar is 0.05:** H1, the reliability test and H2. H1's bar had been 0.025 since entry 55. Joseph: 0.05 is the bar "which we should have used in the first place", Schuirmann's usual level for each one-sided test.
+- **Every order for the small models.** A small model's value on a play is the mean of its per-order means: usual and reversed for two-action plays, usual and both rotations for three-action plays. Since entry 55, H1 alone had used the usual order on both sides, because the large models answered only that order. Joseph called that an omission. The order test below found that order does not matter for the large models, so their usual-order replies stand.
+- **H1 against both large models.** Each small model in Condition B is compared with Claude Opus 5.5 and with GPT-5.6 Sol in system F, in one Holm family of 20. A small model matches the large models only when it matches each one.
+
+The paper's labels map to the repo's as follows. Lu's pages say "Test A" to "Test E"; the label word is not yet settled with her.
+
+| Paper | Repo | Condition in the replies |
+|---|---|---|
+| Condition A | system B | `none` |
+| Condition B | system C | `components` |
+| Condition C | G without labels | `risk_no_labels` |
+| Condition D | B+H | `heuristics_b` |
+| Condition E | C+H | `heuristics_c` |
+| Large Models Baseline 1 | system E | `none`, large models |
+| Large Models Baseline 2 | system F | `components`, large models |
+
+[`equal_weights/score_equal_weights.py`](equal_weights/score_equal_weights.py) writes [`results/equal_weights_scores.md`](results/equal_weights_scores.md) and its CSV.
+
+- **The reliability test:** 26 of the 54 model+conditions give up reliably less than 1.0 point per play: ten small models in Conditions A to E and two large models in both baselines, in one Holm family.
+- **H1:** Gemma 4 26B A4B in Condition B matches both large models. It gives up +0.07 (-0.01 to +0.16) more than Claude Opus 5.5, adjusted p = 0.0023, and -0.01 (-0.11 to +0.09) against GPT-5.6 Sol, adjusted p = 0.0002. The other nine match neither: +0.58 to +1.11 against Claude Opus 5.5, +0.50 to +1.03 against GPT-5.6 Sol.
+- **The benchmark rows,** with no statistical test: the heuristic-rules program gives up 0.24 (0.12 to 0.41), expected points alone 0.30 (0.15 to 0.48), and the gradient-boosted trees 0.08 with Condition A's inputs (0.04 to 0.13) and 0.08 with Condition B's (0.05 to 0.13).
+- **Lu's figures reproduced.** All 14,997 per-play values of the ten models in Conditions A to E equal those of Lu's `differences_analysis.csv` to within 1e-10. Both sets leave out the same three plays: Qwen3.5-9B, with its reasoning on, has no valid reply in one order of three plays in Condition A. [`tests/test_equal_weights.py`](../../tests/test_equal_weights.py) checks this.
+
+**The order test** ([`equal_weights/order_test_design.md`](equal_weights/order_test_design.md), fixed before any call): Claude Opus 5.5 and GPT-5.6 Sol, in both baselines, answered all 300 plays once in one other order. That is reversed for the 148 two-action plays and the second rotation for the 152 three-action plays. The 1,200 calls ran on 27 November on Joseph's go, all with a valid reply, for $6.36. [`equal_weights/run_order_test_large.sh`](equal_weights/run_order_test_large.sh) holds the run, and the replies are in `results/order_test_large/`. [`equal_weights/score_order_test.py`](equal_weights/score_order_test.py) writes [`results/order_test_large_scores.md`](results/order_test_large_scores.md).
+
+| Large model and baseline | Shift, new order minus usual (95% range) | Plays with a new choice |
+|---|---|---|
+| Claude Opus 5.5, Baseline 1 | -0.001 (-0.029 to +0.023) | 3 |
+| Claude Opus 5.5, Baseline 2 | +0.009 (-0.049 to +0.063) | 3 |
+| GPT-5.6 Sol, Baseline 1 | -0.002 (-0.042 to +0.035) | 2 |
+| GPT-5.6 Sol, Baseline 2 | -0.004 (-0.044 to +0.035) | 4 |
+
+Each shift passes the equivalence test with H1's margin of 0.25, adjusted p = 0.00004 in a Holm family of 4. So order does not matter for either model in either baseline. The design set 0.025 for each side; the page gives 0.05, and the verdict holds at both. The test changes the order once per play, so it cannot show that no order matters.
+
+**Game sampling** ([`equal_weights/game_sampling_check.py`](equal_weights/game_sampling_check.py), [`results/game_sampling_check.md`](results/game_sampling_check.md)). Each family is redone once more, redrawing the 106 games whole.
+
+- **H2:** 30 of Lu's 40 comparisons pass either way. The script first repeats her play-by-play redraws, with her seeds; the largest gap from her published p-values is 3.2e-13.
+- **H1:** no verdict changes.
+- **The reliability test:** one verdict of 54 changes. Qwen3.5-9B, with its reasoning on, in Condition B passes play by play (adjusted p = 0.031) and fails with game sampling (0.071).
+- **Range widths,** game sampling over play by play, have medians of 1.009 (H2), 1.005 (reliability) and 1.022 (H1).
+
+**Pages replaced.** The results index is rebuilt as revision 15. It lists the three new pages and marks these pages superseded, kept as the record: Table 4 ([`results/real_mix_scores.md`](results/real_mix_scores.md)), both H1 equivalence pages, H2's paired comparisons, the pages of G without labels and of the heuristic-rules trials, and the trees' 300-play page. System G's page is out of the design. The invalid-as-worst check of Table 4 is out of date and not yet redone with equal weights.
 
 ## 25 November 2026
 

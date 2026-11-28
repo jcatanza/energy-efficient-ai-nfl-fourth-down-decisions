@@ -31,7 +31,7 @@ class CommittedIndexTests(unittest.TestCase):
     def test_the_file_names_carry_the_base_name_the_date_and_the_revision(self):
         for ext, path in ri.OUT.items():
             self.assertEqual(
-                path.name, f"results-tables-documents-and-figures-index_11-25-2026-rev14.{ext}"
+                path.name, f"results-tables-documents-and-figures-index_11-28-2026-rev15.{ext}"
             )
 
 
@@ -62,11 +62,18 @@ class CoverageTests(unittest.TestCase):
         listed = {Path(r["CSV file"]).name for r in self.rows() if r["CSV file"]}
         self.assertEqual(listed, {p.name for p in tc.TABLES.glob("*.csv")})
 
-    def test_table_4_is_current_and_serves_the_results_section(self):
-        row = next(r for r in self.rows() if r["Name"].startswith("Table 4. The reliability"))
+    def test_the_reliability_test_is_current_and_serves_the_results_section(self):
+        # Since 27 November 2026 (study log entry 73) the reliability test that counts is the one
+        # of equal_weights_scores.md, over 54 model+conditions; Table 4 is kept as the record.
+        row = next(
+            r for r in self.rows()
+            if r["Name"] == "The reliability test" and r["File"].endswith("equal_weights_scores.md")
+        )
         self.assertEqual(row["Status"], "Current")
-        self.assertEqual(row["Rows"], "35")
+        self.assertEqual(row["Rows"], "54")
         self.assertIn("3. Results", row["Paper section"])
+        table4 = next(r for r in self.rows() if r["Name"].startswith("Table 4. The reliability"))
+        self.assertTrue(table4["Status"].startswith("Superseded by equal_weights_scores.md"))
 
 
 class CheckTests(unittest.TestCase):
@@ -105,7 +112,7 @@ class CheckTests(unittest.TestCase):
                 ri.check()
 
     def test_the_byline_follows_the_revision(self):
-        self.assertTrue(ri.BYLINE.endswith("25 November 2026 (UTC), revision 14."))
+        self.assertTrue(ri.BYLINE.endswith("28 November 2026 (UTC), revision 15."))
         # Joseph Catanzarite ruled on 24 November 2026 that the research partner is "Claude".
         self.assertTrue(ri.BYLINE.startswith("Joseph Catanzarite, with Claude as research partner."))
 

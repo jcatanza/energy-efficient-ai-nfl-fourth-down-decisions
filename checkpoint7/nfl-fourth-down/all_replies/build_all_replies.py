@@ -26,6 +26,7 @@ this file small enough to open in a spreadsheet. Two kinds of file are left out:
 results/date_test.jsonl, which asks the models about game dates and makes no fourth-down
 decision, and the baselines that use no language model. The trained models' choices are in
 results/ml_baseline_choices.csv, and rules_page/score_rules_2026.py scores the heuristics program.
+The replies of the order test of the large models (ORDER_TEST_FILES) are left out too.
 
     python all_replies/build_all_replies.py
 """
@@ -85,6 +86,16 @@ NOT_REPLIES = {
     "weaker_judge_all.jsonl",
     "nli.jsonl",
     "date_test.jsonl",
+}
+# The order test of the large models (study log entry 73): 1,200 replies of Claude Opus 5.5 and
+# GPT-5.6 Sol, each play once in one other order, scored by equal_weights/score_order_test.py.
+# They stay out of the tables of all replies, so the counts that Lu Zhu's scripts take from those
+# tables do not change; equal_weights/score_order_test.py reads them directly.
+ORDER_TEST_FILES = {
+    "order_test_large/trial_order_test_200_reversed_large.jsonl",
+    "order_test_large/trial_order_test_200_rotation2_large.jsonl",
+    "order_test_large/trial_order_test_between_reordered_large.jsonl",
+    "order_test_large/trial_order_test_between_rotation2_large.jsonl",
 }
 # The rows of the second file, results/all_replies_g_heuristics.csv: system G's run files
 # (condition "risk", study log entries 46, 48 and 53) and the heuristics trials' (conditions

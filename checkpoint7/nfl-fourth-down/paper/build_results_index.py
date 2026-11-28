@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-25-2026-rev14"  # the UTC date, month first, and the revision
+REVISION = "11-28-2026-rev15"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "25 November 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "28 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -64,8 +64,36 @@ P50 = "50 plays of the first trial"
 # One entry per results page: status, plays, paper section, the script that writes it, and what
 # it holds. "Superseded by X" names the page to cite instead. Current pages come first.
 PAGES = {
-    "real_mix_scores.md": {
+    "equal_weights_scores.md": {
         "status": "Current",
+        "plays": P300,
+        "section": f"{RESULTS}: the reliability test, H1 and the benchmark rows",
+        "writer": "equal_weights/score_equal_weights.py",
+        "holds": "The paper's own figures under the decisions of 25 and 27 November 2026 "
+        "(equal weights, play-by-play redraws, 100,000 of them, every order for the small "
+        "models, bars of 0.05): the reliability test over 54 model+conditions in one Holm "
+        "family, H1's 20 equivalence tests against both large models, and the benchmark rows.",
+    },
+    "order_test_large_scores.md": {
+        "status": "Current",
+        "plays": P300,
+        "section": f"{METHOD}: the order of the actions",
+        "writer": "equal_weights/score_order_test.py",
+        "holds": "The order test of the large models: each large model in each baseline, all "
+        "300 plays once in another order, against its usual order, in one Holm family of 4.",
+    },
+    "game_sampling_check.md": {
+        "status": "Current",
+        "plays": P300,
+        "section": f"{METHOD}: sampling",
+        "writer": "equal_weights/game_sampling_check.py",
+        "holds": "Game sampling against play-by-play sampling for H2's 40 comparisons (Lu "
+        "Zhu's file, her redraws repeated), the reliability test and H1: range widths and "
+        "the verdicts that change.",
+    },
+    "real_mix_scores.md": {
+        "status": "Superseded by equal_weights_scores.md: Table 4 used the real 2026 mix, whole-game redraws "
+        "and 10,000 redraws (study log entry 73)",
         "plays": P300,
         "section": f"{RESULTS}: Table 4; its other tables, {APPENDICES}",
         "writer": "real_mix/score_real_mix.py",
@@ -74,7 +102,8 @@ PAGES = {
         "one Holm count, with System H beside them for reference.",
     },
     "invalid_as_worst.md": {
-        "status": "Current",
+        "status": "Out of date: it rebuilds Table 4 of real_mix_scores.md under the real 2026 "
+        "mix and is not yet redone with equal weights (study log entry 73)",
         "plays": P300,
         "section": f"{METHOD}: invalid replies; {RESULTS}: Table 4",
         "writer": "real_mix/invalid_as_worst.py",
@@ -83,7 +112,8 @@ PAGES = {
         "and whether its verdict changes.",
     },
     "table4_checks.md": {
-        "status": "Current",
+        "status": "Superseded in part by equal_weights_scores.md: its checks concern Table 4 and the real 2026 "
+        "mix",
         "plays": P300,
         "section": APPENDICES,
         "writer": "real_mix/table4_checks.py",
@@ -91,7 +121,8 @@ PAGES = {
         "Table 4, and how much balancing for the order of the actions changes each figure.",
     },
     "equivalence_c_against_f.md": {
-        "status": "Current",
+        "status": "Superseded by equal_weights_scores.md: H1 now uses equal weights, every order for the small "
+        "models and both large models (study log entry 73)",
         "plays": P300,
         "section": f"{RESULTS}: H1",
         "writer": "real_mix/score_equivalence.py",
@@ -99,7 +130,8 @@ PAGES = {
         "in system F, the same inputs, within 0.25 points per play.",
     },
     "equivalence_c_against_e.md": {
-        "status": "Current",
+        "status": "Superseded by equal_weights_scores.md: H1 now uses equal weights, every order for the small "
+        "models and both large models (study log entry 73)",
         "plays": P300,
         "section": f"{RESULTS}: H1",
         "writer": "real_mix/score_equivalence.py",
@@ -107,7 +139,8 @@ PAGES = {
         "in system E, the game situation alone, H1's test until 25 November 2026.",
     },
     "paired_comparisons.md": {
-        "status": "Current",
+        "status": "Superseded: H2's comparisons are now Lu Zhu's, each condition against "
+        "Condition A (checkpoint8/test-results-and-graphs/confidence_interval_analysis.md)",
         "plays": P300,
         "section": f"{RESULTS}: H2",
         "writer": "real_mix/score_paired.py",
@@ -115,7 +148,8 @@ PAGES = {
         "Holm count of 20.",
     },
     "system_g_scores.md": {
-        "status": "Current",
+        "status": "Out of the study's design: the risk labels left the study on 25 November "
+        "2026 (study log entry 73)",
         "plays": P300,
         "section": f"{SYSTEM_G}; {RESULTS}",
         "writer": "real_mix/score_system_g.py",
@@ -123,7 +157,8 @@ PAGES = {
         "reliable in G, does G improve on C, and does G match expected points alone.",
     },
     "g_without_labels_scores.md": {
-        "status": "Current",
+        "status": "Superseded by equal_weights_scores.md: its reliability rows; its comparisons with systems C "
+        "and G left the design on 25 November 2026 (study log entry 73)",
         "plays": P300,
         "section": f"{SYSTEM_G}; {RESULTS}",
         "writer": "real_mix/score_g_no_labels.py",
@@ -132,7 +167,8 @@ PAGES = {
         "do the two risk labels help (G minus it).",
     },
     "heuristics_scores.md": {
-        "status": "Current",
+        "status": "Superseded by equal_weights_scores.md: its reliability rows; its comparisons give way to Lu "
+        "Zhu's, each condition against Condition A (study log entry 73)",
         "plays": P300,
         "section": RESULTS,
         "writer": "real_mix/score_heuristics.py",
@@ -172,7 +208,7 @@ PAGES = {
         "training plays, settings and scores.",
     },
     "trees_table4.md": {
-        "status": "Current",
+        "status": "Superseded by equal_weights_scores.md: its benchmark rows, with equal weights",
         "plays": "Trained on 3,355 plays of 2025; scored on the 200 test plays and the 100 "
         "between plays",
         "section": f"{RESULTS}: the baselines",
@@ -371,7 +407,7 @@ PAGES = {
         "labels of sheets 1 and 2.",
     },
     "at_a_glance.md": {
-        "status": "Superseded in part by real_mix_scores.md: it stands as of study log "
+        "status": "Superseded in part by equal_weights_scores.md: it stands as of study log "
         "entry 44, 16 November, and later results are not in it",
         "plays": "The 200 test plays and the 100 between plays",
         "section": NOT_CITED,
@@ -379,14 +415,14 @@ PAGES = {
         "holds": "The results at a glance, for the team.",
     },
     "scores_200.md": {
-        "status": "Superseded by real_mix_scores.md",
+        "status": "Superseded by equal_weights_scores.md",
         "plays": P200,
         "section": NOT_CITED,
         "writer": "scores_200/score_200.py",
         "holds": "Every system on the 200 test plays, before the re-averaging to the real mix.",
     },
     "order_balanced_bc.md": {
-        "status": "Superseded by real_mix_scores.md",
+        "status": "Superseded by equal_weights_scores.md",
         "plays": P200,
         "section": NOT_CITED,
         "writer": "position/score_balanced.py",
@@ -400,14 +436,14 @@ PAGES = {
         "holds": "Reasons repeated on different plays, on the 200 test plays.",
     },
     "scores.md": {
-        "status": "Superseded by real_mix_scores.md",
+        "status": "Superseded by equal_weights_scores.md",
         "plays": P50,
         "section": NOT_CITED,
         "writer": "score_trial.py",
         "holds": "The first trial's scores and tests.",
     },
     "large_scores.md": {
-        "status": "Superseded by real_mix_scores.md",
+        "status": "Superseded by equal_weights_scores.md",
         "plays": P50,
         "section": NOT_CITED,
         "writer": "large/score_large.py",
@@ -428,7 +464,7 @@ PAGES = {
         "holds": "Cost and time per decision on the first trial.",
     },
     "play_ranges.md": {
-        "status": "Superseded by real_mix_scores.md, whose ranges redraw whole games",
+        "status": "Superseded by equal_weights_scores.md",
         "plays": P50,
         "section": NOT_CITED,
         "writer": "ranges/play_ranges.py",
@@ -487,7 +523,8 @@ DOCUMENTS = [
     {
         "path": f"{S7}/paper/methodology_section_11-25-2026-rev12.md",
         "title": "Methodology, draft 12",
-        "status": "Current",
+        "status": "Out of date in part: its statistics part predates the decisions of study "
+        "log entry 73 (equal weights, play-by-play redraws, bars of 0.05)",
         "section": METHOD,
         "holds": "The methodology draft: the score, the plays, the systems, the reliability "
         "test and the Holm counts, with the benchmarks outside the counts, and H1 against "
@@ -610,14 +647,14 @@ DOCUMENTS = [
     {
         "path": f"{S7}/nfl_phase3_addendum_2026-11-11.md",
         "title": "Addendum to the Phase 3 report: action order and the Holm adjustment",
-        "status": "Superseded by real_mix_scores.md and later pages",
+        "status": "Superseded by equal_weights_scores.md",
         "section": NOT_CITED,
         "holds": "The order of the actions and the Holm adjustment on the 200 test plays.",
     },
     {
         "path": f"{S7}/nfl_phase3_report_2026-11-11.md",
         "title": "Fourth-down decisions on 200 plays: reasoning models and a trained baseline",
-        "status": "Superseded by real_mix_scores.md and later pages",
+        "status": "Superseded by equal_weights_scores.md",
         "section": NOT_CITED,
         "holds": "The Phase 3 report on the 200 test plays; an HTML edition sits beside it.",
     },

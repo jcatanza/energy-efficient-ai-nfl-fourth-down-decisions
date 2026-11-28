@@ -1,0 +1,80 @@
+section,model,condition,plays,figure_pp,ci95_low_pp,ci95_high_pp,p_value,p_holm,holm_family_size,passes
+reliability,Gemma 3 4B,Condition A,300,1.575483,1.320514,1.847251,1.000000,1.000000,54,False
+reliability,Gemma 3 4B,Condition B,300,1.282515,1.043369,1.538920,0.990040,1.000000,54,False
+reliability,Gemma 3 4B,Condition C,300,0.972729,0.755646,1.208579,0.396616,1.000000,54,False
+reliability,Gemma 3 4B,Condition D,300,2.115830,1.832759,2.407392,1.000000,1.000000,54,False
+reliability,Gemma 3 4B,Condition E,300,2.103918,1.839707,2.377934,1.000000,1.000000,54,False
+reliability,Qwen 2.5 7B,Condition A,300,2.956319,2.654491,3.277847,1.000000,1.000000,54,False
+reliability,Qwen 2.5 7B,Condition B,300,1.260070,1.019580,1.524705,0.983360,1.000000,54,False
+reliability,Qwen 2.5 7B,Condition C,300,0.789474,0.614392,0.988530,0.019530,0.546835,54,False
+reliability,Qwen 2.5 7B,Condition D,300,0.831945,0.626568,1.063706,0.072779,1.000000,54,False
+reliability,Qwen 2.5 7B,Condition E,300,0.508761,0.339795,0.714607,0.000040,0.001240,54,True
+reliability,Llama 3.1 8B,Condition A,300,2.053202,1.834553,2.312073,1.000000,1.000000,54,False
+reliability,Llama 3.1 8B,Condition B,300,1.225666,1.025447,1.447453,0.987240,1.000000,54,False
+reliability,Llama 3.1 8B,Condition C,300,0.963751,0.767559,1.184710,0.354246,1.000000,54,False
+reliability,Llama 3.1 8B,Condition D,300,1.766908,1.519349,2.027227,1.000000,1.000000,54,False
+reliability,Llama 3.1 8B,Condition E,300,0.886541,0.738828,1.067197,0.095479,1.000000,54,False
+reliability,Ministral 8B,Condition A,300,1.977481,1.729596,2.240265,1.000000,1.000000,54,False
+reliability,Ministral 8B,Condition B,300,0.852367,0.663835,1.069972,0.085799,1.000000,54,False
+reliability,Ministral 8B,Condition C,300,0.306323,0.164472,0.486604,0.000010,0.000540,54,True
+reliability,Ministral 8B,Condition D,300,1.745780,1.503577,1.997595,1.000000,1.000000,54,False
+reliability,Ministral 8B,Condition E,300,0.984867,0.781586,1.210867,0.427836,1.000000,54,False
+reliability,"Qwen3.5-9B, reasoning on",Condition A,297,0.869803,0.702918,1.057458,0.079809,1.000000,54,False
+reliability,"Qwen3.5-9B, reasoning on",Condition B,300,0.755379,0.617550,0.906593,0.001070,0.031030,54,True
+reliability,"Qwen3.5-9B, reasoning on",Condition C,300,0.296793,0.151810,0.479578,0.000010,0.000540,54,True
+reliability,"Qwen3.5-9B, reasoning on",Condition D,300,0.242828,0.124012,0.412804,0.000010,0.000540,54,True
+reliability,"Qwen3.5-9B, reasoning on",Condition E,300,0.238037,0.122573,0.405849,0.000010,0.000540,54,True
+reliability,Granite 4.2 8B,Condition A,300,1.493209,1.293953,1.701156,1.000000,1.000000,54,False
+reliability,Granite 4.2 8B,Condition B,300,0.927647,0.732586,1.154549,0.243848,1.000000,54,False
+reliability,Granite 4.2 8B,Condition C,300,0.299748,0.154705,0.482315,0.000010,0.000540,54,True
+reliability,Granite 4.2 8B,Condition D,300,0.254109,0.134629,0.424586,0.000010,0.000540,54,True
+reliability,Granite 4.2 8B,Condition E,300,0.243754,0.128801,0.410608,0.000010,0.000540,54,True
+reliability,gpt-oss-20b,Condition A,300,1.772798,1.533045,2.026383,1.000000,1.000000,54,False
+reliability,gpt-oss-20b,Condition B,300,1.037993,0.853156,1.237479,0.641894,1.000000,54,False
+reliability,gpt-oss-20b,Condition C,300,0.311630,0.166683,0.494319,0.000010,0.000540,54,True
+reliability,gpt-oss-20b,Condition D,300,0.271543,0.151603,0.442207,0.000010,0.000540,54,True
+reliability,gpt-oss-20b,Condition E,300,0.280031,0.159410,0.450591,0.000010,0.000540,54,True
+reliability,Gemma 4 26B A4B,Condition A,300,0.275535,0.186705,0.383781,0.000010,0.000540,54,True
+reliability,Gemma 4 26B A4B,Condition B,300,0.246803,0.175491,0.327651,0.000010,0.000540,54,True
+reliability,Gemma 4 26B A4B,Condition C,300,0.151041,0.098408,0.211006,0.000010,0.000540,54,True
+reliability,Gemma 4 26B A4B,Condition D,300,0.242958,0.123860,0.413031,0.000010,0.000540,54,True
+reliability,Gemma 4 26B A4B,Condition E,300,0.242958,0.123860,0.413031,0.000010,0.000540,54,True
+reliability,Nemotron 3 Nano 30B A3B,Condition A,300,0.974450,0.831669,1.123588,0.359146,1.000000,54,False
+reliability,Nemotron 3 Nano 30B A3B,Condition B,300,1.177190,0.993760,1.380146,0.970730,1.000000,54,False
+reliability,Nemotron 3 Nano 30B A3B,Condition C,300,0.298286,0.153333,0.480791,0.000010,0.000540,54,True
+reliability,Nemotron 3 Nano 30B A3B,Condition D,300,0.249460,0.133443,0.417569,0.000010,0.000540,54,True
+reliability,Nemotron 3 Nano 30B A3B,Condition E,300,0.277953,0.164365,0.442936,0.000010,0.000540,54,True
+reliability,"Qwen3.5-9B, reasoning off (control)",Condition A,300,1.157696,0.946739,1.392600,0.921641,1.000000,54,False
+reliability,"Qwen3.5-9B, reasoning off (control)",Condition B,300,0.958152,0.751111,1.194299,0.341307,1.000000,54,False
+reliability,"Qwen3.5-9B, reasoning off (control)",Condition C,300,0.400929,0.275754,0.554272,0.000010,0.000540,54,True
+reliability,"Qwen3.5-9B, reasoning off (control)",Condition D,300,0.832455,0.654850,1.037078,0.049870,1.000000,54,False
+reliability,"Qwen3.5-9B, reasoning off (control)",Condition E,300,0.584144,0.437972,0.768086,0.000040,0.001240,54,True
+reliability,Claude Opus 5.5,Large Models Baseline 1,300,0.151097,0.096186,0.214750,0.000010,0.000540,54,True
+reliability,Claude Opus 5.5,Large Models Baseline 2,300,0.175222,0.110985,0.250269,0.000010,0.000540,54,True
+reliability,GPT-5.6 Sol,Large Models Baseline 1,300,0.238686,0.154568,0.336847,0.000010,0.000540,54,True
+reliability,GPT-5.6 Sol,Large Models Baseline 2,300,0.255207,0.173268,0.349984,0.000010,0.000540,54,True
+h1,Gemma 3 4B,Condition B minus Claude Opus 5.5 in Large Models Baseline 2,300,1.107292,0.864179,1.366959,1.000000,1.000000,20,False
+h1,Gemma 3 4B,Condition B minus GPT-5.6 Sol in Large Models Baseline 2,300,1.027308,0.768922,1.299966,1.000000,1.000000,20,False
+h1,Qwen 2.5 7B,Condition B minus Claude Opus 5.5 in Large Models Baseline 2,300,1.084847,0.855881,1.336254,1.000000,1.000000,20,False
+h1,Qwen 2.5 7B,Condition B minus GPT-5.6 Sol in Large Models Baseline 2,300,1.004863,0.774811,1.258937,1.000000,1.000000,20,False
+h1,Llama 3.1 8B,Condition B minus Claude Opus 5.5 in Large Models Baseline 2,300,1.050444,0.848988,1.272000,1.000000,1.000000,20,False
+h1,Llama 3.1 8B,Condition B minus GPT-5.6 Sol in Large Models Baseline 2,300,0.970459,0.764113,1.198237,1.000000,1.000000,20,False
+h1,Ministral 8B,Condition B minus Claude Opus 5.5 in Large Models Baseline 2,300,0.677144,0.487036,0.895168,1.000000,1.000000,20,False
+h1,Ministral 8B,Condition B minus GPT-5.6 Sol in Large Models Baseline 2,300,0.597160,0.392539,0.828423,0.999810,1.000000,20,False
+h1,"Qwen3.5-9B, reasoning on",Condition B minus Claude Opus 5.5 in Large Models Baseline 2,300,0.580157,0.429571,0.739503,1.000000,1.000000,20,False
+h1,"Qwen3.5-9B, reasoning on",Condition B minus GPT-5.6 Sol in Large Models Baseline 2,300,0.500172,0.328443,0.676754,0.998140,1.000000,20,False
+h1,Granite 4.2 8B,Condition B minus Claude Opus 5.5 in Large Models Baseline 2,300,0.752425,0.551364,0.981804,1.000000,1.000000,20,False
+h1,Granite 4.2 8B,Condition B minus GPT-5.6 Sol in Large Models Baseline 2,300,0.672440,0.452116,0.916904,0.999980,1.000000,20,False
+h1,gpt-oss-20b,Condition B minus Claude Opus 5.5 in Large Models Baseline 2,300,0.862770,0.668972,1.067400,1.000000,1.000000,20,False
+h1,gpt-oss-20b,Condition B minus GPT-5.6 Sol in Large Models Baseline 2,300,0.782786,0.569123,1.005082,1.000000,1.000000,20,False
+h1,Gemma 4 26B A4B,Condition B minus Claude Opus 5.5 in Large Models Baseline 2,300,0.071580,-0.013429,0.160489,0.000120,0.002280,20,True
+h1,Gemma 4 26B A4B,Condition B minus GPT-5.6 Sol in Large Models Baseline 2,300,-0.008404,-0.105782,0.088914,0.000010,0.000200,20,True
+h1,Nemotron 3 Nano 30B A3B,Condition B minus Claude Opus 5.5 in Large Models Baseline 2,300,1.001968,0.802984,1.217169,1.000000,1.000000,20,False
+h1,Nemotron 3 Nano 30B A3B,Condition B minus GPT-5.6 Sol in Large Models Baseline 2,300,0.921984,0.706810,1.149831,1.000000,1.000000,20,False
+h1,"Qwen3.5-9B, reasoning off (control)",Condition B minus Claude Opus 5.5 in Large Models Baseline 2,300,0.782930,0.575006,1.019423,1.000000,1.000000,20,False
+h1,"Qwen3.5-9B, reasoning off (control)",Condition B minus GPT-5.6 Sol in Large Models Baseline 2,300,0.702945,0.483040,0.949513,1.000000,1.000000,20,False
+benchmark,nfl4th's best action,,300,0.000000,0.000000,0.000000,,,,
+benchmark,Heuristic-rules program,,300,0.242958,0.123860,0.413031,,,,
+benchmark,Expected points alone,,300,0.295563,0.150642,0.478240,,,,
+benchmark,"Gradient-boosted trees, Condition A's inputs",,300,0.083096,0.044322,0.130593,,,,
+benchmark,"Gradient-boosted trees, Condition B's inputs",,300,0.084939,0.046482,0.131678,,,,

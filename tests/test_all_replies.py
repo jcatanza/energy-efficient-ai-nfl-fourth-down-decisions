@@ -158,6 +158,7 @@ class CommittedFilesTest(unittest.TestCase):
             | ar.G_NO_LABELS_RUN_FILES
             | set(ar.COPIED_INTO)
             | ar.NOT_REPLIES
+            | ar.ORDER_TEST_FILES
         )
         self.assertEqual(found, named)
         # The second file's runs are exactly G's and the heuristics trials' files.

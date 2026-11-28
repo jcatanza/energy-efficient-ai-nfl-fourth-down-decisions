@@ -72,36 +72,6 @@ def position_orders(letter, n):
 # Current figures first, then the superseded ones, each group in reading order.
 FIGURES = [
     {
-        "path": "checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png",
-        "title": "Figure 4: win probability given up against model size",
-        "shows": (
-            "All twelve models. The ten small models in systems B and C come in order of size "
-            "within two groups: the models that answer without reasoning, and the reasoning "
-            "models. The two large models in systems E and F follow in a third group, with no "
-            "size, because Anthropic and OpenAI do not publish their sizes. Lines mark the "
-            "critical value, 1.0, and System H, 0.22."
-        ),
-        "data": TABLE4_DATA,
-        "drawn_by": "`checkpoint7/nfl-fourth-down/figures/make_figures_table4.py`",
-        "used_in": "Planned for the paper's H3 results (outline revision 7); study log entries 57 and 66.",
-        "status": "Current",
-    },
-    {
-        "path": "checkpoint7/nfl-fourth-down/figures/fig5_cost_table4.png",
-        "title": "Figure 5: win probability given up against cost",
-        "shows": (
-            "All twelve models. Every model billed through OpenRouter comes in order of its cost "
-            "per 1,000 decisions, in systems B and C, or E and F for the two large models. The "
-            "costs run from $0.017 to $8.21. Qwen 2.5 7B follows in a last slot, after a "
-            "divider, with no cost: its runs were on Colab, which bills the card's time, not "
-            "each call."
-        ),
-        "data": TABLE4_DATA + " Each cost comes from the same calls as its point.",
-        "drawn_by": "`checkpoint7/nfl-fourth-down/figures/make_figures_table4.py`",
-        "used_in": "Planned for the paper's H3 results (outline revision 7); study log entries 57 and 66.",
-        "status": "Current",
-    },
-    {
         "path": f"{LU}/model_performance_tests_A_to_E.png",
         "title": "Small models in systems B, C, G, B+H and C+H",
         "shows": (
@@ -203,6 +173,38 @@ FIGURES = [
     },
     # The files' letters A, B, C and F: systems B, C, G and D.
     *[position_orders(x, n) for x in ("A", "B", "C", "F") for n in (2, 3)],
+    {
+        "path": "checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png",
+        "title": "Figure 4: win probability given up against model size",
+        "shows": (
+            "All twelve models. The ten small models in systems B and C come in order of size "
+            "within two groups: the models that answer without reasoning, and the reasoning "
+            "models. The two large models in systems E and F follow in a third group, with no "
+            "size, because Anthropic and OpenAI do not publish their sizes. Lines mark the "
+            "critical value, 1.0, and System H, 0.22."
+        ),
+        "data": TABLE4_DATA,
+        "drawn_by": "`checkpoint7/nfl-fourth-down/figures/make_figures_table4.py`",
+        "used_in": "Planned for the paper's H3 results (outline revision 7); study log entries 57 and 66.",
+        "status": "Superseded: drawn from Table 4 under the real 2026 mix; not yet redrawn "
+        "with equal weights (study log entry 73)",
+    },
+    {
+        "path": "checkpoint7/nfl-fourth-down/figures/fig5_cost_table4.png",
+        "title": "Figure 5: win probability given up against cost",
+        "shows": (
+            "All twelve models. Every model billed through OpenRouter comes in order of its cost "
+            "per 1,000 decisions, in systems B and C, or E and F for the two large models. The "
+            "costs run from $0.017 to $8.21. Qwen 2.5 7B follows in a last slot, after a "
+            "divider, with no cost: its runs were on Colab, which bills the card's time, not "
+            "each call."
+        ),
+        "data": TABLE4_DATA + " Each cost comes from the same calls as its point.",
+        "drawn_by": "`checkpoint7/nfl-fourth-down/figures/make_figures_table4.py`",
+        "used_in": "Planned for the paper's H3 results (outline revision 7); study log entries 57 and 66.",
+        "status": "Superseded: drawn from Table 4 under the real 2026 mix; not yet redrawn "
+        "with equal weights (study log entry 73)",
+    },
     {
         "path": "checkpoint7/nfl-fourth-down/figures/fig4_size_200.png",
         "title": "Figure 4 of the Phase 3 report: size, on the 200 plays",

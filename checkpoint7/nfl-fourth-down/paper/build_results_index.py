@@ -523,7 +523,8 @@ DOCUMENTS = [
     {
         "path": f"{S7}/paper/methodology_section_11-25-2026-rev12.md",
         "title": "Methodology, draft 12",
-        "status": "Current",
+        "status": "Out of date in part: its statistics part predates the decisions of study "
+        "log entry 73 (equal weights, play-by-play redraws, bars of 0.05)",
         "section": METHOD,
         "holds": "The methodology draft: the score, the plays, the systems, the reliability "
         "test and the Holm counts, with the benchmarks outside the counts, and H1 against "

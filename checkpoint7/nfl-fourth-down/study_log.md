@@ -106,7 +106,7 @@ Each shift passes the equivalence test with H1's margin of 0.25, adjusted p = 0.
 - **The reliability test:** one verdict of 54 changes. Qwen3.5-9B, with its reasoning on, in Condition B passes play by play (adjusted p = 0.031) and fails with game sampling (0.071).
 - **Range widths,** game sampling over play by play, have medians of 1.009 (H2), 1.005 (reliability) and 1.022 (H1).
 
-**Pages replaced.** The results index is rebuilt as revision 15. It lists the three new pages and marks these pages superseded, kept as the record: Table 4 ([`results/real_mix_scores.md`](results/real_mix_scores.md)), both H1 equivalence pages, H2's paired comparisons, the pages of G without labels and of the heuristic-rules trials, and the trees' 300-play page. System G's page is out of the design. The invalid-as-worst check of Table 4 is out of date and not yet redone with equal weights.
+**Pages replaced.** The results index is rebuilt as revision 15. It lists the three new pages and marks these pages superseded, kept as the record: Table 4 ([`results/real_mix_scores.md`](results/real_mix_scores.md)), both H1 equivalence pages, H2's paired comparisons, the pages of G without labels and of the heuristic-rules trials, and the trees' 300-play page. System G's page is out of the design. The invalid-as-worst check of Table 4 is out of date and not yet redone with equal weights. The figure catalog marks Figures 4 and 5, drawn from Table 4, as superseded and not yet redrawn, and the index marks Methodology draft 12 as out of date in its statistics part.
 
 ## 25 November 2026
 

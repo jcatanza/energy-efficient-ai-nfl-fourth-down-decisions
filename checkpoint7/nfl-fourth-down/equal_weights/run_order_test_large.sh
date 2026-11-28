@@ -6,7 +6,9 @@
 # three-action plays. 1,200 calls; billed $6.36 on 27 November 2026 (Joseph Catanzarite's go,
 # about 21:50 UTC). Scored by equal_weights/score_order_test.py.
 #
-# Usage: OPENROUTER_KEY_FILE=/path/to/token.env equal_weights/run_order_test_large.sh [--dry-run | --limit N]
+# Usage: OPENROUTER_KEY_FILE=/path/to/key.json equal_weights/run_order_test_large.sh [--dry-run | --limit N]
+# The key file is the JSON file that run_trial.py --key-file reads, holding OPENROUTER_API_KEY;
+# or leave OPENROUTER_KEY_FILE unset and export OPENROUTER_API_KEY. A dry run needs neither.
 #
 # Each file is resumable: rerun the same command. Outputs go to results/order_test_large/,
 # outside the results/trial_* names that Lu Zhu's scripts read. The first pass on 27 November
@@ -16,7 +18,8 @@
 set -euo pipefail
 EXTRA=("$@")
 STUDY="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-KEY="${OPENROUTER_KEY_FILE:?set OPENROUTER_KEY_FILE to the OpenRouter key file}"
+KEY_ARGS=()
+[ -n "${OPENROUTER_KEY_FILE:-}" ] && KEY_ARGS=(--key-file "$OPENROUTER_KEY_FILE")
 WORKERS="${WORKERS:-8}"
 cd "$STUDY"
 mkdir -p results/order_test_large
@@ -35,7 +38,7 @@ run() {  # cases file, output tag, then optional --case-ids ...
   echo "=== $(date -u +%H:%M:%S) UTC  $tag -> $out"
   uvx -q --with-requirements ../../tests/requirements.txt python run_trial.py \
     --cases "$cases" --output "$out" --conditions none components --seeds 1 \
-    --models "${MODELS[@]}" --workers "$WORKERS" --key-file "$KEY" "${resume[@]}" "$@" "${EXTRA[@]}"
+    --models "${MODELS[@]}" --workers "$WORKERS" "${KEY_ARGS[@]}" "${resume[@]}" "$@" "${EXTRA[@]}"
 }
 run position/cases_reordered.json 200_reversed --case-ids $TWO_ACTION_IDS
 run position/cases_rotation2.json 200_rotation2

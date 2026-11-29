@@ -11,7 +11,7 @@ with replacement, and compares the two:
        null-centred p-value and her basic-bootstrap range) and checks them against her
        confidence_interval_analysis.csv. Then it redraws whole games with the same seeds.
     2. The reliability test over the 54 model+conditions of score_equal_weights.py.
-    3. H1's 20 equivalence tests of score_equal_weights.py.
+    3. H1's 20 non-inferiority tests of score_equal_weights.py.
 
 For each family it gives the median, smallest and largest ratio of the game range's width to the
 play-by-play range's width, and every test whose verdict at Holm's 0.05 bar changes. A redraw of
@@ -148,9 +148,9 @@ def our_rows(values, info, n=ew.N_REDRAWS):
                 dict(
                     name=f"{sc.NAMES[model]} minus {sc.NAMES[large_model]}",
                     point=point,
-                    play_p=ew.equivalence_p(play),
+                    play_p=ew.noninferiority_p(play),
                     play_range=ew.percentile_range(play),
-                    game_p=ew.equivalence_p(game),
+                    game_p=ew.noninferiority_p(game),
                     game_range=ew.percentile_range(game),
                     dropped=int(np.isnan(game).sum()),
                 )
@@ -217,7 +217,7 @@ def page(result):
     families = (
         ("H2 (Lu's 40 comparisons against Condition A)", result["h2"]),
         ("Reliability test", result["reliability"]),
-        ("H1 (equivalence with each large model)", result["h1"]),
+        ("H1 (non-inferiority against each large model)", result["h1"]),
     )
     compared = [(name, rows, *compare(rows)) for name, rows in families]
     p_gap, range_gap, holm_gap = reproduction(result["h2"])

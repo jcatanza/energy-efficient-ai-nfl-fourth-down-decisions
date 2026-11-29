@@ -118,7 +118,7 @@ class FigureTextTests(unittest.TestCase):
         texts = []
         for node in tree.body:
             if isinstance(node, ast.Assign) and any(
-                getattr(t, "id", "") in ("TABLE4_NOTE", "LABEL") for t in node.targets
+                getattr(t, "id", "") in ("TABLE4_NOTE", "LABEL", "TABLE4_TEXT") for t in node.targets
             ):
                 texts += [n.value for n in ast.walk(node) if isinstance(n, ast.Constant)]
             if isinstance(node, ast.FunctionDef) and node.name in ("fig_size", "fig_cost"):

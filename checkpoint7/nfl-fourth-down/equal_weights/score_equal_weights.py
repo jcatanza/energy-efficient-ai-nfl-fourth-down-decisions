@@ -34,11 +34,17 @@ What the page computes:
        probability per play? One-sided; the p-value is the share of redraws at or above 1.0,
        with the plus-one correction. One Holm family over all 54 model+conditions: ten small
        models in Conditions A to E and two large models in both baselines.
-    2. H1, the equivalence test: is a small model in Condition B within 0.25 points per play of
-       a large model in Large Models Baseline 2? Each small model against each large model, play
-       by play on the plays both have. The test's p-value is the larger of the shares of redraws
-       at or below -0.25 and at or above +0.25, with the plus-one correction. One Holm family of
-       20. A small model matches the large models only when it passes against both.
+    2. H1, the non-inferiority test: is a small model in Condition B worse than a large model in
+       Large Models Baseline 2 by less than 0.25 points per play? Each small model against each
+       large model, play by play on the plays both have. One-sided: the test's p-value is the
+       share of redraws at or above +0.25, with the plus-one correction. One Holm family of 20.
+       A small model matches the large models only when it passes against both. (Joseph
+       Catanzarite, 28 November 2026, study log entry 74: H1 asks whether a small model is good
+       enough, so a small model better than a large one counts for H1. Until then the test was
+       two one-sided tests, also asking "better by less than 0.25?"; no redraw of the 20
+       differences reached -0.25, so every p-value is unchanged.)
+       A check repeats the 20 tests with the large models in Large Models Baseline 1, the game
+       situation only; it is not a family of the paper, so the page prints it apart.
     3. The benchmark rows: programs that choose with no language model (nfl4th's best action,
        the heuristic-rules program, expected points alone, and the gradient-boosted trees with
        Condition A's and Condition B's inputs). Each has a figure and a 95% range and no
@@ -76,7 +82,7 @@ SEED = srm.SEED
 KINDS = ("close", "between", "clear")
 ALPHA = 0.05  # every Holm family's bar (Joseph Catanzarite, 27 November 2026)
 CRITICAL = 1.0  # the reliability test's line, in points of win probability per play
-MARGIN = 0.25  # H1's equivalence margin, in points of win probability per play
+MARGIN = 0.25  # H1's non-inferiority margin and the order test's equivalence margin, in points
 
 SMALL_CONDITIONS = (
     ("none", "Condition A"),
@@ -177,6 +183,11 @@ def upper_p(figs, line=CRITICAL):
     """One-sided p-value for "the figure is under the line": redraws at or above it."""
     kept = figs[~np.isnan(figs)]
     return share(int((kept >= line).sum()), len(kept))
+
+
+def noninferiority_p(figs, margin=MARGIN):
+    """One-sided p-value for "the difference is under +margin": redraws at or above it."""
+    return upper_p(figs, margin)
 
 
 def equivalence_p(figs, margin=MARGIN):
@@ -303,13 +314,13 @@ def reliability_rows(values, info, n=N_REDRAWS):
     return rows
 
 
-def h1_rows(values, info, n=N_REDRAWS):
+def h1_rows(values, info, n=N_REDRAWS, large_cond=H1_LARGE_COND):
     kinds_of = info[1]
     rows = []
     for model in small_models():
         small = values[(model, H1_SMALL_COND)][0]
         for large_model in LARGE_MODELS:
-            large = values[(large_model, H1_LARGE_COND)][0]
+            large = values[(large_model, large_cond)][0]
             both = sorted(set(small) & set(large))
             diffs = {c: small[c] - large[c] for c in both}
             point, figs = play_redraws(diffs, kinds_of, n)
@@ -322,7 +333,7 @@ def h1_rows(values, info, n=N_REDRAWS):
                     point=point,
                     lo=lo,
                     hi=hi,
-                    p=equivalence_p(figs),
+                    p=noninferiority_p(figs),
                 )
             )
     for r, q in zip(rows, holm(r["p"] for r in rows)):
@@ -358,6 +369,7 @@ def scores(n=N_REDRAWS):
     return dict(
         reliability=reliability_rows(values, info, n),
         h1=h1_rows(values, info, n),
+        h1_baseline1=h1_rows(values, info, n, large_cond="none"),
         benchmarks=benchmark_rows(benchmark_values(key), info, n),
         n=n,
     )
@@ -377,11 +389,22 @@ def fig_text(point, lo, hi, signed=False):
     return f"{point:{f}} ({lo:{f}} to {hi:{f}})"
 
 
+def h1_lines(rows):
+    return [
+        f"| {sc.NAMES[r['model']]} | {sc.NAMES[r['large']]} | {r['plays']} "
+        f"| {fig_text(r['point'], r['lo'], r['hi'], signed=True)} | {p_text(r['p'])} "
+        f"| {p_text(r['q'])} | {'yes' if r['passes'] else 'no'} |"
+        for r in rows
+    ]
+
+
 def page(result):
     rel, h1, bench, n = result["reliability"], result["h1"], result["benchmarks"], result["n"]
     passed = sum(r["passes"] for r in rel)
     matches = h1_matches(h1)
     matched = [sc.NAMES[m] for m, ok in matches.items() if ok]
+    h1_b1 = result["h1_baseline1"]
+    matched_b1 = [sc.NAMES[m] for m, ok in h1_matches(h1_b1).items() if ok]
     out = [
         "# The paper's own figures: equal weights, every order, bars of 0.05",
         "",
@@ -427,9 +450,9 @@ def page(result):
         "## H1: small models in Condition B against the large models in Large Models Baseline 2",
         "",
         "Each row is the small model's figure minus the large model's, play by play on the plays "
-        "both have. The equivalence test asks whether the difference lies within 0.25 points per "
-        "play on both sides: its p-value is the larger of the shares of redraws at or below "
-        "-0.25 and at or above +0.25, with the plus-one correction. One Holm family of "
+        "both have. The non-inferiority test asks whether the small model is worse than the large "
+        "model by less than 0.25 points per play. It is one-sided: its p-value is the share of "
+        "redraws at or above +0.25, with the plus-one correction. One Holm family of "
         f"{len(h1)}; a row passes when its adjusted p-value is under 0.05. A small model matches "
         "the large models only when it passes against both. "
         + (
@@ -439,15 +462,27 @@ def page(result):
         ),
         "",
         "| Small model, Condition B | Large model, Baseline 2 | Plays | Difference (95% range) "
-        f"| p before Holm | Adjusted p (Holm over {len(h1)}) | Within 0.25? |",
+        f"| p before Holm | Adjusted p (Holm over {len(h1)}) | Worse by less than 0.25? |",
         "|---|---|---|---|---|---|---|",
+        *h1_lines(h1),
+        "",
+        "### A check: the large models in Large Models Baseline 1",
+        "",
+        "The same 20 tests, with the small models still in Condition B and the large models in "
+        "Large Models Baseline 1, the game situation only. The check is not a family of the "
+        "paper; it asks whether H1's verdicts depend on which baseline the large models answer "
+        "in. "
+        + (
+            f"Matches both: {', '.join(matched_b1)}."
+            if matched_b1
+            else "No small model matches both."
+        ),
+        "",
+        "| Small model, Condition B | Large model, Baseline 1 | Plays | Difference (95% range) "
+        f"| p before Holm | Adjusted p (Holm over {len(h1_b1)}) | Worse by less than 0.25? |",
+        "|---|---|---|---|---|---|---|",
+        *h1_lines(h1_b1),
     ]
-    for r in h1:
-        out.append(
-            f"| {sc.NAMES[r['model']]} | {sc.NAMES[r['large']]} | {r['plays']} "
-            f"| {fig_text(r['point'], r['lo'], r['hi'], signed=True)} | {p_text(r['p'])} "
-            f"| {p_text(r['q'])} | {'yes' if r['passes'] else 'no'} |"
-        )
     out += [
         "",
         "## Benchmark rows",

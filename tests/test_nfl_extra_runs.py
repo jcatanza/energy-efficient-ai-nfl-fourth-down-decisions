@@ -11,10 +11,12 @@ import json
 import sys
 import tempfile
 import threading
+import types
 import unittest
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from unittest import mock
 
 STUDY = Path(__file__).resolve().parents[1] / "checkpoint7" / "nfl-fourth-down"
 sys.path.insert(0, str(STUDY / "extra_runs"))
@@ -184,6 +186,33 @@ class NotebookTests(unittest.TestCase):
             'MONITOR_NAME = "monitor_qwen35_reasoning_extra_de.csv"', settings
         )
         self.assertIn("runtime.unassign()", code)
+
+    def run_card_check(self, card):
+        """Run the check with nvidia-smi answering `card`; None means there is no nvidia-smi."""
+        answer = FileNotFoundError() if card is None else None
+        with mock.patch(
+            "subprocess.run",
+            side_effect=answer,
+            return_value=types.SimpleNamespace(stdout=f"{card}\n"),
+        ):
+            exec(mq35.EXTRA_CARD_CHECK, {})
+
+    def test_the_extra_notebook_stops_on_any_card_but_an_a100_before_it_installs(self):
+        fetch = mq35.build(CASES_COMMIT, "extra").cells[2].source
+        self.assertIn(mq35.EXTRA_CARD_CHECK, fetch)
+        self.assertLess(fetch.index(mq35.EXTRA_CARD_CHECK), fetch.index("drive.mount("))
+        self.assertNotIn(
+            mq35.EXTRA_CARD_CHECK, mq35.build(CASES_COMMIT).cells[2].source
+        )
+        self.run_card_check("NVIDIA A100-SXM4-40GB")
+        for card in ("Tesla T4", "NVIDIA L4", "", None):
+            with self.assertRaisesRegex(AssertionError, "need an A100"):
+                self.run_card_check(card)
+
+    def test_the_extra_notebooks_repair_a_half_written_line(self):
+        self.assertIn(mq.REPAIR, mq35.build(CASES_COMMIT, "extra").cells[6].source)
+        self.assertIn(mq.REPAIR, mq.build(CASES_COMMIT).cells[6].source)
+        self.assertNotIn(mq.REPAIR, mq35.build(CASES_COMMIT).cells[6].source)
 
     def test_the_runner_and_the_notebooks_cover_every_new_small_model_call(self):
         small = sum(

@@ -65,7 +65,9 @@ On 30 November 2026 (UTC) Joseph Catanzarite asked for the calling programs and 
 - **Qwen 2.5 7B** answers its 5,955 new calls on Colab: Conditions A to C on an L4 and D and E on an A100, the cards those Conditions ran on before. [`colab/make_qwen_notebook.py`](colab/make_qwen_notebook.py) has one run set for each, and the preflight stops on another card.
 - **Qwen3.5-9B with reasoning on** answers D and E on an A100, 2,382 calls, with [`colab/nfl_qwen35_extra_colab.ipynb`](colab/nfl_qwen35_extra_colab.ipynb), which [`colab/make_qwen35_notebook.py`](colab/make_qwen35_notebook.py) writes with `--plays extra`.
 - **Both notebooks check out commit 279ffce**, which holds the new cases.
-- **Next:** the runs, on Joseph Catanzarite's go, then the scoring of all 449 plays.
+- **Three notebook fixes, added before any Colab call.** An automatic review of the pull request found two faults on 30 November 2026. Qwen 2.5 7B's notebook counted a failed call as complete. Its step 6 now resends failed calls in a second pass, and its step 8 counts only replies. The notebook for Qwen3.5-9B on the new plays only warned about the graphics card. Its step 2 now stops on any card but an A100. A code review found the third fault the same day. A half-written results line stopped a resumed run. Step 6 now removes that line, keeps a copy of the file, and sends the call again.
+- **The OpenRouter runs.** On 30 November 2026 (UTC) Joseph Catanzarite gave the go: a trial first, then the full run if all 94 trial replies are valid. The full run is three runs at once, so that a slow model has its own setting. Qwen3.5-9B with reasoning on runs at 48 calls at once, and gpt-oss-20b at 8. The other nine models keep the program's defaults. Each model is in one run only. The program is unchanged; the settings are its options.
+- **Next:** the end of the runs, then the scoring of all 449 plays.
 
 ### 78. The study grows from 300 plays to 449; the 149 new cases are built
 

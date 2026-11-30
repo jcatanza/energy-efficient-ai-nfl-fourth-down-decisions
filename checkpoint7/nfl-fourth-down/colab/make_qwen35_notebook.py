@@ -21,15 +21,14 @@ which records the cost, saves to Drive and ends the runtime. It changes these th
    thinks: 429 of the 4,968 calls of this model's every-order run of systems B to D took over
    300 seconds there, the longest 1,377. A vLLM server sends nothing until a reply is complete, so the runner's usual
    300-second wait would cut off every long reply on Colab.
-4. Failed calls. Step 6 makes a second pass that resends only the calls whose latest record is
-   a call error, and step 8 counts a call as done only when its latest record is a reply.
-5. The names. Results go to MyDrive/thea_runs/nfl_qwen35_reasoning/, in files that end with
+4. The names. Results go to MyDrive/thea_runs/nfl_qwen35_reasoning/, in files that end with
    _qwen35_reasoning_colab.jsonl, so they never mix with Qwen 2.5 7B's files.
 
 With --plays extra (30 November 2026, study log entry 79) it builds a second notebook,
 nfl_qwen35_extra_colab.ipynb: the same steps for the 149 extra plays of cases_extra/ in
 Conditions D and E (heuristics_b and heuristics_c), 2,382 calls on an A100. Its files are named
-apart from the first run's.
+apart from the first run's. Its step 2 stops on any other card, before the install and the
+download. Its step 6 removes a half-written results line before it resumes.
 
 It is a generated file: edit this script and run it again. Never edit the notebook.
 
@@ -345,32 +344,27 @@ def run_cell():
          "#@title 6. The full run: 4,512 calls, then a pass that resends any failed call (resumes if stopped)"),
         ('"--workers", str(WORKERS), *CONDITIONS]',
          '"--workers", str(WORKERS),\n               "--timeout", str(REQUEST_TIMEOUT_S), *CONDITIONS]'),
-        # The second pass sends only the calls whose latest record is a call error (--resume).
-        ("    for cases_file, two_only, name, expected in JOBS:\n",
-         "    # Two passes: the second resends only the calls whose latest record is a call error.\n"
-         "    for cases_file, two_only, name, expected in JOBS + JOBS:\n"),
-        ('print(f"== {name}: {expected} calls expected")',
-         'print(f"== {name}: {expected} calls in all; the runner says how many it sends now")'),
     ], "run")
-
-
-def end_cell():
-    """Step 8, counting a call as done only when its latest record is a reply, not a call error."""
-    return patched(mq.END, [
-        ("    calls, unreadable = set(), 0\n",
-         "    latest, unreadable = {}, 0  # for each call: is its latest record a reply?\n"),
-        ('            calls.add((r["case_id"], r["condition"], r["seed"]))\n',
-         '            latest[(r["case_id"], r["condition"], r["seed"])] = r.get("call_error") is None\n'),
-        ('    if len(calls) < expected or unreadable:\n'
-         '        incomplete.append(f"{name}: {len(calls)} of {expected}")\n',
-         '    calls = sum(latest.values())\n'
-         '    if calls < expected or unreadable:\n'
-         '        incomplete.append(f"{name}: {calls} of {expected} calls have a reply")\n'),
-    ], "end")
 
 
 def jobs_literal(jobs=None):
     return "[\n" + "".join(f"    {job!r},\n" for job in (jobs or JOBS)) + "]"
+
+
+# The extra plays' step 2 starts with this check, so another card stops the notebook before the
+# install and the download.
+EXTRA_CARD_CHECK = """\
+import subprocess
+
+try:
+    card = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+                          capture_output=True, text=True).stdout.strip()
+except FileNotFoundError:  # a runtime without a graphics card
+    card = ""
+assert "A100" in card, ("These calls need an A100, the card of this model's earlier Colab run; this "
+                        f"runtime has {card or 'no graphics card'}. Choose it under Runtime > Change "
+                        "runtime type, then run the steps from step 1.")
+"""
 
 
 def for_the_extra_plays(cells):
@@ -384,9 +378,14 @@ def for_the_extra_plays(cells):
          'MONITOR_NAME = "monitor_qwen35_reasoning_extra_de.csv"'),
     ], "settings")
     old = f'OUT_DIR = f"{{DRIVE_ROOT}}/{{DRIVE_FOLDER}}/{OUT_SUBDIR}"'
-    fetch = patched(fetch, [(old, old.replace(OUT_SUBDIR, "nfl_qwen35_extra"))], "fetch")
-    run = patched(run, [("4,512 calls", "2,382 calls")], "run")
+    title = "#@title 2. Connect Drive and fetch the repository\n"
+    fetch = patched(fetch, [(title, title + EXTRA_CARD_CHECK),
+                            (old, old.replace(OUT_SUBDIR, "nfl_qwen35_extra"))], "fetch")
+    run = mq.with_repair(patched(run, [("4,512 calls", "2,382 calls")], "run"))
+    out_of_memory = "| `CUDA out of memory` in the server log |"
     help_ = patched(help_, [
+        (out_of_memory, "| `These calls need an A100` | Another card, or none, is chosen | "
+                        "Choose an A100 runtime, then run the steps from step 1 |\n" + out_of_memory),
         ("the results are the eight files step 7 lists", "the results are the four files step 7 lists"),
         (f"`MyDrive/thea_runs/{OUT_SUBDIR}/`", "`MyDrive/thea_runs/nfl_qwen35_extra/`"),
     ], "help")
@@ -419,7 +418,7 @@ def build(commit, plays="heuristics"):
         PREFLIGHT,
         run_cell(),
         mq.SUMMARY,
-        end_cell(),
+        mq.END,
         HELP,
     ]
     if plays == "extra":

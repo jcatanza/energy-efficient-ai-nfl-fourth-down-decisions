@@ -467,13 +467,14 @@ if USE_CODECARBON:
 try:
     print("Card monitor started; measuring idle power for 60 seconds.")
     time.sleep(60)
-    for cases_file, two_only, name, expected in JOBS:
+    # Two passes: the second resends only the calls whose latest record is a call error.
+    for cases_file, two_only, name, expected in JOBS + JOBS:
         out = f"{OUT_DIR}/{name}"
         cmd = [sys.executable, "run_trial.py", "--models", MODEL_ID, "--cases", cases_file,
                "--server", SERVER_URL, "--output", out, "--resume", "--workers", str(WORKERS), *CONDITIONS]
         if two_only:
             cmd += ["--case-ids", *two_action_ids(cases_file)]
-        print(f"== {name}: {expected} calls expected")
+        print(f"== {name}: {expected} calls in all; the runner says how many it sends now")
         proc = subprocess.Popen(cmd, cwd=NFL_DIR, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in proc.stdout:
             print(line, end="")
@@ -501,6 +502,40 @@ finally:
         logging.getLogger("codecarbon").removeHandler(cc_log)
         cc_log.close()
 print("Results in", OUT_DIR)
+"""
+
+# Step 6 starts with this repair in the notebooks for the Qwen runs still to come (30 November
+# 2026). It goes before the card monitor starts. The first Qwen3.5-9B run's notebook keeps the
+# step it ran with.
+REPAIR_BEFORE = "# The card monitor samples power and memory once a second."
+REPAIR = """\
+# A runtime that ends mid-write can leave half a record in a results file, and the runner cannot
+# read such a file. Remove that line, so the runner sends its call again; keep a copy of the file.
+def readable(line):
+    try:
+        json.loads(line)
+        return True
+    except ValueError:  # cut off, possibly inside a character
+        return False
+
+for _, _, name, _ in JOBS:
+    path = f"{OUT_DIR}/{name}"
+    if not os.path.exists(path):
+        continue
+    with open(path, "rb") as fh:
+        text = fh.read()
+    lines = [line for line in text.split(b"\\n") if line.strip()]
+    good = [line for line in lines if readable(line)]
+    if len(good) == len(lines) and (not text or text.endswith(b"\\n")):
+        continue
+    kept = f"{path}.before_repair_{int(time.time())}.bak"
+    with open(kept, "wb") as fh:
+        fh.write(text)
+    with open(path + ".tmp", "wb") as fh:
+        fh.write(b"".join(line + b"\\n" for line in good))
+    os.replace(path + ".tmp", path)
+    print(f"Repaired {name}: removed {len(lines) - len(good)} unreadable line(s); the old file is {kept}")
+
 """
 
 SUMMARY = """\
@@ -540,7 +575,7 @@ if not os.path.isdir(OUT_DIR):
 incomplete = []
 for cases_file, two_only, name, expected in JOBS:
     path = f"{OUT_DIR}/{name}"
-    calls, unreadable = set(), 0
+    latest, unreadable = {}, 0  # for each call: is its latest record a reply?
     if os.path.exists(path):
         for line in open(path):
             if not line.strip():
@@ -550,9 +585,10 @@ for cases_file, two_only, name, expected in JOBS:
             except ValueError:  # a line cut off when a runtime ended mid-write
                 unreadable += 1
                 continue
-            calls.add((r["case_id"], r["condition"], r["seed"]))
-    if len(calls) < expected or unreadable:
-        incomplete.append(f"{name}: {len(calls)} of {expected}")
+            latest[(r["case_id"], r["condition"], r["seed"])] = r.get("call_error") is None
+    calls = sum(latest.values())
+    if calls < expected or unreadable:
+        incomplete.append(f"{name}: {calls} of {expected} calls have a reply")
 
 def utc(seconds):
     return datetime.fromtimestamp(seconds, timezone.utc).isoformat(timespec="seconds")
@@ -620,15 +656,22 @@ HELP = """\
 | `No file at .../thea_....bundle` | The bundle is not in the Drive folder | Upload it to `MyDrive/thea_runs`, or switch to `github` |
 | `CUDA out of memory` in the server log | The GPU is too small | Choose an L4 or A100 runtime |
 | `The server stopped` | vLLM failed to start | Read the end of the log; send it to Joseph |
-| Step 6 stops part way | The runtime ended | Run steps 1 to 4, then step 6 again; it skips finished calls |
+| Step 6 stops part way | The runtime ended | Run steps 1 to 4, then step 6 again; it skips finished calls and repairs a half-written line |
 | `CodeCarbon did not install` or `did not start` | CodeCarbon failed; the run itself is fine | Nothing; send Joseph the message |
-| Step 8 says not every part is complete | Step 6 stopped before the end | Run steps 1 to 4, then step 6 again, then step 8 |
+| Step 8 says not every part is complete | A call has no reply, or step 6 stopped before the end | Run steps 1 to 4, then step 6 again, then step 8 |
 | The session file says `not typed` | Step 1's balance or rate was left at 0 | Type both before the next Run all; the hours are still recorded |
 
 When step 7 shows every part complete, the results are the files it lists, plus the
 `monitor_*.csv` file, the `session_*.json` file that step 8 writes and, with CodeCarbon on, the
 `codecarbon_*.csv` and `codecarbon_*.log` files, all in `MyDrive/thea_runs/nfl_qwen/`.
 """
+
+
+def with_repair(run):
+    """The run step with the repair placed before the card monitor starts."""
+    if run.count(REPAIR_BEFORE) != 1:
+        raise SystemExit("the run step changed; update REPAIR_BEFORE")
+    return run.replace(REPAIR_BEFORE, REPAIR + REPAIR_BEFORE)
 
 
 def build(commit):
@@ -650,7 +693,7 @@ def build(commit):
         new_code_cell(INSTALL + INSTALL_CODECARBON),
         new_code_cell(SERVER),
         new_code_cell(PREFLIGHT),
-        new_code_cell(RUN),
+        new_code_cell(with_repair(RUN)),
         new_code_cell(SUMMARY),
         new_code_cell(END),
         new_markdown_cell(HELP),

@@ -44,6 +44,7 @@ class QwenNotebookTests(unittest.TestCase):
         run = self.code[5]
         self.assertIn('"--server", SERVER_URL', run)
         self.assertIn('"--resume"', run)
+        self.assertIn("in JOBS + JOBS:", run)  # a second pass resends the failed calls
         self.assertIn("cases_200/cases.json", self.code[0])
 
     def run_sets(self):
@@ -304,6 +305,54 @@ class QwenNotebookTests(unittest.TestCase):
     def test_step_8_still_saves_when_a_line_was_cut_off_and_leaves_the_runtime_on(self):
         made, _ = self.run_end_step(self.COMPLETE, extra_line='{"case_id": "c')
         self.assertEqual(made, ["flush"])
+
+    FAILED = '{"case_id": "c2", "condition": "x", "seed": 1, "call_error": "ReadTimeout"}'
+    ANSWERED = '{"case_id": "c2", "condition": "x", "seed": 1, "call_error": null}'
+
+    def test_step_8_leaves_the_runtime_on_when_a_calls_latest_record_is_an_error(self):
+        made, session = self.run_end_step(self.COMPLETE, extra_line=self.FAILED)
+        self.assertEqual(made, ["flush"])
+        self.assertFalse(session["every_part_complete"])
+
+    def test_step_8_counts_a_failed_call_that_a_later_pass_answered(self):
+        made, _ = self.run_end_step(self.COMPLETE, extra_line=f"{self.FAILED}\n{self.ANSWERED}")
+        self.assertEqual(made, ["flush", "unassign"])
+
+    def repair(self, content):
+        """Run step 6's repair on one results file. Return (its new bytes, the copies kept)."""
+        import json
+        import os
+        import tempfile
+        import time
+
+        with tempfile.TemporaryDirectory() as out:
+            path = Path(out) / "part_a.jsonl"
+            path.write_bytes(content)
+            scope = {"JOBS": [("cases.json", False, "part_a.jsonl", 2), ("cases.json", False, "none.jsonl", 1)],
+                     "OUT_DIR": out, "json": json, "os": os, "time": time, "print": lambda *a: None}
+            exec(mq.REPAIR, scope)
+            copies = [p.read_bytes() for p in Path(out).glob("*.bak")]
+            self.assertEqual(list(Path(out).glob("*.tmp")), [])
+            return path.read_bytes(), copies
+
+    GOOD = b'{"case_id": "c1"}\n{"case_id": "c2"}\n'
+
+    def test_step_6_repairs_before_the_card_monitor_starts(self):
+        run = self.code[5]
+        self.assertLess(run.index(mq.REPAIR), run.index("gpu_monitor.py"))
+
+    def test_the_repair_leaves_a_whole_file_alone(self):
+        for content in (self.GOOD, b""):
+            self.assertEqual(self.repair(content), (content, []))
+
+    def test_the_repair_removes_a_half_written_line_and_keeps_a_copy(self):
+        # The second cut ends inside a two-byte character.
+        for half in (b'{"case_id": "c', '{"rationale": "caf\u00e9'.encode()[:-1]):
+            self.assertEqual(self.repair(self.GOOD + half), (self.GOOD, [self.GOOD + half]))
+
+    def test_the_repair_ends_a_whole_last_line_that_lacks_its_newline(self):
+        # Without it, the runner's next record would join this line.
+        self.assertEqual(self.repair(self.GOOD[:-1])[0], self.GOOD)
 
     def test_step_8_records_the_units_and_cost_at_the_typed_rate(self):
         # Half an hour at 6.73 units an hour is 3.365 units, $0.34 at $0.10 a unit.

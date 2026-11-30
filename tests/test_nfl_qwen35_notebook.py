@@ -151,11 +151,11 @@ class Qwen35NotebookTests(unittest.TestCase):
         self.assertEqual(self.code[1].replace("nfl_qwen35_reasoning", "nfl_qwen"), mq.FETCH)
         tail = mq.SETTINGS[mq.SETTINGS.index(mq35.SETTINGS_TAIL_START):]
         self.assertTrue(self.code[0].endswith(tail % {"codecarbon": mq.CODECARBON_VERSION}))
-        # The run step differs only in the four changes the builder makes.
-        self.assertEqual(self.code[5].count("\n"), mq.RUN.count("\n") + 2)
+        # The run step differs only in the two changes the builder makes.
+        self.assertEqual(self.code[5].count("\n"), mq.RUN.count("\n") + 1)
 
     def test_a_changed_qwen_step_stops_the_build(self):
-        with mock.patch.object(mq, "RUN", mq.RUN.replace("in JOBS:", "in PARTS:")):
+        with mock.patch.object(mq, "RUN", mq.RUN.replace('str(WORKERS), *', "8, *")):
             with self.assertRaises(SystemExit):
                 mq35.build(COMMIT)
         with mock.patch.object(mq, "SETTINGS", mq.SETTINGS.replace("# CodeCarbon (optional)", "#")):

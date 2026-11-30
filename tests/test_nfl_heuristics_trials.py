@@ -46,8 +46,11 @@ class PromptTests(unittest.TestCase):
                         (path.name, case["case_id"], cond),
                     )
                     total += 1
-        # 200 + 200 + 102 + 102 test plays and 100 + 50 + 50 + 50 between plays, two prompts each.
-        self.assertEqual(total, 2 * (200 + 200 + 102 + 102 + 100 + 50 + 50 + 50))
+        # Four files each for the 200 test plays, the 100 between plays and the 149 extra plays,
+        # two prompts for each case.
+        self.assertEqual(
+            total, 2 * (200 + 200 + 102 + 102 + 100 + 50 + 50 + 50 + 149 + 50 + 99 + 99)
+        )
 
     def test_the_page_comes_after_the_situation_and_before_the_reply_format(self):
         page = bh.page_text()

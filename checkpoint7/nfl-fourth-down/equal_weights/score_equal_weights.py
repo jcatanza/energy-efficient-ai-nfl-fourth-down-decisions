@@ -270,7 +270,7 @@ def benchmark_values(key):
     out = {
         "nfl4th's best action": {c: 0.0 for c in key},
         "Heuristic-rules program": srm.system_h_values(),
-        "Expected points alone": {c: key[c]["deficit"][top[c]] for c in top},
+        "Expected points alone": {c: key[c]["deficit"][top[c]] for c in key},
     }
     with TREES_CSV.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):

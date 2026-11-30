@@ -31,6 +31,7 @@ except ImportError:
     HAVE_PACKAGES = False
 
 if HAVE_PACKAGES:
+    import condition_c_copying as cc
     import game_sampling_check as gs
     import score_equal_weights as ew
     import score_order_test as ot
@@ -99,6 +100,18 @@ class TestAgainstLu(unittest.TestCase):
         cls.published = pd.read_csv(
             LU / "confidence_interval_analysis.csv", encoding="utf-8-sig",
             dtype={"bootstrap_seed": str},
+        )
+
+    def test_the_benchmarks_score_only_the_keys_plays(self):
+        # The expected-points inputs also hold the 149 extra plays (study log entry 78).
+        top = ew.sg.top_expected_points()
+        self.assertGreater(len(top), len(self.key))
+        values = ew.benchmark_values(self.key)
+        for name, per_play in values.items():
+            self.assertEqual(set(per_play), set(self.key), name)
+        self.assertEqual(
+            cc.ep_alone_figure(self.key, top, self.info[1]),
+            ew.equal_weight_figure(values["Expected points alone"], self.info[1]),
         )
 
     def test_per_play_values_equal_lus(self):

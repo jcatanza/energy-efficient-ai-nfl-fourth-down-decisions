@@ -92,7 +92,8 @@ def expected_points_alone(key, info, counts, top):
     Returns its re-averaged figure and the number of plays where it is nfl4th's best action.
     """
     n_actions, kinds, games = info
-    cases = sorted(top)
+    # The inputs also hold the extra plays (study log entry 78); score only the key's plays.
+    cases = sorted(key)
     fig = srm.weighted_figure(
         [key[c]["deficit"][top[c]] for c in cases],
         [srm.group_of(c, n_actions, kinds) for c in cases],
@@ -230,7 +231,7 @@ def report(g_results=srm.RESULTS):
 
     top = top_expected_points()
     ep_fig, ep_best, ep_plays = expected_points_alone(key, info, counts, top)
-    rule_values = {c: key[c]["deficit"][top[c]] for c in top}
+    rule_values = {c: key[c]["deficit"][top[c]] for c in key}
     done, waiting, against_c, against_rule = [], [], [], []
     for model in g_models():
         if not srm.has_every_order(g_orders, model, CONDITION, n_actions):

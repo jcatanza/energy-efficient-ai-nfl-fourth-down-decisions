@@ -1,7 +1,7 @@
 """Build the NFL fourth-down cases for the trial.
 
-Picks 50 plays from the 2026 season with a fixed selection seed (or 200, or the 100 between
-plays, with --plays), takes the two Components
+Picks 50 plays from the 2026 season with a fixed selection seed (or 200, the 100 between
+plays, or the 149 extra plays, with --plays), takes the two Components
 numbers from the frozen nfl4th results (components_2026.csv), and writes each case as a prompt
 in the three conditions. The answer key is the published estimates file.
 
@@ -60,6 +60,25 @@ STRATA_BETWEEN = (
     ("between_3", "between", 3, 50),
 )
 BETWEEN_PREFIX = "b"
+# The extra plays (study log entry 78) grow the study from 300 plays to 449: 150 close, 150
+# between and all 149 eligible clear plays of the frozen data. Each count below is the group's
+# total with the earlier plays. The same rule takes the smallest hashes, so each total holds the
+# 200's and the between set's plays of its group; the extra set is the rest. About half of the
+# new close and between plays offer two actions. Every eligible two-action clear play was already
+# in the 200, so the new clear plays all offer three. The IDs run from x01 in random order.
+STRATA_ALL = (
+    ("close_2", "close", 2, 77),
+    ("close_3", "close", 3, 73),
+    ("between_2", "between", 2, 75),
+    ("between_3", "between", 3, 75),
+    ("clear_2", "clear", 2, 46),
+    ("clear_3", "clear", 3, 103),
+)
+EXTRA_PREFIX = "x"
+EARLIER_KEYS = (
+    HERE.parent / "cases_200" / "key.json",
+    HERE.parent / "cases_between" / "key.json",
+)
 CLOSE_BELOW, CLEAR_FROM = (
     2.0,
     5.0,
@@ -363,6 +382,36 @@ def pick_cases(frame, strata=STRATA, keep_ids=None, prefix="c"):
     return sel, sizes
 
 
+def earlier_plays(keys=EARLIER_KEYS):
+    """(game_id, play_id) of the 200 and the 100 between plays."""
+    return {
+        (c["game_id"], int(c["play_id"]))
+        for path in keys
+        for c in json.loads(Path(path).read_text(encoding="utf-8"))["cases"]
+    }
+
+
+def pick_extra(frame, earlier, strata=STRATA_ALL, prefix=EXTRA_PREFIX):
+    """The plays that take each group from the earlier sets up to its total in `strata`.
+
+    Returns (frame, sizes) like pick_cases. Each size's "take" is the number of new plays.
+    """
+    everything, sizes = pick_cases(frame, strata, prefix=prefix)
+    old = [
+        (g, int(p)) in earlier for g, p in zip(everything.game_id, everything.play_id)
+    ]
+    if sum(old) != len(earlier):
+        raise ValueError(
+            f"the totals hold {sum(old)} of the {len(earlier)} earlier plays"
+        )
+    sel = everything[[not o for o in old]].reset_index(drop=True)
+    sel["case_id"] = [f"{prefix}{i + 1:02d}" for i in range(len(sel))]
+    for label, _, _, total in strata:
+        take = int((sel.stratum == label).sum())
+        sizes[label] = {"take": take, "total_with_earlier": total, **sizes[label]}
+    return sel, sizes
+
+
 def test3_subset(sel):
     """One close play with two actions, one clear play with two, one clear play with three."""
     rows = [sel[sel.stratum == s].iloc[0] for s in ("close_2", "clear_2", "clear_3")]
@@ -450,12 +499,18 @@ def build(nfl_data, out_dir, test3, components_csv, plays=50):
     d = Path(nfl_data) / "nfl4th"
     rds = d / "pre_computed_go_boost.rds"
     parquet = d / "pbp_all" / f"play_by_play_{SEASON}.parquet"
-    between = plays == "between"
-    kinds = ("between",) if between else ("close", "clear")
+    between, extra = plays == "between", plays == "extra"
+    kinds = {"between": ("between",), "extra": ("close", "between", "clear")}.get(
+        plays, ("close", "clear")
+    )
     frame, n_frame = load_frame(rds, components_csv, kinds)
-    strata = {50: STRATA, 200: STRATA_200, "between": STRATA_BETWEEN}[plays]
-    keep = existing_ids() if plays == 200 else None
-    sel, sizes = pick_cases(frame, strata, keep, BETWEEN_PREFIX if between else "c")
+    if extra:
+        strata = STRATA_ALL
+        sel, sizes = pick_extra(frame, earlier_plays())
+    else:
+        strata = {50: STRATA, 200: STRATA_200, "between": STRATA_BETWEEN}[plays]
+        keep = existing_ids() if plays == 200 else None
+        sel, sizes = pick_cases(frame, strata, keep, BETWEEN_PREFIX if between else "c")
     if test3:
         sel = test3_subset(sel)
     sel = attach_state(sel, parquet)
@@ -521,10 +576,21 @@ def build(nfl_data, out_dir, test3, components_csv, plays=50):
         "of 'seed|group|game_id|play_id'; order the cases by the same hash with group 'order'.",
         "eligible_means": "The published file and the recomputed file offer the same actions "
         "and agree on the best action, on "
-        + ("between" if between else "close or clear")
+        + (
+            "close, between or clear"
+            if extra
+            else "between"
+            if between
+            else "close or clear"
+        )
         + ", and on not nearly decided.",
         "plays_in_frame": n_frame,
         "groups": {s[0]: {"take": s[3], **sizes[s[0]]} for s in strata},
+        **(
+            {"earlier_keys_sha256": {p.parent.name: sha256_of(p) for p in EARLIER_KEYS}}
+            if extra
+            else {}
+        ),
         "test3": test3,
         "estimates_sha256": sha256_of(rds),
         "play_by_play_sha256": sha256_of(parquet),
@@ -627,10 +693,11 @@ def main():
     )
     ap.add_argument(
         "--plays",
-        choices=("50", "200", "between"),
+        choices=("50", "200", "between", "extra"),
         default="50",
         help="50 (the study), 200 (which keeps the 50 and their IDs) or between "
-        "(100 plays with a gap from 2 up to 5 points, IDs b01 to b100)",
+        "(100 plays with a gap from 2 up to 5 points, IDs b01 to b100) or extra "
+        "(the 149 plays that bring the study to 449, IDs x01 to x149)",
     )
     args = ap.parse_args()
     args.plays = int(args.plays) if args.plays.isdigit() else args.plays
@@ -640,9 +707,9 @@ def main():
         )
     if args.refresh_components and (args.out or args.test3):
         ap.error("--refresh-components cannot be combined with --out or --test3")
-    if args.test3 and args.plays == "between":
+    if args.test3 and args.plays in ("between", "extra"):
         ap.error(
-            "--test3 picks close and clear plays, so it cannot build the between set"
+            "--test3 picks close and clear plays of the 50, so it cannot build this set"
         )
     if args.test3 and args.out and Path(args.out).resolve() == HERE:
         ap.error(

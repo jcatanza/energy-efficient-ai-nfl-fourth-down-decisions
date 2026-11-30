@@ -46,8 +46,8 @@ class SystemGInputTests(unittest.TestCase):
     def setUp(self):
         self.blocks = json.loads(g.G_INPUTS.read_text(encoding="utf-8"))["cases"]
 
-    def test_inputs_cover_300_plays_and_equal_a_fresh_build(self):
-        self.assertEqual(len(self.blocks), 300)
+    def test_inputs_cover_449_plays_and_equal_a_fresh_build(self):
+        self.assertEqual(len(self.blocks), 449)
         self.assertEqual(g.g_inputs(), self.blocks)
 
     def test_the_200_test_plays_equal_lus_test_cases(self):
@@ -75,7 +75,7 @@ class SystemGPromptTests(unittest.TestCase):
                     case["prompts"]["risk"], expected, (path.name, case["case_id"])
                 )
                 n += 1
-        self.assertEqual(n, 854)
+        self.assertEqual(n, 1251)
 
     def test_play_c33_holds_the_approved_lines(self):
         c33 = next(
@@ -139,7 +139,7 @@ class NoLabelsPromptTests(unittest.TestCase):
                     case["prompts"][g.NO_LABELS], expected, (path.name, case["case_id"])
                 )
                 n += 1
-        self.assertEqual(n, 854)
+        self.assertEqual(n, 1251)
 
     def test_the_no_labels_prompt_is_the_risk_prompt_without_the_labels(self):
         for path in g.CASE_FILES:

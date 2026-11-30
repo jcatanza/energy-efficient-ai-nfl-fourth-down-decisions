@@ -55,6 +55,18 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 30 November 2026
 
+### 79. The programs for the model runs on the 149 new plays
+
+On 30 November 2026 (UTC) Joseph Catanzarite asked for the calling programs and the Colab notebooks for the new plays, with no model call. None was made.
+
+- **OpenRouter.** [`extra_runs/run_extra_plays.py`](extra_runs/run_extra_plays.py) sends 58,109 calls. On the new plays, 51,213 come from nine small models in every order, 1,788 from the two large models in the usual order, and 596 from the order test, in which each large model answers each new play once in one other order. The other 4,512 are the rerun below. Its dry run counts the calls and sends nothing. Its pilot sends two earlier plays to every model and Condition. Replies go to `results/extra/`.
+- **Hosts.** Each model keeps the host of its earlier replies. Granite 4.2 8B loses its DeepInfra fallback, because all its earlier replies came from CoreWeave. OpenRouter's public list no longer offered gpt-oss-20b on DekaLLM, which ran its earlier replies in Conditions D and E, so the script sends all its new calls to DeepInfra, the host of its earlier replies in A to C. The other earlier hosts were all offered when checked.
+- **A rerun of gpt-oss-20b in Conditions D and E.** On 30 November 2026, before any new call, Joseph Catanzarite decided that gpt-oss-20b answers the 300 earlier plays again in D and E, on DeepInfra, in every order (4,512 calls, estimated at under $0.50). The reason is the host: without the rerun, D and E would mix DekaLLM replies with DeepInfra replies, while A to C are all DeepInfra. The decision came after the earlier replies had been scored. The new replies, in `results/extra/rerun/`, will replace the DekaLLM replies in the figures; the old files stay as the record. The scoring programs do not read the new files yet.
+- **Qwen 2.5 7B** answers its 5,955 new calls on Colab: Conditions A to C on an L4 and D and E on an A100, the cards those Conditions ran on before. [`colab/make_qwen_notebook.py`](colab/make_qwen_notebook.py) has one run set for each, and the preflight stops on another card.
+- **Qwen3.5-9B with reasoning on** answers D and E on an A100, 2,382 calls, with [`colab/nfl_qwen35_extra_colab.ipynb`](colab/nfl_qwen35_extra_colab.ipynb), which [`colab/make_qwen35_notebook.py`](colab/make_qwen35_notebook.py) writes with `--plays extra`.
+- **Both notebooks check out commit 279ffce**, which holds the new cases.
+- **Next:** the runs, on Joseph Catanzarite's go, then the scoring of all 449 plays.
+
 ### 78. The study grows from 300 plays to 449; the 149 new cases are built
 
 On 30 November 2026 (UTC), after the 300-play results, Joseph Catanzarite decided to use 150 close plays, 150 between plays and every eligible clear play, 149 of them. Before any call on the new plays, Joseph Catanzarite committed to the results of the 449 plays, whatever they are. The paper will not mention the change or show the 300-play results. This log is the record of both. The paper must not say that the sample size was fixed before any result.

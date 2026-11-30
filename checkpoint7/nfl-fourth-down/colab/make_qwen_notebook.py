@@ -19,7 +19,12 @@ the heuristics" (conditions heuristics_b and heuristics_c, study log entry 54) o
 orders as system G, 4,512 calls. It needs a commit that holds the heuristics prompts, 6ed9c4a or
 later. Since 25 November 2026 step 1 offers a fifth run set, the default, "system G without labels,
 every order": system G's prompt without its two risk labels (condition risk_no_labels) on the same
-plays and orders, 2,256 calls. It needs a commit that holds those prompts, 71deb5c or later. A card
+plays and orders, 2,256 calls. It needs a commit that holds those prompts, 71deb5c or later. Since
+30 November 2026 step 1 offers two run sets for the 149 extra plays of cases_extra/ (study log
+entries 78 and 79): Conditions A to C (none, components, risk_no_labels), 3,573 calls on an L4
+card, the default, and Conditions D and E (heuristics_b, heuristics_c), 2,382 calls on an A100,
+each on the card its Conditions ran on before. They need a commit that holds cases_extra/,
+279ffce or later, and the preflight stops on another card. A card
 monitor (gpu_monitor.py) samples power and memory during the run, for energy per call.
 
 Since 17 November 2026 the run also starts CodeCarbon's offline tracker beside the card monitor,
@@ -67,19 +72,20 @@ graphics processor instead.
 **What it does.** It loads the published weights (`Qwen/Qwen2.5-7B-Instruct`) into vLLM, an
 open-source server that answers in the same format as OpenRouter. Then it runs the study's own
 runner, `run_trial.py`, against that server, at temperature 0.7 with seeds 1 to 3, exactly as on
-OpenRouter. Step 1 chooses one of the five run sets below. The third, fourth and fifth (system G,
-the heuristics trials and G without its labels) cover all 300 plays: the 200 test plays and the
-100 between plays.
+OpenRouter. Step 1 chooses one of the seven run sets below. The third, fourth and fifth (system G,
+the heuristics trials and G without its labels) cover the 300 earlier plays: the 200 test plays
+and the 100 between plays. The sixth and seventh cover the 149 extra plays.
 
 **What you need.**
-1. A GPU runtime: Runtime > Change runtime type > L4 (an A100 also works). The weights need
-   about 16 GB of graphics memory.
+1. A GPU runtime: Runtime > Change runtime type. The extra plays' Conditions A to C need an L4,
+   and their Conditions D and E need an A100; step 5 stops on another card. The earlier run sets
+   take either. The weights need about 16 GB of graphics memory.
 2. The repository. Either upload the bundle file to the Drive folder in step 1
    (`REPO_SOURCE = bundle`), or add a Colab secret `GITHUB_TOKEN` (`REPO_SOURCE = github`).
 
 **How long.** About 20 to 40 minutes, most of it the vLLM install and the model download.
 
-**Five run sets (step 1, `RUN_SET`).**
+**Seven run sets (step 1, `RUN_SET`).**
 - `200 plays, usual order`: 1,800 calls, the 200 test plays in systems B, C and D, 3 runs each.
 - `every order and between plays` (added 15 November 2026): 4,968 calls. The 100 between plays
   in the usual order (900), and the extra orders of the every-order test: two-action plays with
@@ -93,9 +99,15 @@ the heuristics trials and G without its labels) cover all 300 plays: the 200 tes
   the heuristics" and "C plus the heuristics". Each adds System H's six heuristics to the prompt
   of system B or system C. The same plays and orders as system G, twice as many calls. The
   every-order run took about 20 minutes for 4,968 calls on an L4, so this one should take about 20.
-- `system G without labels, every order` (added 25 November 2026, the default): 2,256 calls in
+- `system G without labels, every order` (added 25 November 2026): 2,256 calls in
   system G with the two risk labels left out, so the prompt adds only each action's expected
   points to system C's. The same plays and orders as system G; it should take about 10 minutes.
+- `extra plays, Conditions A to C` (added 30 November 2026, the default; L4): 3,573 calls, the 149
+  extra plays in every order. Condition A is the prompt of system B, B that of system C, and C that
+  of system G without its labels. By the earlier pace it should take about 15 minutes.
+- `extra plays, Conditions D and E` (added 30 November 2026; A100): 2,382 calls on the same plays
+  and orders, with the heuristic rules added to the prompts of Conditions A and B. By the earlier
+  pace it should take about 5 minutes.
 
 **Where the results go.** `MyDrive/thea_runs/nfl_qwen/`, one file per part of the run set, plus
 `monitor_<run set>.csv`, the card's power and memory once a second. With `USE_CODECARBON` on,
@@ -128,7 +140,7 @@ DRIVE_ROOT = "/content/drive/MyDrive"
 WORK_DIR = "/content"
 SERVER_PORT = 8000
 SERVER_URL = f"http://localhost:{SERVER_PORT}/v1/chat/completions"
-RUN_SET = "system G without labels, every order"  #@param ["200 plays, usual order", "every order and between plays", "system G, every order", "heuristics trials, every order", "system G without labels, every order"]
+RUN_SET = "extra plays, Conditions A to C"  #@param ["200 plays, usual order", "every order and between plays", "system G, every order", "heuristics trials, every order", "system G without labels, every order", "extra plays, Conditions A to C", "extra plays, Conditions D and E"]
 # Each part: (cases file, two-action plays only?, output file, calls expected)
 RUN_SETS = {
     "200 plays, usual order": [
@@ -175,17 +187,38 @@ RUN_SETS = {
         ("cases_between/cases_rotation2.json", False, "trial_g_no_labels_between_rotation2_qwen_colab.jsonl", 150),
         ("cases_between/cases_rotation3.json", False, "trial_g_no_labels_between_rotation3_qwen_colab.jsonl", 150),
     ],
+    # The 149 extra plays (30 November 2026), Conditions A to C: run on an L4.
+    "extra plays, Conditions A to C": [
+        ("cases_extra/cases.json", False, "trial_extra_abc_usual_qwen_colab.jsonl", 1341),
+        ("cases_extra/cases_reordered.json", False, "trial_extra_abc_reversed_qwen_colab.jsonl", 450),
+        ("cases_extra/cases_rotation2.json", False, "trial_extra_abc_rotation2_qwen_colab.jsonl", 891),
+        ("cases_extra/cases_rotation3.json", False, "trial_extra_abc_rotation3_qwen_colab.jsonl", 891),
+    ],
+    # The same plays, Conditions D and E: run on an A100.
+    "extra plays, Conditions D and E": [
+        ("cases_extra/cases.json", False, "trial_extra_de_usual_qwen_colab.jsonl", 894),
+        ("cases_extra/cases_reordered.json", False, "trial_extra_de_reversed_qwen_colab.jsonl", 300),
+        ("cases_extra/cases_rotation2.json", False, "trial_extra_de_rotation2_qwen_colab.jsonl", 594),
+        ("cases_extra/cases_rotation3.json", False, "trial_extra_de_rotation3_qwen_colab.jsonl", 594),
+    ],
 }
 JOBS = RUN_SETS[RUN_SET]
 # The runner sends systems B, C and D unless told otherwise; system G, the heuristics trials and G
 # without its labels must be named.
 CONDITIONS = {"system G, every order": ["--conditions", "risk"],
               "heuristics trials, every order": ["--conditions", "heuristics_b", "heuristics_c"],
-              "system G without labels, every order": ["--conditions", "risk_no_labels"]}.get(RUN_SET, [])
+              "system G without labels, every order": ["--conditions", "risk_no_labels"],
+              "extra plays, Conditions A to C": ["--conditions", "none", "components", "risk_no_labels"],
+              "extra plays, Conditions D and E": ["--conditions", "heuristics_b", "heuristics_c"]}.get(RUN_SET, [])
+# The card each of the extra run sets must run on, as its Conditions did before.
+CARD_NEEDED = {"extra plays, Conditions A to C": "L4",
+               "extra plays, Conditions D and E": "A100"}.get(RUN_SET)
 MONITOR_NAME = "monitor_" + {"200 plays, usual order": "200_usual", "every order and between plays": "every_order",
                              "system G, every order": "g_every_order",
                              "heuristics trials, every order": "heuristics_every_order",
-                             "system G without labels, every order": "g_no_labels_every_order"}[RUN_SET] + ".csv"
+                             "system G without labels, every order": "g_no_labels_every_order",
+                             "extra plays, Conditions A to C": "extra_abc",
+                             "extra plays, Conditions D and E": "extra_de"}[RUN_SET] + ".csv"
 # CodeCarbon (optional): an offline energy tracker beside the card monitor. Only these columns
 # are saved to Drive; its location columns (country, region, longitude, latitude) never are.
 USE_CODECARBON = True  #@param {type:"boolean"}
@@ -354,6 +387,11 @@ PREFLIGHT = """\
 #@title 5. Preflight: three calls, written to a separate file
 import json, subprocess, sys
 
+if CARD_NEEDED:
+    card = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+                          capture_output=True, text=True).stdout.strip()
+    assert CARD_NEEDED in card, (f"This run set needs the {CARD_NEEDED} card, as its Conditions ran before; "
+                                 f"this runtime has {card or 'no card'}. Change the runtime type, then run steps 1 to 5.")
 pre = f"{OUT_DIR}/preflight.jsonl"
 if os.path.exists(pre):
     os.remove(pre)

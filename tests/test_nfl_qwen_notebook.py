@@ -191,7 +191,7 @@ class QwenNotebookTests(unittest.TestCase):
         scope = self.settings_scope()
         self.assertEqual(scope["CODECARBON_VERSION"], mq.CODECARBON_VERSION)
         self.assertTrue(scope["USE_CODECARBON"])
-        self.assertEqual(scope["CODECARBON_NAME"], "codecarbon_g_no_labels_every_order")
+        self.assertEqual(scope["CODECARBON_NAME"], "codecarbon_extra_abc")
         install = self.code[2]
         self.assertIn('f"codecarbon=={CODECARBON_VERSION}"', install)
         # A failed CodeCarbon install turns it off instead of stopping the run.
@@ -328,7 +328,7 @@ class QwenNotebookTests(unittest.TestCase):
 
     def test_step_1_names_the_session_file_and_leaves_the_cost_fields_untyped(self):
         scope = self.settings_scope()
-        self.assertEqual(scope["SESSION_NAME"], "session_g_no_labels_every_order.json")
+        self.assertEqual(scope["SESSION_NAME"], "session_extra_abc.json")
         self.assertEqual((scope["BALANCE_BEFORE"], scope["UNITS_PER_HOUR"]), (0.0, 0.0))
 
     @unittest.skipUnless(Path("/proc/1/stat").exists(), "needs Linux's /proc")

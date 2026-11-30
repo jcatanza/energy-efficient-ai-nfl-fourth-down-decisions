@@ -73,7 +73,7 @@ def copying_rows(sources, values, top, info):
 
 def ep_alone_figure(key, top, kinds_of):
     """The expected-points-alone benchmark's figure, from the same answer key."""
-    return ew.equal_weight_figure({c: key[c]["deficit"][top[c]] for c in top}, kinds_of)
+    return ew.equal_weight_figure({c: key[c]["deficit"][top[c]] for c in key}, kinds_of)
 
 
 def pct(hits_valid):

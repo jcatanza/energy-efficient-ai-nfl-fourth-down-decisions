@@ -1,0 +1,49 @@
+{
+  "rows": 149,
+  "probability_scale": "0 to 1",
+  "columns": 58,
+  "expected_points": "Pretrained-model probability-weighted next-score EP, original possessing team's perspective; provisional specification v0.1 in EP_SPEC.md.",
+  "validation": {
+    "max_ordinary_current_ep_abs_error": 0.0,
+    "published_fg_ep_uses_observed_action_special_handling": true,
+    "ordinary_state_validation_count": 130,
+    "ordinary_state_validation_max_error": 0.0
+  },
+  "xgboost_version": "2.1.4",
+  "sources": [
+    {
+      "path": "checkpoint7/nfl-fourth-down/cases_extra/key.json",
+      "sha256": "f3becf26e49b80bc02a18a03a71107bf711390777f5c8d238af15f7d97ee219f"
+    },
+    {
+      "path": "checkpoint7/nfl-fourth-down/cases_extra/cases.json",
+      "sha256": "a29f9b49ff72aaef10d6bbaa2b9ddd20f50534caf4fa05fa8b035e660d550ae3"
+    },
+    {
+      "path": "checkpoint7/nfl-fourth-down/cases/components_2026.csv",
+      "sha256": "ad011f5fa6eb60dd963421b2c9d8750a189e29147666b0a686b4f507fff12484"
+    },
+    {
+      "path": "checkpoint8/risk_assessment/action_risk/source_data/play_by_play_2026.parquet",
+      "sha256": "8211d9a24b0e162732ccb048b8d416354b54e968a4b6fde1cde87059f4ae67ed"
+    },
+    {
+      "path": "checkpoint8/risk_assessment/action_risk/source_data/ep_model.rda",
+      "sha256": "fa45093d478fdd4534fa48860678ff99d597a67c340821db075c47fdab9102af"
+    },
+    {
+      "path": "checkpoint8/risk_assessment/action_risk/source_data/fd_model.rds",
+      "sha256": "db1c1763e763df41e11e013088d77889ddf57f75025e8529e1f587e0c2c4c31a"
+    },
+    {
+      "path": "checkpoint8/risk_assessment/action_risk/source_data/punt_data.rds",
+      "sha256": "9ef19afb5f8dca144b686a19c05c5f9305a231070278365afaa98074ff4bf05d"
+    }
+  ],
+  "implementation_sha256": {
+    "build_nfl_cases.py": "c56211fbe42bec730c7711a707fbc0366b3e4f8bd219e9330a60f40d72236780",
+    "ep_prototype.py": "53ee13ba086254d76e3d11aa519c04b0f8e102d5129cae36e83c1e874d814bcb",
+    "EP_SPEC.md": "7d8c078643d57218821db49fd1da638d1a0a8595855e36caf88f798479bf8960"
+  },
+  "csv_sha256": "9e74c683ed6b13842ac8b6c54df15bd993c4911e1da2beb59cac19ce309de0fd"
+}

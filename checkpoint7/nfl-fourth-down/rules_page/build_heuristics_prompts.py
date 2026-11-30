@@ -36,6 +36,10 @@ CASE_FILES = (
     STUDY / "cases_between" / "cases_reordered.json",
     STUDY / "cases_between" / "cases_rotation2.json",
     STUDY / "cases_between" / "cases_rotation3.json",
+    STUDY / "cases_extra" / "cases.json",
+    STUDY / "cases_extra" / "cases_reordered.json",
+    STUDY / "cases_extra" / "cases_rotation2.json",
+    STUDY / "cases_extra" / "cases_rotation3.json",
 )
 REPLY = "\n\nReply with JSON only"
 

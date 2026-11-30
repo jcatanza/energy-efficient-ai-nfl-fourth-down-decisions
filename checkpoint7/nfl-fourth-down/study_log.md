@@ -55,6 +55,17 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 30 November 2026
 
+### 78. The study grows from 300 plays to 449; the 149 new cases are built
+
+On 30 November 2026 (UTC), after the 300-play results, Joseph Catanzarite decided to use 150 close plays, 150 between plays and every eligible clear play, 149 of them. Before any call on the new plays, Joseph Catanzarite committed to the results of the 449 plays, whatever they are. The paper will not mention the change or show the 300-play results. This log is the record of both. The paper must not say that the sample size was fixed before any result.
+
+- **The rule is unchanged.** In each group the builder takes the eligible plays with the smallest hash, from the same frozen files. The group totals are now 77 and 73 close plays with two and three actions, 75 and 75 between plays, and 46 and 103 clear plays. Each total holds the earlier plays of its group.
+- **The new plays** are 25, 25, 25, 25, 0 and 49 in those groups. Every eligible clear play is now in the study, so all new clear plays offer three actions.
+- **The files** are in the folder `cases_extra`, with IDs x01 to x149: the cases in [`cases_extra/cases.json`](cases_extra/cases.json) and the answer key in [`cases_extra/key.json`](cases_extra/key.json). The builder [`cases/build_cases.py`](cases/build_cases.py) writes both with `--plays extra`. The two-action plays also come reversed (50 plays), and the three-action plays in both rotations (99 plays), with the same prompts for each Condition as before.
+- **Expected points** for the new plays come from Lu Zhu's calculation, unchanged, in [`system_g/extra_cases_with_ep.csv`](system_g/extra_cases_with_ep.csv). On the 102 new plays whose real play was not a field goal, its recomputed current expected points equal the published ones (largest difference 0).
+- **Nothing earlier changed.** The 200 and the between set rebuild identically, and no earlier case file differs. Three scoring scripts now score only the plays of their answer key, because the expected-points inputs hold the new plays too: [`real_mix/score_system_g.py`](real_mix/score_system_g.py), [`equal_weights/score_equal_weights.py`](equal_weights/score_equal_weights.py) and [`equal_weights/condition_c_copying.py`](equal_weights/condition_c_copying.py). Their pages rebuild unchanged.
+- **No model has seen a new play.** On them, each small model needs 1,191 calls per Condition (every order, three replies each), and each large model 447 (the usual order, three replies). The runs, the order test on the new plays and the scoring of all 449 plays come next.
+
 ### 77. On the 300 plays, the expected points and nfl4th each take about 0.013 seconds per play
 
 On 30 November 2026 (UTC) Joseph Catanzarite asked for the time of the expected-points calculation behind Condition C, and then for nfl4th on the same plays, for the cost subsection. [`costs/time_expected_points.py`](costs/time_expected_points.py) runs Lu Zhu's program, unchanged, and nfl4th on all 300 plays on this study's computer, and writes [`results/expected_points_time.md`](results/expected_points_time.md). The times are averages of three runs after loading.

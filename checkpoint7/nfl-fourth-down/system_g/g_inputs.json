@@ -4653,6 +4653,2340 @@
         "level": "neutral",
         "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
       }
+    },
+    "x01": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.16,
+        "field_goal": 2.22,
+        "punt": 0.0
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 8 points with 0:03 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 15; no lead would remain to protect."
+      }
+    },
+    "x02": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.13,
+        "field_goal": -4.26,
+        "punt": -0.87
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 6 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 1; no lead would remain to protect."
+      }
+    },
+    "x03": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.79,
+        "field_goal": 2.91
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x04": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.8,
+        "field_goal": -5.09,
+        "punt": -1.62
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 6 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 1; no lead would remain to protect."
+      }
+    },
+    "x05": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.06,
+        "field_goal": -3.62,
+        "punt": -0.73
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 4 points with 7:40 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 11; no lead would remain to protect."
+      }
+    },
+    "x06": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.95,
+        "field_goal": -4.68,
+        "punt": -1.41
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 3 points with 8:45 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x07": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.09,
+        "field_goal": 2.11,
+        "punt": 0.0
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x08": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.42,
+        "field_goal": -0.02,
+        "punt": -0.33
+      },
+      "need_to_take_risk": {
+        "level": "high",
+        "reason": "Trailing by 6 points with 3:23 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 13; no lead would remain to protect."
+      }
+    },
+    "x09": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 3.0,
+        "field_goal": 2.85
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x10": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.75,
+        "field_goal": -4.4,
+        "punt": -1.19
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 6 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 1; no lead would remain to protect."
+      }
+    },
+    "x11": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.67,
+        "field_goal": 2.13
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 1:23 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x12": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.76,
+        "field_goal": 1.8
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x13": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.71,
+        "field_goal": 2.45
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 11 points with 9:54 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 18; no lead would remain to protect."
+      }
+    },
+    "x14": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 3.49,
+        "field_goal": 2.98
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x15": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.58,
+        "field_goal": -2.42,
+        "punt": -0.2
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x16": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.95,
+        "field_goal": -4.98,
+        "punt": -1.38
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 6 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 1; no lead would remain to protect."
+      }
+    },
+    "x17": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.81,
+        "field_goal": 2.73
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x18": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.69,
+        "field_goal": 0.29,
+        "punt": -0.32
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x19": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.05,
+        "field_goal": -3.01,
+        "punt": -0.55
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 13 points with 3:30 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 20; no lead would remain to protect."
+      }
+    },
+    "x20": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.23,
+        "field_goal": -3.29,
+        "punt": -0.51
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x21": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.5,
+        "field_goal": -0.34,
+        "punt": -0.72
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x22": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.8,
+        "field_goal": 2.04
+      },
+      "need_to_take_risk": {
+        "level": "high",
+        "reason": "Trailing by 10 points (at least 9) with 8:38 left in the 4th quarter (at most 900); the deficit and limited time create high catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 17; no lead would remain to protect."
+      }
+    },
+    "x23": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.35,
+        "field_goal": 1.75
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 10 points with 7:15 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 17; no lead would remain to protect."
+      }
+    },
+    "x24": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.76,
+        "field_goal": -3.76,
+        "punt": -0.38
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 8 points with 5:40 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 15; no lead would remain to protect."
+      }
+    },
+    "x25": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.37,
+        "field_goal": -4.8,
+        "punt": -1.57
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x26": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.69,
+        "field_goal": -4.13,
+        "punt": -0.87
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 5 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 2; no lead would remain to protect."
+      }
+    },
+    "x27": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.64,
+        "field_goal": 2.03
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 13 points with 8:40 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 20; no lead would remain to protect."
+      }
+    },
+    "x28": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.13,
+        "field_goal": -2.56,
+        "punt": -0.09
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 6 points with 0:38 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 13; no lead would remain to protect."
+      }
+    },
+    "x29": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.75,
+        "field_goal": -0.63,
+        "punt": -0.0
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 4 points with 9:10 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 11; no lead would remain to protect."
+      }
+    },
+    "x30": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.89,
+        "field_goal": 1.88
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 14 points with 12:10 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 21; no lead would remain to protect."
+      }
+    },
+    "x31": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 4.06,
+        "field_goal": 2.98
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x32": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.36,
+        "field_goal": 2.29
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 3 points with 2:12 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x33": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -4.48,
+        "field_goal": -5.83,
+        "punt": -2.26
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 13:04 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x34": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.6,
+        "field_goal": -3.27,
+        "punt": -0.36
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x35": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.29,
+        "field_goal": 2.68
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 0:03 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x36": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.93,
+        "field_goal": -1.94,
+        "punt": -0.29
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x37": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.67,
+        "field_goal": 2.73
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x38": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.63,
+        "field_goal": 2.71
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 5 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 2; no lead would remain to protect."
+      }
+    },
+    "x39": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.4,
+        "field_goal": 2.24
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 4 points with 10:19 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 11; no lead would remain to protect."
+      }
+    },
+    "x40": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.18,
+        "field_goal": 1.71,
+        "punt": -0.28
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x41": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.56,
+        "field_goal": 1.62,
+        "punt": -0.09
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x42": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.56,
+        "field_goal": -4.47,
+        "punt": -0.92
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 11 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "high",
+        "reason": "After conceding 7 points, the team would still lead by 4; a score cushion remains."
+      }
+    },
+    "x43": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.86,
+        "field_goal": -4.02,
+        "punt": -0.96
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 4 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 3; no lead would remain to protect."
+      }
+    },
+    "x44": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.67,
+        "field_goal": -0.61,
+        "punt": 0.11
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x45": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.08,
+        "field_goal": -5.42,
+        "punt": -2.43
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x46": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.52,
+        "field_goal": 0.64,
+        "punt": -0.5
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 14 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "high",
+        "reason": "After conceding 7 points, the team would still lead by 7; a score cushion remains."
+      }
+    },
+    "x47": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.76,
+        "field_goal": 2.92
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 14:55 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x48": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.88,
+        "field_goal": -6.44,
+        "punt": -2.79
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x49": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.45,
+        "field_goal": 2.97
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x50": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.61,
+        "field_goal": -4.02,
+        "punt": -0.73
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x51": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.63,
+        "field_goal": -3.52,
+        "punt": -0.64
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x52": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.75,
+        "field_goal": -0.55,
+        "punt": -0.29
+      },
+      "need_to_take_risk": {
+        "level": "high",
+        "reason": "Trailing by 10 points (at least 9) with 14:49 left in the 4th quarter (at most 900); the deficit and limited time create high catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 17; no lead would remain to protect."
+      }
+    },
+    "x53": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 3.13,
+        "field_goal": 2.84
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 10 points with 13:08 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 17; no lead would remain to protect."
+      }
+    },
+    "x54": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 3.03,
+        "field_goal": 2.85
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x55": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.21,
+        "field_goal": 2.82
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 4 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 3; no lead would remain to protect."
+      }
+    },
+    "x56": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.71,
+        "field_goal": -4.08,
+        "punt": -1.03
+      },
+      "need_to_take_risk": {
+        "level": "high",
+        "reason": "Trailing by 3 points with 1:34 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x57": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.01,
+        "field_goal": -4.82,
+        "punt": -1.52
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x58": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 3.63,
+        "field_goal": 2.97
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 7:03 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x59": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.9,
+        "field_goal": 2.65
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 7:10 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x60": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.95,
+        "field_goal": -1.77,
+        "punt": 0.05
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 3 points with 12:01 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x61": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.79,
+        "field_goal": 2.81
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x62": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.13,
+        "field_goal": -4.79,
+        "punt": -1.44
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x63": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.23,
+        "field_goal": 2.43
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 6 points with 8:11 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 13; no lead would remain to protect."
+      }
+    },
+    "x64": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.27,
+        "field_goal": -4.53,
+        "punt": -1.2
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x65": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.56,
+        "field_goal": -1.26,
+        "punt": -0.12
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 4:54 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x66": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.37,
+        "field_goal": -5.93,
+        "punt": -2.55
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x67": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.41,
+        "field_goal": -4.29,
+        "punt": -0.98
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x68": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.85,
+        "field_goal": 2.3
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 14 points with 10:07 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 21; no lead would remain to protect."
+      }
+    },
+    "x69": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.88,
+        "field_goal": -4.28,
+        "punt": -0.89
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x70": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.36,
+        "field_goal": -2.95,
+        "punt": -0.38
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x71": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.08,
+        "field_goal": -3.87,
+        "punt": -0.77
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 9:12 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x72": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.81,
+        "field_goal": -5.17,
+        "punt": -1.9
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 13:04 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x73": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.06,
+        "field_goal": 2.13
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x74": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.89,
+        "field_goal": -5.02,
+        "punt": -1.72
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x75": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.14,
+        "field_goal": -5.14,
+        "punt": -1.84
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 8:15 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x76": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 3.46,
+        "field_goal": 2.94
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x77": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.31,
+        "field_goal": 2.11
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 14 points with 10:38 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 21; no lead would remain to protect."
+      }
+    },
+    "x78": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 3.98,
+        "field_goal": 2.97
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x79": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.85,
+        "field_goal": 2.88
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 4 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 3; no lead would remain to protect."
+      }
+    },
+    "x80": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.02,
+        "field_goal": -3.45,
+        "punt": -0.21
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 3 points with 3:18 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x81": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.05,
+        "field_goal": -4.37,
+        "punt": -0.86
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x82": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.59,
+        "field_goal": -5.0,
+        "punt": -1.44
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 3 points with 13:19 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x83": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.78,
+        "field_goal": -4.72,
+        "punt": -1.21
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 4 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 3; no lead would remain to protect."
+      }
+    },
+    "x84": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.33,
+        "field_goal": 1.1,
+        "punt": -0.04
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 7:33 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x85": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.56,
+        "field_goal": -1.88,
+        "punt": -0.57
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 9 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "high",
+        "reason": "After conceding 7 points, the team would still lead by 2; a score cushion remains."
+      }
+    },
+    "x86": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.29,
+        "field_goal": -0.71,
+        "punt": -0.47
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 13 points with 5:33 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 20; no lead would remain to protect."
+      }
+    },
+    "x87": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -4.39,
+        "field_goal": -6.38,
+        "punt": -2.44
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 6 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 1; no lead would remain to protect."
+      }
+    },
+    "x88": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.13,
+        "field_goal": 2.02
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x89": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.93,
+        "field_goal": 1.89
+      },
+      "need_to_take_risk": {
+        "level": "high",
+        "reason": "Trailing by 1 points with 4:58 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 8; no lead would remain to protect."
+      }
+    },
+    "x90": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.19,
+        "field_goal": -1.5,
+        "punt": -0.05
+      },
+      "need_to_take_risk": {
+        "level": "high",
+        "reason": "Trailing by 3 points with 0:54 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x91": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.56,
+        "field_goal": 1.75
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x92": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.08,
+        "field_goal": 2.11,
+        "punt": 0.0
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 4 points with 0:03 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 11; no lead would remain to protect."
+      }
+    },
+    "x93": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.11,
+        "field_goal": -4.21,
+        "punt": -0.93
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x94": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.43,
+        "field_goal": 1.94
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 4 points with 6:42 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 11; no lead would remain to protect."
+      }
+    },
+    "x95": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -4.18,
+        "field_goal": -5.35,
+        "punt": -1.89
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x96": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -4.39,
+        "field_goal": -6.35,
+        "punt": -2.65
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x97": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.2,
+        "field_goal": 1.3,
+        "punt": 0.07
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 1 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 6; no lead would remain to protect."
+      }
+    },
+    "x98": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.27,
+        "field_goal": -0.2,
+        "punt": 0.08
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 3 points with 4:00 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x99": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.69,
+        "field_goal": -4.71,
+        "punt": -1.44
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 4 points with 12:18 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 11; no lead would remain to protect."
+      }
+    },
+    "x100": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.95,
+        "field_goal": -3.88,
+        "punt": -0.69
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x101": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.13,
+        "field_goal": -5.58,
+        "punt": -2.22
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 8 points with 9:22 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 15; no lead would remain to protect."
+      }
+    },
+    "x102": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.05,
+        "field_goal": -5.18,
+        "punt": -1.61
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 4 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 3; no lead would remain to protect."
+      }
+    },
+    "x103": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 3.53,
+        "field_goal": 2.98
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 11 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "high",
+        "reason": "After conceding 7 points, the team would still lead by 4; a score cushion remains."
+      }
+    },
+    "x104": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.45,
+        "field_goal": 2.95
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 3 points with 1:38 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x105": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.2,
+        "field_goal": -5.35,
+        "punt": -2.6
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x106": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.1,
+        "field_goal": 1.75
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 11 points with 8:34 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 18; no lead would remain to protect."
+      }
+    },
+    "x107": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.09,
+        "field_goal": -2.37,
+        "punt": -0.19
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 4:45 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x108": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.72,
+        "field_goal": -4.0,
+        "punt": -0.68
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x109": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.6,
+        "field_goal": 2.97
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x110": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.54,
+        "field_goal": 1.89
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 5:26 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x111": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.52,
+        "field_goal": 1.28,
+        "punt": -0.29
+      },
+      "need_to_take_risk": {
+        "level": "high",
+        "reason": "Trailing by 6 points with 3:23 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 13; no lead would remain to protect."
+      }
+    },
+    "x112": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.93,
+        "field_goal": -3.64,
+        "punt": -0.37
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 4 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 3; no lead would remain to protect."
+      }
+    },
+    "x113": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.82,
+        "field_goal": -2.27,
+        "punt": -1.17
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 3:39 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x114": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.73,
+        "field_goal": -0.06,
+        "punt": 0.01
+      },
+      "need_to_take_risk": {
+        "level": "high",
+        "reason": "Trailing by 3 points with 2:00 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x115": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.32,
+        "field_goal": -3.81,
+        "punt": -0.6
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 15:00 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x116": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.1,
+        "field_goal": -2.13,
+        "punt": -0.49
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x117": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -4.36,
+        "field_goal": -5.59,
+        "punt": -1.99
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 4 points with 3:09 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 11; no lead would remain to protect."
+      }
+    },
+    "x118": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.71,
+        "field_goal": -2.77,
+        "punt": -0.25
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x119": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.44,
+        "field_goal": -4.53,
+        "punt": -1.38
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 4 points with 6:20 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 11; no lead would remain to protect."
+      }
+    },
+    "x120": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.35,
+        "field_goal": -4.5,
+        "punt": -1.19
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 8 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "high",
+        "reason": "After conceding 7 points, the team would still lead by 1; a score cushion remains."
+      }
+    },
+    "x121": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 3.45,
+        "field_goal": 2.92
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x122": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.8,
+        "field_goal": -4.68,
+        "punt": -1.22
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 6 points with 3:47 left in the 1st quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 13; no lead would remain to protect."
+      }
+    },
+    "x123": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.33,
+        "field_goal": -3.53,
+        "punt": -0.18
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 11 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "high",
+        "reason": "After conceding 7 points, the team would still lead by 4; a score cushion remains."
+      }
+    },
+    "x124": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.82,
+        "field_goal": -4.29,
+        "punt": -0.78
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x125": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.53,
+        "field_goal": -4.38,
+        "punt": -1.26
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x126": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.88,
+        "field_goal": -3.84,
+        "punt": -0.44
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 3 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 4; no lead would remain to protect."
+      }
+    },
+    "x127": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.1,
+        "field_goal": -2.39,
+        "punt": -0.05
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x128": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 1.76,
+        "field_goal": 2.91
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 14 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "high",
+        "reason": "After conceding 7 points, the team would still lead by 7; a score cushion remains."
+      }
+    },
+    "x129": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.02,
+        "field_goal": -5.02,
+        "punt": -1.74
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 10 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "high",
+        "reason": "After conceding 7 points, the team would still lead by 3; a score cushion remains."
+      }
+    },
+    "x130": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.06,
+        "field_goal": -3.78,
+        "punt": -0.65
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 3 points with 7:10 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x131": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -3.59,
+        "field_goal": -6.45,
+        "punt": -2.31
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x132": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 3.27,
+        "field_goal": 2.88
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 7 points with 2:27 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 14; no lead would remain to protect."
+      }
+    },
+    "x133": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.1,
+        "field_goal": -5.05,
+        "punt": -1.88
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "The score is tied; score and clock alone establish no catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 7; no lead would remain to protect."
+      }
+    },
+    "x134": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.54,
+        "field_goal": -1.26,
+        "punt": -0.3
+      },
+      "need_to_take_risk": {
+        "level": "high",
+        "reason": "Trailing by 3 points with 2:00 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x135": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.22,
+        "field_goal": 2.88
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 3 points with 8:44 left in the 4th quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x136": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.68,
+        "field_goal": 2.92
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 6 points with 6:24 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 13; no lead would remain to protect."
+      }
+    },
+    "x137": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.89,
+        "field_goal": 2.9
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 11 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "high",
+        "reason": "After conceding 7 points, the team would still lead by 4; a score cushion remains."
+      }
+    },
+    "x138": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.2,
+        "field_goal": -3.29,
+        "punt": -0.53
+      },
+      "need_to_take_risk": {
+        "level": "high",
+        "reason": "Trailing by 5 points with 0:57 left in the 4th quarter (at most 300); limited time creates high catch-up pressure."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 12; no lead would remain to protect."
+      }
+    },
+    "x139": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.03,
+        "field_goal": -2.14,
+        "punt": -0.55
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 4 points with 3:05 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 11; no lead would remain to protect."
+      }
+    },
+    "x140": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.51,
+        "field_goal": 2.69
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x141": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.73,
+        "field_goal": -3.97,
+        "punt": -0.85
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 2 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 5; no lead would remain to protect."
+      }
+    },
+    "x142": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.08,
+        "field_goal": 1.62,
+        "punt": 0.0
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 4 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 3; no lead would remain to protect."
+      }
+    },
+    "x143": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -2.31,
+        "field_goal": -3.49,
+        "punt": -0.36
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x144": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 0.78,
+        "field_goal": 1.75
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 10 points with 7:20 left in the 3rd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 17; no lead would remain to protect."
+      }
+    },
+    "x145": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -4.44,
+        "field_goal": -5.47,
+        "punt": -2.41
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 4 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 3; no lead would remain to protect."
+      }
+    },
+    "x146": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -1.21,
+        "field_goal": -0.7,
+        "punt": -0.26
+      },
+      "need_to_take_risk": {
+        "level": "neutral",
+        "reason": "Trailing by 3 points with 8:37 left in the 2nd quarter; the deficit is below 17, more than 300 seconds remain, and the combined deficit >= 9 / time <= 900 rule is not met."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 10; no lead would remain to protect."
+      }
+    },
+    "x147": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.87,
+        "field_goal": -3.65,
+        "punt": -0.05
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 7 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "neutral",
+        "reason": "After conceding 7 points, the team would be tied; the lead absorbs exactly the assumed adverse score."
+      }
+    },
+    "x148": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": 2.67,
+        "field_goal": 2.9
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 4 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 3; no lead would remain to protect."
+      }
+    },
+    "x149": {
+      "expected_points_definition": "Expected signed points from the next scoring event before the current half ends; positive favors the deciding team.",
+      "expected_points_by_action": {
+        "try_for_first_down": -0.86,
+        "field_goal": -3.79,
+        "punt": -0.69
+      },
+      "need_to_take_risk": {
+        "level": "low",
+        "reason": "Leading by 4 points; no current deficit to recover."
+      },
+      "capacity_to_absorb_risk": {
+        "level": "low",
+        "reason": "After conceding 7 points, the team would trail by 3; no lead would remain to protect."
+      }
     }
   }
 }

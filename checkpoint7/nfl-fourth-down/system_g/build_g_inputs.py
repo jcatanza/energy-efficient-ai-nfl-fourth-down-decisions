@@ -3,20 +3,24 @@
 System G gives a small model system C's prompt plus three things from Lu's code (commit 63a3b3d,
 14 November 2026): each action's expected points, the need to take risk and the capacity to
 absorb risk. Joseph Catanzarite agreed on 16 November 2026 to run it on all 300 plays, in every
-order, as a fourth condition named "risk".
+order, as a fourth condition named "risk". The 149 extra plays of cases_extra/ (study log
+entry 78) get the same prompts.
 
 1. Expected points. Lu's case CSV holds them for the 200 test plays
    (checkpoint8/risk_assessment/nfl_fourth_down_cases.csv). For the 100 between plays this
-   script runs her calculation on cases_between/ and writes system_g/between_cases_with_ep.csv.
+   script runs her calculation on cases_between/ and writes system_g/between_cases_with_ep.csv,
+   and on cases_extra/, writing system_g/extra_cases_with_ep.csv.
    That step needs her pinned packages (action_risk/requirements-ep-prototype.txt):
 
        uvx --with-requirements ../../checkpoint8/risk_assessment/action_risk/requirements-ep-prototype.txt \
            python system_g/build_g_inputs.py --rebuild-between
 
+   The extra plays take --rebuild-extra instead.
+
 2. The risk assessment. Lu's make_case (build_json_cases.py) turns each CSV row into her
    risk_assessment block: expected points rounded to two decimals, and the two labels with her
    reasons, from rules version score_clock_capacity_v1. For the 200 test plays the script checks
-   that every block equals the one in her committed test_cases.json. It writes all 300 blocks to
+   that every block equals the one in her committed test_cases.json. It writes all 449 blocks to
    system_g/g_inputs.json.
 
 3. The prompts. In every case file, the "risk" prompt is that file's system C prompt with G's
@@ -53,6 +57,7 @@ NO_LABELS = "risk_no_labels"  # G's prompt without the two risk labels (part 4 a
 LU_CSV_200 = RISK / "nfl_fourth_down_cases.csv"
 LU_JSON_200 = RISK / "test_cases.json"
 BETWEEN_CSV = HERE / "between_cases_with_ep.csv"
+EXTRA_CSV = HERE / "extra_cases_with_ep.csv"
 G_INPUTS = HERE / "g_inputs.json"
 CASE_FILES = (
     STUDY / "cases_200" / "cases.json",
@@ -63,6 +68,10 @@ CASE_FILES = (
     STUDY / "cases_between" / "cases_reordered.json",
     STUDY / "cases_between" / "cases_rotation2.json",
     STUDY / "cases_between" / "cases_rotation3.json",
+    STUDY / "cases_extra" / "cases.json",
+    STUDY / "cases_extra" / "cases_reordered.json",
+    STUDY / "cases_extra" / "cases_rotation2.json",
+    STUDY / "cases_extra" / "cases_rotation3.json",
 )
 AFTER = {
     "try_for_first_down": "a try for a first down",
@@ -73,20 +82,20 @@ ESTIMATES = "\nEstimates from a statistical model:\n"
 REPLY = "\n\nReply with JSON only"
 
 
-def rebuild_between():
-    """Lu's expected-points calculation on the 100 between plays."""
+def rebuild(folder, out, expected):
+    """Lu's expected-points calculation on one folder of cases."""
     sys.path.insert(0, str(RISK / "action_risk"))
     import build_nfl_cases as ep_cases
 
     ep_cases.main(
-        key=STUDY / "cases_between" / "key.json",
-        cases_file=STUDY / "cases_between" / "cases.json",
-        out=BETWEEN_CSV,
-        expected=100,
+        key=STUDY / folder / "key.json",
+        cases_file=STUDY / folder / "cases.json",
+        out=out,
+        expected=expected,
     )
     # Her metadata maps each source path to its SHA-256. The secret scan reads a hash beside
     # ".../key.json" as a credential, so the sources become a list of path and hash pairs.
-    meta_path = BETWEEN_CSV.with_suffix(".meta.json")
+    meta_path = out.with_suffix(".meta.json")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     meta["sources"] = [{"path": k, "sha256": v} for k, v in meta["sources"].items()]
     meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
@@ -101,7 +110,7 @@ def blocks_from(csv_path):
 
 
 def g_inputs():
-    """Lu's risk_assessment block for each of the 300 plays, checked against her JSON."""
+    """Lu's risk_assessment block for each of the 449 plays; her 200 checked against her JSON."""
     test = blocks_from(LU_CSV_200)
     committed = {
         c["case_id"]: c["risk_assessment"]
@@ -110,10 +119,13 @@ def g_inputs():
     if test != committed:
         bad = sorted(c for c in committed if test.get(c) != committed[c])
         raise ValueError(f"blocks differ from Lu's test_cases.json: {bad[:5]}")
-    between = blocks_from(BETWEEN_CSV)
-    if len(test) != 200 or len(between) != 100 or set(test) & set(between):
-        raise ValueError("expected 200 test plays and 100 between plays")
-    return {**test, **between}
+    between, extra = blocks_from(BETWEEN_CSV), blocks_from(EXTRA_CSV)
+    blocks = {**test, **between, **extra}
+    if (len(test), len(between), len(extra), len(blocks)) != (200, 100, 149, 449):
+        raise ValueError(
+            "expected 200 test plays, 100 between plays and 149 extra plays"
+        )
+    return blocks
 
 
 def points_lines(actions, block):
@@ -188,9 +200,16 @@ def main(argv=None):
         action="store_true",
         help="first rerun Lu's expected-points calculation on the 100 between plays",
     )
+    ap.add_argument(
+        "--rebuild-extra",
+        action="store_true",
+        help="first rerun Lu's expected-points calculation on the 149 extra plays",
+    )
     args = ap.parse_args(argv)
     if args.rebuild_between:
-        rebuild_between()
+        rebuild("cases_between", BETWEEN_CSV, 100)
+    if args.rebuild_extra:
+        rebuild("cases_extra", EXTRA_CSV, 149)
     blocks = g_inputs()
     G_INPUTS.write_text(
         json.dumps(

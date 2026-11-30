@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-29-2026-rev17"  # the UTC date, month first, and the revision
+REVISION = "11-30-2026-rev18"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "29 November 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "30 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -100,6 +100,25 @@ PAGES = {
         "holds": "For each small model, the share of its valid replies that take the action with "
         "the most expected points, in Condition B and in Condition C, beside its Condition C "
         "figure and the figure of expected points alone.",
+    },
+    "energy_estimates.md": {
+        "status": "Current",
+        "plays": P300,
+        "section": f"{RESULTS}: computational efficiency (energy)",
+        "writer": "energy/estimate_energy.py",
+        "holds": "Estimated energy and carbon (EcoLogits 0.12.0, one power usage effectiveness "
+        "range of 1.09 to 1.20, the United States electricity factor) per 1,000 replies for the 54 "
+        "model+conditions, what each estimate assumes about the model, and the card energy "
+        "measured on Colab beside the estimate for the same calls.",
+    },
+    "expected_points_time.md": {
+        "status": "Current",
+        "plays": P300,
+        "section": f"{RESULTS}: computational efficiency (time of the added inputs)",
+        "writer": "costs/time_expected_points.py",
+        "holds": "Seconds to compute the expected points behind Condition C, and to run nfl4th, "
+        "on the same 300 plays on this study's computer, with the expected points checked "
+        "against the committed ones.",
     },
     "invalid_as_worst_equal_weights.md": {
         "status": "Current",

@@ -53,6 +53,32 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **System H:** the program that follows the six heuristic rules of [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54), and since 22 November its row in Table 4 has no test (entry 64). Earlier entries, the file and function names and some results pages call its heuristic rules "rules" or "heuristics". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
 
+## 30 November 2026
+
+### 77. On the 300 plays, the expected points and nfl4th each take about 0.013 seconds per play
+
+On 30 November 2026 (UTC) Joseph Catanzarite asked for the time of the expected-points calculation behind Condition C, and then for nfl4th on the same plays, for the cost subsection. [`costs/time_expected_points.py`](costs/time_expected_points.py) runs Lu Zhu's program, unchanged, and nfl4th on all 300 plays on this study's computer, and writes [`results/expected_points_time.md`](results/expected_points_time.md). The times are averages of three runs after loading.
+
+- The expected points took 0.0126 seconds per play on one thread. All 752 computed values agree with the committed values behind the prompts to within 0.0000001 points.
+- The full nfl4th run, which includes the success probabilities, took 0.0127 seconds per play as it comes and 0.0149 on one thread.
+- Times vary from run to run: an earlier run of the expected points the same evening gave 0.0117 seconds per play.
+- nfl4th's time per play depends on the number of plays in a call (0.0351 over 50 plays and 0.0037 over 1,883, [`results/nfl4th_time.md`](results/nfl4th_time.md)), so the two are compared only on the same 300 plays.
+- The computer has an Intel Core i7-12700H processor and 16 GB of memory; Linux under Windows had 11.7 GB. No graphics card was used.
+
+### 76. Estimated energy and carbon for all twelve models
+
+Ian's closeout plan of 25 November asks for energy, with measured and estimated figures kept apart. On 30 November 2026 (UTC) Joseph Catanzarite chose EcoLogits estimates for all twelve models, one range of data-centre overhead (power usage effectiveness, PUE, of 1.09 to 1.20) for every model, and carbon from the United States electricity factor (384 g of CO2 equivalent per kWh) for every reply. The paper states that the location is an assumption. [`energy/estimate_energy.py`](energy/estimate_energy.py) writes [`results/energy_estimates.md`](results/energy_estimates.md) and its CSV file.
+
+- The 116,400 replies behind the 54 figures come to an estimated 9.44 to 13.1 kWh.
+- In Condition B, Gemma 4 26B A4B takes an estimated 61.7 to 67.9 Wh per 1,000 replies. In Large Models Baseline 2, Claude Opus 5.5 takes 1,150 to 2,280 and GPT-5.6 Sol takes 480 to 1,100. The two large models' sizes are EcoLogits' guesses, because their makers publish none.
+- Across Conditions A to E, Qwen3.5-9B with reasoning on takes 221 to 522 Wh per 1,000 replies, against 7.37 to 10.8 with reasoning off. In Condition B the figures are 387 to 426 and 7.57 to 8.34.
+- 7,919 of the replies needed more than one attempt: 1,233 retried inside one run, and 6,686 more after a failed call that was sent again in a later round. The estimate counts only the kept attempt.
+- Sources give different sizes for Ministral 8B. The estimate uses EcoLogits' 8.02 billion parameters. The study's record, [`models/model_facts.json`](models/model_facts.json), holds the 8.92 billion of the weights files, image encoder included.
+- On three Colab runs behind the paper's figures, the measured card energy was 1.1 to 1.9 times EcoLogits' estimate for the cards alone.
+- Not every host is in the United States: DekaLLM lists Indonesia (part of gpt-oss-20b), and the hosts of Ministral 8B and Nemotron 3 Nano 30B A3B have French and Dutch headquarters. This comes from OpenRouter's public list of hosts, read on 30 November and saved by [`energy/save_host_list.py`](energy/save_host_list.py) in [`results/openrouter_hosts_11-30-2026-rev01.csv`](results/openrouter_hosts_11-30-2026-rev01.csv).
+
+tests/requirements.txt now pins ecologits 0.12.0, because the committed figures depend on its formula and model list.
+
 ## 29 November 2026
 
 ### 75. In Condition C, most small models copy the expected points

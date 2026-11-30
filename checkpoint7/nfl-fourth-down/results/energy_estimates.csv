@@ -1,0 +1,55 @@
+model_id,model,condition,replies,valid_replies,mean_output_tokens,wh_per_1000_low,wh_per_1000_high,gco2e_per_1000_low,gco2e_per_1000_high,wh_per_1000_valid_low,wh_per_1000_valid_high
+google/gemma-3-4b-it,Gemma 3 4B,Condition A,2256,2256,93.6121,6.10455,6.72061,2.34659,2.5834,6.10455,6.72061
+google/gemma-3-4b-it,Gemma 3 4B,Condition B,2256,2255,92.7296,6.01089,6.61749,2.31059,2.54376,6.01355,6.62043
+google/gemma-3-4b-it,Gemma 3 4B,Condition C,2256,2255,100.011,6.77649,7.46035,2.60488,2.86776,6.77949,7.46366
+google/gemma-3-4b-it,Gemma 3 4B,Condition D,2256,2256,97.1857,5.85657,6.44761,2.25127,2.47846,5.85657,6.44761
+google/gemma-3-4b-it,Gemma 3 4B,Condition E,2256,2256,104.186,6.25276,6.88377,2.40356,2.64612,6.25276,6.88377
+qwen/qwen-2.5-7b-instruct,Qwen 2.5 7B,Condition A,2256,2256,60.2553,4.4761,4.92781,1.72061,1.89425,4.4761,4.92781
+qwen/qwen-2.5-7b-instruct,Qwen 2.5 7B,Condition B,2256,2255,57.1786,4.24881,4.67758,1.63324,1.79806,4.25069,4.67966
+qwen/qwen-2.5-7b-instruct,Qwen 2.5 7B,Condition C,2256,2256,59.7828,4.8159,5.30191,1.85123,2.03805,4.8159,5.30191
+qwen/qwen-2.5-7b-instruct,Qwen 2.5 7B,Condition D,2256,2256,62.2837,3.70138,4.07491,1.42281,1.5664,3.70138,4.07491
+qwen/qwen-2.5-7b-instruct,Qwen 2.5 7B,Condition E,2256,2256,64.1148,3.79108,4.17366,1.45729,1.60436,3.79108,4.17366
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,Condition A,2256,2219,96.8759,7.094,7.80991,2.72693,3.00213,7.21228,7.94013
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,Condition B,2256,2219,94.3258,6.84178,7.53224,2.62998,2.89539,6.95586,7.65783
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,Condition C,2256,2234,97.3661,6.96688,7.66996,2.67807,2.94833,7.03548,7.74549
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,Condition D,2256,2250,87.9818,6.92975,7.62909,2.6638,2.93262,6.94823,7.64943
+meta-llama/llama-3.1-8b-instruct,Llama 3.1 8B,Condition E,2256,2253,92.3812,7.26977,8.00342,2.7945,3.07651,7.27945,8.01407
+mistralai/ministral-8b-2512,Ministral 8B,Condition A,2256,2256,97.9176,6.13555,6.75473,2.3585,2.59652,6.13555,6.75473
+mistralai/ministral-8b-2512,Ministral 8B,Condition B,2256,2255,94.6941,5.94885,6.5492,2.28674,2.51751,5.95149,6.5521
+mistralai/ministral-8b-2512,Ministral 8B,Condition C,2256,2256,96.4473,6.0284,6.63677,2.31732,2.55118,6.0284,6.63677
+mistralai/ministral-8b-2512,Ministral 8B,Condition D,2256,2255,95.6099,6.0411,6.65076,2.3222,2.55655,6.04378,6.65371
+mistralai/ministral-8b-2512,Ministral 8B,Condition E,2256,2256,99.8728,6.25911,6.89077,2.406,2.64881,6.25911,6.89077
+qwen/qwen3.5-9b,"Qwen3.5-9B, reasoning on",Condition A,2256,2081,6886.67,474.332,522.201,182.333,200.734,514.221,566.115
+qwen/qwen3.5-9b,"Qwen3.5-9B, reasoning on",Condition B,2256,2204,5505.25,387.147,426.217,148.819,163.838,396.282,436.273
+qwen/qwen3.5-9b,"Qwen3.5-9B, reasoning on",Condition C,2256,2213,4161.07,309.082,340.274,118.811,130.801,315.088,346.886
+qwen/qwen3.5-9b,"Qwen3.5-9B, reasoning on",Condition D,2256,2224,3232.44,221.07,243.38,84.9795,93.5554,224.251,246.882
+qwen/qwen3.5-9b,"Qwen3.5-9B, reasoning on",Condition E,2256,2233,3435.73,234.949,258.659,90.3143,99.4286,237.369,261.324
+ibm-granite/granite-4.2-8b,Granite 4.2 8B,Condition A,2256,2255,2659.11,149.204,164.261,57.354,63.142,149.27,164.334
+ibm-granite/granite-4.2-8b,Granite 4.2 8B,Condition B,2256,2256,1708.84,96.3643,106.089,37.0425,40.7807,96.3643,106.089
+ibm-granite/granite-4.2-8b,Granite 4.2 8B,Condition C,2256,2256,1111.58,70.4938,77.6078,27.0978,29.8324,70.4938,77.6078
+ibm-granite/granite-4.2-8b,Granite 4.2 8B,Condition D,2256,2252,2840.14,172.52,189.93,66.3167,73.0092,172.826,190.268
+ibm-granite/granite-4.2-8b,Granite 4.2 8B,Condition E,2256,2253,2506.71,153.276,168.744,58.9193,64.8653,153.48,168.969
+openai/gpt-oss-20b,gpt-oss-20b,Condition A,2256,2252,977.046,51.9842,57.2303,19.9827,21.9993,52.0765,57.332
+openai/gpt-oss-20b,gpt-oss-20b,Condition B,2256,2252,671.982,35.9305,39.5565,13.8117,15.2055,35.9943,39.6267
+openai/gpt-oss-20b,gpt-oss-20b,Condition C,2256,2253,247.8,14.146,15.5736,5.43772,5.98648,14.1648,15.5943
+openai/gpt-oss-20b,gpt-oss-20b,Condition D,2256,2253,503.712,30.4562,33.5298,11.7074,12.8888,30.4968,33.5744
+openai/gpt-oss-20b,gpt-oss-20b,Condition E,2256,2250,476.898,29.3195,32.2783,11.2704,12.4078,29.3977,32.3644
+google/gemma-4-26b-a4b-it,Gemma 4 26B A4B,Condition A,2256,2255,941.038,55.8516,61.488,21.4694,23.636,55.8764,61.5153
+google/gemma-4-26b-a4b-it,Gemma 4 26B A4B,Condition B,2256,2256,1037.61,61.6609,67.8835,23.7024,26.0944,61.6609,67.8835
+google/gemma-4-26b-a4b-it,Gemma 4 26B A4B,Condition C,2256,2255,765.721,44.5625,49.0597,17.1298,18.8585,44.5823,49.0814
+google/gemma-4-26b-a4b-it,Gemma 4 26B A4B,Condition D,2256,2248,651.82,39.4315,43.4108,15.1575,16.6871,39.5718,43.5653
+google/gemma-4-26b-a4b-it,Gemma 4 26B A4B,Condition E,2256,2252,744.08,45.5567,50.1542,17.512,19.2793,45.6376,50.2433
+nvidia/nemotron-3-nano-30b-a3b,Nemotron 3 Nano 30B A3B,Condition A,2256,2255,694.467,35.5258,39.1109,13.6561,15.0342,35.5415,39.1283
+nvidia/nemotron-3-nano-30b-a3b,Nemotron 3 Nano 30B A3B,Condition B,2256,2253,573.185,29.4658,32.4394,11.3266,12.4697,29.505,32.4826
+nvidia/nemotron-3-nano-30b-a3b,Nemotron 3 Nano 30B A3B,Condition C,2256,2253,340.574,18.9683,20.8826,7.29142,8.02725,18.9936,20.9104
+nvidia/nemotron-3-nano-30b-a3b,Nemotron 3 Nano 30B A3B,Condition D,2256,2256,495.265,26.3796,29.0418,10.1403,11.1637,26.3796,29.0418
+nvidia/nemotron-3-nano-30b-a3b,Nemotron 3 Nano 30B A3B,Condition E,2256,2256,512.25,27.4234,30.1909,10.5416,11.6054,27.4234,30.1909
+qwen/qwen3.5-9b#reasoning-off,"Qwen3.5-9B, reasoning off (control)",Condition A,2256,2233,102.77,7.3663,8.10968,2.8316,3.11736,7.44217,8.19321
+qwen/qwen3.5-9b#reasoning-off,"Qwen3.5-9B, reasoning off (control)",Condition B,2256,2224,104.414,7.57184,8.33597,2.91062,3.20435,7.68079,8.45591
+qwen/qwen3.5-9b#reasoning-off,"Qwen3.5-9B, reasoning off (control)",Condition C,2256,2248,117.183,9.21149,10.1411,3.5409,3.89823,9.24427,10.1772
+qwen/qwen3.5-9b#reasoning-off,"Qwen3.5-9B, reasoning off (control)",Condition D,2256,2248,120.255,9.63401,10.6063,3.70331,4.07704,9.6683,10.644
+qwen/qwen3.5-9b#reasoning-off,"Qwen3.5-9B, reasoning off (control)",Condition E,2256,2234,122.403,9.77922,10.7661,3.75913,4.13849,9.87552,10.8721
+anthropic/claude-opus-5.5,Claude Opus 5.5,Large Models Baseline 1,900,900,310.1,1000.39,1994.27,384.551,766.599,1000.39,1994.27
+anthropic/claude-opus-5.5,Claude Opus 5.5,Large Models Baseline 2,900,900,356.699,1146.24,2280.68,440.616,876.693,1146.24,2280.68
+openai/gpt-5.6-sol,GPT-5.6 Sol,Large Models Baseline 1,900,900,99.2044,400.326,918.893,153.885,353.222,400.326,918.893
+openai/gpt-5.6-sol,GPT-5.6 Sol,Large Models Baseline 2,900,900,120.531,480.103,1100.25,184.552,422.937,480.103,1100.25

@@ -8,7 +8,7 @@ Lu's play-by-play redraws, repeated: the largest gap from her published file is 
 |---|---|---|---|---|---|---|
 | H2 (Lu's 40 comparisons against Condition A) | 40 | 30 | 30 | 0 | 1.009 (0.867 to 1.195) | 0 |
 | Reliability test | 54 | 26 | 25 | 1 | 1.005 (0.905 to 1.103) | 0 |
-| H1 (equivalence with each large model) | 20 | 2 | 2 | 0 | 1.022 (0.925 to 1.106) | 0 |
+| H1 (non-inferiority against each large model) | 20 | 2 | 2 | 0 | 1.022 (0.925 to 1.106) | 0 |
 
 Tests whose verdict changes:
 

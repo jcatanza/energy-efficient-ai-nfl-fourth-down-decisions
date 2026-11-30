@@ -127,7 +127,7 @@ def as_point(fig):
     return {"given": fig[0], "given_lo": fig[1], "given_hi": fig[2]}
 
 
-def reference_lines(ax, h_fig):
+def reference_lines(ax, h_fig, h_label="System H, the heuristic rules, no language model"):
     ax.axhline(
         st.CRITICAL_VALUE_PP,
         color=mf.INK,
@@ -140,7 +140,7 @@ def reference_lines(ax, h_fig):
         color=mf.MUTED,
         linewidth=1,
         linestyle=(0, (1, 2)),
-        label=f"System H, the heuristic rules, no language model, {h_fig[0]:.2f}",
+        label=f"{h_label}, {h_fig[0]:.2f}",
     )
 
 
@@ -185,9 +185,18 @@ TABLE4_NOTE = (
     "re-averaged to the real mix of plays, balanced for the order of the actions where every "
     "order was asked."
 )
+# The words each figure prints. figures/make_figures_equal_weights.py passes its own, in the
+# paper's labels, to draw the same two figures from the paper's equal-weight figures.
+TABLE4_TEXT = {
+    "label": LABEL,
+    "note": TABLE4_NOTE,
+    "h_label": "System H, the heuristic rules, no language model",
+    "large_where": "in systems E and F",
+    "with_probs": "systems C and F",
+}
 
 
-def fig_size(figs, h_fig, plt):
+def fig_size(figs, h_fig, plt, words=TABLE4_TEXT):
     order = size_order()
     fig, ax = plt.subplots(figsize=(14.5, 6.0), dpi=150)
     fig.patch.set_facecolor(mf.SURFACE)
@@ -234,10 +243,10 @@ def fig_size(figs, h_fig, plt):
         fontsize=9.5,
     )
     ax.grid(axis="x", visible=False)
-    reference_lines(ax, h_fig)
+    reference_lines(ax, h_fig, words["h_label"])
     f200.legend(
         ax,
-        [(c, LABEL[c]) for c in CONDS],
+        [(c, words["label"][c]) for c in CONDS],
         ("small", "reasoning", "large"),
         box=True,
         loc="upper right",
@@ -252,9 +261,9 @@ def fig_size(figs, h_fig, plt):
     )
     footnote(
         fig,
-        TABLE4_NOTE + "\nAnthropic and OpenAI do not publish the sizes of "
+        words["note"] + "\nAnthropic and OpenAI do not publish the sizes of "
         + " and ".join(plain_name(m) for m in models_of("large"))
-        + ", so the large models stand in a group of their own, in systems E and F.",
+        + f", so the large models stand in a group of their own, {words['large_where']}.",
     )
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     return fig
@@ -297,7 +306,7 @@ def plain_name(m):
     return NAMES[m].replace("\n", " ")
 
 
-def fig_cost(figs, usage, h_fig, plt):
+def fig_cost(figs, usage, h_fig, plt, words=TABLE4_TEXT):
     """One slot per billed model, in order of its cost with the game situation only (B or E),
     then one slot per model with no bill, after a divider.
 
@@ -342,10 +351,10 @@ def fig_cost(figs, usage, h_fig, plt):
         color=mf.INK,
         fontsize=9.5,
     )
-    reference_lines(ax, h_fig)
+    reference_lines(ax, h_fig, words["h_label"])
     f200.legend(
         ax,
-        [(c, LABEL[c]) for c in CONDS],
+        [(c, words["label"][c]) for c in CONDS],
         ("small", "reasoning", "large"),
         box=True,
         loc="upper center",  # over the low ranges in mid-figure, clear of the last slot
@@ -359,9 +368,9 @@ def fig_cost(figs, usage, h_fig, plt):
     spend = [usage[(m, c)]["dollars"] for _, m in paid for c in CONDS]
     footnote(
         fig,
-        TABLE4_NOTE + " Each cost comes from the same calls.\n"
-        "Cost counts the language model's bill only; systems C and F also need nfl4th's success "
-        "probabilities, computed on a laptop with no bill."
+        words["note"] + " Each cost comes from the same calls.\n"
+        f"Cost counts the language model's bill only; {words['with_probs']} also need nfl4th's "
+        "success probabilities, computed on a laptop with no bill."
         + (
             " "
             + " and ".join(plain_name(m) for _, m in free)

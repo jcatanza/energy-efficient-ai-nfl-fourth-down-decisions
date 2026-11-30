@@ -75,9 +75,9 @@ Does the model+condition give up less than 1.0 point per play? The p-value is th
 
 ## H1: small models in Condition B against the large models in Large Models Baseline 2
 
-Each row is the small model's figure minus the large model's, play by play on the plays both have. The equivalence test asks whether the difference lies within 0.25 points per play on both sides: its p-value is the larger of the shares of redraws at or below -0.25 and at or above +0.25, with the plus-one correction. One Holm family of 20; a row passes when its adjusted p-value is under 0.05. A small model matches the large models only when it passes against both. Matches both: Gemma 4 26B A4B.
+Each row is the small model's figure minus the large model's, play by play on the plays both have. The non-inferiority test asks whether the small model is worse than the large model by less than 0.25 points per play. It is one-sided: its p-value is the share of redraws at or above +0.25, with the plus-one correction. One Holm family of 20; a row passes when its adjusted p-value is under 0.05. A small model matches the large models only when it passes against both. Matches both: Gemma 4 26B A4B.
 
-| Small model, Condition B | Large model, Baseline 2 | Plays | Difference (95% range) | p before Holm | Adjusted p (Holm over 20) | Within 0.25? |
+| Small model, Condition B | Large model, Baseline 2 | Plays | Difference (95% range) | p before Holm | Adjusted p (Holm over 20) | Worse by less than 0.25? |
 |---|---|---|---|---|---|---|
 | Gemma 3 4B | Claude Opus 5.5 | 300 | +1.11 (+0.86 to +1.37) | 1.0000 | 1.0000 | no |
 | Gemma 3 4B | GPT-5.6 Sol | 300 | +1.03 (+0.77 to +1.30) | 1.0000 | 1.0000 | no |
@@ -99,6 +99,33 @@ Each row is the small model's figure minus the large model's, play by play on th
 | Nemotron 3 Nano 30B A3B | GPT-5.6 Sol | 300 | +0.92 (+0.71 to +1.15) | 1.0000 | 1.0000 | no |
 | Qwen3.5-9B, reasoning off (control) | Claude Opus 5.5 | 300 | +0.78 (+0.58 to +1.02) | 1.0000 | 1.0000 | no |
 | Qwen3.5-9B, reasoning off (control) | GPT-5.6 Sol | 300 | +0.70 (+0.48 to +0.95) | 1.0000 | 1.0000 | no |
+
+### A check: the large models in Large Models Baseline 1
+
+The same 20 tests, with the small models still in Condition B and the large models in Large Models Baseline 1, the game situation only. The check is not a family of the paper; it asks whether H1's verdicts depend on which baseline the large models answer in. Matches both: Gemma 4 26B A4B.
+
+| Small model, Condition B | Large model, Baseline 1 | Plays | Difference (95% range) | p before Holm | Adjusted p (Holm over 20) | Worse by less than 0.25? |
+|---|---|---|---|---|---|---|
+| Gemma 3 4B | Claude Opus 5.5 | 300 | +1.13 (+0.88 to +1.39) | 1.0000 | 1.0000 | no |
+| Gemma 3 4B | GPT-5.6 Sol | 300 | +1.04 (+0.78 to +1.32) | 1.0000 | 1.0000 | no |
+| Qwen 2.5 7B | Claude Opus 5.5 | 300 | +1.11 (+0.87 to +1.37) | 1.0000 | 1.0000 | no |
+| Qwen 2.5 7B | GPT-5.6 Sol | 300 | +1.02 (+0.79 to +1.28) | 1.0000 | 1.0000 | no |
+| Llama 3.1 8B | Claude Opus 5.5 | 300 | +1.07 (+0.87 to +1.30) | 1.0000 | 1.0000 | no |
+| Llama 3.1 8B | GPT-5.6 Sol | 300 | +0.99 (+0.78 to +1.22) | 1.0000 | 1.0000 | no |
+| Ministral 8B | Claude Opus 5.5 | 300 | +0.70 (+0.51 to +0.92) | 1.0000 | 1.0000 | no |
+| Ministral 8B | GPT-5.6 Sol | 300 | +0.61 (+0.40 to +0.85) | 0.9998 | 1.0000 | no |
+| Qwen3.5-9B, reasoning on | Claude Opus 5.5 | 300 | +0.60 (+0.45 to +0.77) | 1.0000 | 1.0000 | no |
+| Qwen3.5-9B, reasoning on | GPT-5.6 Sol | 300 | +0.52 (+0.34 to +0.70) | 0.9987 | 1.0000 | no |
+| Granite 4.2 8B | Claude Opus 5.5 | 300 | +0.78 (+0.57 to +1.01) | 1.0000 | 1.0000 | no |
+| Granite 4.2 8B | GPT-5.6 Sol | 300 | +0.69 (+0.46 to +0.94) | 1.0000 | 1.0000 | no |
+| gpt-oss-20b | Claude Opus 5.5 | 300 | +0.89 (+0.69 to +1.10) | 1.0000 | 1.0000 | no |
+| gpt-oss-20b | GPT-5.6 Sol | 300 | +0.80 (+0.58 to +1.03) | 1.0000 | 1.0000 | no |
+| Gemma 4 26B A4B | Claude Opus 5.5 | 300 | +0.10 (+0.02 to +0.18) | 0.0003 | 0.0055 | yes |
+| Gemma 4 26B A4B | GPT-5.6 Sol | 300 | +0.01 (-0.09 to +0.11) | 0.000020 | 0.0004 | yes |
+| Nemotron 3 Nano 30B A3B | Claude Opus 5.5 | 300 | +1.03 (+0.83 to +1.24) | 1.0000 | 1.0000 | no |
+| Nemotron 3 Nano 30B A3B | GPT-5.6 Sol | 300 | +0.94 (+0.72 to +1.17) | 1.0000 | 1.0000 | no |
+| Qwen3.5-9B, reasoning off (control) | Claude Opus 5.5 | 300 | +0.81 (+0.60 to +1.05) | 1.0000 | 1.0000 | no |
+| Qwen3.5-9B, reasoning off (control) | GPT-5.6 Sol | 300 | +0.72 (+0.49 to +0.97) | 1.0000 | 1.0000 | no |
 
 ## Benchmark rows
 

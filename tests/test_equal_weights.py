@@ -62,6 +62,13 @@ class TestStatistics(unittest.TestCase):
         # One at or below -0.25, two at or above +0.25, of four: max(2 / 5, 3 / 5).
         self.assertEqual(ew.equivalence_p(np.array([-0.3, 0.0, 0.25, 0.4])), 0.6)
 
+    def test_noninferiority_p(self):
+        # Two of four redraws at or above +0.25: (2 + 1) / (4 + 1). The -0.3 does not count.
+        self.assertEqual(ew.noninferiority_p(np.array([-0.3, 0.0, 0.25, 0.4])), 0.6)
+        # With no redraw at or below -0.25 it equals the old two-sided equivalence p-value.
+        figs = np.array([0.0, 0.25, 0.4])
+        self.assertEqual(ew.noninferiority_p(figs), ew.equivalence_p(figs))
+
     def test_game_redraws(self):
         kinds = {"a": "close", "b": "between", "c": "clear", "d": "close"}
         games = {"a": "g1", "b": "g1", "c": "g1", "d": "g2"}
@@ -157,9 +164,13 @@ class TestAgainstLu(unittest.TestCase):
 class TestPages(unittest.TestCase):
     def test_h1_verdict_on_the_page(self):
         text = (RESULTS / "equal_weights_scores.md").read_text(encoding="utf-8")
-        self.assertIn("Matches both: Gemma 4 26B A4B.", text)
         self.assertIn("One Holm family of 20", text)
         self.assertIn("100,000 redraws", text)
+        self.assertIn("Worse by less than 0.25?", text)
+        self.assertNotIn("Within 0.25?", text)
+        # H1 itself and the check against Large Models Baseline 1 give the same match.
+        self.assertEqual(text.count("Matches both: Gemma 4 26B A4B."), 2)
+        self.assertIn("### A check: the large models in Large Models Baseline 1", text)
 
     def test_order_test_page(self):
         text = (RESULTS / "order_test_large_scores.md").read_text(encoding="utf-8")
@@ -183,7 +194,7 @@ class TestPages(unittest.TestCase):
     def test_game_sampling_page(self):
         text = (RESULTS / "game_sampling_check.md").read_text(encoding="utf-8")
         self.assertIn("| H2 (Lu's 40 comparisons against Condition A) | 40 | 30 | 30 | 0 |", text)
-        self.assertIn("| H1 (equivalence with each large model) | 20 | 2 | 2 | 0 |", text)
+        self.assertIn("| H1 (non-inferiority against each large model) | 20 | 2 | 2 | 0 |", text)
 
 
 if __name__ == "__main__":

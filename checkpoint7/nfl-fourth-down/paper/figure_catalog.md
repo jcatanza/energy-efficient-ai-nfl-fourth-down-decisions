@@ -3,7 +3,7 @@
 Written by `paper/build_figure_catalog.py`; edit the captions there, not here.
 
 Every figure in the repository, as a reference for the paper. Each entry says what the figure shows, the data behind it, the script that draws it, the documents that use it, and whether it is current or superseded. Current figures come first. The catalog names every system by the study's letters, A to H, B+H and C+H. Since 21 November 2026, Lu Zhu's figure files and the labels inside her images use letters of her own, so each entry's title gives the system the figure shows.
-There are 22 figures: 15 current and 7 superseded.
+There are 24 figures: 17 current and 7 superseded.
 
 | # | Figure | Status |
 |---|---|---|
@@ -22,13 +22,15 @@ There are 22 figures: 15 current and 7 superseded.
 | 13 | Accuracy and loss by order of the actions, system G, 3-action plays | Current |
 | 14 | Accuracy and loss by order of the actions, system D, 2-action plays | Current |
 | 15 | Accuracy and loss by order of the actions, system D, 3-action plays | Current |
-| 16 | Figure 4: win probability given up against model size | Superseded: drawn from Table 4 under the real 2026 mix; not yet redrawn with equal weights (study log entry 73) |
-| 17 | Figure 5: win probability given up against cost | Superseded: drawn from Table 4 under the real 2026 mix; not yet redrawn with equal weights (study log entry 73) |
-| 18 | Figure 4 of the Phase 3 report: size, on the 200 plays | Superseded by Figure 4 from Table 4 |
-| 19 | Figure 5 of the Phase 3 report: cost, on the 200 plays | Superseded by Figure 5 from Table 4 |
-| 20 | Figure 1 of the Phase 2 report: size, on the 50 plays | Superseded by Figure 4 from Table 4 |
-| 21 | Figure 2 of the Phase 2 report: cost, on the 50 plays | Superseded by Figure 5 from Table 4 |
-| 22 | Figure 3 of the Phase 2 report: close and clear plays | Superseded: Table 4 weights close, between and clear plays by the real mix |
+| 16 | Figure 4: win probability given up against model size | Current |
+| 17 | Figure 5: win probability given up against cost | Current |
+| 18 | Figure 4: win probability given up against model size | Superseded by the equal-weights figure of the same number: drawn from Table 4 under the real 2026 mix (study log entry 74) |
+| 19 | Figure 5: win probability given up against cost | Superseded by the equal-weights figure of the same number: drawn from Table 4 under the real 2026 mix (study log entry 74) |
+| 20 | Figure 4 of the Phase 3 report: size, on the 200 plays | Superseded by Figure 4 from Table 4 |
+| 21 | Figure 5 of the Phase 3 report: cost, on the 200 plays | Superseded by Figure 5 from Table 4 |
+| 22 | Figure 1 of the Phase 2 report: size, on the 50 plays | Superseded by Figure 4 from Table 4 |
+| 23 | Figure 2 of the Phase 2 report: cost, on the 50 plays | Superseded by Figure 5 from Table 4 |
+| 24 | Figure 3 of the Phase 2 report: close and clear plays | Superseded: Table 4 weights close, between and clear plays by the real mix |
 
 ## 1. Small models in systems B, C, G, B+H and C+H
 
@@ -197,16 +199,38 @@ There are 22 figures: 15 current and 7 superseded.
 
 ## 16. Figure 4: win probability given up against model size
 
+![Figure 4: win probability given up against model size](../../../checkpoint7/nfl-fourth-down/figures/fig4_size_equal_weights.png)
+
+- **What it shows:** All twelve models. The ten small models in Conditions A and B come in order of size within two groups: the models that answer without reasoning, and the reasoning models. The two large models in Large Models Baseline 1 and 2 follow in a third group, with no size, because Anthropic and OpenAI do not publish their sizes. Lines mark the critical value, 1.0, and the heuristic-rules program, 0.24.
+- **Data:** `checkpoint7/nfl-fourth-down/results/equal_weights_scores.csv`: each model+condition's figure and 95% range, with close, between and clear plays weighted equally, every order for a small model and the usual order for a large one, and 100,000 play-by-play redraws.
+- **Drawn by:** `checkpoint7/nfl-fourth-down/figures/make_figures_equal_weights.py`
+- **Used in:** Planned for the paper's H2 and H3 results; study log entry 74.
+- **Status:** Current
+- **File:** `checkpoint7/nfl-fourth-down/figures/fig4_size_equal_weights.png`
+
+## 17. Figure 5: win probability given up against cost
+
+![Figure 5: win probability given up against cost](../../../checkpoint7/nfl-fourth-down/figures/fig5_cost_equal_weights.png)
+
+- **What it shows:** All twelve models. Every model billed through OpenRouter comes in order of its cost per 1,000 decisions, in Conditions A and B, or Large Models Baseline 1 and 2 for the two large models. The costs run from $0.017 to $8.21. Qwen 2.5 7B follows in a last slot, after a divider, with no cost: its runs were on Colab, which bills the card's time, not each call.
+- **Data:** `checkpoint7/nfl-fourth-down/results/equal_weights_scores.csv`: each model+condition's figure and 95% range, with close, between and clear plays weighted equally, every order for a small model and the usual order for a large one, and 100,000 play-by-play redraws. Each cost comes from the same calls as its point.
+- **Drawn by:** `checkpoint7/nfl-fourth-down/figures/make_figures_equal_weights.py`
+- **Used in:** Planned for the paper's H2 and H3 results; study log entry 74.
+- **Status:** Current
+- **File:** `checkpoint7/nfl-fourth-down/figures/fig5_cost_equal_weights.png`
+
+## 18. Figure 4: win probability given up against model size
+
 ![Figure 4: win probability given up against model size](../../../checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png)
 
 - **What it shows:** All twelve models. The ten small models in systems B and C come in order of size within two groups: the models that answer without reasoning, and the reasoning models. The two large models in systems E and F follow in a third group, with no size, because Anthropic and OpenAI do not publish their sizes. Lines mark the critical value, 1.0, and System H, 0.22.
 - **Data:** Table 4: all 300 plays of 2026, re-averaged to the real mix of plays, balanced for the order of the actions where every order was asked; each 95% range redraws whole games.
 - **Drawn by:** `checkpoint7/nfl-fourth-down/figures/make_figures_table4.py`
 - **Used in:** Planned for the paper's H3 results (outline revision 7); study log entries 57 and 66.
-- **Status:** Superseded: drawn from Table 4 under the real 2026 mix; not yet redrawn with equal weights (study log entry 73)
+- **Status:** Superseded by the equal-weights figure of the same number: drawn from Table 4 under the real 2026 mix (study log entry 74)
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png`
 
-## 17. Figure 5: win probability given up against cost
+## 19. Figure 5: win probability given up against cost
 
 ![Figure 5: win probability given up against cost](../../../checkpoint7/nfl-fourth-down/figures/fig5_cost_table4.png)
 
@@ -214,10 +238,10 @@ There are 22 figures: 15 current and 7 superseded.
 - **Data:** Table 4: all 300 plays of 2026, re-averaged to the real mix of plays, balanced for the order of the actions where every order was asked; each 95% range redraws whole games. Each cost comes from the same calls as its point.
 - **Drawn by:** `checkpoint7/nfl-fourth-down/figures/make_figures_table4.py`
 - **Used in:** Planned for the paper's H3 results (outline revision 7); study log entries 57 and 66.
-- **Status:** Superseded: drawn from Table 4 under the real 2026 mix; not yet redrawn with equal weights (study log entry 73)
+- **Status:** Superseded by the equal-weights figure of the same number: drawn from Table 4 under the real 2026 mix (study log entry 74)
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig5_cost_table4.png`
 
-## 18. Figure 4 of the Phase 3 report: size, on the 200 plays
+## 20. Figure 4 of the Phase 3 report: size, on the 200 plays
 
 ![Figure 4 of the Phase 3 report: size, on the 200 plays](../../../checkpoint7/nfl-fourth-down/figures/fig4_size_200.png)
 
@@ -228,7 +252,7 @@ There are 22 figures: 15 current and 7 superseded.
 - **Status:** Superseded by Figure 4 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig4_size_200.png`
 
-## 19. Figure 5 of the Phase 3 report: cost, on the 200 plays
+## 21. Figure 5 of the Phase 3 report: cost, on the 200 plays
 
 ![Figure 5 of the Phase 3 report: cost, on the 200 plays](../../../checkpoint7/nfl-fourth-down/figures/fig5_cost_200.png)
 
@@ -239,7 +263,7 @@ There are 22 figures: 15 current and 7 superseded.
 - **Status:** Superseded by Figure 5 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig5_cost_200.png`
 
-## 20. Figure 1 of the Phase 2 report: size, on the 50 plays
+## 22. Figure 1 of the Phase 2 report: size, on the 50 plays
 
 ![Figure 1 of the Phase 2 report: size, on the 50 plays](../../../checkpoint7/nfl-fourth-down/figures/fig1_size.png)
 
@@ -250,7 +274,7 @@ There are 22 figures: 15 current and 7 superseded.
 - **Status:** Superseded by Figure 4 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig1_size.png`
 
-## 21. Figure 2 of the Phase 2 report: cost, on the 50 plays
+## 23. Figure 2 of the Phase 2 report: cost, on the 50 plays
 
 ![Figure 2 of the Phase 2 report: cost, on the 50 plays](../../../checkpoint7/nfl-fourth-down/figures/fig2_cost.png)
 
@@ -261,7 +285,7 @@ There are 22 figures: 15 current and 7 superseded.
 - **Status:** Superseded by Figure 5 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig2_cost.png`
 
-## 22. Figure 3 of the Phase 2 report: close and clear plays
+## 24. Figure 3 of the Phase 2 report: close and clear plays
 
 ![Figure 3 of the Phase 2 report: close and clear plays](../../../checkpoint7/nfl-fourth-down/figures/fig3_kind.png)
 

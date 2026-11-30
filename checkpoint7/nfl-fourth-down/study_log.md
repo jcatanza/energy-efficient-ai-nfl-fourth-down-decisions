@@ -7,7 +7,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 ## Terms
 
 - **Win probability given up:** the best action's chance of winning minus the chosen action's, in percentage points. 0 means the model chose nfl4th's best action.
-- **Critical value:** 1.0 percentage point. Before the Holm adjustment, a model+system passes the reliability test when its whole 95% range lies under it. That is necessary for reliability, not sufficient (see the Holm adjustment below). From 27 November 2026 a row of the paper's reliability test passes when its adjusted one-sided p-value, the share of redraws at or above 1.0, is under 0.05 (entry 73).
+- **Critical value:** 1.0 percentage point. Before the Holm adjustment, a model+system passes the reliability test when its whole 95% range lies under it. That is necessary for reliability, not sufficient (see the Holm adjustment below). From 27 November 2026 a row of the paper's reliability test passes when its adjusted one-sided p-value, the share of redraws at or above 1.0, is under 0.05 (entry 73). From 28 November 2026 the adjusted p-value alone gives the verdict, and the 95% range is no longer a requirement (entry 74).
 
   The scope of 7 November 2026 set 1.0 as a provisional value. Joseph Catanzarite kept it on 10 November 2026, after the 50-play trial and before the study scored any of the 200 test plays. The reason comes from Brill, Yurko and Wyner, "Analytics, have some humility" (*The American Statistician*, 2025). When a play's two best actions differ by under 1 point, a fourth-down model usually cannot tell which is better. They find such a gap on 44% of fourth downs. Two limits go with the reason: they used their own model, not nfl4th, and their paper supports 1.0 without deriving it.
 - **Model+system:** one model answering in one system, such as Ministral 8B in system C. Joseph Catanzarite named it on 15 November 2026. Entry 19 calls it a model-and-system cell.
@@ -24,7 +24,7 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
   Llama 3.2 3B also cost the most time, because its host refused many calls. A range that includes the rule's figure is a rough check, not a paired test.
 - **Model size:** a model's total parameters, with the parameters it uses per token beside them. Joseph Catanzarite chose this measure on 16 November 2026. The two differ for a model that uses only part of itself per token: Gemma 4 26B A4B uses about 3.8 billion parameters per token.
 - **Holm adjustment (a standing rule):** a result counts only after allowing for the number of tests made at once. Each test gets a p-value from the same game redraws as its range, and the Holm adjustment raises the p-values within its set. A difference is beyond luck when its adjusted two-sided p-value is under 0.05. A model+system is reliable if, and only if, its adjusted one-sided p-value, the share of redraws at or above the critical value, is under 0.025. Table 4's adjustment counts the 34 model+systems of models still in the study (Joseph, 15 November 2026; entry 43). System G has its own count of 10, its ten model+systems (entry 47). A benchmark, such as System H or expected points alone, tests no hypothesis, so the paper states no verdict for it: it gets no test and no place in a count, and its row gives its figure and range for reference (Joseph, 22 November 2026; entry 64). From 16 to 22 November, Table 4's count also held System H (35, entry 44) and G's held expected points alone (11). Each of its two comparisons, G minus C and G minus expected points alone, has a count of ten (entry 49). H2's paired comparisons, C minus B and D minus B, will share one count, and the paper states the broad idea that extra information helps only as a conclusion, with no p-value (entry 50). The five questions of the heuristic-rules trials each have a count of ten, one for each model of systems B to D (entries 56 and 65). The Phase 2 report set this rule for differences; entry 19 extends it to the reliability test. From 27 November 2026 every family's bar is 0.05, the reliability test's included, and the paper's families are those of entry 73.
-- **Match (H1):** a small model matches a large one when an equivalence test puts its play-by-play difference inside -0.25 to +0.25 points, with an adjusted p-value under 0.025 (Joseph Catanzarite, 17 November 2026; entry 55). A difference test that finds nothing does not show a match. The large side is Claude Opus 5.5 in system F, with the same inputs as system C, from 25 November 2026 (entry 71). From 27 November 2026 the bar is 0.05, the small model's value on a play is its mean over every designed order, and a small model matches only when it matches both large models in system F (entry 73).
+- **Match (H1):** a small model matches a large one when an equivalence test puts its play-by-play difference inside -0.25 to +0.25 points, with an adjusted p-value under 0.025 (Joseph Catanzarite, 17 November 2026; entry 55). A difference test that finds nothing does not show a match. The large side is Claude Opus 5.5 in system F, with the same inputs as system C, from 25 November 2026 (entry 71). From 27 November 2026 the bar is 0.05, the small model's value on a play is its mean over every designed order, and a small model matches only when it matches both large models in system F (entry 73). From 28 November 2026 the test is one-sided, a non-inferiority test: the small model matches when it is worse by less than 0.25 points, and no p-value changes (entry 74).
 - **Colab runs (a standing rule):** from 12 November 2026, every Colab run records each of these where the runtime allows, and its results file says which it could not record. Joseph set the list, and he added its last three items later the same day.
   - tokens in and out per call
   - latency: the time from sending a request to receiving the whole reply, per call
@@ -53,7 +53,44 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **System H:** the program that follows the six heuristic rules of [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54), and since 22 November its row in Table 4 has no test (entry 64). Earlier entries, the file and function names and some results pages call its heuristic rules "rules" or "heuristics". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
 
+## 29 November 2026
+
+### 75. In Condition C, most small models copy the expected points
+
+On 28 November 2026 Joseph Catanzarite decided that this finding goes in the paper, and on 29 November he asked for a repo script for it. [`equal_weights/condition_c_copying.py`](equal_weights/condition_c_copying.py) writes [`results/condition_c_copying.md`](results/condition_c_copying.md). For each small model it counts the share of valid replies that take the action with the most expected points, over every designed order of the actions, in Condition B and in Condition C.
+
+- Four models take that action in 99.4% to 99.9% of their valid replies in Condition C: Qwen3.5-9B with reasoning on, Granite 4.2 8B, gpt-oss-20b and Nemotron 3 Nano 30B A3B. Each gives up 0.30 or 0.31 points per play; expected points alone gives up 0.30.
+- Gemma 4 26B A4B takes it in 97.9% of its valid replies and gives up 0.15, half as much as expected points alone.
+- In Condition B, whose prompt has no expected points, the ten models take that action in 65.8% to 86.5% of their valid replies.
+
+For those four models, Condition C's figure is what copying the expected points would give. The Discussion must say so before it compares Condition C with the large models.
+
 ## 28 November 2026
+
+### 74. H1 becomes one-sided, the adjusted p-value decides, invalid replies are scored, Figures 4 and 5 are redrawn
+
+On 28 November 2026 Joseph Catanzarite decided the following.
+
+- **H1 uses a one-sided non-inferiority test:** is the small model worse than the large model by less than 0.25 points per play? H1 asks whether a small model is good enough, so a small model better than a large one counts for it. The two one-sided tests of entry 55 also asked "better by less than 0.25?". No redraw of the 20 differences reached -0.25, so no p-value changes. The paper describes only the one-sided test.
+- **H2 keeps Lu Zhu's two-sided analysis in one Holm family of 40.** One-sided tests in a family of 4 per model would pass 31 improvements instead of 28: Llama 3.1 8B and Ministral 8B in Condition D, and Qwen3.5-9B with reasoning off in Condition B. The model-level answer, 9 of 10 models with a condition that improves them, is the same either way.
+- **The adjusted p-value alone gives each verdict, and the 95% range shows the uncertainty.** Under the bar of 0.05 a 95% range under 1.0 is no longer necessary for a pass. Qwen3.5-9B with reasoning off in Condition D gives up 0.83 (0.65 to 1.04) with p = 0.0499 before Holm.
+- **The reliability test is one family with a Holm count of 54,** because one claim rests on all 54 tests: the list of model+conditions that give up less than 1.0 point per play. The list answers H2's second question, whether decomposition lowers the smallest model that is good enough. "Holm count" names the number of tests in a family.
+- **"Decomposition" stays,** defined in his words: parts outside the language model compute numbers, or supply rules, that the prompt gives to the model.
+- **The reliability table,** with each figure's 95% range, goes in the Methodology for now. Joseph will propose to Lu that it become a subsection of the Results.
+
+[`equal_weights/score_equal_weights.py`](equal_weights/score_equal_weights.py) now computes H1's p-value as the share of redraws at or above +0.25, and [`results/equal_weights_scores.md`](results/equal_weights_scores.md) adds a check with the large models in Large Models Baseline 1. The verdicts are the same: Gemma 4 26B A4B matches both large models, at +0.10 against Claude Opus 5.5 and +0.01 against GPT-5.6 Sol, and the other nine match neither.
+
+**Invalid replies** ([`equal_weights/invalid_as_worst_check.py`](equal_weights/invalid_as_worst_check.py), [`results/invalid_as_worst_equal_weights.md`](results/invalid_as_worst_equal_weights.md)). The 54 model+conditions rest on 116,400 replies, and 577 of them (0.50%) are invalid: 344 empty and 233 malformed. The check scores each invalid reply as its play's worst action, and again as a random action, the mean over the play's actions.
+
+| Family | Pass, valid replies only | Pass, worst action | Pass, random action |
+|---|---|---|---|
+| Reliability test (54) | 26 | 25 | 25 |
+| H1 (20) | 2 | 2 | 2 |
+| H2 (40) | 30 | 31 | 30 |
+
+Qwen3.5-9B with reasoning on, in Condition B, passes the reliability test only from valid replies: 0.76 (adjusted p 0.031), against 0.88 (1.0) and 0.80 (0.164) with its 52 invalid replies scored. It also fails with game sampling. Under the worst-action score, its Condition B minus Condition A becomes beyond luck (adjusted p 0.0048), because Condition A holds 175 of its invalid replies. The check replaces [`results/invalid_as_worst.md`](results/invalid_as_worst.md), which rebuilt Table 4.
+
+**Figures 4 and 5** are redrawn from [`results/equal_weights_scores.csv`](results/equal_weights_scores.csv) by [`figures/make_figures_equal_weights.py`](figures/make_figures_equal_weights.py), with the paper's labels and the heuristic-rules program's line at 0.24. They still show Conditions A and B and both baselines. [`figures/make_figures_table4.py`](figures/make_figures_table4.py) now takes the printed words as a parameter, and its own two figures stay byte-identical. The results index is rebuilt as revision 16, and the figure catalog marks the Table 4 figures superseded.
 
 ### 73. The paper's design is settled: equal weights, play-by-play redraws, every order, bars of 0.05
 

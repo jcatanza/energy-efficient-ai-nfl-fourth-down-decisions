@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-28-2026-rev15"  # the UTC date, month first, and the revision
+REVISION = "11-29-2026-rev17"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "28 November 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "29 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -72,7 +72,8 @@ PAGES = {
         "holds": "The paper's own figures under the decisions of 25 and 27 November 2026 "
         "(equal weights, play-by-play redraws, 100,000 of them, every order for the small "
         "models, bars of 0.05): the reliability test over 54 model+conditions in one Holm "
-        "family, H1's 20 equivalence tests against both large models, and the benchmark rows.",
+        "family, H1's 20 non-inferiority tests against both large models with a check against "
+        "Large Models Baseline 1, and the benchmark rows.",
     },
     "order_test_large_scores.md": {
         "status": "Current",
@@ -91,6 +92,24 @@ PAGES = {
         "Zhu's file, her redraws repeated), the reliability test and H1: range widths and "
         "the verdicts that change.",
     },
+    "condition_c_copying.md": {
+        "status": "Current",
+        "plays": P300,
+        "section": f"{DISCUSSION}: Condition C",
+        "writer": "equal_weights/condition_c_copying.py",
+        "holds": "For each small model, the share of its valid replies that take the action with "
+        "the most expected points, in Condition B and in Condition C, beside its Condition C "
+        "figure and the figure of expected points alone.",
+    },
+    "invalid_as_worst_equal_weights.md": {
+        "status": "Current",
+        "plays": P300,
+        "section": f"{METHOD}: invalid replies",
+        "writer": "equal_weights/invalid_as_worst_check.py",
+        "holds": "The reliability test, H1 and H2 recomputed with each invalid reply scored as "
+        "its play's worst action, and again as a random action, beside the paper's figures from "
+        "valid replies, with each model+condition's share of valid replies.",
+    },
     "real_mix_scores.md": {
         "status": "Superseded by equal_weights_scores.md: Table 4 used the real 2026 mix, whole-game redraws "
         "and 10,000 redraws (study log entry 73)",
@@ -102,8 +121,8 @@ PAGES = {
         "one Holm count, with System H beside them for reference.",
     },
     "invalid_as_worst.md": {
-        "status": "Out of date: it rebuilds Table 4 of real_mix_scores.md under the real 2026 "
-        "mix and is not yet redone with equal weights (study log entry 73)",
+        "status": "Superseded by invalid_as_worst_equal_weights.md: it rebuilds Table 4 of "
+        "real_mix_scores.md under the real 2026 mix (study log entry 74)",
         "plays": P300,
         "section": f"{METHOD}: invalid replies; {RESULTS}: Table 4",
         "writer": "real_mix/invalid_as_worst.py",
@@ -481,6 +500,8 @@ PAGES = {
 
 # The paper section each figure of the figure reference serves.
 FIGURE_SECTIONS = {
+    "checkpoint7/nfl-fourth-down/figures/fig4_size_equal_weights.png": f"{RESULTS}: H2 and H3",
+    "checkpoint7/nfl-fourth-down/figures/fig5_cost_equal_weights.png": f"{RESULTS}: H3",
     "checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png": f"{RESULTS}: H3",
     "checkpoint7/nfl-fourth-down/figures/fig5_cost_table4.png": f"{RESULTS}: H3",
     # Lu Zhu's figures since 21 November 2026 (commit 6781b17).

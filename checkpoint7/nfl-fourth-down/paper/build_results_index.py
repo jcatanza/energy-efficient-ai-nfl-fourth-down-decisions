@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-28-2026-rev16"  # the UTC date, month first, and the revision
+REVISION = "11-29-2026-rev17"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "28 November 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "29 November 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -91,6 +91,15 @@ PAGES = {
         "holds": "Game sampling against play-by-play sampling for H2's 40 comparisons (Lu "
         "Zhu's file, her redraws repeated), the reliability test and H1: range widths and "
         "the verdicts that change.",
+    },
+    "condition_c_copying.md": {
+        "status": "Current",
+        "plays": P300,
+        "section": f"{DISCUSSION}: Condition C",
+        "writer": "equal_weights/condition_c_copying.py",
+        "holds": "For each small model, the share of its valid replies that take the action with "
+        "the most expected points, in Condition B and in Condition C, beside its Condition C "
+        "figure and the figure of expected points alone.",
     },
     "invalid_as_worst_equal_weights.md": {
         "status": "Current",

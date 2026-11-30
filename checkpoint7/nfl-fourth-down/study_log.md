@@ -53,6 +53,18 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **System H:** the program that follows the six heuristic rules of [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54), and since 22 November its row in Table 4 has no test (entry 64). Earlier entries, the file and function names and some results pages call its heuristic rules "rules" or "heuristics". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
 
+## 29 November 2026
+
+### 75. In Condition C, most small models copy the expected points
+
+On 28 November 2026 Joseph Catanzarite decided that this finding goes in the paper, and on 29 November he asked for a repo script for it. [`equal_weights/condition_c_copying.py`](equal_weights/condition_c_copying.py) writes [`results/condition_c_copying.md`](results/condition_c_copying.md). For each small model it counts the share of valid replies that take the action with the most expected points, over every designed order of the actions, in Condition B and in Condition C.
+
+- Four models take that action in 99.4% to 99.9% of their valid replies in Condition C: Qwen3.5-9B with reasoning on, Granite 4.2 8B, gpt-oss-20b and Nemotron 3 Nano 30B A3B. Each gives up 0.30 or 0.31 points per play; expected points alone gives up 0.30.
+- Gemma 4 26B A4B takes it in 97.9% of its valid replies and gives up 0.15, half as much as expected points alone.
+- In Condition B, whose prompt has no expected points, the ten models take that action in 65.8% to 86.5% of their valid replies.
+
+For those four models, Condition C's figure is what copying the expected points would give. The Discussion must say so before it compares Condition C with the large models.
+
 ## 28 November 2026
 
 ### 74. H1 becomes one-sided, the adjusted p-value decides, invalid replies are scored, Figures 4 and 5 are redrawn

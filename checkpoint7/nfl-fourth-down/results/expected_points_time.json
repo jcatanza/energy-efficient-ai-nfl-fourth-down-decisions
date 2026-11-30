@@ -1,0 +1,46 @@
+{
+  "run_utc": "2026-11-30T07:23:48+00:00",
+  "machine": {
+    "system": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "logical_cores": 20,
+    "processor": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "memory_gb": 11.7
+  },
+  "xgboost": "2.1.4",
+  "plays": 300,
+  "expected_points_checked": 752,
+  "largest_difference_points": 8.940696716308594e-08,
+  "load_seconds": 3.265262357017491,
+  "call_seconds": [
+    3.776732256053947,
+    3.611583760008216,
+    3.970871875004377
+  ],
+  "full_program_seconds": 9.263890157046262,
+  "nfl4th": {
+    "as it comes": {
+      "plays": 300,
+      "load_seconds": 1.409,
+      "call_seconds": [
+        3.788,
+        3.648,
+        4.413,
+        3.351
+      ],
+      "r_version": "R version 4.3.3 (2024-02-29)",
+      "nfl4th_version": "1.0.7"
+    },
+    "one thread": {
+      "plays": 300,
+      "load_seconds": 1.169,
+      "call_seconds": [
+        7.377,
+        5.115,
+        3.062,
+        5.214
+      ],
+      "r_version": "R version 4.3.3 (2024-02-29)",
+      "nfl4th_version": "1.0.7"
+    }
+  }
+}

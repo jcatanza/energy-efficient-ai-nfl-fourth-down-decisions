@@ -5,6 +5,8 @@
 # A test that needs a missing package skips itself, so a run without one can look clean while
 # dozens of tests never run. tests/test_requirements.py fails instead, and names each package
 # of this file that is not installed.
+# Pinned: the committed energy estimates depend on this version's formula and model list.
+ecologits==0.12.0
 markdown
 nbformat
 numpy

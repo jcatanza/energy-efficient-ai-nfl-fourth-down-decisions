@@ -1,0 +1,16 @@
+{
+  "run_set": "extra plays, Conditions A to C",
+  "gpu": "NVIDIA L4",
+  "runtime_start_utc": "2026-11-30T12:56:01+00:00",
+  "first_step_1_utc": "2026-11-30T12:58:29+00:00",
+  "minutes_from_runtime_start_to_step_1": 2.5,
+  "runtime_end_utc": "2026-11-30T13:27:48+00:00",
+  "hours": 0.5298,
+  "units_per_hour_typed": 2.33,
+  "units": 1.235,
+  "cost_usd": 0.123,
+  "unit_price_usd": 0.1,
+  "balance_before_typed": 602.48,
+  "balance_after_expected": 601.25,
+  "every_part_complete": true
+}

@@ -149,8 +149,12 @@ class CommittedFilesTest(unittest.TestCase):
     """The committed run files, key files and the CSV built from them."""
 
     def test_every_record_file_is_read_or_named_as_left_out(self):
+        # results/extra/ holds the runs on the extra plays (study log entry 79), which these
+        # lists do not cover: test_nfl_plays449.py checks its files.
         found = {
-            p.relative_to(ar.RESULTS).as_posix() for p in ar.RESULTS.rglob("*.jsonl")
+            p.relative_to(ar.RESULTS).as_posix()
+            for p in ar.RESULTS.rglob("*.jsonl")
+            if p.relative_to(ar.RESULTS).parts[0] != "extra"
         }
         named = (
             {f for f, _, _ in ar.RUNS}

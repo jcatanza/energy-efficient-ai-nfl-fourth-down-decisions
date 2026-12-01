@@ -15,6 +15,9 @@ used in the main figures, so one method covers all twelve; a second table shows 
 
     uv run --no-project --with-requirements ../../tests/requirements.txt \\
         python energy/estimate_energy.py
+    ... python energy/estimate_energy.py --plays 449    # all 449 (study log entry 80)
+
+With --plays 449 it writes results/energy_estimates_449.md and its CSV file.
 """
 
 import csv
@@ -94,8 +97,45 @@ SESSIONS = (
 # ---------------------------------------------------------------- the replies
 
 
-def raw_sources():
+# The Colab sessions on the 149 extra plays (--plays 449), whose files lie in results/extra/colab/.
+EXTRA_SESSIONS = tuple(
+    {
+        "label": label,
+        "card": card,
+        "monitor": f"extra/colab/monitor_{name}.csv",
+        "replies": f"extra/colab/{replies}",
+        "since": None,
+    }
+    for label, card, name, replies in (
+        (
+            "Qwen 2.5 7B, Conditions A to C, extra plays",
+            "L4",
+            "extra_abc",
+            "trial_extra_abc_*_qwen_colab.jsonl",
+        ),
+        (
+            "Qwen 2.5 7B, Conditions D and E, extra plays",
+            "A100",
+            "extra_de",
+            "trial_extra_de_*_qwen_colab.jsonl",
+        ),
+        (
+            "Qwen3.5-9B reasoning on, Conditions D and E, extra plays",
+            "A100",
+            "qwen35_reasoning_extra_de",
+            "trial_extra_de_*_qwen35_reasoning_colab.jsonl",
+        ),
+    )
+)
+
+
+def raw_sources(plays=300, extra=None):
     """{condition: {order: raw records}} from the files the equal-weights scorer reads."""
+    if plays == 449:
+        import plays449
+
+        rows, _ = plays449.load_raw(extra or plays449.EXTRA)
+        return plays449.add_new(raw_sources(), rows)
 
     def load(names):
         return [
@@ -141,11 +181,11 @@ def cells(sources, n_actions):
     return out
 
 
-def paper_replies():
+def paper_replies(plays=300, extra=None):
     """The 54 cells of raw replies, checked against the replies the scorer reads: the same plays
     with the same outcomes, cell by cell."""
-    _, info, scored = ew.load_sources()
-    raw = cells(raw_sources(), info[0])
+    _, info, scored = ew.load(plays, extra)
+    raw = cells(raw_sources(plays, extra), info[0])
     expected = cells(scored, info[0])
     for cell, rows in expected.items():
         want = Counter((r["case_id"], r["outcome"]) for r in rows)
@@ -381,6 +421,13 @@ def session_replies(session):
     covered = {
         n for files in (*gnl.FILES.values(), *heur.FILES.values()) for n in files
     }
+    if session in EXTRA_SESSIONS:
+        import plays449
+
+        covered = {
+            f"extra/{path.relative_to(plays449.EXTRA).as_posix()}"
+            for path, *_ in plays449.planned_files()
+        }
     strays = [p for p in paths if p.relative_to(RESULTS).as_posix() not in covered]
     if not paths or strays:
         raise ValueError(
@@ -398,9 +445,9 @@ def session_replies(session):
     return paths, rows, start
 
 
-def measured_rows():
+def measured_rows(plays=300):
     out = []
-    for session in SESSIONS:
+    for session in SESSIONS + (EXTRA_SESSIONS if plays == 449 else ()):
         paths, rows, start = session_replies(session)
         figures = colab.figures(RESULTS / session["monitor"], paths, since=start)
         # A monitor that does not cover the calls gives no energy figures at all.
@@ -455,8 +502,27 @@ PAPER_WORDING = (
 )
 
 
-def results():
-    raw = paper_replies()
+def paper_wording(plays):
+    """The approved wording, which was written for the replies on the 300 plays. The run on all
+    449 replaces gpt-oss-20b's DekaLLM replies, so its wording waits for a new approval."""
+    if plays == 300:
+        return [
+            "## Wording for the paper (approved 30 November 2026 UTC)",
+            "",
+            PAPER_WORDING,
+            "",
+        ]
+    return [
+        "## Wording for the paper",
+        "",
+        "Not yet approved for the 449 plays. Check each host below before reusing the wording "
+        "approved for the 300 plays.",
+        "",
+    ]
+
+
+def results(plays=300):
+    raw = paper_replies(plays)
     replies = [r for rows in raw.values() for r in rows]
     excesses = [(r.get("reasoning_tokens") or 0) - r["output_tokens"] for r in replies]
     resent = resent_replies(replies)
@@ -465,7 +531,8 @@ def results():
         "raw": raw,
         "rows": estimate_rows(raw),
         "speed": speed_rows(raw),
-        "measured": measured_rows(),
+        "measured": measured_rows(plays),
+        "plays": plays,
         "replies": len(replies),
         "retried": sum(retried),
         "resent_only": sum(
@@ -520,10 +587,7 @@ def page(result):
         f"{result['output_tokens']:,} output tokens. The estimate uses the output tokens as "
         "reported.",
         "",
-        "## Wording for the paper (approved 30 November 2026 UTC)",
-        "",
-        PAPER_WORDING,
-        "",
+        *paper_wording(result.get("plays", 300)),
         "Where OpenRouter's public list placed each host on 30 November 2026, saved in "
         f"[{HOSTS.name}]({HOSTS.name}). A headquarters does not show where a call ran.",
         "",
@@ -702,9 +766,11 @@ def write(result, md=OUT_MD, csv_path=OUT_CSV):
             )
 
 
-def main():
-    write(results())
-    print(f"wrote {OUT_MD}\nwrote {OUT_CSV}")
+def main(argv=None):
+    plays = ew.plays_option(__doc__.split("\n")[0], argv)
+    md, csv_path = ew.results_path(OUT_MD, plays), ew.results_path(OUT_CSV, plays)
+    write(results(plays), md, csv_path)
+    print(f"wrote {md}\nwrote {csv_path}")
 
 
 if __name__ == "__main__":

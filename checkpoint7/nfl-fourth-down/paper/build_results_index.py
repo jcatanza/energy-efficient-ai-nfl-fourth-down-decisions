@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "11-30-2026-rev18"  # the UTC date, month first, and the revision
+REVISION = "12-01-2026-rev19"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "30 November 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "1 December 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -58,12 +58,55 @@ APPENDICES = "Appendices"
 NOT_CITED = "None: cite the newer page"
 
 P300 = "300: the 200 test plays and the 100 between plays"
+P449 = "449: the 300 earlier plays and the 149 extra plays"
 P200 = "200 test plays"
 P50 = "50 plays of the first trial"
 
 # One entry per results page: status, plays, paper section, the script that writes it, and what
 # it holds. "Superseded by X" names the page to cite instead. Current pages come first.
 PAGES = {
+    "equal_weights_scores_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{RESULTS}: the reliability test, H1 and the benchmark rows",
+        "writer": "equal_weights/score_equal_weights.py",
+        "holds": "The figures of equal_weights_scores.md on all 449 plays (study log entry 80): the reliability test over 54 model+conditions, H1's 20 non-inferiority tests with the check against Large Models Baseline 1, and the benchmark rows.",
+    },
+    "order_test_large_scores_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{METHOD}: the order of the actions",
+        "writer": "equal_weights/score_order_test.py",
+        "holds": "The order test of the large models on all 449 plays (study log entry 80).",
+    },
+    "game_sampling_check_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{METHOD}: sampling",
+        "writer": "equal_weights/game_sampling_check.py",
+        "holds": "Each family of statistical tests on all 449 plays redone with whole games redrawn (study log entry 80).",
+    },
+    "condition_c_copying_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{DISCUSSION}: Condition C",
+        "writer": "equal_weights/condition_c_copying.py",
+        "holds": "On all 449 plays, the share of each small model's valid replies that take the action with the most expected points, in Condition B and in Condition C (study log entry 80).",
+    },
+    "energy_estimates_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{RESULTS}: computational efficiency (energy)",
+        "writer": "energy/estimate_energy.py",
+        "holds": "Estimated energy and carbon of the replies behind the 54 model+conditions on all 449 plays, with the measured Colab sessions (study log entry 80).",
+    },
+    "invalid_as_worst_equal_weights_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{METHOD}: invalid replies",
+        "writer": "equal_weights/invalid_as_worst_check.py",
+        "holds": "The three families on all 449 plays with each invalid reply scored as the worst and as a random action (study log entry 80).",
+    },
     "equal_weights_scores.md": {
         "status": "Current",
         "plays": P300,
@@ -538,6 +581,19 @@ FIGURE_SECTIONS = {
     **{
         f"checkpoint8/test-results-and-graphs/position_bias/position_bias_orders_{t}_{n}.png": APPENDICES
         for t in "ABCF"  # the files' letters for systems B, C, G and D
+        for n in (2, 3)
+    },
+    # Lu Zhu's figures redrawn on all 449 plays (study log entry 80).
+    "checkpoint8/test-results-and-graphs/plays_449/model_improvement_A_reference.png": (
+        f"{RESULTS}: H2, system G and the heuristic-rules trials"
+    ),
+    **{
+        f"checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_{n}_options.png": f"{DISCUSSION}: the order effect"
+        for n in (2, 3)
+    },
+    **{
+        f"checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_{t}_{n}.png": APPENDICES
+        for t in "ABCF"
         for n in (2, 3)
     },
     "checkpoint7/nfl-fourth-down/figures/fig4_size_200.png": NOT_CITED,

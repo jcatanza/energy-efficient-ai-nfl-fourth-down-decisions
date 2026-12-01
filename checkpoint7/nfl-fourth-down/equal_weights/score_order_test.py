@@ -17,7 +17,10 @@ model+baseline when its adjusted p-value is under 0.05.
 The design set 0.025 for each side; on 27 November every family's bar became 0.05 (study log
 entry 73). The page gives the verdict at 0.05 and says whether it holds at 0.025.
 
-    python equal_weights/score_order_test.py
+With --plays 449 it adds the 149 extra plays: their usual-order replies and their 596 new-order
+calls in results/extra/order_test/ (study log entry 80).
+
+    python equal_weights/score_order_test.py [--plays 449]
 """
 
 import sys
@@ -42,11 +45,18 @@ FILES = [
 OUT_MD = srm.RESULTS / "order_test_large_scores.md"
 
 
-def scores(n=ew.N_REDRAWS):
-    key, info = srm.load_info()
+def scores(n=ew.N_REDRAWS, plays=300, extra=None):
+    """The rows of the page, for the 300 earlier plays or for all 449."""
+    key, info, sources = ew.load(plays, extra)
     kinds_of = info[1]
-    usual_rows = srm.load_orders(key)[2]["usual"]
+    usual_rows = [
+        r for cond, _ in BASELINES for r in sources[cond]["usual"] if r["condition"] == cond
+    ]
     new_rows = srm.load_files(FILES, key)
+    if plays == 449:
+        import plays449
+
+        new_rows += plays449.load_order_test(key, extra or plays449.EXTRA)
     outcomes = Counter(r["outcome"] for r in new_rows)
     rows = []
     for model in ew.LARGE_MODELS:
@@ -94,14 +104,17 @@ def scores(n=ew.N_REDRAWS):
     return rows, len(new_rows), outcomes
 
 
-def page(rows, n_records, outcomes):
+def page(rows, n_records, outcomes, plays=300):
+    scores_page = ew.results_path(ew.OUT_MD, plays).name
     holds = all(r["q"] < ALPHA for r in rows)
     strict = all(r["q"] < DESIGN_ALPHA for r in rows)
     out = [
         "# The order test of the large models",
         "",
-        "Written by `equal_weights/score_order_test.py` (study log entry 73); the method is in "
-        "its docstring and the design, fixed before any call, is `equal_weights/order_test_design.md`. "
+        "Written by `equal_weights/score_order_test.py` (study log entry "
+        f"{'73' if plays == 300 else '80'}); the method is in its docstring and the design"
+        + (", fixed before any call," if plays == 300 else "")
+        + " is `equal_weights/order_test_design.md`. "
         f"The new-order replies are {n_records:,} calls: "
         + ", ".join(f"{v:,} {k}" for k, v in sorted(outcomes.items()))
         + ". Each figure is the win probability given up per play, in percentage points, "
@@ -137,15 +150,17 @@ def page(rows, n_records, outcomes):
         "",
         "The test changes the order once per play, so it cannot show that no order at all "
         "matters. It supports the paper's use of the large models' usual-order replies against "
-        "the small models' replies over every order (H1 in results/equal_weights_scores.md).",
+        f"the small models' replies over every order (H1 in results/{scores_page}).",
     ]
     return "\n".join(out) + "\n"
 
 
-def main():
-    rows, n_records, outcomes = scores()
-    OUT_MD.write_text(page(rows, n_records, outcomes), encoding="utf-8")
-    print(f"wrote {OUT_MD.relative_to(ew.STUDY)}")
+def main(argv=None):
+    plays = ew.plays_option(__doc__.split("\n")[0], argv)
+    rows, n_records, outcomes = scores(plays=plays)
+    out = ew.results_path(OUT_MD, plays)
+    out.write_text(page(rows, n_records, outcomes, plays), encoding="utf-8")
+    print(f"wrote {out.relative_to(ew.STUDY)}")
 
 
 if __name__ == "__main__":

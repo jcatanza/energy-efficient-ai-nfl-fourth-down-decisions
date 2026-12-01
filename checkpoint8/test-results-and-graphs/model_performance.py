@@ -1,9 +1,12 @@
 """Build a compact, one-row-per-call plotting dataset from the full export."""
 
+import argparse
 import csv
 import json
 from collections import Counter
 from pathlib import Path
+
+from scenario_labels import add_plays_option, results_folder
 
 HERE = Path(__file__).resolve().parent
 ROOT = next(p for p in HERE.parents if (p / "checkpoint7/nfl-fourth-down").is_dir())
@@ -66,11 +69,13 @@ def action_order(filename):
     return "usual"
 
 
-def build():
+def build(plays=300):
+    folder = results_folder(HERE, plays)
+    source_path, output_path = folder / SOURCE.name, folder / OUTPUT.name
     facts = json.loads((ROOT / "checkpoint7/nfl-fourth-down/models/model_facts.json").read_text())["models"]
     n = failed = 0
     scenarios = Counter()
-    with SOURCE.open(encoding="utf-8-sig", newline="") as source, OUTPUT.open("w", encoding="utf-8-sig", newline="") as output:
+    with source_path.open(encoding="utf-8-sig", newline="") as source, output_path.open("w", encoding="utf-8-sig", newline="") as output:
         reader = csv.DictReader(source)
         assert set(KEEP) <= set(reader.fieldnames)
         writer = csv.DictWriter(output, fieldnames=list(KEEP.values()) + EXTRA)
@@ -109,13 +114,14 @@ def build():
             n += 1
             failed += is_failed
             scenarios[raw["system"]] += 1
-    with OUTPUT.open(encoding="utf-8-sig", newline="") as handle:
+    with output_path.open(encoding="utf-8-sig", newline="") as handle:
         check = csv.DictReader(handle)
         assert not any("rationale" in key or "prompt" in key or "raw_output" in key or "reasoning_text" in key for key in check.fieldnames)
         assert sum(1 for _ in check) == n
-    print(json.dumps({"file": str(OUTPUT), "rows": n, "columns": len(KEEP) + len(EXTRA),
-                      "failed_calls": failed, "scenarios": dict(scenarios), "bytes": OUTPUT.stat().st_size}, indent=2))
+    print(json.dumps({"file": str(output_path), "rows": n, "columns": len(KEEP) + len(EXTRA),
+                      "failed_calls": failed, "scenarios": dict(scenarios), "bytes": output_path.stat().st_size}, indent=2))
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    build(add_plays_option(parser).parse_args().plays)

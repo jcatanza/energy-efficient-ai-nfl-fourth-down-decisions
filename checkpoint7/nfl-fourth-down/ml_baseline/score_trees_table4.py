@@ -29,6 +29,10 @@ they join no Holm count, as System H no longer does (study log entry 64), and Ta
 34 model+systems stays as it is. The table says whether
 each 95% range lies wholly under the critical value of 1.0 point, and gives no p-value.
 
+With --extra it writes only results/trees_extra_choices.csv: the same trees' choices on the 149
+extra plays of cases_extra/ (study log entry 80), after they repeat all 600 choices of
+results/trees_table4_choices.csv.
+
     export NFL_DATA=~/data/thea-nfl
     uvx --with scikit-learn==1.9.1 --with numpy==2.5.4 --with pandas==3.1.1 \\
         --with pyarrow==26.0.1 --with pyreadr==0.5.9 python -I ml_baseline/score_trees_table4.py
@@ -43,6 +47,7 @@ check above would then stop the run. It makes no call over the network. It write
     results/trees_table4_choices.csv    each tree's choice on each of the 300 plays
 """
 
+import argparse
 import csv
 import math
 import os
@@ -59,9 +64,14 @@ import ml_baseline as ml  # noqa: E402
 import score_real_mix as rm  # noqa: E402
 import table_csvs  # noqa: E402
 
+sc, st = rm.sc, rm.st
+
 KIND = "trees"
 OUT_MD = STUDY / "results" / "trees_table4.md"
 OUT_CSV = STUDY / "results" / "trees_table4_choices.csv"
+# The 149 extra plays (study log entry 80): --extra writes the trees' choices on them.
+KEY_EXTRA = STUDY / "cases_extra" / "key.json"
+OUT_EXTRA = STUDY / "results" / "trees_extra_choices.csv"
 TABLE4_CSV = (
     STUDY / "results" / "tables" / "score_real_mix_the_reliability_test_that_counts.csv"
 )
@@ -345,7 +355,51 @@ def write_choices(chosen, plays, info, path=OUT_CSV):
                 )
 
 
-def main():
+def earlier_misses(chosen, plays, path=OUT_CSV):
+    """The (system, case_id) pairs of the 300 earlier plays whose choice differs from the one in
+    results/trees_table4_choices.csv, or has none there."""
+    with open(path, encoding="utf-8") as fh:
+        committed = {(r["system"], r["case_id"]): r["chosen"] for r in csv.DictReader(fh)}
+    ran = {
+        (system, p["id"]): c
+        for system, (_, choices) in chosen.items()
+        for c, p in zip(choices, plays)
+    }
+    return sorted(k for k in set(ran) | set(committed) if ran.get(k) != committed.get(k))
+
+
+def extra_run(train, plays):
+    """Let the same trees choose on the extra plays, after they repeat all 600 earlier choices."""
+    extra = ml.load_test(KEY_EXTRA)
+    chosen = fit_and_choose(train, plays + extra)
+    split = len(plays)
+    earlier = {s: (p, c[:split]) for s, (p, c) in chosen.items()}
+    misses = earlier_misses(earlier, plays)
+    if misses:
+        sys.exit(
+            f"The trees' choices differ from results/trees_table4_choices.csv on {len(misses)} "
+            f"earlier plays, so nothing was written. First ten: {misses[:10]}"
+        )
+    key = st.load_key(KEY_EXTRA)
+    info = (
+        {c: len(k["deficit"]) for c, k in key.items()},
+        {c: k["kind"] for c, k in key.items()},
+        sc.games_of(KEY_EXTRA),
+    )
+    write_choices(
+        {s: (p, c[split:]) for s, (p, c) in chosen.items()}, extra, info, OUT_EXTRA
+    )
+    print(f"wrote {OUT_EXTRA}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument(
+        "--extra",
+        action="store_true",
+        help="only write the trees' choices on the 149 extra plays",
+    )
+    args = ap.parse_args(argv)
     if "NFL_DATA" not in os.environ:
         sys.exit(
             "Set NFL_DATA to the data folder first, for example: export NFL_DATA=~/data/thea-nfl"
@@ -353,6 +407,9 @@ def main():
     train, _ = ml.load_train(os.environ["NFL_DATA"])
     test, between = load_plays()
     plays = test + between
+    if args.extra:
+        extra_run(train, plays)
+        return
     chosen = fit_and_choose(train, plays)
     misses = reproduction_misses(chosen, plays, committed_choices())
     if misses:

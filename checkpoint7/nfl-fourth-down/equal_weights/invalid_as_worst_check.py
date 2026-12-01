@@ -34,7 +34,9 @@ check, not a bound.
 
     python equal_weights/invalid_as_worst_check.py
 
-It writes results/invalid_as_worst_equal_weights.md.
+It writes results/invalid_as_worst_equal_weights.md. With --plays 449 it takes all 449 plays and
+Lu's files in plays_449/, and writes results/invalid_as_worst_equal_weights_449.md (study log
+entry 80).
 """
 
 import sys
@@ -133,13 +135,13 @@ def outcomes_behind(sources, n_actions):
 # ---------------------------------------------------------------- H2 with Lu's method
 
 
-def h2_rows(values, info, n=ew.N_REDRAWS):
+def h2_rows(values, info, n=ew.N_REDRAWS, plays=300):
     """Lu's 40 comparisons from the given per-play values, drawn as Lu draws them.
 
     Each stratum lists its plays in the row order of Lu's differences_analysis.csv, so that,
     from the valid replies, her seeds give back her published p-values."""
     kinds_of = info[1]
-    lu = pd.read_csv(gs.LU_PLAYS, encoding="utf-8-sig")
+    lu = pd.read_csv(gs.lu_files(plays)[0], encoding="utf-8-sig")
     rows = []
     for model in ew.small_models():
         frame = lu[lu["model_id"] == model]
@@ -173,9 +175,9 @@ def h2_rows(values, info, n=ew.N_REDRAWS):
     return rows
 
 
-def lu_gap(rows):
+def lu_gap(rows, plays=300):
     """The largest gap between these p-values and Lu's published ones."""
-    pub = pd.read_csv(gs.LU_RESULTS, encoding="utf-8-sig", dtype={"bootstrap_seed": str})
+    pub = pd.read_csv(gs.lu_files(plays)[1], encoding="utf-8-sig", dtype={"bootstrap_seed": str})
     published = {
         (m, c): float(p) for m, c, p in zip(pub["model_id"], pub["comparison"], pub["p_value_bootstrap"])
     }
@@ -234,7 +236,8 @@ def page(s):
     out = [
         "# Invalid replies scored as the worst action, under the paper's design",
         "",
-        "Written by `equal_weights/invalid_as_worst_check.py` (study log entry 74); the method is "
+        "Written by `equal_weights/invalid_as_worst_check.py` (study log entry "
+        f"{'74' if s['plays'] == 300 else '80'}); the method is "
         "in its docstring. Each figure is the win probability given up per play, in percentage "
         "points, with equal weights for close, between and clear plays and every order for the "
         f"small models. Each family uses {s['n']:,} play-by-play redraws and a bar of 0.05 after "
@@ -313,14 +316,14 @@ def page(s):
     return "\n".join(out) + "\n"
 
 
-def scores(n=ew.N_REDRAWS):
-    key, info, sources = ew.load_sources()
+def scores(n=ew.N_REDRAWS, plays=300, extra=None):
+    key, info, sources = ew.load(plays, extra)
     values = {"valid": ew.all_values(sources, info)}
     for rule in RULES:
         values[rule] = ew.all_values(rescored_sources(sources, key, rule), info)
     rel = {v: ew.reliability_rows(values[v], info, n) for v in VERSIONS}
     h1 = {v: ew.h1_rows(values[v], info, n) for v in VERSIONS}
-    h2 = {v: h2_rows(values[v], info, n) for v in VERSIONS}
+    h2 = {v: h2_rows(values[v], info, n, plays) for v in VERSIONS}
     for v in VERSIONS:
         for r in rel[v]:
             r["name"] = f"{sc.NAMES[r['model']]}, {ew.label_of(r['model'], r['cond'])}"
@@ -332,14 +335,17 @@ def scores(n=ew.N_REDRAWS):
         h2=aligned(h2, lambda r: (r["model"], r["comparison"])),
         outcomes=outcomes_behind(sources, info[0]),
         matches={rule: ew.h1_matches(h1[rule]) for rule in RULES},
-        gap=lu_gap(h2["valid"]),
+        gap=lu_gap(h2["valid"], plays),
         n=n,
+        plays=plays,
     )
 
 
-def main():
-    OUT_MD.write_text(page(scores()), encoding="utf-8")
-    print(f"wrote {OUT_MD.relative_to(ew.STUDY)}")
+def main(argv=None):
+    plays = ew.plays_option(__doc__.split("\n")[0], argv)
+    out = ew.results_path(OUT_MD, plays)
+    out.write_text(page(scores(plays=plays)), encoding="utf-8")
+    print(f"wrote {out.relative_to(ew.STUDY)}")
 
 
 if __name__ == "__main__":

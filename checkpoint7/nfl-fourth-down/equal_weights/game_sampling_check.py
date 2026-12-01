@@ -18,6 +18,9 @@ play-by-play range's width, and every test whose verdict at Holm's 0.05 bar chan
 games that leaves a kind with no play is dropped and counted.
 
     python equal_weights/game_sampling_check.py
+    python equal_weights/game_sampling_check.py --plays 449    # all 449 (study log entry 80)
+
+With --plays 449 it reads Lu's files in plays_449/ and writes results/game_sampling_check_449.md.
 """
 
 import hashlib
@@ -77,9 +80,18 @@ def basic_range(samples, observed):
     return float(2 * observed - hi), float(2 * observed - lo)
 
 
-def h2_rows(n=ew.N_REDRAWS):
-    data = pd.read_csv(LU_PLAYS, encoding="utf-8-sig")
-    published = pd.read_csv(LU_RESULTS, encoding="utf-8-sig", dtype={"bootstrap_seed": str})
+def lu_files(plays=300):
+    """(Lu's per-play file, her results file): beside her programs for the 300 plays, in
+    plays_449/ for all 449."""
+    if plays == 300:
+        return LU_PLAYS, LU_RESULTS
+    return tuple(LU / "plays_449" / path.name for path in (LU_PLAYS, LU_RESULTS))
+
+
+def h2_rows(n=ew.N_REDRAWS, plays=300):
+    plays_file, results_file = lu_files(plays)
+    data = pd.read_csv(plays_file, encoding="utf-8-sig")
+    published = pd.read_csv(results_file, encoding="utf-8-sig", dtype={"bootstrap_seed": str})
     rows = []
     for (model_id, model_label), model in data.groupby(["model_id", "model_label"], sort=True):
         for comparison in LU_LEGACY:
@@ -206,11 +218,12 @@ def reproduction(rows):
     return p_gap, range_gap, holm_gap
 
 
-def scores(n=ew.N_REDRAWS):
-    h2 = h2_rows(n)
-    _, info, sources = ew.load_sources()
+def scores(n=ew.N_REDRAWS, plays=300, extra=None):
+    h2 = h2_rows(n, plays)
+    _, info, sources = ew.load(plays, extra)
     rel, h1 = our_rows(ew.all_values(sources, info), info, n)
-    return dict(h2=h2, reliability=rel, h1=h1, n=n)
+    games = len(set(info[2].values()))
+    return dict(h2=h2, reliability=rel, h1=h1, n=n, plays=plays, games=games)
 
 
 def page(result):
@@ -225,10 +238,11 @@ def page(result):
     out = [
         "# Game sampling against play-by-play sampling",
         "",
-        "Written by `equal_weights/game_sampling_check.py` (study log entry 73); the method is "
+        "Written by `equal_weights/game_sampling_check.py` (study log entry "
+        f"{'73' if result['plays'] == 300 else '80'}); the method is "
         f"in its docstring. Both samplings use {result['n']:,} redraws and equal weights for "
-        "close, between and clear plays; every family's bar is 0.05 after Holm. The 300 plays "
-        "come from 106 games.",
+        f"close, between and clear plays; every family's bar is 0.05 after Holm. The "
+        f"{result['plays']} plays come from {result['games']} games.",
         "",
         "Lu's play-by-play redraws, repeated: the largest gap from her published file is "
         f"{p_gap:.1e} in a p-value, {range_gap:.1e} in a range end and {holm_gap:.1e} in an "
@@ -255,10 +269,12 @@ def page(result):
     return "\n".join(out) + "\n"
 
 
-def main():
-    result = scores()
-    OUT_MD.write_text(page(result), encoding="utf-8")
-    print(f"wrote {OUT_MD.relative_to(ew.STUDY)}")
+def main(argv=None):
+    plays = ew.plays_option(__doc__.split("\n")[0], argv)
+    result = scores(plays=plays)
+    out = ew.results_path(OUT_MD, plays)
+    out.write_text(page(result), encoding="utf-8")
+    print(f"wrote {out.relative_to(ew.STUDY)}")
 
 
 if __name__ == "__main__":

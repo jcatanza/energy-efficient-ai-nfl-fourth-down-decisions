@@ -1,0 +1,280 @@
+=== 2026-11-30T12:18:58Z trial_extra_usual_openai_gpt-oss-20b.jsonl
+2235 calls to send; per model: {'openai/gpt-oss-20b': 2235}
+  50/2235 done: {'ok': 50}
+  100/2235 done: {'ok': 100}
+  150/2235 done: {'ok': 150}
+  200/2235 done: {'ok': 200}
+  250/2235 done: {'ok': 250}
+  300/2235 done: {'ok': 300}
+  350/2235 done: {'ok': 350}
+  400/2235 done: {'ok': 400}
+  450/2235 done: {'ok': 450}
+  500/2235 done: {'ok': 500}
+  550/2235 done: {'ok': 549, 'not_json': 1}
+  600/2235 done: {'ok': 599, 'not_json': 1}
+  650/2235 done: {'ok': 649, 'not_json': 1}
+  700/2235 done: {'ok': 699, 'not_json': 1}
+  750/2235 done: {'ok': 749, 'not_json': 1}
+  800/2235 done: {'ok': 799, 'not_json': 1}
+  850/2235 done: {'ok': 849, 'not_json': 1}
+  900/2235 done: {'ok': 899, 'not_json': 1}
+  950/2235 done: {'ok': 949, 'not_json': 1}
+  1000/2235 done: {'ok': 999, 'not_json': 1}
+  1050/2235 done: {'ok': 1049, 'not_json': 1}
+  1100/2235 done: {'ok': 1099, 'not_json': 1}
+  1150/2235 done: {'ok': 1149, 'not_json': 1}
+  1200/2235 done: {'ok': 1199, 'not_json': 1}
+  1250/2235 done: {'ok': 1249, 'not_json': 1}
+  1300/2235 done: {'ok': 1298, 'not_json': 2}
+  1350/2235 done: {'ok': 1348, 'not_json': 2}
+  1400/2235 done: {'ok': 1398, 'not_json': 2}
+  1450/2235 done: {'ok': 1448, 'not_json': 2}
+  1500/2235 done: {'ok': 1498, 'not_json': 2}
+  1550/2235 done: {'ok': 1548, 'not_json': 2}
+  1600/2235 done: {'ok': 1598, 'not_json': 2}
+  1650/2235 done: {'ok': 1648, 'not_json': 2}
+  1700/2235 done: {'ok': 1698, 'not_json': 2}
+  1750/2235 done: {'ok': 1748, 'not_json': 2}
+  1800/2235 done: {'ok': 1798, 'not_json': 2}
+  1850/2235 done: {'ok': 1848, 'not_json': 2}
+  1900/2235 done: {'ok': 1898, 'not_json': 2}
+  1950/2235 done: {'ok': 1948, 'not_json': 2}
+  2000/2235 done: {'ok': 1998, 'not_json': 2}
+  2050/2235 done: {'ok': 2048, 'not_json': 2}
+  2100/2235 done: {'ok': 2098, 'not_json': 2}
+  2150/2235 done: {'ok': 2147, 'not_json': 3}
+  2200/2235 done: {'ok': 2197, 'not_json': 3}
+OpenRouter's times added to 2235 of 2235 records
+finished: {'ok': 2232, 'not_json': 3}
+=== 2026-11-30T12:46:53Z trial_extra_reversed_openai_gpt-oss-20b.jsonl
+750 calls to send; per model: {'openai/gpt-oss-20b': 750}
+  50/750 done: {'ok': 50}
+  100/750 done: {'ok': 100}
+  150/750 done: {'ok': 150}
+  200/750 done: {'ok': 200}
+  250/750 done: {'ok': 250}
+  300/750 done: {'ok': 300}
+  350/750 done: {'ok': 349, 'not_json': 1}
+  400/750 done: {'ok': 399, 'not_json': 1}
+  450/750 done: {'ok': 449, 'not_json': 1}
+  500/750 done: {'ok': 499, 'not_json': 1}
+  550/750 done: {'ok': 549, 'not_json': 1}
+  600/750 done: {'ok': 598, 'not_json': 2}
+  650/750 done: {'ok': 648, 'not_json': 2}
+  700/750 done: {'ok': 698, 'not_json': 2}
+  750/750 done: {'ok': 748, 'not_json': 2}
+OpenRouter's times added to 750 of 750 records
+finished: {'ok': 748, 'not_json': 2}
+=== 2026-11-30T12:55:01Z trial_extra_rotation2_openai_gpt-oss-20b.jsonl
+1485 calls to send; per model: {'openai/gpt-oss-20b': 1485}
+  50/1485 done: {'ok': 49, 'not_json': 1}
+  100/1485 done: {'ok': 99, 'not_json': 1}
+  150/1485 done: {'ok': 149, 'not_json': 1}
+  200/1485 done: {'ok': 199, 'not_json': 1}
+  250/1485 done: {'ok': 249, 'not_json': 1}
+  300/1485 done: {'ok': 299, 'not_json': 1}
+  350/1485 done: {'ok': 349, 'not_json': 1}
+  400/1485 done: {'ok': 399, 'not_json': 1}
+  450/1485 done: {'ok': 449, 'not_json': 1}
+  500/1485 done: {'ok': 499, 'not_json': 1}
+  550/1485 done: {'ok': 549, 'not_json': 1}
+  600/1485 done: {'ok': 598, 'not_json': 1, 'call_error': 1}
+  650/1485 done: {'ok': 648, 'not_json': 1, 'call_error': 1}
+  700/1485 done: {'ok': 698, 'not_json': 1, 'call_error': 1}
+  750/1485 done: {'ok': 748, 'not_json': 1, 'call_error': 1}
+  800/1485 done: {'ok': 798, 'not_json': 1, 'call_error': 1}
+  850/1485 done: {'ok': 848, 'not_json': 1, 'call_error': 1}
+  900/1485 done: {'ok': 898, 'not_json': 1, 'call_error': 1}
+  950/1485 done: {'ok': 948, 'not_json': 1, 'call_error': 1}
+  1000/1485 done: {'ok': 998, 'not_json': 1, 'call_error': 1}
+  1050/1485 done: {'ok': 1048, 'not_json': 1, 'call_error': 1}
+  1100/1485 done: {'ok': 1098, 'not_json': 1, 'call_error': 1}
+  1150/1485 done: {'ok': 1148, 'not_json': 1, 'call_error': 1}
+  1200/1485 done: {'ok': 1198, 'not_json': 1, 'call_error': 1}
+  1250/1485 done: {'ok': 1248, 'not_json': 1, 'call_error': 1}
+  1300/1485 done: {'ok': 1298, 'not_json': 1, 'call_error': 1}
+  1350/1485 done: {'ok': 1348, 'not_json': 1, 'call_error': 1}
+  1400/1485 done: {'ok': 1398, 'not_json': 1, 'call_error': 1}
+  1450/1485 done: {'ok': 1448, 'not_json': 1, 'call_error': 1}
+OpenRouter's times added to 1484 of 1484 records
+finished: {'ok': 1483, 'not_json': 1, 'call_error': 1}
+=== 2026-11-30T13:13:48Z trial_extra_rotation3_openai_gpt-oss-20b.jsonl
+1485 calls to send; per model: {'openai/gpt-oss-20b': 1485}
+  50/1485 done: {'ok': 50}
+  100/1485 done: {'ok': 99, 'not_json': 1}
+  150/1485 done: {'ok': 149, 'not_json': 1}
+  200/1485 done: {'ok': 199, 'not_json': 1}
+  250/1485 done: {'ok': 249, 'not_json': 1}
+  300/1485 done: {'ok': 299, 'not_json': 1}
+  350/1485 done: {'ok': 349, 'not_json': 1}
+  400/1485 done: {'ok': 399, 'not_json': 1}
+  450/1485 done: {'ok': 449, 'not_json': 1}
+  500/1485 done: {'ok': 499, 'not_json': 1}
+  550/1485 done: {'ok': 548, 'not_json': 2}
+  600/1485 done: {'ok': 598, 'not_json': 2}
+  650/1485 done: {'ok': 648, 'not_json': 2}
+  700/1485 done: {'ok': 698, 'not_json': 2}
+  750/1485 done: {'ok': 748, 'not_json': 2}
+  800/1485 done: {'ok': 798, 'not_json': 2}
+  850/1485 done: {'ok': 847, 'not_json': 3}
+  900/1485 done: {'ok': 897, 'not_json': 3}
+  950/1485 done: {'ok': 947, 'not_json': 3}
+  1000/1485 done: {'ok': 997, 'not_json': 3}
+  1050/1485 done: {'ok': 1047, 'not_json': 3}
+  1100/1485 done: {'ok': 1097, 'not_json': 3}
+  1150/1485 done: {'ok': 1147, 'not_json': 3}
+  1200/1485 done: {'ok': 1197, 'not_json': 3}
+  1250/1485 done: {'ok': 1247, 'not_json': 3}
+  1300/1485 done: {'ok': 1297, 'not_json': 3}
+  1350/1485 done: {'ok': 1347, 'not_json': 3}
+  1400/1485 done: {'ok': 1397, 'not_json': 3}
+  1450/1485 done: {'ok': 1447, 'not_json': 3}
+OpenRouter's times added to 1485 of 1485 records
+finished: {'ok': 1482, 'not_json': 3}
+=== 2026-11-30T13:30:50Z trial_heuristics_200_usual_openai_gpt-oss-20b.jsonl
+1200 calls to send; per model: {'openai/gpt-oss-20b': 1200}
+  50/1200 done: {'ok': 50}
+  100/1200 done: {'ok': 100}
+  150/1200 done: {'ok': 150}
+  200/1200 done: {'ok': 200}
+  250/1200 done: {'ok': 250}
+  300/1200 done: {'ok': 300}
+  350/1200 done: {'ok': 350}
+  400/1200 done: {'ok': 400}
+  450/1200 done: {'ok': 450}
+  500/1200 done: {'ok': 500}
+  550/1200 done: {'ok': 550}
+  600/1200 done: {'ok': 600}
+  650/1200 done: {'ok': 650}
+  700/1200 done: {'ok': 700}
+  750/1200 done: {'ok': 750}
+  800/1200 done: {'ok': 800}
+  850/1200 done: {'ok': 850}
+  900/1200 done: {'ok': 899, 'not_json': 1}
+  950/1200 done: {'ok': 949, 'not_json': 1}
+  1000/1200 done: {'ok': 999, 'not_json': 1}
+  1050/1200 done: {'ok': 1048, 'not_json': 2}
+  1100/1200 done: {'ok': 1098, 'not_json': 2}
+  1150/1200 done: {'ok': 1148, 'not_json': 2}
+  1200/1200 done: {'ok': 1198, 'not_json': 2}
+OpenRouter's times added to 1200 of 1200 records
+finished: {'ok': 1198, 'not_json': 2}
+=== 2026-11-30T13:44:29Z trial_heuristics_between_usual_openai_gpt-oss-20b.jsonl
+600 calls to send; per model: {'openai/gpt-oss-20b': 600}
+  50/600 done: {'ok': 50}
+  100/600 done: {'ok': 100}
+  150/600 done: {'ok': 150}
+  200/600 done: {'ok': 200}
+  250/600 done: {'ok': 250}
+  300/600 done: {'ok': 300}
+  350/600 done: {'ok': 350}
+  400/600 done: {'ok': 400}
+  450/600 done: {'ok': 450}
+  500/600 done: {'ok': 500}
+  550/600 done: {'ok': 550}
+  600/600 done: {'ok': 600}
+OpenRouter's times added to 600 of 600 records
+finished: {'ok': 600}
+=== 2026-11-30T13:52:23Z trial_heuristics_200_reversed_openai_gpt-oss-20b.jsonl
+588 calls to send; per model: {'openai/gpt-oss-20b': 588}
+  50/588 done: {'ok': 50}
+  100/588 done: {'ok': 100}
+  150/588 done: {'ok': 150}
+  200/588 done: {'ok': 200}
+  250/588 done: {'ok': 250}
+  300/588 done: {'ok': 300}
+  350/588 done: {'ok': 350}
+  400/588 done: {'ok': 400}
+  450/588 done: {'ok': 450}
+  500/588 done: {'ok': 500}
+  550/588 done: {'ok': 549, 'not_json': 1}
+OpenRouter's times added to 588 of 588 records
+finished: {'ok': 587, 'not_json': 1}
+=== 2026-11-30T13:59:11Z trial_heuristics_200_rotation2_openai_gpt-oss-20b.jsonl
+612 calls to send; per model: {'openai/gpt-oss-20b': 612}
+  50/612 done: {'ok': 50}
+  100/612 done: {'ok': 100}
+  150/612 done: {'ok': 150}
+  200/612 done: {'ok': 200}
+  250/612 done: {'ok': 250}
+  300/612 done: {'ok': 300}
+  350/612 done: {'ok': 350}
+  400/612 done: {'ok': 399, 'not_json': 1}
+  450/612 done: {'ok': 449, 'not_json': 1}
+  500/612 done: {'ok': 499, 'not_json': 1}
+  550/612 done: {'ok': 549, 'not_json': 1}
+  600/612 done: {'ok': 599, 'not_json': 1}
+OpenRouter's times added to 612 of 612 records
+finished: {'ok': 611, 'not_json': 1}
+=== 2026-11-30T14:06:56Z trial_heuristics_200_rotation3_openai_gpt-oss-20b.jsonl
+612 calls to send; per model: {'openai/gpt-oss-20b': 612}
+  50/612 done: {'ok': 50}
+  100/612 done: {'ok': 99, 'not_json': 1}
+  150/612 done: {'ok': 149, 'not_json': 1}
+  200/612 done: {'ok': 199, 'not_json': 1}
+  250/612 done: {'ok': 248, 'not_json': 2}
+  300/612 done: {'ok': 298, 'not_json': 2}
+  350/612 done: {'ok': 348, 'not_json': 2}
+  400/612 done: {'ok': 398, 'not_json': 2}
+  450/612 done: {'ok': 448, 'not_json': 2}
+  500/612 done: {'ok': 498, 'not_json': 2}
+  550/612 done: {'ok': 548, 'not_json': 2}
+  600/612 done: {'ok': 597, 'not_json': 3}
+OpenRouter's times added to 585 of 612 records
+finished: {'ok': 609, 'not_json': 3}
+=== 2026-11-30T14:14:57Z trial_heuristics_between_reordered_openai_gpt-oss-20b.jsonl
+300 calls to send; per model: {'openai/gpt-oss-20b': 300}
+  50/300 done: {'ok': 50}
+  100/300 done: {'ok': 100}
+  150/300 done: {'ok': 150}
+  200/300 done: {'ok': 200}
+  250/300 done: {'ok': 250}
+  300/300 done: {'ok': 300}
+OpenRouter's times added to 300 of 300 records
+finished: {'ok': 300}
+=== 2026-11-30T14:18:54Z trial_heuristics_between_rotation2_openai_gpt-oss-20b.jsonl
+300 calls to send; per model: {'openai/gpt-oss-20b': 300}
+  50/300 done: {'ok': 50}
+  100/300 done: {'ok': 100}
+  150/300 done: {'ok': 150}
+  200/300 done: {'ok': 200}
+  250/300 done: {'ok': 250}
+  300/300 done: {'ok': 300}
+OpenRouter's times added to 300 of 300 records
+finished: {'ok': 300}
+=== 2026-11-30T14:21:52Z trial_heuristics_between_rotation3_openai_gpt-oss-20b.jsonl
+300 calls to send; per model: {'openai/gpt-oss-20b': 300}
+  50/300 done: {'ok': 49, 'not_json': 1}
+  100/300 done: {'ok': 99, 'not_json': 1}
+  150/300 done: {'ok': 149, 'not_json': 1}
+  200/300 done: {'ok': 199, 'not_json': 1}
+  250/300 done: {'ok': 249, 'not_json': 1}
+  300/300 done: {'ok': 299, 'not_json': 1}
+OpenRouter's times added to 300 of 300 records
+finished: {'ok': 299, 'not_json': 1}
+=== 2026-11-30T16:49:07Z trial_extra_usual_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:07Z trial_extra_reversed_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:07Z trial_extra_rotation2_openai_gpt-oss-20b.jsonl
+1 calls to send; per model: {'openai/gpt-oss-20b': 1}
+OpenRouter's times added to 1 of 1 records
+finished: {'ok': 1}
+=== 2026-11-30T16:49:23Z trial_extra_rotation3_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:23Z trial_heuristics_200_usual_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:23Z trial_heuristics_between_usual_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:23Z trial_heuristics_200_reversed_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:23Z trial_heuristics_200_rotation2_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:23Z trial_heuristics_200_rotation3_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:23Z trial_heuristics_between_reordered_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:23Z trial_heuristics_between_rotation2_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:23Z trial_heuristics_between_rotation3_openai_gpt-oss-20b.jsonl
+0 calls to send; per model: {}

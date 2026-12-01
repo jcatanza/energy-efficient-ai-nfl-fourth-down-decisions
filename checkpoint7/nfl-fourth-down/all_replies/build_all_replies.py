@@ -28,9 +28,15 @@ decision, and the baselines that use no language model. The trained models' choi
 results/ml_baseline_choices.csv, and rules_page/score_rules_2026.py scores the heuristics program.
 The replies of the order test of the large models (ORDER_TEST_FILES) are left out too.
 
+With --extra it writes only results/all_replies_extra.csv, with the same columns: the replies of
+the 149 extra plays and of gpt-oss-20b's rerun (study log entry 80). The three files above stay
+as they are.
+
     python all_replies/build_all_replies.py
+    python all_replies/build_all_replies.py --extra
 """
 
+import argparse
 import csv
 import json
 import sys
@@ -50,6 +56,9 @@ OUT_CSV = RESULTS / "all_replies.csv"
 OUT_CSV_G_H = RESULTS / "all_replies_g_heuristics.csv"
 OUT_CSV_G_NO_LABELS = RESULTS / "all_replies_g_no_labels.csv"
 OUT_MD = RESULTS / "all_replies_runs.md"
+# The new runs' replies (--extra): the 149 extra plays and gpt-oss-20b's rerun.
+OUT_CSV_EXTRA = RESULTS / "all_replies_extra.csv"
+EXTRA_149 = "149 extra plays"
 STUDY_50, TEST_200, BETWEEN_100 = (
     "50 study plays",
     "200 test plays",
@@ -401,9 +410,10 @@ def load_plays(path):
     return plays, st.load_key(path)
 
 
-def rows_of_run(run_file, plays_name, run_name, plays, key):
-    """One row per call of one run file, in the file's order of first appearance."""
-    records = st.load_latest(RESULTS / run_file)
+def rows_of_run(run_file, plays_name, run_name, plays, key, path=None):
+    """One row per call of one run file, in the file's order of first appearance. path is where
+    the file lies, when that is not RESULTS / run_file."""
+    records = st.load_latest(path or RESULTS / run_file)
     for r in records:
         if r["case_id"] not in plays:
             raise ValueError(
@@ -443,6 +453,33 @@ def build(runs=RUNS):
         records[run_file] = count_records(run_file)
     stop_if_twice(rows)
     return rows, records
+
+
+def build_extra(extra=None):
+    """One row per call of the new runs of study log entries 79 and 80: the 149 extra plays and
+    gpt-oss-20b's rerun on the 300 earlier plays. A call without a reply stops the build."""
+    sys.path.insert(0, str(STUDY / "equal_weights"))
+    import plays449
+
+    extra = extra or plays449.EXTRA
+    plays449.load_new(plays449.load_info()[0], extra)  # stops on any missing reply
+    keys = {
+        name: load_plays(path)
+        for name, path in ((TEST_200, KEYS[TEST_200]), (BETWEEN_100, KEYS[BETWEEN_100]),
+                           (EXTRA_149, plays449.KEY_EXTRA))
+    }
+    rows = []
+    for path, order, group, _ in plays449.planned_files(extra):
+        run_file = f"extra/{path.relative_to(extra).as_posix()}"
+        if group == "rerun":
+            plays_name = BETWEEN_100 if "_between_" in path.name else TEST_200
+            run_name = f"gpt-oss-20b's rerun in the heuristics trials, {order}"
+        else:
+            plays_name = EXTRA_149
+            run_name = f"Extra plays, {order}"
+        rows += rows_of_run(run_file, plays_name, run_name, *keys[plays_name], path=path)
+    stop_if_twice(rows)
+    return rows
 
 
 def stop_if_twice(rows):
@@ -623,7 +660,15 @@ def write_csv(rows, path):
         w.writerows(rows)
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--extra", action="store_true",
+                    help="only write results/all_replies_extra.csv, the new runs' replies")
+    if ap.parse_args(argv).extra:
+        rows = build_extra()
+        write_csv(rows, OUT_CSV_EXTRA)
+        print(f"wrote {len(rows):,} rows to {OUT_CSV_EXTRA}")
+        return
     rows, records, rows_g_h, records_g_h, rows_nl, records_nl = build_both()
     check(rows)
     write_csv(rows, OUT_CSV)

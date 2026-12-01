@@ -55,9 +55,11 @@ replacement, as many as the kind holds, and recomputes the figure. H2's 40 compa
 (checkpoint8/test-results-and-graphs/); game_sampling_check.py repeats them only to compare the
 two kinds of sampling.
 
-    python equal_weights/score_equal_weights.py
+    python equal_weights/score_equal_weights.py                # the 300 earlier plays
+    python equal_weights/score_equal_weights.py --plays 449    # all 449 (study log entry 80)
 """
 
+import argparse
 import csv
 import json
 import math
@@ -99,6 +101,8 @@ LARGE_BASELINES = (
 H1_SMALL_COND = "components"  # Condition B
 H1_LARGE_COND = "components"  # Large Models Baseline 2
 TREES_CSV = srm.RESULTS / "trees_table4_choices.csv"
+# The trees' choices on the 149 extra plays, for the run on all 449 (--plays 449).
+TREES_EXTRA_CSV = srm.RESULTS / "trees_extra_choices.csv"
 TREES_INPUTS = {"B": "Condition A's inputs", "C": "Condition B's inputs"}
 OUT_MD = srm.RESULTS / "equal_weights_scores.md"
 OUT_CSV = srm.RESULTS / "equal_weights_scores.csv"
@@ -264,18 +268,24 @@ def all_values(sources, info):
     return out
 
 
-def benchmark_values(key):
-    """{name: case_id -> value} for the programs that choose with no language model."""
+def benchmark_values(key, key_paths=None, trees_csvs=(TREES_CSV,)):
+    """{name: case_id -> value} for the programs that choose with no language model.
+
+    key_paths are the answer-key files the heuristic-rules program reads; None means the two of
+    the 300 earlier plays. trees_csvs hold the trees' choices.
+    """
     top = sg.top_expected_points()
+    rules = srm.system_h_values(key_paths) if key_paths else srm.system_h_values()
     out = {
         "nfl4th's best action": {c: 0.0 for c in key},
-        "Heuristic-rules program": srm.system_h_values(),
+        "Heuristic-rules program": rules,
         "Expected points alone": {c: key[c]["deficit"][top[c]] for c in key},
     }
-    with TREES_CSV.open(encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            name = f"Gradient-boosted trees, {TREES_INPUTS[row['system']]}"
-            out.setdefault(name, {})[row["case_id"]] = float(row["deficit_pp"])
+    for path in trees_csvs:
+        with path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                name = f"Gradient-boosted trees, {TREES_INPUTS[row['system']]}"
+                out.setdefault(name, {})[row["case_id"]] = float(row["deficit_pp"])
     for name, values in out.items():
         if set(values) != set(key):
             raise ValueError(f"{name} covers {len(values)} of the {len(key)} plays")
@@ -363,15 +373,63 @@ def benchmark_rows(bench, info, n=N_REDRAWS):
     return rows
 
 
-def scores(n=N_REDRAWS):
-    key, info, sources = load_sources()
+def scores(n=N_REDRAWS, plays=300, extra=None):
+    """Every figure of the page, for the 300 earlier plays or for all 449 (see load)."""
+    key, info, sources = load(plays, extra)
+    if plays == 449:
+        import plays449
+
+        bench = benchmark_values(key, plays449.KEY_PATHS, (TREES_CSV, TREES_EXTRA_CSV))
+    else:
+        bench = benchmark_values(key)
     values = all_values(sources, info)
     return dict(
         reliability=reliability_rows(values, info, n),
         h1=h1_rows(values, info, n),
         h1_baseline1=h1_rows(values, info, n, large_cond="none"),
-        benchmarks=benchmark_rows(benchmark_values(key), info, n),
+        benchmarks=benchmark_rows(bench, info, n),
         n=n,
+        kind_counts={k: sum(v == k for v in info[1].values()) for k in KINDS},
+    )
+
+
+def load(plays=300, extra=None):
+    """The key, the play information and the sources: of the 300 earlier plays or of all 449.
+
+    extra is the folder of the new replies; None means results/extra/.
+    """
+    if plays == 300:
+        return load_sources()
+    if plays == 449:
+        import plays449  # it imports this module, so it is imported here
+
+        return plays449.load_sources(extra or plays449.EXTRA)
+    raise ValueError(f"plays is 300 or 449, not {plays}")
+
+
+def results_path(path, plays):
+    """The results page for the plays: the _449 file beside the 300-play one."""
+    return path if plays == 300 else path.with_name(f"{path.stem}_{plays}{path.suffix}")
+
+
+def plays_option(description, argv=None):
+    """The --plays option the equal-weight scorers share."""
+    ap = argparse.ArgumentParser(description=description)
+    ap.add_argument(
+        "--plays",
+        type=int,
+        choices=(300, 449),
+        default=300,
+        help="the 300 earlier plays, or all 449 (writes the _449 files)",
+    )
+    return ap.parse_args(argv).plays
+
+
+def plays_text(counts):
+    """"100 close, 100 between and 100 clear plays", from {kind: how many}."""
+    return (
+        f"{counts['close']} close, {counts['between']} between and {counts['clear']} "
+        "clear plays"
     )
 
 
@@ -404,14 +462,17 @@ def page(result):
     matches = h1_matches(h1)
     matched = [sc.NAMES[m] for m, ok in matches.items() if ok]
     h1_b1 = result["h1_baseline1"]
+    counts = result["kind_counts"]
+    total = sum(counts.values())
     matched_b1 = [sc.NAMES[m] for m, ok in h1_matches(h1_b1).items() if ok]
     out = [
         "# The paper's own figures: equal weights, every order, bars of 0.05",
         "",
-        "Written by `equal_weights/score_equal_weights.py` (study log entry 73). The method and "
+        "Written by `equal_weights/score_equal_weights.py` (study log entry "
+        f"{'73' if total == 300 else '80'}). The method and "
         "the decisions behind it are in the script's docstring. Every figure is the win "
         "probability given up per play, in percentage points, against nfl4th's best action: "
-        "the mean of the means over the 100 close, 100 between and 100 clear plays, so each "
+        f"the mean of the means over the {plays_text(counts)}, so each "
         "kind counts one third. Each 95% range and p-value comes from "
         f"{n:,} redraws of the plays, one at a time within each kind. A small model's value on "
         "a play is the mean over every order the design asks for; a large model's is its "
@@ -433,7 +494,7 @@ def page(result):
         "share of redraws at or above 1.0, with the plus-one correction. One Holm family over "
         f"the {len(rel)} model+conditions; a row passes when its adjusted p-value is under "
         f"0.05. {passed} of {len(rel)} pass. \"Plays\" counts the plays with a valid reply in "
-        "every order the row needs (300 at most); for the large models, the usual order.",
+        f"every order the row needs ({total} at most); for the large models, the usual order.",
         "",
         "| Model | Condition | Plays | Figure (95% range) | p before Holm "
         f"| Adjusted p (Holm over {len(rel)}) | Under 1.0? |",
@@ -535,10 +596,12 @@ def write(result, md=OUT_MD, csv_path=OUT_CSV):
             )
 
 
-def main():
-    result = scores()
-    write(result)
-    print(f"wrote {OUT_MD.relative_to(STUDY)} and {OUT_CSV.relative_to(STUDY)}")
+def main(argv=None):
+    plays = plays_option(__doc__.split("\n")[0], argv)
+    result = scores(plays=plays)
+    md, csv_path = results_path(OUT_MD, plays), results_path(OUT_CSV, plays)
+    write(result, md, csv_path)
+    print(f"wrote {md.relative_to(STUDY)} and {csv_path.relative_to(STUDY)}")
     print(json.dumps({"reliable": sum(r["passes"] for r in result["reliability"]),
                       "h1_matches": [sc.NAMES[m] for m, ok in h1_matches(result["h1"]).items()
                                      if ok]}))

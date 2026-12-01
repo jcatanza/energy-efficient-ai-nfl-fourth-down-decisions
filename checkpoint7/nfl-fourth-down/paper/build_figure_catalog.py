@@ -303,6 +303,41 @@ FIGURES = [
 ]
 
 
+# Lu Zhu's figures redrawn on all 449 plays (study log entry 80), in plays_449/.
+def on_449(name, shows):
+    """The entry of a figure in plays_449/, made from the entry of the same 300-play figure."""
+    base = next(f for f in FIGURES if f["path"] == f"{LU}/{name}")
+    return {
+        "path": f"{LU}/plays_449/{name}",
+        "title": f"{base['title']}, all 449 plays",
+        "shows": shows or f"{base['shows']} This one is drawn on all 449 plays.",
+        "data": base["data"].replace(f"{LU}/", f"{LU}/plays_449/").replace("both play sets", "all three play sets")
+        + " All 449 plays (study log entry 80).",
+        "drawn_by": base["drawn_by"],
+        "used_in": "Not yet used in a document.",
+        "status": "Current",
+    }
+
+
+FIGURES_449 = [
+    on_449(
+        "model_improvement_A_reference.png",
+        "How much less win probability each small model gives up in systems C, G, B+H and C+H "
+        "than in system B, on all 449 plays: one mark per system, with pointwise 95% intervals. "
+        "Filled markers have a Holm-adjusted p under 0.05 within Lu Zhu's count of 40 results.",
+    ),
+    *[on_449(f"position_bias/position_bias_{n}_options.png", None) for n in (2, 3)],
+    *[
+        on_449(f"position_bias/position_bias_orders_{x}_{n}.png", None)
+        for x in ("A", "B", "C", "F")
+        for n in (2, 3)
+    ],
+]
+# After the current figures, before the superseded ones.
+FIRST_SUPERSEDED = next(i for i, f in enumerate(FIGURES) if f["status"] != "Current")
+FIGURES[FIRST_SUPERSEDED:FIRST_SUPERSEDED] = FIGURES_449
+
+
 def images():
     """Every image file in the figure folders, as a path from the repository root."""
     return sorted(

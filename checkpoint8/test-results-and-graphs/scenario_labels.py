@@ -28,3 +28,21 @@ def rename_difference_column(column):
         if column.startswith(old + "_"):
             return new + column[len(old):]
     return column
+
+
+def results_folder(here, plays):
+    """Where a program reads and writes: this folder for the 300 plays, plays_449/ for all 449
+    (study log entry 80), so the 300-play files stay as they are."""
+    if plays not in (300, 449):
+        raise ValueError(f"plays is 300 or 449, not {plays}")
+    if plays == 300:
+        return here
+    folder = here / "plays_449"
+    folder.mkdir(exist_ok=True)
+    return folder
+
+
+def add_plays_option(parser):
+    parser.add_argument("--plays", type=int, choices=(300, 449), default=300,
+                        help="the 300 earlier plays, or all 449 (files in plays_449/)")
+    return parser

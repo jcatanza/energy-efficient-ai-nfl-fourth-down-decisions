@@ -44,6 +44,11 @@ class TestComparison(unittest.TestCase):
     def test_the_committed_values_cover_all_300_plays(self):
         self.assertEqual(len(tep.committed()), 300)
 
+    def test_the_449_play_sets_add_the_149_extra_plays(self):
+        with mock.patch.object(tep, "SETS", tep.SETS_449):
+            self.assertEqual(len(tep.committed()), 449)
+        self.assertEqual(sum(s[2] for s in tep.SETS_449), 449)
+
 
 class TestRunAndComputer(unittest.TestCase):
     def test_a_missing_data_setting_stops_the_run_before_any_timing(self):
@@ -74,6 +79,11 @@ class TestCommittedPage(unittest.TestCase):
             sum(len(v) for v in tep.committed().values()),
         )
         self.assertLessEqual(self.result["largest_difference_points"], tep.TOLERANCE)
+
+    def test_the_449_play_page_is_the_one_its_saved_result_gives(self):
+        result = json.loads(tep.OUT_JSON_449.read_text(encoding="utf-8"))
+        self.assertEqual(result["plays"], 449)
+        self.assertEqual(tep.OUT_MD_449.read_text(encoding="utf-8"), tep.page(result))
 
     def test_nfl4th_ran_on_the_same_plays_and_its_first_call_is_left_out(self):
         self.assertEqual(set(self.result["nfl4th"]), {"as it comes", "one thread"})

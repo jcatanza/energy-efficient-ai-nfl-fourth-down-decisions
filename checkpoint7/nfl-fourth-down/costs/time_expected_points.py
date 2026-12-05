@@ -1,28 +1,33 @@
-"""Time the expected-points calculation behind Condition C, and nfl4th on the same 300 plays,
-and write results/expected_points_time.json and .md.
+"""Time the expected-points calculation behind Condition C, and nfl4th on the same plays (the
+300 plays, or all 449 with --plays 449), and write results/expected_points_time.json and .md.
 
 The calculation is Lu Zhu's program in checkpoint8/risk_assessment/action_risk, imported and
 not changed. This script loads the source data and the models once, then computes the expected
-points of every available action on all 300 plays, 3 times. It checks each result against the
+points of every available action on all the plays, 3 times. It checks each result against the
 committed values the prompts were built from, so the time belongs to the right calculation.
 
 The program's own full run also repeats parts of the calculation as a sensitivity check and
 validates the model against published values. Neither feeds a prompt, so the timed part leaves
 both out; the page gives the full run's time beside it.
 
-nfl4th gives the success probabilities. costs/time_nfl4th.R times it on the same 300 plays: it
+nfl4th gives the success probabilities. costs/time_nfl4th.R times it on the same plays: it
 loads the package, then calls it REPEATS + 1 times. The first call also downloads the schedule,
 so the average leaves it out. nfl4th is timed twice, as it comes and with one thread, because
 the expected-points program uses one thread. It needs R 4.3.3 with nfl4th 1.0.7 in
 ~/R/library, an internet connection, and NFL_DATA pointing at the folder that holds
 nfl4th/pbp_all/play_by_play_2026.parquet.
 
+With --plays 449 it times all 449 plays of the study, the 300 plus the 149 in cases_extra, and
+writes results/expected_points_time_449.json and .md. The 300-play page stays as the record of
+study log entry 77.
+
 Run on this computer with the program's pinned packages, from checkpoint7/nfl-fourth-down:
 
     NFL_DATA=~/data/thea-nfl uvx --with-requirements ../../checkpoint8/risk_assessment/action_risk/requirements-ep-prototype.txt \\
-        python costs/time_expected_points.py
+        python costs/time_expected_points.py [--plays 449]
 """
 
+import argparse
 import csv
 import json
 import os
@@ -54,6 +59,17 @@ SETS = (
         STUDY / "system_g" / "between_cases_with_ep.csv",
     ),
 )
+# All 449 plays: the 300 above and the 149 added on 30 November 2026 (study log entry 78).
+SETS_449 = SETS + (
+    (
+        STUDY / "cases_extra" / "key.json",
+        STUDY / "cases_extra" / "cases.json",
+        149,
+        STUDY / "system_g" / "extra_cases_with_ep.csv",
+    ),
+)
+OUT_JSON_449 = STUDY / "results" / "expected_points_time_449.json"
+OUT_MD_449 = STUDY / "results" / "expected_points_time_449.md"
 REPEATS = 3
 # Windows' system page of the study computer, read by Joseph Catanzarite on 30 November 2026. The
 # program itself sees only the memory given to Linux under Windows (WSL 2).
@@ -64,7 +80,7 @@ ACTIONS = ("go", "fg", "punt")
 
 
 def load():
-    """The 300 plays joined to their game states, and the models: everything loaded once."""
+    """The plays of SETS joined to their game states, and the models: everything loaded once."""
     sys.path.insert(0, str(RISK / "action_risk"))
     import build_nfl_cases as cases_builder
     import ep_prototype as ep
@@ -160,7 +176,7 @@ def nfl_parquet():
 
 
 def time_nfl4th_on_the_plays():
-    """{"as it comes": times, "one thread": times} of nfl4th on the 300 plays."""
+    """{"as it comes": times, "one thread": times} of nfl4th on the plays of SETS."""
     parquet = nfl_parquet()
     import pandas as pd
     import time_nfl4th as nfl
@@ -252,7 +268,7 @@ def page(result):
     mean = statistics.fmean(result["call_seconds"])
     return "\n".join(
         [
-            "# Time of the expected points and of nfl4th on the 300 plays",
+            f"# Time of the expected points and of nfl4th on the {result['plays']} plays",
             "",
             "Written by costs/time_expected_points.py. Do not edit by hand.",
             "",
@@ -300,9 +316,21 @@ def write(result, json_path=OUT_JSON, md_path=OUT_MD):
     md_path.write_text(page(result), encoding="utf-8")
 
 
-def main():
-    result = run()
-    write(result)
+def main(argv=None):
+    global SETS
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--plays", choices=("300", "449"), default="300")
+    args = parser.parse_args(argv)
+    if args.plays == "449":
+        saved, SETS = SETS, SETS_449
+        try:
+            result = run()
+        finally:
+            SETS = saved  # the 300-play sets stay the module's default
+        write(result, OUT_JSON_449, OUT_MD_449)
+    else:
+        result = run()
+        write(result)
     print(page(result))
 
 

@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "12-01-2026-rev19"  # the UTC date, month first, and the revision
+REVISION = "12-05-2026-rev20"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "1 December 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "5 December 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -153,6 +153,15 @@ PAGES = {
         "range of 1.09 to 1.20, the United States electricity factor) per 1,000 replies for the 54 "
         "model+conditions, what each estimate assumes about the model, and the card energy "
         "measured on Colab beside the estimate for the same calls.",
+    },
+    "expected_points_time_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{RESULTS}: computational efficiency (time of the added inputs)",
+        "writer": "costs/time_expected_points.py --plays 449",
+        "holds": "Seconds to compute the expected points behind Condition C, and to run nfl4th, "
+        "on all 449 plays on this study's computer, with the expected points checked against the "
+        "committed ones.",
     },
     "expected_points_time.md": {
         "status": "Current",
@@ -317,6 +326,15 @@ PAGES = {
         "section": f"{RESULTS}: H3, efficiency",
         "writer": "costs/time_nfl4th.py",
         "holds": "The time and cost of nfl4th, the reference model, on this computer.",
+    },
+    "repeated_reasons_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{RESULTS}: the checks of the reasons; full tables, {APPENDICES}",
+        "writer": "reasons/repeated_449.py",
+        "holds": "Reasons repeated word for word on different plays, exact and with numbers "
+        "masked, for the 54 model/condition configurations of the paper: valid replies in the usual order of "
+        "the actions, every condition the model answered.",
     },
     "repeated_reasons_between.md": {
         "status": "Current",
@@ -998,8 +1016,8 @@ def markdown():
         "",
         BYLINE,
         "",
-        f"Written by `paper/build_results_index.py`; edit the entries there, not here. The "
-        f"same script writes the HTML and CSV versions beside this file.",
+        "Written by `paper/build_results_index.py`; edit the entries there, not here. The "
+        "same script writes the HTML and CSV versions beside this file.",
         "",
         *[line for p in intro_lines() for line in (p, "")],
         "## How to read the status",

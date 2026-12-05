@@ -19,7 +19,7 @@ reliability,Ministral 8B,Condition B,300,0.852367,0.663835,1.069972,0.085799,1.0
 reliability,Ministral 8B,Condition C,300,0.306323,0.164472,0.486604,0.000010,0.000540,54,True
 reliability,Ministral 8B,Condition D,300,1.745780,1.503577,1.997595,1.000000,1.000000,54,False
 reliability,Ministral 8B,Condition E,300,0.984867,0.781586,1.210867,0.427836,1.000000,54,False
-reliability,"Qwen3.5-9B, reasoning on",Condition A,297,0.869803,0.702918,1.057458,0.079809,1.000000,54,False
+reliability,"Qwen3.5-9B, reasoning on",Condition A,297,0.866499,0.700864,1.052480,0.073639,1.000000,54,False
 reliability,"Qwen3.5-9B, reasoning on",Condition B,300,0.755379,0.617550,0.906593,0.001070,0.031030,54,True
 reliability,"Qwen3.5-9B, reasoning on",Condition C,300,0.296793,0.151810,0.479578,0.000010,0.000540,54,True
 reliability,"Qwen3.5-9B, reasoning on",Condition D,300,0.242828,0.124012,0.412804,0.000010,0.000540,54,True

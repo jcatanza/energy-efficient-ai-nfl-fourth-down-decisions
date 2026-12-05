@@ -8,8 +8,8 @@ condition "none"; Large Models Baseline 2, condition "components"), the prompt l
 plays' actions once in one order other than the usual one: reversed for the 148 two-action
 plays, the second rotation for the 152 three-action plays, one reply each (seed 1). The shift
 is, play by play, the new-order reply's win probability given up minus the mean of the play's
-usual-order replies, re-averaged with equal weights for close, between and clear plays. Its 95%
-range comes from 100,000 redraws of the plays, one at a time within each kind. The equivalence
+usual-order replies, averaged over the plays with every play counting the same (study log
+entry 81). Its 95% range comes from 100,000 redraws of the plays, one at a time within each kind. The equivalence
 test's p-value is the larger of the shares of redrawn shifts at or below -0.25 and at or above
 +0.25, with the plus-one correction. One Holm family of 4. Order does not matter for a
 model+baseline when its adjusted p-value is under 0.05.
@@ -86,8 +86,8 @@ def scores(n=ew.N_REDRAWS, plays=300, extra=None):
                     model=model,
                     label=label,
                     plays=len(cases),
-                    usual=ew.equal_weight_figure({c: usual[c] for c in cases}, kinds_of),
-                    new=ew.equal_weight_figure({c: new[c]["deficit_pp"] for c in cases}, kinds_of),
+                    usual=ew.equal_weight_figure({c: usual[c] for c in cases}),
+                    new=ew.equal_weight_figure({c: new[c]["deficit_pp"] for c in cases}),
                     point=point,
                     lo=lo,
                     hi=hi,
@@ -111,14 +111,14 @@ def page(rows, n_records, outcomes, plays=300):
     out = [
         "# The order test of the large models",
         "",
-        "Written by `equal_weights/score_order_test.py` (study log entry "
-        f"{'73' if plays == 300 else '80'}); the method is in its docstring and the design"
+        "Written by `equal_weights/score_order_test.py` (study log entries "
+        f"{'73' if plays == 300 else '80'} and 81); the method is in its docstring and the design"
         + (", fixed before any call," if plays == 300 else "")
         + " is `equal_weights/order_test_design.md`. "
         f"The new-order replies are {n_records:,} calls: "
         + ", ".join(f"{v:,} {k}" for k, v in sorted(outcomes.items()))
         + ". Each figure is the win probability given up per play, in percentage points, "
-        "with equal weights for close, between and clear plays. The shift is the new order "
+        "every play counting the same. The shift is the new order "
         "minus the usual order, play by play.",
         "",
         "| Large model and baseline | Plays | Usual order | New order | Shift (95% range) "

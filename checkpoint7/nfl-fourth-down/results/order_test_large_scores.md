@@ -1,6 +1,6 @@
 # The order test of the large models
 
-Written by `equal_weights/score_order_test.py` (study log entry 73); the method is in its docstring and the design, fixed before any call, is `equal_weights/order_test_design.md`. The new-order replies are 1,200 calls: 1,200 ok. Each figure is the win probability given up per play, in percentage points, with equal weights for close, between and clear plays. The shift is the new order minus the usual order, play by play.
+Written by `equal_weights/score_order_test.py` (study log entries 73 and 81); the method is in its docstring and the design, fixed before any call, is `equal_weights/order_test_design.md`. The new-order replies are 1,200 calls: 1,200 ok. Each figure is the win probability given up per play, in percentage points, every play counting the same. The shift is the new order minus the usual order, play by play.
 
 | Large model and baseline | Plays | Usual order | New order | Shift (95% range) | p before Holm | Adjusted p (Holm over 4) | Order does not matter? | Plays with a new choice | Plays whose usual replies disagree |
 |---|---|---|---|---|---|---|---|---|---|

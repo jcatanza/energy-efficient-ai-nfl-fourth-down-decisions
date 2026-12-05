@@ -7,8 +7,8 @@ They are Figures 4 and 5 of figures/make_figures_table4.py, drawn by its own cod
 changes (study log entry 74, Joseph Catanzarite, 28 November 2026):
 
     1. Each point and its 95% range come from results/equal_weights_scores.csv, the paper's
-       figures under the design of study log entry 73: close, between and clear plays weighted
-       equally, every order of the actions for a small model and the usual order for a large
+       figures under the design of study log entry 73, every play counting the same since 2
+       December 2026 (entry 81), every order of the actions for a small model and the usual order for a large
        model, 100,000 play-by-play redraws. Table 4's real mix of plays is no longer used.
     2. The words are the paper's labels: Condition A and B for the small models, Large Models
        Baseline 1 and 2 for the large models, and the heuristic-rules program for the benchmark
@@ -48,9 +48,9 @@ TEXT = {
         "and a field goal (Condition B, or Baseline 2)",
     },
     "note": (
-        "Each point and range is the model+condition's figure on all 300 plays of 2026: close, "
-        "between and clear plays weigh equally, over every order for a small model and the "
-        "usual order for a large one."
+        "Each point and range is the model+condition's figure on its plays with a valid reply, of "
+        "the 300 plays of 2026, every play counting the same, over every order for a small model and the usual order for a "
+        "large one."
     ),
     "h_label": "Heuristic-rules program, no language model",
     "large_where": "in Large Models Baseline 1 and 2",

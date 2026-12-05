@@ -35,7 +35,7 @@ PERF_CSV = f"`{LU}/model_performance.csv` (written by `model_performance.py`; no
 POSITION = f"{LU}/position_bias"
 EQUAL_WEIGHTS_DATA = (
     "`checkpoint7/nfl-fourth-down/results/equal_weights_scores.csv`: each model+condition's "
-    "figure and 95% range, with close, between and clear plays weighted equally, every order for "
+    "figure and 95% range, with every play counting the same (study log entry 81), every order for "
     "a small model and the usual order for a large one, and 100,000 play-by-play redraws."
 )
 TABLE4_DATA = (

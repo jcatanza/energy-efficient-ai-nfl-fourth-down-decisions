@@ -1,0 +1,14 @@
+2026-11-30T12:15:35Z trial started
+trial replies: 94 valid of 94
+2026-11-30T12:18:57Z full run started: A, B, C
+2026-11-30T14:42:49Z run C ended, exit 0
+2026-11-30T14:42:49Z run B ended, exit 1
+2026-11-30T16:48:14Z run A ended, exit 1
+2026-11-30T16:48:14Z all runs ended
+2026-11-30T16:49:05Z trial started
+trial replies: 94 valid of 94
+2026-11-30T16:49:07Z full run started: A, B, C
+2026-11-30T16:49:09Z run C ended, exit 0
+2026-11-30T16:49:23Z run B ended, exit 0
+2026-11-30T16:53:01Z run A ended, exit 0
+2026-11-30T16:53:01Z all runs ended

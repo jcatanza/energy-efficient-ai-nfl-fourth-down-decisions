@@ -1,5 +1,6 @@
 """Aggregate the checkpoint8 graph cohort and its checkpoint7 efficiency measurements."""
 
+import argparse
 import csv
 import json
 import math
@@ -18,7 +19,7 @@ sys.path[:0] = [str(REPORT), str(STUDY / "colab")]
 
 from model_performance import action_order
 from qwen_colab_run_figures import figures
-from scenario_labels import LABELS, NEW_TO_LEGACY
+from scenario_labels import LABELS, NEW_TO_LEGACY, add_plays_option, results_folder
 
 SOURCE = REPORT / "final_report_results.csv"
 OUTPUT = Path(__file__).with_suffix(".csv")
@@ -51,9 +52,21 @@ SESSIONS = {
         "monitor_qwen35_reasoning_heuristics_every_order", "NVIDIA A100-SXM4-80GB", 3.25, 65
     ),
 }
+# The Colab sessions on the 149 extra plays (--plays 449). The name is the one in the session's
+# monitor, session and CodeCarbon files in results/extra/colab/. The card and the units come from
+# the session file, and the study log entry is 79.
+EXTRA_SESSIONS = {
+    "extra_qwen25_abc": "extra_abc",
+    "extra_qwen25_de": "extra_de",
+    "extra_qwen35_de": "qwen35_reasoning_extra_de",
+}
 
 
 def session_id(filename, timestamp, restart):
+    if filename.startswith("extra/colab/"):
+        if filename.endswith("_qwen35_reasoning_colab.jsonl"):
+            return "extra_qwen35_de"
+        return "extra_qwen25_abc" if "trial_extra_abc_" in filename else "extra_qwen25_de"
     if filename.startswith("colab_gemma4/"):
         return "gemma4_awq"
     if filename.endswith("_qwen35_reasoning_colab.jsonl"):
@@ -68,12 +81,12 @@ def session_id(filename, timestamp, restart):
     return ""
 
 
-def read_groups(restart):
+def read_groups(restart, source=SOURCE):
     groups = defaultdict(list)
     excluded = Counter()
     identities = set()
     csv.field_size_limit(sys.maxsize)
-    with SOURCE.open(encoding="utf-8-sig", newline="") as handle:
+    with source.open(encoding="utf-8-sig", newline="") as handle:
         for raw in csv.DictReader(handle):
             file, model = raw["run_file"], raw["model_id"]
             if raw["model_retired"] == "True":
@@ -155,6 +168,19 @@ def call_summary(key, calls, facts):
     return row
 
 
+def codecarbon_columns(path):
+    """CodeCarbon's one reading of a session, in watt-hours, watts and seconds."""
+    with path.open(newline="") as handle:
+        reading, = csv.DictReader(handle)
+    columns = {}
+    for key in ("gpu", "cpu", "ram"):
+        columns[f"codecarbon_{key}_energy_wh"] = float(reading[f"{key}_energy"]) * 1000
+        columns[f"codecarbon_{key}_power_w"] = float(reading[f"{key}_power"])
+    columns["codecarbon_total_energy_wh"] = float(reading["energy_consumed"]) * 1000
+    columns["codecarbon_window_s"] = float(reading["duration"])
+    return columns
+
+
 def hardware_summary(session, groups, facts, restart):
     files = sorted({key[2] for key, _ in groups})
     scenarios = sorted({key[0] for key, _ in groups})
@@ -191,6 +217,28 @@ def hardware_summary(session, groups, facts, restart):
                    concurrent_workers=info["runtime"]["workers"],
                    tokenizer_reasoning_tokens_total=info["reasoning_tokens_total"],
                    tokenizer_reasoning_tokens_per_valid_decision=info["reasoning_tokens_per_valid_reply"])
+    elif session in EXTRA_SESSIONS:
+        name = EXTRA_SESSIONS[session]
+        folder = RESULTS / "extra" / "colab"
+        session_file = folder / f"session_{name}.json"
+        info = json.loads(session_file.read_text())
+        monitor_file = folder / f"monitor_{name}.csv"
+        sources.extend([STUDY / "study_log.md", session_file, monitor_file])
+        row.update(gpu=info["gpu"], study_log_entry=79)
+        # A session file holds text, not a number, where a value was not recorded or typed.
+        for original, new in (("hours", "session_hours"), ("units", "compute_units"),
+                              ("cost_usd", "session_cost_usd")):
+            if isinstance(info.get(original), (int, float)):
+                row[new] = info[original]
+        result = figures(monitor_file, paths)
+        assert (len(calls), valid) == (result["calls"], result["valid replies"]), session
+        for original, new in MONITOR_FIELDS.items():
+            if original in result and isinstance(result[original], (int, float)):
+                row[new] = result[original]
+        carbon = folder / f"codecarbon_{name}.csv"
+        if carbon.exists():
+            sources.append(carbon)
+            row.update(codecarbon_columns(carbon))
     else:
         monitor, gpu, units, entry = SESSIONS[session]
         row.update(gpu=gpu, compute_units=units, session_cost_usd=round(units * 0.10, 3),
@@ -216,13 +264,7 @@ def hardware_summary(session, groups, facts, restart):
     if session in ("qwen25_expected_points", "qwen25_rules", "qwen35_rules_restart"):
         carbon = RESULTS / f"{monitor.replace('monitor_', 'codecarbon_', 1)}.csv"
         sources.append(carbon)
-        with carbon.open(newline="") as handle:
-            reading, = csv.DictReader(handle)
-        for key in ("gpu", "cpu", "ram"):
-            row[f"codecarbon_{key}_energy_wh"] = float(reading[f"{key}_energy"]) * 1000
-            row[f"codecarbon_{key}_power_w"] = float(reading[f"{key}_power"])
-        row["codecarbon_total_energy_wh"] = float(reading["energy_consumed"]) * 1000
-        row["codecarbon_window_s"] = float(reading["duration"])
+        row.update(codecarbon_columns(carbon))
     if valid:
         for field in ("inference_time_s", "gpu_energy_wh", "gpu_energy_above_idle_wh",
                       "session_cost_usd", "job_cost_estimate_usd"):
@@ -232,10 +274,13 @@ def hardware_summary(session, groups, facts, restart):
     return row
 
 
-def build():
+def build(plays=300):
+    folder = results_folder(REPORT, plays)
+    output = OUTPUT if plays == 300 else folder / HERE.name / OUTPUT.name
+    output.parent.mkdir(exist_ok=True)
     facts = json.loads((STUDY / "models/model_facts.json").read_text())["models"]
     restart = datetime.fromisoformat(json.loads(SESSION_FILE.read_text())["runtime_start_utc"]).timestamp()
-    groups, excluded = read_groups(restart)
+    groups, excluded = read_groups(restart, folder / SOURCE.name)
     rows = [call_summary(key, calls, facts) for key, calls in sorted(groups.items())]
     assert set(LABELS) == {row["scenario"] for row in rows}
     sessions = defaultdict(list)
@@ -245,15 +290,16 @@ def build():
     rows.extend(hardware_summary(session, groups, facts, restart)
                 for session, groups in sorted(sessions.items()))
     fields = list(dict.fromkeys(key for row in rows for key in row))
-    temporary = OUTPUT.with_suffix(".csv.tmp")
+    temporary = output.with_suffix(".csv.tmp")
     with temporary.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
-    temporary.replace(OUTPUT)
+    temporary.replace(output)
     print(f"{len(groups):,} call groups, {sum(map(len, groups.values())):,} calls, "
           f"{len(sessions)} Colab sessions. Excluded: {dict(excluded)}.")
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    build(add_plays_option(parser).parse_args().plays)

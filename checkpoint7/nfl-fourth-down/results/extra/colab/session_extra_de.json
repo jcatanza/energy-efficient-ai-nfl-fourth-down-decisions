@@ -1,0 +1,16 @@
+{
+  "run_set": "extra plays, Conditions D and E",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "runtime_start_utc": "2026-11-30T23:48:23+00:00",
+  "first_step_1_utc": "2026-11-30T23:52:01+00:00",
+  "minutes_from_runtime_start_to_step_1": 3.6,
+  "runtime_end_utc": "2026-12-01T00:11:38+00:00",
+  "hours": 0.3876,
+  "units_per_hour_typed": 10.99,
+  "units": 4.26,
+  "cost_usd": 0.426,
+  "unit_price_usd": 0.1,
+  "balance_before_typed": 585.87,
+  "balance_after_expected": 581.61,
+  "every_part_complete": true
+}

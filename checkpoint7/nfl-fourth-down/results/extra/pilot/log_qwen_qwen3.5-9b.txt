@@ -1,0 +1,6 @@
+=== 2026-11-30T12:15:35Z pilot_qwen_qwen3.5-9b.jsonl
+6 calls to send; per model: {'qwen/qwen3.5-9b': 6}
+OpenRouter's times added to 6 of 6 records
+finished: {'ok': 6}
+=== 2026-11-30T16:49:06Z pilot_qwen_qwen3.5-9b.jsonl
+0 calls to send; per model: {}

@@ -14,7 +14,7 @@ gives the model's Condition C figure from score_equal_weights.py, so a share nea
 read against the figure of expected points alone. Joseph Catanzarite asked for this repo script
 on 29 November 2026 (study log entry 75); the finding goes in the paper's Discussion.
 
-    python equal_weights/condition_c_copying.py
+    python equal_weights/condition_c_copying.py [--plays 449]
 """
 
 import sys
@@ -81,7 +81,8 @@ def pct(hits_valid):
     return f"{hits / valid:.1%}"
 
 
-def page(rows, ep_alone):
+def page(rows, ep_alone, plays=300):
+    scores_page = ew.results_path(ew.OUT_MD, plays).name
     near = [r for r in rows if r["shares"]["risk_no_labels"][0]
             / r["shares"]["risk_no_labels"][1] >= NEAR_ALWAYS]
     lines = [
@@ -98,7 +99,7 @@ def page(rows, ep_alone):
         "order of the actions, as the paper's figures do, and each valid reply counts once, so a "
         "three-action play, shown in three orders, weighs more than a two-action play. The last "
         "column is the model's Condition "
-        "C figure from [`equal_weights_scores.md`](equal_weights_scores.md), in points of win "
+        f"C figure from [`{scores_page}`]({scores_page}), in points of win "
         "probability given up per play.",
         "",
         "| Small model | Condition B: share taking the top expected-points action | Condition C: "
@@ -120,14 +121,18 @@ def page(rows, ep_alone):
     return "\n".join(lines)
 
 
-def main():
-    key, info, sources = ew.load_sources()
+def main(argv=None):
+    plays = ew.plays_option(__doc__.split("\n")[0], argv)
+    key, info, sources = ew.load(plays)
     values = ew.all_values(sources, info)
     top = ew.sg.top_expected_points()
-    text = page(copying_rows(sources, values, top, info), ep_alone_figure(key, top, info[1]))
-    OUT_MD.write_text(text, encoding="utf-8")
+    text = page(
+        copying_rows(sources, values, top, info), ep_alone_figure(key, top, info[1]), plays
+    )
+    out = ew.results_path(OUT_MD, plays)
+    out.write_text(text, encoding="utf-8")
     print(text)
-    print(f"wrote {OUT_MD}")
+    print(f"wrote {out}")
 
 
 if __name__ == "__main__":

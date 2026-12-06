@@ -1,0 +1,6 @@
+=== 2026-11-30T12:15:35Z pilot_google_gemma-3-4b-it.jsonl
+10 calls to send; per model: {'google/gemma-3-4b-it': 10}
+OpenRouter's times added to 10 of 10 records
+finished: {'ok': 10}
+=== 2026-11-30T16:49:06Z pilot_google_gemma-3-4b-it.jsonl
+0 calls to send; per model: {}

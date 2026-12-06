@@ -1,9 +1,12 @@
 """Aggregate valid replies to position-balanced per-play scenario differences."""
 
 from pathlib import Path
+import argparse
 import json
 import numpy as np
 import pandas as pd
+
+from scenario_labels import add_plays_option, results_folder
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "model_performance.csv"
@@ -17,8 +20,10 @@ def boolean(series):
     return series.astype(str).str.lower().eq("true")
 
 
-def build():
-    data = pd.read_csv(SOURCE, encoding="utf-8-sig", low_memory=False)
+def build(plays=300):
+    folder = results_folder(HERE, plays)
+    output_path = folder / OUTPUT.name
+    data = pd.read_csv(folder / SOURCE.name, encoding="utf-8-sig", low_memory=False)
     keep = (
         data["scenario"].isin(SCENARIOS)
         & ~boolean(data["model_retired"])
@@ -84,14 +89,14 @@ def build():
     output = output.sort_values(["model_parameters_billions", "model_label", "case_id"],
                                 ascending=[False, True, True], na_position="last")
     assert not output.duplicated(key).any()
-    temporary = OUTPUT.with_suffix(".csv.tmp")
+    temporary = output_path.with_suffix(".csv.tmp")
     output.to_csv(temporary, index=False, encoding="utf-8-sig", na_rep="", float_format="%.12g")
     restored = pd.read_csv(temporary, encoding="utf-8-sig")
     assert len(restored) == len(output)
     for column in COMPARISONS:
         assert np.allclose(restored[column], output[column], equal_nan=True)
-    temporary.replace(OUTPUT)
-    print(json.dumps({"output": str(OUTPUT), "model_play_rows": len(output),
+    temporary.replace(output_path)
+    print(json.dumps({"output": str(output_path), "model_play_rows": len(output),
                       "models": output["model_label"].nunique(), "columns": len(output.columns),
                       "valid_differences": {c: int(output[c].notna().sum()) for c in COMPARISONS},
                       "excluded_without_balanced_scores": excluded}, indent=2))
@@ -99,4 +104,5 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    build(add_plays_option(parser).parse_args().plays)

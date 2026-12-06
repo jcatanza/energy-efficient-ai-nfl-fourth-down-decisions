@@ -1,6 +1,8 @@
 # %% Cell 1: imports and data. Run from anywhere inside the repository.
 from pathlib import Path
+import argparse
 import json
+import sys
 import numpy as np
 import pandas as pd
 
@@ -8,8 +10,18 @@ ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents]
             if (p / "checkpoint7/nfl-fourth-down").is_dir())
 STUDY = ROOT / "checkpoint7/nfl-fourth-down"
 DATA_DIR = ROOT / "checkpoint8/test-results-and-graphs"
-OUT = DATA_DIR / "position_bias"
-df = pd.read_csv(DATA_DIR / "model_performance.csv", encoding="utf-8-sig", low_memory=False)
+# PLAYS is 300 (the earlier plays) or 449 (study log entry 80). The 449 run reads and writes in
+# plays_449/, so the 300-play files stay as they are. Run the script with --plays 449 for it.
+sys.path.insert(0, str(DATA_DIR))
+from scenario_labels import add_plays_option, results_folder
+
+# parse_known_args: a notebook kernel adds arguments of its own.
+PLAYS = add_plays_option(argparse.ArgumentParser(add_help=False)).parse_known_args()[0].plays
+
+SOURCE_DIR = results_folder(DATA_DIR, PLAYS)
+OUT = DATA_DIR / "position_bias" if PLAYS == 300 else SOURCE_DIR / "position_bias"
+OUT.mkdir(exist_ok=True)
+df = pd.read_csv(SOURCE_DIR / "model_performance.csv", encoding="utf-8-sig", low_memory=False)
 
 def boolean(s):
     return s.astype(str).str.lower().eq("true")
@@ -27,8 +39,12 @@ data["failed"] = boolean(data["call_failed"])
 
 # Read actual action sequences, never the alphabetically sorted actions_offered column.
 orders = {}
-for play_set, folder in [("200 test plays", STUDY / "position"),
-                         ("100 between plays", STUDY / "cases_between")]:
+play_sets = [("200 test plays", STUDY / "position"),
+             ("100 between plays", STUDY / "cases_between")]
+if PLAYS == 449:
+    play_sets.append(("149 extra plays", STUDY / "cases_extra"))
+SETS_NAMED = "both play sets" if PLAYS == 300 else "all three play sets"
+for play_set, folder in play_sets:
     usual = STUDY / "cases_200/cases.json" if play_set == "200 test plays" else folder / "cases.json"
     paths = {"usual": usual, "reversed": folder / "cases_reordered.json",
              "rotation_2": folder / "cases_rotation2.json",
@@ -52,7 +68,7 @@ coverage = (data.groupby(["model", "scenario", "n_actions", "action_order"], as_
             .agg(plays=("case_id", "nunique"), calls=("case_id", "size"),
                  failure_rate=("failed", "mean")))
 coverage.to_csv(OUT / "position_bias_coverage.csv", index=False)
-print(f"{data.case_id.nunique()} distinct plays available before matching (maximum 300).")
+print(f"{data.case_id.nunique()} distinct plays available before matching (maximum {PLAYS}).")
 print("Coverage (missing orders are not evidence of no bias):")
 print(coverage.to_string(index=False))
 
@@ -153,7 +169,7 @@ for n in sorted(summary["n_actions"].unique()):
         ax.grid(axis="x", alpha=.2)
     axes[0].set_yticks(y, labels)
     axes[0].invert_yaxis()
-    fig.suptitle(f"{n}-option plays: matched position effects across both play sets\n"
+    fig.suptitle(f"{n}-option plays: matched position effects across {SETS_NAMED}\n"
                  "95% pointwise game-bootstrap intervals; Holm-adjusted approximate tests in table")
     fig.tight_layout()
     fig.savefig(OUT / f"position_bias_{n}_options.png", dpi=160, bbox_inches="tight")

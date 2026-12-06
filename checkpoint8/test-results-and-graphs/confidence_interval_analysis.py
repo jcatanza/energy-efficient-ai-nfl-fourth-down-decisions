@@ -7,7 +7,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from scenario_labels import NEW_TO_LEGACY as LEGACY_TESTS
+from scenario_labels import NEW_TO_LEGACY as LEGACY_TESTS, add_plays_option, results_folder
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "differences_analysis.csv"
@@ -59,10 +59,12 @@ def holm(p_values):
     return adjusted
 
 
-def build(repetitions=100000):
+def build(repetitions=100000, plays=300):
+    folder = results_folder(HERE, plays)
+    output_path = folder / OUTPUT.name
     if repetitions < 10000:
         raise ValueError("Use at least 10,000 resamples")
-    data = pd.read_csv(SOURCE, encoding="utf-8-sig")
+    data = pd.read_csv(folder / SOURCE.name, encoding="utf-8-sig")
     assert not data.duplicated(["model_id", "model_label", "case_id"]).any()
     groups = list(data.groupby(["model_id", "model_label"], sort=True))
     # One family across models and the four comparisons against Test A.
@@ -132,13 +134,13 @@ def build(repetitions=100000):
     assert (output["simultaneous_ci_lower_pp"] <= output["ci95_lower_pp"]).all()
     assert (output["simultaneous_ci_upper_pp"] >= output["ci95_upper_pp"]).all()
     assert not output.duplicated(["model_id", "model_label", "comparison"]).any()
-    temporary = OUTPUT.with_suffix(".csv.tmp")
+    temporary = output_path.with_suffix(".csv.tmp")
     output.to_csv(temporary, index=False, encoding="utf-8-sig", float_format="%.12g")
     restored = pd.read_csv(temporary, encoding="utf-8-sig", dtype={"bootstrap_seed": str})
     assert len(restored) == family_size
     assert np.allclose(restored["p_value_holm"], output["p_value_holm"])
-    temporary.replace(OUTPUT)
-    print(json.dumps({"output": str(OUTPUT), "rows": len(output), "resamples_per_row": repetitions,
+    temporary.replace(output_path)
+    print(json.dumps({"output": str(output_path), "rows": len(output), "resamples_per_row": repetitions,
                       "holm_family_size": family_size,
                       "unavailable_model_comparisons": skipped,
                       "significant": int(output["significant_holm_0_05"].sum())}, indent=2))
@@ -148,4 +150,5 @@ def build(repetitions=100000):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--resamples", type=int, default=100000)
-    build(parser.parse_args().resamples)
+    arguments = add_plays_option(parser).parse_args()
+    build(arguments.resamples, arguments.plays)

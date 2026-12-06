@@ -1,0 +1,95 @@
+=== 2026-11-30T12:18:58Z trial_extra_usual_qwen_qwen3.5-9b.jsonl
+1341 calls to send; per model: {'qwen/qwen3.5-9b': 1341}
+  50/1341 done: {'ok': 50}
+  100/1341 done: {'ok': 97, 'empty': 3}
+  150/1341 done: {'ok': 145, 'empty': 5}
+  200/1341 done: {'ok': 194, 'empty': 6}
+  250/1341 done: {'ok': 242, 'empty': 8}
+  300/1341 done: {'ok': 289, 'empty': 11}
+  350/1341 done: {'ok': 338, 'empty': 12}
+  400/1341 done: {'ok': 385, 'empty': 15}
+  450/1341 done: {'ok': 434, 'empty': 16}
+  500/1341 done: {'ok': 483, 'empty': 17}
+  550/1341 done: {'ok': 529, 'empty': 21}
+  600/1341 done: {'ok': 573, 'empty': 27}
+  650/1341 done: {'ok': 616, 'empty': 34}
+  700/1341 done: {'ok': 663, 'empty': 37}
+  750/1341 done: {'ok': 711, 'empty': 39}
+  800/1341 done: {'ok': 761, 'empty': 39}
+  850/1341 done: {'ok': 808, 'empty': 41, 'call_error': 1}
+  900/1341 done: {'ok': 857, 'empty': 42, 'call_error': 1}
+  950/1341 done: {'ok': 907, 'empty': 42, 'call_error': 1}
+  1000/1341 done: {'ok': 953, 'empty': 46, 'call_error': 1}
+  1050/1341 done: {'ok': 994, 'empty': 55, 'call_error': 1}
+  1100/1341 done: {'ok': 1036, 'empty': 63, 'call_error': 1}
+  1150/1341 done: {'ok': 1085, 'empty': 64, 'call_error': 1}
+  1200/1341 done: {'ok': 1135, 'empty': 64, 'call_error': 1}
+  1250/1341 done: {'ok': 1182, 'empty': 66, 'call_error': 1, 'not_json': 1}
+  1300/1341 done: {'ok': 1230, 'empty': 68, 'call_error': 1, 'not_json': 1}
+OpenRouter's times added to 1340 of 1340 records
+finished: {'ok': 1268, 'empty': 71, 'call_error': 1, 'not_json': 1}
+=== 2026-11-30T13:55:51Z trial_extra_reversed_qwen_qwen3.5-9b.jsonl
+450 calls to send; per model: {'qwen/qwen3.5-9b': 450}
+  50/450 done: {'ok': 50}
+  100/450 done: {'ok': 98, 'empty': 1, 'not_json': 1}
+  150/450 done: {'ok': 146, 'empty': 3, 'not_json': 1}
+  200/450 done: {'ok': 193, 'empty': 6, 'not_json': 1}
+  250/450 done: {'ok': 239, 'empty': 10, 'not_json': 1}
+  300/450 done: {'ok': 287, 'empty': 12, 'not_json': 1}
+  350/450 done: {'ok': 336, 'empty': 13, 'not_json': 1}
+  400/450 done: {'ok': 384, 'empty': 15, 'not_json': 1}
+  450/450 done: {'ok': 431, 'empty': 18, 'not_json': 1}
+OpenRouter's times added to 450 of 450 records
+finished: {'ok': 431, 'empty': 18, 'not_json': 1}
+=== 2026-11-30T14:23:15Z trial_extra_rotation2_qwen_qwen3.5-9b.jsonl
+891 calls to send; per model: {'qwen/qwen3.5-9b': 891}
+  50/891 done: {'ok': 50}
+  100/891 done: {'ok': 97, 'empty': 3}
+  150/891 done: {'ok': 142, 'empty': 8}
+  200/891 done: {'ok': 189, 'empty': 11}
+  250/891 done: {'ok': 239, 'empty': 11}
+  300/891 done: {'ok': 288, 'empty': 12}
+  350/891 done: {'ok': 336, 'empty': 14}
+  400/891 done: {'ok': 380, 'empty': 20}
+  450/891 done: {'ok': 422, 'empty': 28}
+  500/891 done: {'ok': 469, 'empty': 31}
+  550/891 done: {'ok': 519, 'empty': 31}
+  600/891 done: {'ok': 567, 'empty': 33}
+  650/891 done: {'ok': 616, 'empty': 34}
+  700/891 done: {'ok': 659, 'empty': 41}
+  750/891 done: {'ok': 706, 'empty': 44}
+  800/891 done: {'ok': 754, 'empty': 46}
+  850/891 done: {'ok': 803, 'empty': 47}
+OpenRouter's times added to 891 of 891 records
+finished: {'ok': 840, 'empty': 51}
+=== 2026-11-30T15:48:37Z trial_extra_rotation3_qwen_qwen3.5-9b.jsonl
+891 calls to send; per model: {'qwen/qwen3.5-9b': 891}
+  50/891 done: {'ok': 50}
+  100/891 done: {'ok': 100}
+  150/891 done: {'ok': 148, 'empty': 2}
+  200/891 done: {'ok': 195, 'empty': 5}
+  250/891 done: {'ok': 242, 'empty': 8}
+  300/891 done: {'ok': 290, 'empty': 10}
+  350/891 done: {'ok': 339, 'empty': 11}
+  400/891 done: {'ok': 387, 'empty': 13}
+  450/891 done: {'ok': 432, 'empty': 18}
+  500/891 done: {'ok': 480, 'empty': 20}
+  550/891 done: {'ok': 529, 'empty': 21}
+  600/891 done: {'ok': 578, 'empty': 22}
+  650/891 done: {'ok': 627, 'empty': 23}
+  700/891 done: {'ok': 673, 'empty': 27}
+  750/891 done: {'ok': 720, 'empty': 30}
+  800/891 done: {'ok': 768, 'empty': 32}
+  850/891 done: {'ok': 815, 'empty': 34, 'not_json': 1}
+OpenRouter's times added to 891 of 891 records
+finished: {'ok': 853, 'empty': 37, 'not_json': 1}
+=== 2026-11-30T16:49:07Z trial_extra_usual_qwen_qwen3.5-9b.jsonl
+1 calls to send; per model: {'qwen/qwen3.5-9b': 1}
+OpenRouter's times added to 1 of 1 records
+finished: {'ok': 1}
+=== 2026-11-30T16:53:00Z trial_extra_reversed_qwen_qwen3.5-9b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:53:00Z trial_extra_rotation2_qwen_qwen3.5-9b.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:53:00Z trial_extra_rotation3_qwen_qwen3.5-9b.jsonl
+0 calls to send; per model: {}

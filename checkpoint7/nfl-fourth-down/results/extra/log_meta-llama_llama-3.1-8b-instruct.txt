@@ -1,0 +1,141 @@
+=== 2026-11-30T12:18:58Z trial_extra_usual_meta-llama_llama-3.1-8b-instruct.jsonl
+2235 calls to send; per model: {'meta-llama/llama-3.1-8b-instruct': 2235}
+  50/2235 done: {'ok': 50}
+  100/2235 done: {'ok': 100}
+  150/2235 done: {'ok': 149, 'not_json': 1}
+  200/2235 done: {'ok': 199, 'not_json': 1}
+  250/2235 done: {'ok': 249, 'not_json': 1}
+  300/2235 done: {'ok': 299, 'not_json': 1}
+  350/2235 done: {'ok': 349, 'not_json': 1}
+  400/2235 done: {'ok': 398, 'not_json': 2}
+  450/2235 done: {'ok': 448, 'not_json': 2}
+  500/2235 done: {'ok': 498, 'not_json': 2}
+  550/2235 done: {'ok': 548, 'not_json': 2}
+  600/2235 done: {'ok': 598, 'not_json': 2}
+  650/2235 done: {'ok': 648, 'not_json': 2}
+  700/2235 done: {'ok': 698, 'not_json': 2}
+  750/2235 done: {'ok': 748, 'not_json': 2}
+  800/2235 done: {'ok': 798, 'not_json': 2}
+  850/2235 done: {'ok': 848, 'not_json': 2}
+  900/2235 done: {'ok': 897, 'not_json': 3}
+  950/2235 done: {'ok': 947, 'not_json': 3}
+  1000/2235 done: {'ok': 997, 'not_json': 3}
+  1050/2235 done: {'ok': 1047, 'not_json': 3}
+  1100/2235 done: {'ok': 1097, 'not_json': 3}
+  1150/2235 done: {'ok': 1147, 'not_json': 3}
+  1200/2235 done: {'ok': 1196, 'not_json': 4}
+  1250/2235 done: {'ok': 1246, 'not_json': 4}
+  1300/2235 done: {'ok': 1296, 'not_json': 4}
+  1350/2235 done: {'ok': 1346, 'not_json': 4}
+  1400/2235 done: {'ok': 1396, 'not_json': 4}
+  1450/2235 done: {'ok': 1446, 'not_json': 4}
+  1500/2235 done: {'ok': 1496, 'not_json': 4}
+  1550/2235 done: {'ok': 1545, 'not_json': 5}
+  1600/2235 done: {'ok': 1595, 'not_json': 5}
+  1650/2235 done: {'ok': 1645, 'not_json': 5}
+  1700/2235 done: {'ok': 1691, 'not_json': 9}
+  1750/2235 done: {'ok': 1741, 'not_json': 9}
+  1800/2235 done: {'ok': 1791, 'not_json': 9}
+  1850/2235 done: {'ok': 1841, 'not_json': 9}
+  1900/2235 done: {'ok': 1891, 'not_json': 9}
+  1950/2235 done: {'ok': 1941, 'not_json': 9}
+  2000/2235 done: {'ok': 1991, 'not_json': 9}
+  2050/2235 done: {'ok': 2041, 'not_json': 9}
+  2100/2235 done: {'ok': 2091, 'not_json': 9}
+  2150/2235 done: {'ok': 2140, 'not_json': 10}
+  2200/2235 done: {'ok': 2190, 'not_json': 10}
+OpenRouter's times added to 2235 of 2235 records
+finished: {'ok': 2224, 'not_json': 11}
+=== 2026-11-30T12:22:04Z trial_extra_reversed_meta-llama_llama-3.1-8b-instruct.jsonl
+750 calls to send; per model: {'meta-llama/llama-3.1-8b-instruct': 750}
+  50/750 done: {'ok': 49, 'not_json': 1}
+  100/750 done: {'ok': 99, 'not_json': 1}
+  150/750 done: {'ok': 149, 'not_json': 1}
+  200/750 done: {'ok': 199, 'not_json': 1}
+  250/750 done: {'ok': 249, 'not_json': 1}
+  300/750 done: {'ok': 296, 'not_json': 4}
+  350/750 done: {'ok': 346, 'not_json': 4}
+  400/750 done: {'ok': 396, 'not_json': 4}
+  450/750 done: {'ok': 446, 'not_json': 4}
+  500/750 done: {'ok': 496, 'not_json': 4}
+  550/750 done: {'ok': 545, 'not_json': 5}
+  600/750 done: {'ok': 593, 'not_json': 7}
+  650/750 done: {'ok': 643, 'not_json': 7}
+  700/750 done: {'ok': 693, 'not_json': 7}
+  750/750 done: {'ok': 742, 'not_json': 8}
+OpenRouter's times added to 750 of 750 records
+finished: {'ok': 742, 'not_json': 8}
+=== 2026-11-30T12:24:42Z trial_extra_rotation2_meta-llama_llama-3.1-8b-instruct.jsonl
+1485 calls to send; per model: {'meta-llama/llama-3.1-8b-instruct': 1485}
+  50/1485 done: {'ok': 49, 'not_json': 1}
+  100/1485 done: {'ok': 99, 'not_json': 1}
+  150/1485 done: {'ok': 149, 'not_json': 1}
+  200/1485 done: {'ok': 199, 'not_json': 1}
+  250/1485 done: {'ok': 248, 'not_json': 2}
+  300/1485 done: {'ok': 298, 'not_json': 2}
+  350/1485 done: {'ok': 348, 'not_json': 2}
+  400/1485 done: {'ok': 397, 'not_json': 3}
+  450/1485 done: {'ok': 447, 'not_json': 3}
+  500/1485 done: {'ok': 497, 'not_json': 3}
+  550/1485 done: {'ok': 546, 'not_json': 4}
+  600/1485 done: {'ok': 596, 'not_json': 4}
+  650/1485 done: {'ok': 646, 'not_json': 4}
+  700/1485 done: {'ok': 696, 'not_json': 4}
+  750/1485 done: {'ok': 742, 'not_json': 8}
+  800/1485 done: {'ok': 791, 'not_json': 9}
+  850/1485 done: {'ok': 840, 'not_json': 10}
+  900/1485 done: {'ok': 890, 'not_json': 10}
+  950/1485 done: {'ok': 939, 'not_json': 11}
+  1000/1485 done: {'ok': 989, 'not_json': 11}
+  1050/1485 done: {'ok': 1034, 'not_json': 16}
+  1100/1485 done: {'ok': 1084, 'not_json': 16}
+  1150/1485 done: {'ok': 1132, 'not_json': 18}
+  1200/1485 done: {'ok': 1181, 'not_json': 19}
+  1250/1485 done: {'ok': 1229, 'not_json': 21}
+  1300/1485 done: {'ok': 1279, 'not_json': 21}
+  1350/1485 done: {'ok': 1328, 'not_json': 22}
+  1400/1485 done: {'ok': 1378, 'not_json': 22}
+  1450/1485 done: {'ok': 1428, 'not_json': 22}
+OpenRouter's times added to 1485 of 1485 records
+finished: {'ok': 1463, 'not_json': 22}
+=== 2026-11-30T12:27:25Z trial_extra_rotation3_meta-llama_llama-3.1-8b-instruct.jsonl
+1485 calls to send; per model: {'meta-llama/llama-3.1-8b-instruct': 1485}
+  50/1485 done: {'ok': 49, 'not_json': 1}
+  100/1485 done: {'ok': 98, 'not_json': 2}
+  150/1485 done: {'ok': 147, 'not_json': 3}
+  200/1485 done: {'ok': 197, 'not_json': 3}
+  250/1485 done: {'ok': 247, 'not_json': 3}
+  300/1485 done: {'ok': 297, 'not_json': 3}
+  350/1485 done: {'ok': 347, 'not_json': 3}
+  400/1485 done: {'ok': 397, 'not_json': 3}
+  450/1485 done: {'ok': 447, 'not_json': 3}
+  500/1485 done: {'ok': 497, 'not_json': 3}
+  550/1485 done: {'ok': 546, 'not_json': 4}
+  600/1485 done: {'ok': 596, 'not_json': 4}
+  650/1485 done: {'ok': 646, 'not_json': 4}
+  700/1485 done: {'ok': 696, 'not_json': 4}
+  750/1485 done: {'ok': 746, 'not_json': 4}
+  800/1485 done: {'ok': 796, 'not_json': 4}
+  850/1485 done: {'ok': 845, 'not_json': 5}
+  900/1485 done: {'ok': 895, 'not_json': 5}
+  950/1485 done: {'ok': 945, 'not_json': 5}
+  1000/1485 done: {'ok': 995, 'not_json': 5}
+  1050/1485 done: {'ok': 1045, 'not_json': 5}
+  1100/1485 done: {'ok': 1094, 'not_json': 6}
+  1150/1485 done: {'ok': 1143, 'not_json': 7}
+  1200/1485 done: {'ok': 1193, 'not_json': 7}
+  1250/1485 done: {'ok': 1243, 'not_json': 7}
+  1300/1485 done: {'ok': 1293, 'not_json': 7}
+  1350/1485 done: {'ok': 1342, 'not_json': 8}
+  1400/1485 done: {'ok': 1392, 'not_json': 8}
+  1450/1485 done: {'ok': 1442, 'not_json': 8}
+OpenRouter's times added to 1485 of 1485 records
+finished: {'ok': 1477, 'not_json': 8}
+=== 2026-11-30T16:49:07Z trial_extra_usual_meta-llama_llama-3.1-8b-instruct.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:07Z trial_extra_reversed_meta-llama_llama-3.1-8b-instruct.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:07Z trial_extra_rotation2_meta-llama_llama-3.1-8b-instruct.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:08Z trial_extra_rotation3_meta-llama_llama-3.1-8b-instruct.jsonl
+0 calls to send; per model: {}

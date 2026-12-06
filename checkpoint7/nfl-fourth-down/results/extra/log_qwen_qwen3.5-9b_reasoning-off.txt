@@ -1,0 +1,141 @@
+=== 2026-11-30T12:18:58Z trial_extra_usual_qwen_qwen3.5-9b_reasoning-off.jsonl
+2235 calls to send; per model: {'qwen/qwen3.5-9b#reasoning-off': 2235}
+  50/2235 done: {'ok': 50}
+  100/2235 done: {'ok': 100}
+  150/2235 done: {'ok': 150}
+  200/2235 done: {'ok': 200}
+  250/2235 done: {'ok': 250}
+  300/2235 done: {'ok': 299, 'not_json': 1}
+  350/2235 done: {'ok': 349, 'not_json': 1}
+  400/2235 done: {'ok': 398, 'not_json': 2}
+  450/2235 done: {'ok': 447, 'not_json': 3}
+  500/2235 done: {'ok': 497, 'not_json': 3}
+  550/2235 done: {'ok': 547, 'not_json': 3}
+  600/2235 done: {'ok': 597, 'not_json': 3}
+  650/2235 done: {'ok': 647, 'not_json': 3}
+  700/2235 done: {'ok': 697, 'not_json': 3}
+  750/2235 done: {'ok': 747, 'not_json': 3}
+  800/2235 done: {'ok': 796, 'not_json': 4}
+  850/2235 done: {'ok': 844, 'not_json': 6}
+  900/2235 done: {'ok': 892, 'not_json': 8}
+  950/2235 done: {'ok': 940, 'not_json': 10}
+  1000/2235 done: {'ok': 989, 'not_json': 11}
+  1050/2235 done: {'ok': 1039, 'not_json': 11}
+  1100/2235 done: {'ok': 1089, 'not_json': 11}
+  1150/2235 done: {'ok': 1139, 'not_json': 11}
+  1200/2235 done: {'ok': 1187, 'not_json': 13}
+  1250/2235 done: {'ok': 1236, 'not_json': 14}
+  1300/2235 done: {'ok': 1286, 'not_json': 14}
+  1350/2235 done: {'ok': 1336, 'not_json': 14}
+  1400/2235 done: {'ok': 1386, 'not_json': 14}
+  1450/2235 done: {'ok': 1436, 'not_json': 14}
+  1500/2235 done: {'ok': 1484, 'not_json': 16}
+  1550/2235 done: {'ok': 1534, 'not_json': 16}
+  1600/2235 done: {'ok': 1583, 'not_json': 17}
+  1650/2235 done: {'ok': 1630, 'not_json': 20}
+  1700/2235 done: {'ok': 1679, 'not_json': 21}
+  1750/2235 done: {'ok': 1729, 'not_json': 21}
+  1800/2235 done: {'ok': 1778, 'not_json': 22}
+  1850/2235 done: {'ok': 1828, 'not_json': 22}
+  1900/2235 done: {'ok': 1878, 'not_json': 22}
+  1950/2235 done: {'ok': 1928, 'not_json': 22}
+  2000/2235 done: {'ok': 1978, 'not_json': 22}
+  2050/2235 done: {'ok': 2028, 'not_json': 22}
+  2100/2235 done: {'ok': 2078, 'not_json': 22}
+  2150/2235 done: {'ok': 2128, 'not_json': 22}
+  2200/2235 done: {'ok': 2177, 'not_json': 23}
+OpenRouter's times added to 2235 of 2235 records
+finished: {'ok': 2212, 'not_json': 23}
+=== 2026-11-30T12:28:39Z trial_extra_reversed_qwen_qwen3.5-9b_reasoning-off.jsonl
+750 calls to send; per model: {'qwen/qwen3.5-9b#reasoning-off': 750}
+  50/750 done: {'ok': 50}
+  100/750 done: {'ok': 100}
+  150/750 done: {'ok': 150}
+  200/750 done: {'ok': 200}
+  250/750 done: {'ok': 250}
+  300/750 done: {'ok': 299, 'not_json': 1}
+  350/750 done: {'ok': 347, 'not_json': 3}
+  400/750 done: {'ok': 396, 'not_json': 4}
+  450/750 done: {'ok': 445, 'not_json': 5}
+  500/750 done: {'ok': 494, 'not_json': 6}
+  550/750 done: {'ok': 544, 'not_json': 6}
+  600/750 done: {'ok': 594, 'not_json': 6}
+  650/750 done: {'ok': 644, 'not_json': 6}
+  700/750 done: {'ok': 694, 'not_json': 6}
+  750/750 done: {'ok': 744, 'not_json': 6}
+OpenRouter's times added to 750 of 750 records
+finished: {'ok': 744, 'not_json': 6}
+=== 2026-11-30T12:32:51Z trial_extra_rotation2_qwen_qwen3.5-9b_reasoning-off.jsonl
+1485 calls to send; per model: {'qwen/qwen3.5-9b#reasoning-off': 1485}
+  50/1485 done: {'ok': 49, 'not_json': 1}
+  100/1485 done: {'ok': 99, 'not_json': 1}
+  150/1485 done: {'ok': 147, 'not_json': 3}
+  200/1485 done: {'ok': 196, 'not_json': 4}
+  250/1485 done: {'ok': 246, 'not_json': 4}
+  300/1485 done: {'ok': 296, 'not_json': 4}
+  350/1485 done: {'ok': 346, 'not_json': 4}
+  400/1485 done: {'ok': 396, 'not_json': 4}
+  450/1485 done: {'ok': 446, 'not_json': 4}
+  500/1485 done: {'ok': 496, 'not_json': 4}
+  550/1485 done: {'ok': 546, 'not_json': 4}
+  600/1485 done: {'ok': 593, 'not_json': 7}
+  650/1485 done: {'ok': 643, 'not_json': 7}
+  700/1485 done: {'ok': 693, 'not_json': 7}
+  750/1485 done: {'ok': 742, 'not_json': 8}
+  800/1485 done: {'ok': 792, 'not_json': 8}
+  850/1485 done: {'ok': 838, 'not_json': 12}
+  900/1485 done: {'ok': 888, 'not_json': 12}
+  950/1485 done: {'ok': 937, 'not_json': 13}
+  1000/1485 done: {'ok': 987, 'not_json': 13}
+  1050/1485 done: {'ok': 1037, 'not_json': 13}
+  1100/1485 done: {'ok': 1087, 'not_json': 13}
+  1150/1485 done: {'ok': 1137, 'not_json': 13}
+  1200/1485 done: {'ok': 1185, 'not_json': 15}
+  1250/1485 done: {'ok': 1235, 'not_json': 15}
+  1300/1485 done: {'ok': 1285, 'not_json': 15}
+  1350/1485 done: {'ok': 1335, 'not_json': 15}
+  1400/1485 done: {'ok': 1385, 'not_json': 15}
+  1450/1485 done: {'ok': 1434, 'not_json': 16}
+OpenRouter's times added to 1485 of 1485 records
+finished: {'ok': 1469, 'not_json': 16}
+=== 2026-11-30T12:39:45Z trial_extra_rotation3_qwen_qwen3.5-9b_reasoning-off.jsonl
+1485 calls to send; per model: {'qwen/qwen3.5-9b#reasoning-off': 1485}
+  50/1485 done: {'ok': 50}
+  100/1485 done: {'ok': 99, 'not_json': 1}
+  150/1485 done: {'ok': 148, 'not_json': 2}
+  200/1485 done: {'ok': 198, 'not_json': 2}
+  250/1485 done: {'ok': 248, 'not_json': 2}
+  300/1485 done: {'ok': 298, 'not_json': 2}
+  350/1485 done: {'ok': 348, 'not_json': 2}
+  400/1485 done: {'ok': 398, 'not_json': 2}
+  450/1485 done: {'ok': 447, 'not_json': 3}
+  500/1485 done: {'ok': 497, 'not_json': 3}
+  550/1485 done: {'ok': 547, 'not_json': 3}
+  600/1485 done: {'ok': 596, 'not_json': 4}
+  650/1485 done: {'ok': 646, 'not_json': 4}
+  700/1485 done: {'ok': 695, 'not_json': 5}
+  750/1485 done: {'ok': 744, 'not_json': 6}
+  800/1485 done: {'ok': 791, 'not_json': 9}
+  850/1485 done: {'ok': 839, 'not_json': 11}
+  900/1485 done: {'ok': 888, 'not_json': 12}
+  950/1485 done: {'ok': 938, 'not_json': 12}
+  1000/1485 done: {'ok': 988, 'not_json': 12}
+  1050/1485 done: {'ok': 1038, 'not_json': 12}
+  1100/1485 done: {'ok': 1088, 'not_json': 12}
+  1150/1485 done: {'ok': 1138, 'not_json': 12}
+  1200/1485 done: {'ok': 1188, 'not_json': 12}
+  1250/1485 done: {'ok': 1238, 'not_json': 12}
+  1300/1485 done: {'ok': 1287, 'not_json': 13}
+  1350/1485 done: {'ok': 1337, 'not_json': 13}
+  1400/1485 done: {'ok': 1387, 'not_json': 13}
+  1450/1485 done: {'ok': 1437, 'not_json': 13}
+OpenRouter's times added to 1485 of 1485 records
+finished: {'ok': 1472, 'not_json': 13}
+=== 2026-11-30T16:49:07Z trial_extra_usual_qwen_qwen3.5-9b_reasoning-off.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:07Z trial_extra_reversed_qwen_qwen3.5-9b_reasoning-off.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:07Z trial_extra_rotation2_qwen_qwen3.5-9b_reasoning-off.jsonl
+0 calls to send; per model: {}
+=== 2026-11-30T16:49:08Z trial_extra_rotation3_qwen_qwen3.5-9b_reasoning-off.jsonl
+0 calls to send; per model: {}

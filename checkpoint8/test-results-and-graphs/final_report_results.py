@@ -1,5 +1,6 @@
 """Export final-report-scope decision calls without changing checkpoint7 sources."""
 
+import argparse
 import csv
 import json
 import sys
@@ -7,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-from scenario_labels import LEGACY_TO_NEW, LABELS
+from scenario_labels import LEGACY_TO_NEW, LABELS, add_plays_option, results_folder
 ROOT = next(p for p in HERE.parents if (p / "checkpoint7/nfl-fourth-down").is_dir())
 STUDY = ROOT / "checkpoint7" / "nfl-fourth-down"
 sys.path.insert(0, str(STUDY))
@@ -108,7 +109,12 @@ def cell(value):
     return value
 
 
-def build():
+def replaced_by_rerun(row):
+    """gpt-oss-20b answered the 300 earlier plays again in the heuristics trials (entry 79)."""
+    return row["model_id"] == "openai/gpt-oss-20b" and row["system"] in ("B+H", "C+H")
+
+
+def build(plays=300):
     results = STUDY / "results"
     with (results / "all_replies.csv").open(newline="", encoding="utf-8") as handle:
         source = [r for r in csv.DictReader(handle) if r["condition"] != "risk"]
@@ -117,11 +123,18 @@ def build():
         source.extend(csv.DictReader(handle))
     with (results / "all_replies_g_heuristics.csv").open(newline="", encoding="utf-8-sig") as handle:
         source.extend(r for r in csv.DictReader(handle) if r["system"] in ("B+H", "C+H"))
+    key_folders = ("cases_200", "cases_between")
+    if plays == 449:
+        # The rerun replaces its earlier replies; the extra plays' replies join.
+        source = [r for r in source if not replaced_by_rerun(r)]
+        with (results / "all_replies_extra.csv").open(newline="", encoding="utf-8") as handle:
+            source.extend(csv.DictReader(handle))
+        key_folders += ("cases_extra",)
     g_inputs = json.loads((STUDY / "system_g/g_inputs.json").read_text())["cases"]
     g_metadata = qwen_expected_points_metadata(results)
     h_metadata = qwen_heuristics_metadata(results)
     keys = {}
-    for name in ("cases_200", "cases_between"):
+    for name in key_folders:
         data = json.loads((STUDY / name / "key.json").read_text())
         keys.update({case["case_id"]: case for case in data["cases"]})
     records = {}
@@ -200,7 +213,7 @@ def build():
     assert len({(r["source_file"], r["model_id"], r["case_id"], r["condition"], r["seed"]) for r in exported}) == len(exported)
     fields += sorted(set().union(*(r.keys() for r in exported)) - set(fields))
     assert raw_fields <= set(fields)
-    output = HERE / "final_report_results.csv"
+    output = results_folder(HERE, plays) / "final_report_results.csv"
     temporary = output.with_suffix(".csv.tmp")
     with temporary.open("w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -227,4 +240,5 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    build(add_plays_option(parser).parse_args().plays)

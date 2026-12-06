@@ -1,0 +1,6 @@
+=== 2026-11-30T12:15:35Z pilot_anthropic_claude-opus-5.5.jsonl
+4 calls to send; per model: {'anthropic/claude-opus-5.5': 4}
+OpenRouter's times added to 4 of 4 records
+finished: {'ok': 4}
+=== 2026-11-30T16:49:06Z pilot_anthropic_claude-opus-5.5.jsonl
+0 calls to send; per model: {}

@@ -3,7 +3,7 @@
 Written by `paper/build_figure_catalog.py`; edit the captions there, not here.
 
 Every figure in the repository, as a reference for the paper. Each entry says what the figure shows, the data behind it, the script that draws it, the documents that use it, and whether it is current or superseded. Current figures come first. The catalog names every system by the study's letters, A to H, B+H and C+H. Since 21 November 2026, Lu Zhu's figure files and the labels inside her images use letters of her own, so each entry's title gives the system the figure shows.
-There are 24 figures: 17 current and 7 superseded.
+There are 35 figures: 28 current and 7 superseded.
 
 | # | Figure | Status |
 |---|---|---|
@@ -24,13 +24,24 @@ There are 24 figures: 17 current and 7 superseded.
 | 15 | Accuracy and loss by order of the actions, system D, 3-action plays | Current |
 | 16 | Figure 4: win probability given up against model size | Current |
 | 17 | Figure 5: win probability given up against cost | Current |
-| 18 | Figure 4: win probability given up against model size | Superseded by the equal-weights figure of the same number: drawn from Table 4 under the real 2026 mix (study log entry 74) |
-| 19 | Figure 5: win probability given up against cost | Superseded by the equal-weights figure of the same number: drawn from Table 4 under the real 2026 mix (study log entry 74) |
-| 20 | Figure 4 of the Phase 3 report: size, on the 200 plays | Superseded by Figure 4 from Table 4 |
-| 21 | Figure 5 of the Phase 3 report: cost, on the 200 plays | Superseded by Figure 5 from Table 4 |
-| 22 | Figure 1 of the Phase 2 report: size, on the 50 plays | Superseded by Figure 4 from Table 4 |
-| 23 | Figure 2 of the Phase 2 report: cost, on the 50 plays | Superseded by Figure 5 from Table 4 |
-| 24 | Figure 3 of the Phase 2 report: close and clear plays | Superseded: Table 4 weights close, between and clear plays by the real mix |
+| 18 | Each small model's improvement over system B, in C, G, B+H and C+H, all 449 plays | Current |
+| 19 | Preference for the first position, 2-action plays, all 449 plays | Current |
+| 20 | Preference for the first position, 3-action plays, all 449 plays | Current |
+| 21 | Accuracy and loss by order of the actions, system B, 2-action plays, all 449 plays | Current |
+| 22 | Accuracy and loss by order of the actions, system B, 3-action plays, all 449 plays | Current |
+| 23 | Accuracy and loss by order of the actions, system C, 2-action plays, all 449 plays | Current |
+| 24 | Accuracy and loss by order of the actions, system C, 3-action plays, all 449 plays | Current |
+| 25 | Accuracy and loss by order of the actions, system G, 2-action plays, all 449 plays | Current |
+| 26 | Accuracy and loss by order of the actions, system G, 3-action plays, all 449 plays | Current |
+| 27 | Accuracy and loss by order of the actions, system D, 2-action plays, all 449 plays | Current |
+| 28 | Accuracy and loss by order of the actions, system D, 3-action plays, all 449 plays | Current |
+| 29 | Figure 4: win probability given up against model size | Superseded by the equal-weights figure of the same number: drawn from Table 4 under the real 2026 mix (study log entry 74) |
+| 30 | Figure 5: win probability given up against cost | Superseded by the equal-weights figure of the same number: drawn from Table 4 under the real 2026 mix (study log entry 74) |
+| 31 | Figure 4 of the Phase 3 report: size, on the 200 plays | Superseded by Figure 4 from Table 4 |
+| 32 | Figure 5 of the Phase 3 report: cost, on the 200 plays | Superseded by Figure 5 from Table 4 |
+| 33 | Figure 1 of the Phase 2 report: size, on the 50 plays | Superseded by Figure 4 from Table 4 |
+| 34 | Figure 2 of the Phase 2 report: cost, on the 50 plays | Superseded by Figure 5 from Table 4 |
+| 35 | Figure 3 of the Phase 2 report: close and clear plays | Superseded: Table 4 weights close, between and clear plays by the real mix |
 
 ## 1. Small models in systems B, C, G, B+H and C+H
 
@@ -219,7 +230,128 @@ There are 24 figures: 17 current and 7 superseded.
 - **Status:** Current
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig5_cost_equal_weights.png`
 
-## 18. Figure 4: win probability given up against model size
+## 18. Each small model's improvement over system B, in C, G, B+H and C+H, all 449 plays
+
+![Each small model's improvement over system B, in C, G, B+H and C+H, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/model_improvement_A_reference.png)
+
+- **What it shows:** How much less win probability each small model gives up in systems C, G, B+H and C+H than in system B, on all 449 plays: one mark per system, with pointwise 95% intervals. Filled markers have a Holm-adjusted p under 0.05 within Lu Zhu's count of 40 results.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/confidence_interval_analysis.csv`, rows that redraw plays: balanced for order, valid replies only, with close, between and clear plays weighted one third each. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/graphs.ipynb`, by Lu Zhu, cell 12
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/model_improvement_A_reference.png`
+
+## 19. Preference for the first position, 2-action plays, all 449 plays
+
+![Preference for the first position, 2-action plays, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_2_options.png)
+
+- **What it shows:** Lift: how much more often a model picks the same action on the same play when that action is listed first rather than later, in percentage points. Three panels: all offered actions, nfl4th's best action, and the other actions. Each dot is one model in one system, with a 95% interval that redraws whole games. The systems are B, C, G and D. This one is drawn on all 449 plays.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias.csv`, from the runs in every order of the actions. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/position_bias/position_bias.ipynb` and `position_bias.py`, by Lu Zhu
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_2_options.png`
+
+## 20. Preference for the first position, 3-action plays, all 449 plays
+
+![Preference for the first position, 3-action plays, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_3_options.png)
+
+- **What it shows:** As the 2-action figure, for plays with three actions. This one is drawn on all 449 plays.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias.csv`, from the runs in every order of the actions. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/position_bias/position_bias.ipynb` and `position_bias.py`, by Lu Zhu
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_3_options.png`
+
+## 21. Accuracy and loss by order of the actions, system B, 2-action plays, all 449 plays
+
+![Accuracy and loss by order of the actions, system B, 2-action plays, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_A_2.png)
+
+- **What it shows:** For system B and plays with 2 actions, each model's accuracy and decision loss in each order of the actions, on the plays and seeds valid in every order. Descriptive: it does not test a preference for the first position. This one is drawn on all 449 plays.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_order_comparison.csv`. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/position_bias/position_bias.ipynb` and `position_bias.py`, by Lu Zhu
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_A_2.png`
+
+## 22. Accuracy and loss by order of the actions, system B, 3-action plays, all 449 plays
+
+![Accuracy and loss by order of the actions, system B, 3-action plays, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_A_3.png)
+
+- **What it shows:** For system B and plays with 3 actions, each model's accuracy and decision loss in each order of the actions, on the plays and seeds valid in every order. Descriptive: it does not test a preference for the first position. This one is drawn on all 449 plays.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_order_comparison.csv`. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/position_bias/position_bias.ipynb` and `position_bias.py`, by Lu Zhu
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_A_3.png`
+
+## 23. Accuracy and loss by order of the actions, system C, 2-action plays, all 449 plays
+
+![Accuracy and loss by order of the actions, system C, 2-action plays, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_B_2.png)
+
+- **What it shows:** For system C and plays with 2 actions, each model's accuracy and decision loss in each order of the actions, on the plays and seeds valid in every order. Descriptive: it does not test a preference for the first position. This one is drawn on all 449 plays.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_order_comparison.csv`. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/position_bias/position_bias.ipynb` and `position_bias.py`, by Lu Zhu
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_B_2.png`
+
+## 24. Accuracy and loss by order of the actions, system C, 3-action plays, all 449 plays
+
+![Accuracy and loss by order of the actions, system C, 3-action plays, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_B_3.png)
+
+- **What it shows:** For system C and plays with 3 actions, each model's accuracy and decision loss in each order of the actions, on the plays and seeds valid in every order. Descriptive: it does not test a preference for the first position. This one is drawn on all 449 plays.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_order_comparison.csv`. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/position_bias/position_bias.ipynb` and `position_bias.py`, by Lu Zhu
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_B_3.png`
+
+## 25. Accuracy and loss by order of the actions, system G, 2-action plays, all 449 plays
+
+![Accuracy and loss by order of the actions, system G, 2-action plays, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_C_2.png)
+
+- **What it shows:** For system G and plays with 2 actions, each model's accuracy and decision loss in each order of the actions, on the plays and seeds valid in every order. Descriptive: it does not test a preference for the first position. This one is drawn on all 449 plays.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_order_comparison.csv`. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/position_bias/position_bias.ipynb` and `position_bias.py`, by Lu Zhu
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_C_2.png`
+
+## 26. Accuracy and loss by order of the actions, system G, 3-action plays, all 449 plays
+
+![Accuracy and loss by order of the actions, system G, 3-action plays, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_C_3.png)
+
+- **What it shows:** For system G and plays with 3 actions, each model's accuracy and decision loss in each order of the actions, on the plays and seeds valid in every order. Descriptive: it does not test a preference for the first position. This one is drawn on all 449 plays.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_order_comparison.csv`. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/position_bias/position_bias.ipynb` and `position_bias.py`, by Lu Zhu
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_C_3.png`
+
+## 27. Accuracy and loss by order of the actions, system D, 2-action plays, all 449 plays
+
+![Accuracy and loss by order of the actions, system D, 2-action plays, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_F_2.png)
+
+- **What it shows:** For system D and plays with 2 actions, each model's accuracy and decision loss in each order of the actions, on the plays and seeds valid in every order. Descriptive: it does not test a preference for the first position. This one is drawn on all 449 plays.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_order_comparison.csv`. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/position_bias/position_bias.ipynb` and `position_bias.py`, by Lu Zhu
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_F_2.png`
+
+## 28. Accuracy and loss by order of the actions, system D, 3-action plays, all 449 plays
+
+![Accuracy and loss by order of the actions, system D, 3-action plays, all 449 plays](../../../checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_F_3.png)
+
+- **What it shows:** For system D and plays with 3 actions, each model's accuracy and decision loss in each order of the actions, on the plays and seeds valid in every order. Descriptive: it does not test a preference for the first position. This one is drawn on all 449 plays.
+- **Data:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_order_comparison.csv`. All 449 plays (study log entry 80).
+- **Drawn by:** `checkpoint8/test-results-and-graphs/position_bias/position_bias.ipynb` and `position_bias.py`, by Lu Zhu
+- **Used in:** Not yet used in a document.
+- **Status:** Current
+- **File:** `checkpoint8/test-results-and-graphs/plays_449/position_bias/position_bias_orders_F_3.png`
+
+## 29. Figure 4: win probability given up against model size
 
 ![Figure 4: win probability given up against model size](../../../checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png)
 
@@ -230,7 +362,7 @@ There are 24 figures: 17 current and 7 superseded.
 - **Status:** Superseded by the equal-weights figure of the same number: drawn from Table 4 under the real 2026 mix (study log entry 74)
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png`
 
-## 19. Figure 5: win probability given up against cost
+## 30. Figure 5: win probability given up against cost
 
 ![Figure 5: win probability given up against cost](../../../checkpoint7/nfl-fourth-down/figures/fig5_cost_table4.png)
 
@@ -241,7 +373,7 @@ There are 24 figures: 17 current and 7 superseded.
 - **Status:** Superseded by the equal-weights figure of the same number: drawn from Table 4 under the real 2026 mix (study log entry 74)
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig5_cost_table4.png`
 
-## 20. Figure 4 of the Phase 3 report: size, on the 200 plays
+## 31. Figure 4 of the Phase 3 report: size, on the 200 plays
 
 ![Figure 4 of the Phase 3 report: size, on the 200 plays](../../../checkpoint7/nfl-fourth-down/figures/fig4_size_200.png)
 
@@ -252,7 +384,7 @@ There are 24 figures: 17 current and 7 superseded.
 - **Status:** Superseded by Figure 4 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig4_size_200.png`
 
-## 21. Figure 5 of the Phase 3 report: cost, on the 200 plays
+## 32. Figure 5 of the Phase 3 report: cost, on the 200 plays
 
 ![Figure 5 of the Phase 3 report: cost, on the 200 plays](../../../checkpoint7/nfl-fourth-down/figures/fig5_cost_200.png)
 
@@ -263,7 +395,7 @@ There are 24 figures: 17 current and 7 superseded.
 - **Status:** Superseded by Figure 5 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig5_cost_200.png`
 
-## 22. Figure 1 of the Phase 2 report: size, on the 50 plays
+## 33. Figure 1 of the Phase 2 report: size, on the 50 plays
 
 ![Figure 1 of the Phase 2 report: size, on the 50 plays](../../../checkpoint7/nfl-fourth-down/figures/fig1_size.png)
 
@@ -274,7 +406,7 @@ There are 24 figures: 17 current and 7 superseded.
 - **Status:** Superseded by Figure 4 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig1_size.png`
 
-## 23. Figure 2 of the Phase 2 report: cost, on the 50 plays
+## 34. Figure 2 of the Phase 2 report: cost, on the 50 plays
 
 ![Figure 2 of the Phase 2 report: cost, on the 50 plays](../../../checkpoint7/nfl-fourth-down/figures/fig2_cost.png)
 
@@ -285,7 +417,7 @@ There are 24 figures: 17 current and 7 superseded.
 - **Status:** Superseded by Figure 5 from Table 4
 - **File:** `checkpoint7/nfl-fourth-down/figures/fig2_cost.png`
 
-## 24. Figure 3 of the Phase 2 report: close and clear plays
+## 35. Figure 3 of the Phase 2 report: close and clear plays
 
 ![Figure 3 of the Phase 2 report: close and clear plays](../../../checkpoint7/nfl-fourth-down/figures/fig3_kind.png)
 

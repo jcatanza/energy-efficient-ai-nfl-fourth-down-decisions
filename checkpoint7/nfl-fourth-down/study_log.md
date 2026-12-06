@@ -54,6 +54,17 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Every play the same:** from 2 December 2026 a figure is the mean over its plays, each play counting the same (entry 81). Until then close, between and clear plays counted one third each (entry 73).
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
 
+## 6 December 2026
+
+### 83. A public copy without the oil-well work
+
+On 5 and 6 December 2026 Joseph Catanzarite asked for a public repository that holds all the work on the NFL fourth-down study and none of the oil-well data. His plan of 22 November keeps this repository private and unchanged and copies the football files into a new repository with its own history, so no oil-well file appears even in its past commits. The new repository is to be `jcatanza/energy-efficient-ai-nfl-fourth-down-decisions`, under the MIT License; nothing is public yet.
+
+- **The program.** The program make_public_copy.py, in the folder public_copy at the root of this repository, copies the committed files at a chosen commit into a new folder, byte for byte, and checks each file's size against its committed blob. It writes the public README and the license from two templates beside it. The README in that folder shows how to run it. The public copy leaves the folder out, so this entry names its files without links.
+- **The rules, agreed on 6 December.** The copy keeps this folder except three scripts in scripts/python (cost_check.py, cost_football.py and model_dates.py), which read oil-well results from `checkpoint5/`. It keeps Lu Zhu's `checkpoint8/`, Louis Pierre's `checkpoint7/evaluation/` with his framework document, every test except the 31 that test only the oil-well work, and the root tooling. It leaves out checkpoints 1 to 6, `jev/`, `documents/`, `glossary/`, summary.md, the root README and the copy program with its test. Every kept file goes in unchanged; mentions of the oil-well work stay, because they hold no oil-well data.
+- **The first copy.** At commit b5dfb05 the program copied 915 of the 1,454 files (1.3 GB) and left out 539. Committed as a new repository on this computer, the copy passed gitleaks over all 1.30 GB once one false finding was listed in `.gitleaksignore`: line 14 of [`checkpoint8/risk_assessment/nfl_fourth_down_cases.meta.json`](../../checkpoint8/risk_assessment/nfl_fourth_down_cases.meta.json) is the SHA-256 checksum of [`cases_200/key.json`](cases_200/key.json). Its full test suite gave 838 passes and 2 skips: the rebuild that needs `NFL_DATA`, and the runner test's comparison with the oil-well runner, which is not in the copy.
+- **Still to do.** The data licenses of nflverse and nfl4th, a scan of the copy for secrets, account numbers and personal paths, and the agreement of Lu Zhu, Louis Pierre and Ian McCulloh come before anything is published.
+
 ## 5 December 2026
 
 ### 82. The EMC2 paper's programs join the repository

@@ -85,3 +85,9 @@ checkpoint7/nfl-fourth-down/results/colab_tev1/pilot/run_info.json:generic-api-k
 checkpoint7/nfl-fourth-down/results/colab_tev1/pilot/run_info.json:generic-api-key:83
 checkpoint7/nfl-fourth-down/results/colab_tev1/pilot/run_info.json:generic-api-key:96
 checkpoint7/nfl-fourth-down/results/colab_tev1/pilot/run_info.json:generic-api-key:97
+
+# checkpoint8/risk_assessment/nfl_fourth_down_cases.meta.json, 6 December 2026: line 14 is the SHA-256
+# checksum of checkpoint7/nfl-fourth-down/cases_200/key.json (bbccb8bd...), which Lu Zhu's metadata records
+# for each source file. The rule generic-api-key reads "key" in the file name. Found when the public copy
+# was first committed (study log entry 83).
+checkpoint8/risk_assessment/nfl_fourth_down_cases.meta.json:generic-api-key:14

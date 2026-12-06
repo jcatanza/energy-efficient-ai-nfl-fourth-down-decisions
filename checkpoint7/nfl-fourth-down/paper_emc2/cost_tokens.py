@@ -91,8 +91,12 @@ def sig3(x):
 
 lines = [f"# Table 2 rebuilt, {plays} plays", "",
          f"From {shown(csv)}. Condition B for the small models, Large Models Baseline 2 for the large models.", "",
+         "Each cost per call is the mean billed price over the calls with a recorded price. "
+         "The cost per valid decision applies that mean to all calls and divides by the valid decisions. "
+         "The last column counts the calls without a price.", "",
          "| Model | Calls | Valid | Input tokens per call | Output tokens per call | Reasoning tokens per call "
-         "| Cost per 1,000 calls (USD) | Cost per 1,000 valid decisions (USD) | Calls with no price |",
+         "| Cost per 1,000 calls (USD, mean of priced calls) | Cost per 1,000 valid decisions (USD) "
+         "| Calls with no price |",
          "|---|---|---|---|---|---|---|---|---|"]
 for label, model in ROWS:
     rows = d[(d["model_id"] == model) & (large_b if model in LARGE else small_b)]
@@ -121,7 +125,7 @@ for label, model in ROWS:
         if missing:
             lines.append(f"| {label} | {cond} | {len(rows):,} | {missing:,} |")
 # Paragraph after Table 2: cost and input tokens by condition (design calls, small models).
-lines += ["", "## Small models by condition: mean input tokens and cost per 1,000 calls", "",
+lines += ["", "## Small models by condition: mean input tokens and cost per 1,000 calls (mean of priced calls)", "",
           "| Model | " + " | ".join(f"{c} input | {c} cost" for c in "ABCDE") + " |",
           "|---|" + "---|---|" * 5]
 ranges = {c: [] for c in "ABCDE"}

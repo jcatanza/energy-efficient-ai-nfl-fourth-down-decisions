@@ -116,6 +116,12 @@ class TestPages(unittest.TestCase):
         self.assertTrue(any(x.startswith("A Gemma 3 4B") and "new choice 60 " in x for x in lines))
         self.assertTrue(any(x.startswith("B Gemma 3 4B") and "new choice 99 " in x for x in lines))
 
+    def test_the_cost_page_says_its_costs_come_from_priced_calls(self):
+        text = (RESULTS / "emc2_cost_tokens_449.md").read_text(encoding="utf-8")
+        self.assertIn("Each cost per call is the mean billed price over the calls with a recorded price.", text)
+        self.assertIn("| Cost per 1,000 calls (USD, mean of priced calls) |", text)
+        self.assertIn("cost per 1,000 calls (mean of priced calls)", text)
+
     def test_no_page_names_a_folder_outside_the_repository(self):
         for name, opening in (
             ("emc2_cost_tokens_449.md", "From checkpoint8/test-results-and-graphs/plays_449/model_performance.csv."),

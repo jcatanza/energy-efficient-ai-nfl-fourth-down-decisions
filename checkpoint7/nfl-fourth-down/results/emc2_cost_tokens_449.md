@@ -2,7 +2,9 @@
 
 From checkpoint8/test-results-and-graphs/plays_449/model_performance.csv. Condition B for the small models, Large Models Baseline 2 for the large models.
 
-| Model | Calls | Valid | Input tokens per call | Output tokens per call | Reasoning tokens per call | Cost per 1,000 calls (USD) | Cost per 1,000 valid decisions (USD) | Calls with no price |
+Each cost per call is the mean billed price over the calls with a recorded price. The cost per valid decision applies that mean to all calls and divides by the valid decisions. The last column counts the calls without a price.
+
+| Model | Calls | Valid | Input tokens per call | Output tokens per call | Reasoning tokens per call | Cost per 1,000 calls (USD, mean of priced calls) | Cost per 1,000 valid decisions (USD) | Calls with no price |
 |---|---|---|---|---|---|---|---|---|
 | Gemma 3 4B | 3,447 | 3,446 | 215 | 93 | 0 | 0.0204 | 0.0205 | 150 |
 | Llama 3.1 8B | 3,447 | 3,399 | 191 | 94 | 0 | 0.0166 | 0.0169 | 150 |
@@ -28,7 +30,7 @@ From checkpoint8/test-results-and-graphs/plays_449/model_performance.csv. Condit
 | Ministral 8B | A | 3,447 | 150 |
 | Ministral 8B | B | 3,447 | 150 |
 
-## Small models by condition: mean input tokens and cost per 1,000 calls
+## Small models by condition: mean input tokens and cost per 1,000 calls (mean of priced calls)
 
 | Model | A input | A cost | B input | B cost | C input | C cost | D input | D cost | E input | E cost |
 |---|---|---|---|---|---|---|---|---|---|---|

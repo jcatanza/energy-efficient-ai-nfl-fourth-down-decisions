@@ -17,6 +17,7 @@ scipy, and Figure 3 needs matplotlib.
 | 8 | `python checkpoint7/nfl-fourth-down/paper_emc2/c_and_e_against_b.py` | `results/emc2_c_and_e_against_b_449.md` | The Results paragraph on Conditions C and E against Condition B |
 | 9 | `python checkpoint7/nfl-fourth-down/paper_emc2/h1_limit_check.py` | `results/emc2_h1_limit_check_449.md` | "The result is the same for any limit from 0.20 to 0.73 points" |
 | 10 | `python checkpoint7/nfl-fourth-down/paper_emc2/order_shift_small_models.py` | `results/emc2_order_shift_small_models_449.md` | "The order of the listed actions can influence a small model" |
+| 11 | `python checkpoint7/nfl-fourth-down/paper_emc2/supplement.py` | [`SUPPLEMENT.md`](SUPPLEMENT.md) | "The supplement in our public repository lists each model's identifier, host and settings" |
 
 Steps 8 to 10 need only step 1's inputs, the committed replies. The energy estimates come from
 `energy/estimate_energy.py --plays 449`, and Figures 1 and 2 come from Lu Zhu's own programs.

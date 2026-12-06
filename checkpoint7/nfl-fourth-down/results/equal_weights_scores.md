@@ -1,6 +1,6 @@
-# The paper's own figures: equal weights, every order, bars of 0.05
+# The paper's own figures: every play the same, every order, bars of 0.05
 
-Written by `equal_weights/score_equal_weights.py` (study log entry 73). The method and the decisions behind it are in the script's docstring. Every figure is the win probability given up per play, in percentage points, against nfl4th's best action: the mean of the means over the 100 close, 100 between and 100 clear plays, so each kind counts one third. Each 95% range and p-value comes from 100,000 redraws of the plays, one at a time within each kind. A small model's value on a play is the mean over every order the design asks for; a large model's is its usual-order value.
+Written by `equal_weights/score_equal_weights.py` (study log entries 73 and 81). The method and the decisions behind it are in the script's docstring. Every figure is the win probability given up per play, in percentage points, against nfl4th's best action: the mean over the 100 close, 100 between and 100 clear plays, every play counting the same. Each 95% range and p-value comes from 100,000 redraws of the plays, one at a time within each kind, so each kind keeps its share of the plays. A small model's value on a play is the mean over every order the design asks for; a large model's is its usual-order value.
 
 | This page | Repo letter | Condition name in the replies |
 |---|---|---|
@@ -38,7 +38,7 @@ Does the model+condition give up less than 1.0 point per play? The p-value is th
 | Ministral 8B | Condition C | 300 | 0.31 (0.16 to 0.49) | 0.000010 | 0.0005 | yes |
 | Ministral 8B | Condition D | 300 | 1.75 (1.50 to 2.00) | 1.0000 | 1.0000 | no |
 | Ministral 8B | Condition E | 300 | 0.98 (0.78 to 1.21) | 0.4278 | 1.0000 | no |
-| Qwen3.5-9B, reasoning on | Condition A | 297 | 0.87 (0.70 to 1.06) | 0.0798 | 1.0000 | no |
+| Qwen3.5-9B, reasoning on | Condition A | 297 | 0.87 (0.70 to 1.05) | 0.0736 | 1.0000 | no |
 | Qwen3.5-9B, reasoning on | Condition B | 300 | 0.76 (0.62 to 0.91) | 0.0011 | 0.0310 | yes |
 | Qwen3.5-9B, reasoning on | Condition C | 300 | 0.30 (0.15 to 0.48) | 0.000010 | 0.0005 | yes |
 | Qwen3.5-9B, reasoning on | Condition D | 300 | 0.24 (0.12 to 0.41) | 0.000010 | 0.0005 | yes |

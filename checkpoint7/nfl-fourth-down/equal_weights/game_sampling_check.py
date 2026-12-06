@@ -15,7 +15,9 @@ with replacement, and compares the two:
 
 For each family it gives the median, smallest and largest ratio of the game range's width to the
 play-by-play range's width, and every test whose verdict at Holm's 0.05 bar changes. A redraw of
-games that leaves a kind with no play is dropped and counted.
+games that leaves a kind with no play is dropped and counted. In Lu's comparisons each kind
+counts one third, as in her files; in the reliability test and H1 each kind counts by its share
+of the plays, so every play counts the same, as in the paper (study log entry 81).
 
     python equal_weights/game_sampling_check.py
     python equal_weights/game_sampling_check.py --plays 449    # all 449 (study log entry 80)
@@ -106,7 +108,12 @@ def h2_rows(n=ew.N_REDRAWS, plays=300):
             kinds = dict(zip(frame["case_id"], frame["case_kind"]))
             games = dict(zip(frame["case_id"], frame["game_id"]))
             _, game = ew.game_redraws(
-                values, kinds, games, n, lu_seed(model_id, model_label, comparison, "game")
+                values,
+                kinds,
+                games,
+                n,
+                lu_seed(model_id, model_label, comparison, "game"),
+                thirds=True,
             )
             pub = published[
                 (published["model_id"] == model_id) & (published["comparison"] == comparison)
@@ -238,10 +245,11 @@ def page(result):
     out = [
         "# Game sampling against play-by-play sampling",
         "",
-        "Written by `equal_weights/game_sampling_check.py` (study log entry "
-        f"{'73' if result['plays'] == 300 else '80'}); the method is "
-        f"in its docstring. Both samplings use {result['n']:,} redraws and equal weights for "
-        f"close, between and clear plays; every family's bar is 0.05 after Holm. The "
+        "Written by `equal_weights/game_sampling_check.py` (study log entries "
+        f"{'73' if result['plays'] == 300 else '80'} and 81); the method is "
+        f"in its docstring. Both samplings use {result['n']:,} redraws. Lu's comparisons count "
+        "each kind of play one third, as her files do; the reliability test and H1 count every "
+        "play the same, as the paper does. Every family's bar is 0.05 after Holm. The "
         f"{result['plays']} plays come from {result['games']} games.",
         "",
         "Lu's play-by-play redraws, repeated: the largest gap from her published file is "

@@ -169,7 +169,7 @@ class LoadTests(unittest.TestCase):
         page = ew.page(result)
         self.assertIn("150 close, 150 between and 149 clear plays", page)
         self.assertIn("(449 at most)", page)
-        self.assertIn("study log entry 80", page)
+        self.assertIn("study log entries 80 and 81", page)
 
     def test_the_order_test_and_the_copying_check_take_all_449_plays(self):
         import condition_c_copying as copying
@@ -189,7 +189,7 @@ class LoadTests(unittest.TestCase):
         self.assertEqual(len(shares), 10)
         self.assertIn(
             "equal_weights_scores_449.md",
-            copying.page(shares, copying.ep_alone_figure(key, top, info[1]), 449),
+            copying.page(shares, copying.ep_alone_figure(key, top), 449),
         )
 
     def test_the_reply_table_of_the_new_runs(self):

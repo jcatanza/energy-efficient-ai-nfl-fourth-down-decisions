@@ -1,6 +1,7 @@
 """
 Offline tests for checkpoint7/nfl-fourth-down/equal_weights/, the paper's own figures under the
-design decisions of 25 and 27 November 2026 (study log entry 73).
+design decisions of 25 and 27 November 2026 (study log entry 73) and of 2 December 2026, when
+every play came to count the same (entry 81).
 
 They check the statistics on small made-up examples, that the per-play values equal those of Lu
 Zhu's checkpoint8/test-results-and-graphs/differences_analysis.csv, that her published p-values
@@ -44,16 +45,51 @@ LETTERS = {"none": "A", "components": "B", "risk_no_labels": "C", "heuristics_b"
 class TestStatistics(unittest.TestCase):
     KINDS = {"a": "close", "b": "close", "c": "between", "d": "clear"}
 
-    def test_equal_weights(self):
+    def test_every_play_counts_the_same(self):
+        # Four plays, every one counting the same: (1 + 3 + 2 + 6) / 4 = 3.
+        values = {"a": 1.0, "b": 3.0, "c": 2.0, "d": 6.0}
+        self.assertAlmostEqual(ew.equal_weight_figure(values), 3.0)
+        point, figs = ew.play_redraws(values, self.KINDS, n=2000, seed=1)
+        self.assertAlmostEqual(point, 3.0)
+        self.assertEqual(len(figs), 2000)
+        # Only the close kind varies: its redrawn mean m runs from 1 (a twice) to 3 (b twice).
+        # The close plays are half of the plays, so a redraw is m / 2 + (2 + 6) / 4.
+        self.assertAlmostEqual(figs.min(), 1 / 2 + 2)
+        self.assertAlmostEqual(figs.max(), 3 / 2 + 2)
+
+    def test_kind_thirds_figure_is_lus(self):
         # Close plays average 2, the between play 2 and the clear play 6: (2 + 2 + 6) / 3.
         values = {"a": 1.0, "b": 3.0, "c": 2.0, "d": 6.0}
-        self.assertAlmostEqual(ew.equal_weight_figure(values, self.KINDS), 10 / 3)
-        point, figs = ew.play_redraws(values, self.KINDS, n=2000, seed=1)
-        self.assertAlmostEqual(point, 10 / 3)
-        self.assertEqual(len(figs), 2000)
-        # Only the close kind varies: its redrawn mean runs from 1 (a twice) to 3 (b twice).
-        self.assertAlmostEqual(figs.min(), (1 + 2 + 6) / 3)
-        self.assertAlmostEqual(figs.max(), (3 + 2 + 6) / 3)
+        self.assertAlmostEqual(ew.kind_thirds_figure(values, self.KINDS), 10 / 3)
+        with self.assertRaises(ValueError):
+            ew.kind_thirds_figure({"a": 1.0, "d": 6.0}, self.KINDS)
+
+    def test_equal_kinds_give_the_one_third_redraws(self):
+        # With as many plays of each kind, as on the 300 earlier plays when no reply is missing,
+        # every play counting the same gives the one-third figure and the same redraws.
+        kinds = {"a": "close", "b": "close", "c": "between", "d": "between", "e": "clear",
+                 "f": "clear"}
+        values = {"a": 0.5, "b": 2.0, "c": 0.0, "d": 1.5, "e": 4.0, "f": 7.0}
+        point, figs = ew.play_redraws(values, kinds, n=500, seed=3)
+        rng = np.random.default_rng(3)
+        thirds = np.zeros(500)
+        for k in ew.KINDS:
+            v = np.array([values[c] for c in sorted(values) if kinds[c] == k])
+            thirds += v[rng.integers(0, len(v), size=(500, len(v)), dtype=np.int32)].mean(axis=1) / 3
+        self.assertAlmostEqual(point, ew.kind_thirds_figure(values, kinds))
+        np.testing.assert_allclose(figs, thirds, rtol=0, atol=1e-12)
+
+    def test_play_redraws_checks_its_plays(self):
+        # A missing kind adds nothing; a play of no known kind, or no play at all, stops it.
+        point, figs = ew.play_redraws({"a": 1.0, "d": 4.0}, self.KINDS, n=10, seed=1)
+        self.assertAlmostEqual(point, 2.5)
+        np.testing.assert_allclose(figs, 2.5)
+        with self.assertRaises(ValueError):
+            ew.play_redraws({"a": 1.0, "x": 2.0}, {"a": "close", "x": "other"}, n=10)
+        with self.assertRaises(ValueError):
+            ew.play_redraws({}, self.KINDS, n=10)
+        with self.assertRaises(ValueError):
+            ew.game_redraws({}, self.KINDS, {}, n=10)
 
     def test_plus_one_shares(self):
         figs = np.array([0.1, 0.2, 0.3, np.nan])
@@ -75,6 +111,24 @@ class TestStatistics(unittest.TestCase):
         games = {"a": "g1", "b": "g1", "c": "g1", "d": "g2"}
         values = {"a": 0.0, "b": 0.0, "c": 3.0, "d": 6.0}
         point, figs = ew.game_redraws(values, kinds, games, n=5000, seed=2, batch=700)
+        # Every play counts the same: (0 + 0 + 3 + 6) / 4. Each kind's redrawn mean counts by
+        # its share of the four plays: close 1/2, between 1/4, clear 1/4.
+        self.assertAlmostEqual(point, 9 / 4)
+        # Drawing g2 twice leaves no between or clear play: about a quarter of the redraws.
+        dropped = np.isnan(figs).mean()
+        self.assertGreater(dropped, 0.2)
+        self.assertLess(dropped, 0.3)
+        kept = figs[~np.isnan(figs)]
+        # g1 twice: 0 / 2 + 0 / 4 + 3 / 4 = 0.75; g1 and g2: (0 + 6) / 2 / 2 + 0 + 3 / 4 = 2.25.
+        self.assertEqual(sorted(set(np.round(kept, 9))), [0.75, 2.25])
+
+    def test_game_redraws_in_thirds(self):
+        # As in Lu's H2 files, each kind one third.
+        kinds = {"a": "close", "b": "between", "c": "clear", "d": "close"}
+        games = {"a": "g1", "b": "g1", "c": "g1", "d": "g2"}
+        values = {"a": 0.0, "b": 0.0, "c": 3.0, "d": 6.0}
+        point, figs = ew.game_redraws(values, kinds, games, n=5000, seed=2, batch=700,
+                                      thirds=True)
         self.assertAlmostEqual(point, (3.0 + 0.0 + 3.0) / 3)
         # Drawing g2 twice leaves no between or clear play: about a quarter of the redraws.
         dropped = np.isnan(figs).mean()
@@ -110,8 +164,8 @@ class TestAgainstLu(unittest.TestCase):
         for name, per_play in values.items():
             self.assertEqual(set(per_play), set(self.key), name)
         self.assertEqual(
-            cc.ep_alone_figure(self.key, top, self.info[1]),
-            ew.equal_weight_figure(values["Expected points alone"], self.info[1]),
+            cc.ep_alone_figure(self.key, top),
+            ew.equal_weight_figure(values["Expected points alone"]),
         )
 
     def test_per_play_values_equal_lus(self):
@@ -128,13 +182,14 @@ class TestAgainstLu(unittest.TestCase):
         self.assertEqual(compared, 14_997)
 
     def test_figures_equal_lus_to_a_hundredth(self):
+        # Lu's files count each kind one third, so the comparison does too.
         kinds = self.info[1]
         for _, row in self.published.iterrows():
             treatment = {"B": "components", "C": "risk_no_labels", "D": "heuristics_b",
                          "E": "heuristics_c"}[row["comparison"][0]]
             for cond, theirs in (("none", row["baseline_mean_loss_pp"]),
                                  (treatment, row["treatment_mean_loss_pp"])):
-                ours = ew.equal_weight_figure(self.values[(row["model_id"], cond)][0], kinds)
+                ours = ew.kind_thirds_figure(self.values[(row["model_id"], cond)][0], kinds)
                 self.assertLess(abs(ours - theirs), 0.01, (row["model_id"], cond))
 
     def test_lus_redraws_repeated(self):
@@ -154,7 +209,6 @@ class TestAgainstLu(unittest.TestCase):
 
     def test_committed_csv_figures(self):
         """The committed CSV's figures equal the values recomputed here (no redraws)."""
-        kinds = self.info[1]
         with (RESULTS / "equal_weights_scores.csv").open(encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))
         rel = [r for r in rows if r["section"] == "reliability"]
@@ -166,7 +220,7 @@ class TestAgainstLu(unittest.TestCase):
             model = names[r["model"]]
             cond = next(c for c, label in (ew.SMALL_CONDITIONS if model not in ew.LARGE_MODELS
                                            else ew.LARGE_BASELINES) if label == r["condition"])
-            ours = ew.equal_weight_figure(self.values[(model, cond)][0], kinds)
+            ours = ew.equal_weight_figure(self.values[(model, cond)][0])
             self.assertAlmostEqual(float(r["figure_pp"]), ours, places=5)
         for r in rows:
             if r["section"] in ("reliability", "h1"):

@@ -13,10 +13,11 @@ actions give up, as if the coach picked one at random. The families are these:
     3. H2's 40 comparisons, Conditions B to E each against Condition A, with Lu's method
        (her seeds, her batches, her two-sided null-centred p-value; game_sampling_check.py).
 
-Everything else is the paper's design: equal weights for close, between and clear plays, every
-order for the small models, the usual order for the large models, 100,000 play-by-play redraws,
-the plus-one correction and a bar of 0.05 after Holm. For H2 the check first repeats Lu's
-published p-values from the valid replies, to show that it computes what she computed.
+Everything else is the paper's design: every play counting the same (study log entry 81), but
+each kind one third in H2, as in Lu's files; every order for the small models, the usual order
+for the large models, 100,000 play-by-play redraws, the plus-one correction and a bar of 0.05
+after Holm. For H2 the check first repeats Lu's published p-values from the valid replies, to
+show that it computes what she computed.
 
 For example, a play offers a try for a first down (0 given up), a field goal (1.8) and a punt
 (4.0). A valid reply that picks the field goal scores 1.8. An empty reply is left out of the
@@ -153,7 +154,7 @@ def h2_rows(values, info, n=ew.N_REDRAWS, plays=300):
             treat = values[(model, cond)][0]
             cases = [c for c in frame["case_id"] if c in base and c in treat]
             diffs = {c: treat[c] - base[c] for c in cases}
-            observed = ew.equal_weight_figure(diffs, kinds_of)
+            observed = ew.kind_thirds_figure(diffs, kinds_of)
             strata = [
                 np.array([diffs[c] for c in cases if kinds_of[c] == k]) for k in ew.KINDS
             ]
@@ -236,11 +237,12 @@ def page(s):
     out = [
         "# Invalid replies scored as the worst action, under the paper's design",
         "",
-        "Written by `equal_weights/invalid_as_worst_check.py` (study log entry "
-        f"{'74' if s['plays'] == 300 else '80'}); the method is "
+        "Written by `equal_weights/invalid_as_worst_check.py` (study log entries "
+        f"{'74' if s['plays'] == 300 else '80'} and 81); the method is "
         "in its docstring. Each figure is the win probability given up per play, in percentage "
-        "points, with equal weights for close, between and clear plays and every order for the "
-        f"small models. Each family uses {s['n']:,} play-by-play redraws and a bar of 0.05 after "
+        "points, every play counting the same (each kind one third in H2, as in Lu's files), and "
+        "every order for the small models. "
+        f"Each family uses {s['n']:,} play-by-play redraws and a bar of 0.05 after "
         "Holm.",
         "",
         f"Behind the 54 model+conditions lie {total:,} replies; {invalid:,} of them are invalid "

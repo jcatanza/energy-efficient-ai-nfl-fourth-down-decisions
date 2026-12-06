@@ -1,6 +1,6 @@
 # Invalid replies scored as the worst action, under the paper's design
 
-Written by `equal_weights/invalid_as_worst_check.py` (study log entry 74); the method is in its docstring. Each figure is the win probability given up per play, in percentage points, with equal weights for close, between and clear plays and every order for the small models. Each family uses 100,000 play-by-play redraws and a bar of 0.05 after Holm.
+Written by `equal_weights/invalid_as_worst_check.py` (study log entries 74 and 81); the method is in its docstring. Each figure is the win probability given up per play, in percentage points, every play counting the same (each kind one third in H2, as in Lu's files), and every order for the small models. Each family uses 100,000 play-by-play redraws and a bar of 0.05 after Holm.
 
 Behind the 54 model+conditions lie 116,400 replies; 577 of them are invalid (0.50%): 344 empty, 233 malformed (not JSON). The paper leaves them out. Here each invalid reply scores first what its play's worst offered action gives up, then the mean over its offered actions (a random action).
 
@@ -48,7 +48,7 @@ Tests whose verdict changes under either score:
 | Ministral 8B | Condition C | 2,256 of 2,256 (100.0%) | 300 / 300 | 0.31 (0.16 to 0.49) | 0.31 (0.16 to 0.49) | 0.31 (0.16 to 0.49) | yes / yes / yes |
 | Ministral 8B | Condition D | 2,255 of 2,256 (100.0%) | 300 / 300 | 1.75 (1.50 to 2.00) | 1.75 (1.51 to 2.00) | 1.75 (1.50 to 2.00) | no / no / no |
 | Ministral 8B | Condition E | 2,256 of 2,256 (100.0%) | 300 / 300 | 0.98 (0.78 to 1.21) | 0.98 (0.78 to 1.21) | 0.98 (0.78 to 1.21) | no / no / no |
-| Qwen3.5-9B, reasoning on | Condition A | 2,081 of 2,256 (92.2%) | 297 / 300 | 0.87 (0.70 to 1.06) | 1.27 (1.08 to 1.47) | 1.02 (0.86 to 1.20) | no / no / no |
+| Qwen3.5-9B, reasoning on | Condition A | 2,081 of 2,256 (92.2%) | 297 / 300 | 0.87 (0.70 to 1.05) | 1.27 (1.08 to 1.47) | 1.02 (0.86 to 1.20) | no / no / no |
 | Qwen3.5-9B, reasoning on | Condition B | 2,204 of 2,256 (97.7%) | 300 / 300 | 0.76 (0.62 to 0.91) | 0.88 (0.74 to 1.04) | 0.80 (0.67 to 0.95) | yes / no / no |
 | Qwen3.5-9B, reasoning on | Condition C | 2,213 of 2,256 (98.1%) | 300 / 300 | 0.30 (0.15 to 0.48) | 0.42 (0.27 to 0.61) | 0.35 (0.21 to 0.53) | yes / yes / yes |
 | Qwen3.5-9B, reasoning on | Condition D | 2,224 of 2,256 (98.6%) | 300 / 300 | 0.24 (0.12 to 0.41) | 0.34 (0.21 to 0.51) | 0.29 (0.17 to 0.46) | yes / yes / yes |

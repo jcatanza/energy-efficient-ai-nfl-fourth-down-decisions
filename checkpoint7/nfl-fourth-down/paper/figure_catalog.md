@@ -213,7 +213,7 @@ There are 35 figures: 28 current and 7 superseded.
 ![Figure 4: win probability given up against model size](../../../checkpoint7/nfl-fourth-down/figures/fig4_size_equal_weights.png)
 
 - **What it shows:** All twelve models. The ten small models in Conditions A and B come in order of size within two groups: the models that answer without reasoning, and the reasoning models. The two large models in Large Models Baseline 1 and 2 follow in a third group, with no size, because Anthropic and OpenAI do not publish their sizes. Lines mark the critical value, 1.0, and the heuristic-rules program, 0.24.
-- **Data:** `checkpoint7/nfl-fourth-down/results/equal_weights_scores.csv`: each model+condition's figure and 95% range, with close, between and clear plays weighted equally, every order for a small model and the usual order for a large one, and 100,000 play-by-play redraws.
+- **Data:** `checkpoint7/nfl-fourth-down/results/equal_weights_scores.csv`: each model+condition's figure and 95% range, with every play counting the same (study log entry 81), every order for a small model and the usual order for a large one, and 100,000 play-by-play redraws.
 - **Drawn by:** `checkpoint7/nfl-fourth-down/figures/make_figures_equal_weights.py`
 - **Used in:** Planned for the paper's H2 and H3 results; study log entry 74.
 - **Status:** Current
@@ -224,7 +224,7 @@ There are 35 figures: 28 current and 7 superseded.
 ![Figure 5: win probability given up against cost](../../../checkpoint7/nfl-fourth-down/figures/fig5_cost_equal_weights.png)
 
 - **What it shows:** All twelve models. Every model billed through OpenRouter comes in order of its cost per 1,000 decisions, in Conditions A and B, or Large Models Baseline 1 and 2 for the two large models. The costs run from $0.017 to $8.21. Qwen 2.5 7B follows in a last slot, after a divider, with no cost: its runs were on Colab, which bills the card's time, not each call.
-- **Data:** `checkpoint7/nfl-fourth-down/results/equal_weights_scores.csv`: each model+condition's figure and 95% range, with close, between and clear plays weighted equally, every order for a small model and the usual order for a large one, and 100,000 play-by-play redraws. Each cost comes from the same calls as its point.
+- **Data:** `checkpoint7/nfl-fourth-down/results/equal_weights_scores.csv`: each model+condition's figure and 95% range, with every play counting the same (study log entry 81), every order for a small model and the usual order for a large one, and 100,000 play-by-play redraws. Each cost comes from the same calls as its point.
 - **Drawn by:** `checkpoint7/nfl-fourth-down/figures/make_figures_equal_weights.py`
 - **Used in:** Planned for the paper's H2 and H3 results; study log entry 74.
 - **Status:** Current

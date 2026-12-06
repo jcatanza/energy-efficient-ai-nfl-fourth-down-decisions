@@ -51,7 +51,20 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **System G:** a small model with system C's prompt plus three things from Lu Zhu's code: each action's expected points, the need to take risk and the capacity to absorb risk, each label low, neutral or high (entry 45). Its condition is named `risk`.
 - **G without labels:** system G's prompt with its two risk-label lines left out, so system C's prompt plus each action's expected points (Joseph Catanzarite, 25 November 2026; entry 72). Its condition is named `risk_no_labels`. The paper's name for it is still to be settled.
 - **System H:** the program that follows the six heuristic rules of [`rules_page/rules_page.txt`](rules_page/rules_page.txt), with no language model. Joseph Catanzarite named it on 15 November 2026. Since 17 November it is a benchmark, not a test of the hypotheses (entry 54), and since 22 November its row in Table 4 has no test (entry 64). Earlier entries, the file and function names and some results pages call its heuristic rules "rules" or "heuristics". [`rules_page/system_h_2026-11-15.md`](rules_page/system_h_2026-11-15.md) describes it.
+- **Every play the same:** from 2 December 2026 a figure is the mean over its plays, each play counting the same (entry 81). Until then close, between and clear plays counted one third each (entry 73).
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
+
+## 5 December 2026
+
+### 81. Every play counts the same
+
+On 2 December 2026 Joseph Catanzarite and Lu Zhu agreed that every play counts the same in the paper's figures. Joseph wrote: "I just want us to be consistent in applying it. So we will weight each play equally." Until then the figures of entry 73 counted close, between and clear plays one third each. On 5 December 2026 the programs below changed to match.
+
+- **The method.** A figure is the mean over its plays. Each bootstrap sample still draws plays within each kind, as many as the kind holds, so each kind keeps its share of the plays: 150 close, 150 between and 149 clear of the 449. [`equal_weights/score_equal_weights.py`](equal_weights/score_equal_weights.py) holds the method. The order test, the copying check, the game-sampling check and the invalid-replies check use it, and Figures 4 and 5 are redrawn.
+- **The effect on all 449 plays.** No verdict changes. 27 of the 54 model+conditions still pass the reliability test, and in H1 only Gemma 4 26B A4B still matches both large models. The largest change of a figure is 0.006 points. Four printed reliability figures move by 0.01: Gemma 3 4B's in Conditions A, B and E, and Granite 4.2 8B's in Condition B. Two printed H1 differences move by 0.01, both gpt-oss-20b's.
+- **The 300 earlier plays.** They hold 100 plays of each kind, so a figure changes only where a model+condition lacks a valid reply on some plays. One row of the reliability test does: Qwen3.5-9B with reasoning on, in Condition A, has 297 plays. Its figure moves from 0.870 to 0.866 and its p-value from 0.080 to 0.074, and it still does not pass.
+- **What keeps one third.** Lu Zhu's committed H2 files in checkpoint8 count each kind one third. The game-sampling check and the invalid-replies check rebuild her 40 comparisons with Condition A in the same way, so that they can still be checked against her files.
+- **The check.** On 2 December 2026 a separate program computed the every-play figures from the saved replies, before any program here changed. On all 449 plays the changed scorer and order test reproduce every one of its numbers exactly.
 
 ## 30 November 2026
 

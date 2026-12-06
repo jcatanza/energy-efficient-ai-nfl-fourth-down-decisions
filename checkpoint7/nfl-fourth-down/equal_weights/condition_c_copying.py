@@ -57,7 +57,7 @@ def top_share(orders, top, n_actions, model, cond):
 
 def copying_rows(sources, values, top, info):
     """One row per small model: its shares in Conditions B and C and its Condition C figure."""
-    n_actions, kinds_of = info[0], info[1]
+    n_actions = info[0]
     rows = []
     for model in ew.small_models():
         shares = {c: top_share(sources[c], top, n_actions, model, c) for c, _ in CONDITIONS}
@@ -65,15 +65,15 @@ def copying_rows(sources, values, top, info):
             {
                 "model": sc.NAMES[model],
                 "shares": shares,
-                "figure_c": ew.equal_weight_figure(values[(model, "risk_no_labels")][0], kinds_of),
+                "figure_c": ew.equal_weight_figure(values[(model, "risk_no_labels")][0]),
             }
         )
     return rows
 
 
-def ep_alone_figure(key, top, kinds_of):
+def ep_alone_figure(key, top):
     """The expected-points-alone benchmark's figure, from the same answer key."""
-    return ew.equal_weight_figure({c: key[c]["deficit"][top[c]] for c in key}, kinds_of)
+    return ew.equal_weight_figure({c: key[c]["deficit"][top[c]] for c in key})
 
 
 def pct(hits_valid):
@@ -127,7 +127,7 @@ def main(argv=None):
     values = ew.all_values(sources, info)
     top = ew.sg.top_expected_points()
     text = page(
-        copying_rows(sources, values, top, info), ep_alone_figure(key, top, info[1]), plays
+        copying_rows(sources, values, top, info), ep_alone_figure(key, top), plays
     )
     out = ew.results_path(OUT_MD, plays)
     out.write_text(text, encoding="utf-8")

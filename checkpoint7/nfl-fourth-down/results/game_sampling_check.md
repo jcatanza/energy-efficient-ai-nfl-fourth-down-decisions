@@ -1,6 +1,6 @@
 # Game sampling against play-by-play sampling
 
-Written by `equal_weights/game_sampling_check.py` (study log entry 73); the method is in its docstring. Both samplings use 100,000 redraws and equal weights for close, between and clear plays; every family's bar is 0.05 after Holm. The 300 plays come from 106 games.
+Written by `equal_weights/game_sampling_check.py` (study log entries 73 and 81); the method is in its docstring. Both samplings use 100,000 redraws. Lu's comparisons count each kind of play one third, as her files do; the reliability test and H1 count every play the same, as the paper does. Every family's bar is 0.05 after Holm. The 300 plays come from 106 games.
 
 Lu's play-by-play redraws, repeated: the largest gap from her published file is 3.2e-13 in a p-value, 5.0e-12 in a range end and 4.8e-13 in an adjusted p-value.
 

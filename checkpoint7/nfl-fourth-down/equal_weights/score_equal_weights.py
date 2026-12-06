@@ -1,10 +1,13 @@
-"""The paper's own figures under the design decisions of 25 and 27 November 2026.
+"""The paper's own figures under the design decisions of 25 and 27 November and 2 December 2026.
 
-Joseph Catanzarite and Lu Zhu agreed on 25 November 2026, and Joseph decided on 27 November
-(study log entry 73):
+Joseph Catanzarite and Lu Zhu agreed on 25 November 2026, Joseph decided on 27 November (study
+log entry 73), and both agreed on 2 December to count every play the same (entry 81):
 
-    equal weights      close, between and clear plays count one third each (the 300 plays hold
-                       100 of each kind), in place of the real 2026 mix of real_mix/
+    equal weights      every play counts the same, in place of the real 2026 mix of real_mix/.
+                       Until 5 December 2026 close, between and clear plays counted one third
+                       each. The 300 earlier plays hold 100 of each kind, so their figures are
+                       the same either way; on all 449 (150, 150 and 149) a figure moves by at
+                       most 0.006 points.
     sampling           each 95% range and p-value comes from redrawing plays one at a time,
                        within each kind, in place of redrawing whole games
     redraws            100,000 for every figure, as in Lu's analysis (10,000 before)
@@ -50,10 +53,11 @@ What the page computes:
        Condition A's and Condition B's inputs). Each has a figure and a 95% range and no
        statistical test, so no Holm family.
 
-A figure is the mean of the three kinds' means. Each redraw draws each kind's plays with
-replacement, as many as the kind holds, and recomputes the figure. H2's 40 comparisons are Lu's
-(checkpoint8/test-results-and-graphs/); game_sampling_check.py repeats them only to compare the
-two kinds of sampling.
+A figure is the mean over its plays, every play counting the same. Each redraw draws each kind's
+plays with replacement, as many as the kind holds, and recomputes the figure, so each kind keeps
+its share of the plays. H2's 40 comparisons are Lu's (checkpoint8/test-results-and-graphs/);
+her files count each kind one third, and game_sampling_check.py repeats them that way, with
+kind_thirds_figure, only to compare the two kinds of sampling.
 
     python equal_weights/score_equal_weights.py                # the 300 earlier plays
     python equal_weights/score_equal_weights.py --plays 449    # all 449 (study log entry 80)
@@ -124,38 +128,69 @@ CSV_HEAD = [
 # ---------------------------------------------------------------- statistics
 
 
-def equal_weight_figure(values, kinds_of):
-    """The mean of the three kinds' means of a {case_id: value} map."""
-    return float(
-        np.mean([np.mean([v for c, v in values.items() if kinds_of[c] == k]) for k in KINDS])
-    )
+def equal_weight_figure(values):
+    """The mean of a {case_id: value} map: every play counts the same, whatever its kind."""
+    return float(np.mean(list(values.values())))
+
+
+def kind_thirds_figure(values, kinds_of):
+    """The mean of the three kinds' means of a {case_id: value} map, each kind one third.
+
+    Lu Zhu's committed H2 files count the plays this way. The paper no longer does (study log
+    entry 81); game_sampling_check.py and invalid_as_worst_check.py use it only to rebuild her
+    comparisons with Condition A.
+    """
+    by_kind = [[v for c, v in values.items() if kinds_of[c] == k] for k in KINDS]
+    for k, kind_values in zip(KINDS, by_kind):
+        if not kind_values:
+            raise ValueError(f"no {k} play: each kind needs one for its third")
+    return float(np.mean([np.mean(kind_values) for kind_values in by_kind]))
 
 
 def play_redraws(values, kinds_of, n=N_REDRAWS, seed=SEED):
     """The figure and n redrawn figures, redrawing plays one at a time within each kind.
 
-    Cases are taken in sorted order and kinds in KINDS order, so a given seed always gives the
-    same redraws for the same values.
+    Each redraw draws each kind's plays with replacement, as many as the kind holds, and every
+    play counts the same, so each kind keeps its share of the plays. A kind with no play adds
+    nothing. Cases are taken in sorted order and kinds in KINDS order, so a given seed always
+    gives the same redraws for the same values.
     """
     cases = sorted(values)
+    if not cases:
+        raise ValueError("no play to redraw")
+    unknown = {kinds_of[c] for c in cases} - set(KINDS)
+    if unknown:
+        raise ValueError(f"plays of no known kind: {sorted(unknown)}")
+    total = len(cases)
     rng = np.random.default_rng(seed)
     point, figs = 0.0, np.zeros(n)
     for k in KINDS:
         v = np.array([values[c] for c in cases if kinds_of[c] == k])
         if len(v) == 0:
-            raise ValueError(f"no {k} play to redraw")
-        point += v.mean() / 3
-        figs += v[rng.integers(0, len(v), size=(n, len(v)), dtype=np.int32)].mean(axis=1) / 3
+            continue
+        point += v.sum() / total
+        figs += (
+            v[rng.integers(0, len(v), size=(n, len(v)), dtype=np.int32)].mean(axis=1)
+            * len(v)
+            / total
+        )
     return point, figs
 
 
-def game_redraws(values, kinds_of, games_of, n=N_REDRAWS, seed=SEED, batch=10_000):
+def game_redraws(
+    values, kinds_of, games_of, n=N_REDRAWS, seed=SEED, batch=10_000, thirds=False
+):
     """The figure and n redrawn figures, redrawing whole games with replacement.
 
-    Each redraw draws as many games as the values cover and recomputes each kind's mean over
-    the drawn games' plays. A redraw that leaves a kind with no play is NaN (dropped).
+    Each redraw draws as many games as the values cover and recomputes each kind's mean over the
+    drawn games' plays. Each kind's mean then counts by the kind's share of the plays, as in
+    play_redraws, so the figure counts every play the same and the mix of kinds stays fixed.
+    With thirds=True each kind counts one third, as in Lu Zhu's committed H2 files
+    (kind_thirds_figure). A redraw that leaves a kind with no play is NaN (dropped).
     """
     cases = sorted(values)
+    if not cases:
+        raise ValueError("no play to redraw")
     game_ids = sorted({games_of[c] for c in cases})
     index = {g: i for i, g in enumerate(game_ids)}
     n_games = len(game_ids)
@@ -165,6 +200,8 @@ def game_redraws(values, kinds_of, games_of, n=N_REDRAWS, seed=SEED, batch=10_00
         k = KINDS.index(kinds_of[c])
         sums[k, index[games_of[c]]] += values[c]
         counts[k, index[games_of[c]]] += 1
+    present = counts.sum(axis=1) > 0  # a kind with no play at all is left out
+    shares = counts.sum(axis=1) / counts.sum()  # each kind's share of the plays
     rng = np.random.default_rng(seed)
     figs = np.empty(n)
     for start in range(0, n, batch):
@@ -173,9 +210,15 @@ def game_redraws(values, kinds_of, games_of, n=N_REDRAWS, seed=SEED, batch=10_00
         offsets = draws + (np.arange(m) * n_games)[:, None]
         weights = np.bincount(offsets.ravel(), minlength=m * n_games).reshape(m, n_games)
         s, c = weights @ sums.T, weights @ counts.T
-        ok = (c > 0).all(axis=1)
-        figs[start : start + m] = np.where(ok, (s / np.where(c > 0, c, 1)).mean(axis=1), np.nan)
-    return equal_weight_figure(values, kinds_of), figs
+        means = s / np.where(c > 0, c, 1)
+        if thirds:
+            ok = (c > 0).all(axis=1)
+            figs[start : start + m] = np.where(ok, means.mean(axis=1), np.nan)
+        else:
+            ok = (c[:, present] > 0).all(axis=1)
+            figs[start : start + m] = np.where(ok, means @ shares, np.nan)
+    point = kind_thirds_figure(values, kinds_of) if thirds else equal_weight_figure(values)
+    return point, figs
 
 
 def share(count, kept):
@@ -466,15 +509,15 @@ def page(result):
     total = sum(counts.values())
     matched_b1 = [sc.NAMES[m] for m, ok in h1_matches(h1_b1).items() if ok]
     out = [
-        "# The paper's own figures: equal weights, every order, bars of 0.05",
+        "# The paper's own figures: every play the same, every order, bars of 0.05",
         "",
-        "Written by `equal_weights/score_equal_weights.py` (study log entry "
-        f"{'73' if total == 300 else '80'}). The method and "
+        "Written by `equal_weights/score_equal_weights.py` (study log entries "
+        f"{'73' if total == 300 else '80'} and 81). The method and "
         "the decisions behind it are in the script's docstring. Every figure is the win "
         "probability given up per play, in percentage points, against nfl4th's best action: "
-        f"the mean of the means over the {plays_text(counts)}, so each "
-        "kind counts one third. Each 95% range and p-value comes from "
-        f"{n:,} redraws of the plays, one at a time within each kind. A small model's value on "
+        f"the mean over the {plays_text(counts)}, every play counting the same. Each 95% range "
+        f"and p-value comes from {n:,} redraws of the plays, one at a time within each kind, so "
+        "each kind keeps its share of the plays. A small model's value on "
         "a play is the mean over every order the design asks for; a large model's is its "
         "usual-order value.",
         "",

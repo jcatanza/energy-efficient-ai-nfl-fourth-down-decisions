@@ -37,7 +37,7 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "12-05-2026-rev20"  # the UTC date, month first, and the revision
+REVISION = "12-05-2026-rev21"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
 DATE_TEXT = "5 December 2026"  # the same UTC date as REVISION, written out
@@ -70,7 +70,7 @@ PAGES = {
         "plays": P449,
         "section": f"{RESULTS}: the reliability test, H1 and the benchmark rows",
         "writer": "equal_weights/score_equal_weights.py",
-        "holds": "The figures of equal_weights_scores.md on all 449 plays (study log entry 80): the reliability test over 54 model+conditions, H1's 20 non-inferiority tests with the check against Large Models Baseline 1, and the benchmark rows.",
+        "holds": "The figures of equal_weights_scores.md on all 449 plays (study log entry 80), every play counting the same (entry 81): the reliability test over 54 model+conditions, H1's 20 non-inferiority tests with the check against Large Models Baseline 1, and the benchmark rows.",
     },
     "order_test_large_scores_449.md": {
         "status": "Current",
@@ -113,7 +113,7 @@ PAGES = {
         "section": f"{RESULTS}: the reliability test, H1 and the benchmark rows",
         "writer": "equal_weights/score_equal_weights.py",
         "holds": "The paper's own figures under the decisions of 25 and 27 November 2026 "
-        "(equal weights, play-by-play redraws, 100,000 of them, every order for the small "
+        "(every play counting the same since 2 December, study log entry 81; play-by-play redraws, 100,000 of them, every order for the small "
         "models, bars of 0.05): the reliability test over 54 model+conditions in one Holm "
         "family, H1's 20 non-inferiority tests against both large models with a check against "
         "Large Models Baseline 1, and the benchmark rows.",

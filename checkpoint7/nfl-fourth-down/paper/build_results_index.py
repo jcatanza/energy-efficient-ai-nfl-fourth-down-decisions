@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "12-05-2026-rev21"  # the UTC date, month first, and the revision
+REVISION = "12-06-2026-rev23"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "5 December 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "6 December 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -71,6 +71,41 @@ PAGES = {
         "section": f"{RESULTS}: the reliability test, H1 and the benchmark rows",
         "writer": "equal_weights/score_equal_weights.py",
         "holds": "The figures of equal_weights_scores.md on all 449 plays (study log entry 80), every play counting the same (entry 81): the reliability test over 54 model+conditions, H1's 20 non-inferiority tests with the check against Large Models Baseline 1, and the benchmark rows.",
+    },
+    "emc2_cost_tokens_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{RESULTS}: cost, energy and response time (the EMC2 paper's Table 2)",
+        "writer": "paper_emc2/cost_tokens.py",
+        "holds": "The EMC2 paper's Table 2 on all 449 plays (study log entry 82): calls, valid replies, tokens and cost per 1,000 calls in Condition B and Large Models Baseline 2, from Lu Zhu's per-call table; the calls with no recorded price; input tokens and cost by Condition; the Colab sessions' cost.",
+    },
+    "emc2_notebook_values_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{RESULTS}: cost, energy and response time",
+        "writer": "paper_emc2/notebook_values.py",
+        "holds": "Every bar, point and whisker that Lu Zhu's notebooks draw in the framework document's Figures 1, 2, 3 and 5, on all 449 plays; the EMC2 paper's Figure 3 takes its response times from it (study log entry 82).",
+    },
+    "emc2_c_and_e_against_b_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{RESULTS}: paired improvements, Conditions C and E against Condition B",
+        "writer": "paper_emc2/c_and_e_against_b.py",
+        "holds": "Conditions C and E against Condition B for the ten small models, one Holm family of 20, every play counting the same: the EMC2 paper's Results paragraph (study log entry 82).",
+    },
+    "emc2_h1_limit_check_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{METHOD}: H1's limit of 0.25 points",
+        "writer": "paper_emc2/h1_limit_check.py",
+        "holds": "For each small model, the smallest H1 limit at which it passes against both large models: Gemma 4 26B A4B from 0.20 points, the next model from 0.74 (study log entry 82).",
+    },
+    "emc2_order_shift_small_models_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{METHOD}: the order of the actions",
+        "writer": "paper_emc2/order_shift_small_models.py",
+        "holds": "The large models' order test measured the same way on the ten small models in Conditions A and B: the shift of the mean loss and the plays with a new choice (study log entry 82).",
     },
     "order_test_large_scores_449.md": {
         "status": "Current",
@@ -580,6 +615,7 @@ PAGES = {
 
 # The paper section each figure of the figure reference serves.
 FIGURE_SECTIONS = {
+    "checkpoint7/nfl-fourth-down/paper_emc2/figure3_449.png": f"{RESULTS}: cost, energy and response time",
     "checkpoint7/nfl-fourth-down/figures/fig4_size_equal_weights.png": f"{RESULTS}: H2 and H3",
     "checkpoint7/nfl-fourth-down/figures/fig5_cost_equal_weights.png": f"{RESULTS}: H3",
     "checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png": f"{RESULTS}: H3",

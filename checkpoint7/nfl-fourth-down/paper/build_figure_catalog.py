@@ -26,6 +26,7 @@ ROOT = STUDY.parent.parent
 OUT_MD = HERE / "figure_catalog.md"
 FOLDERS = (
     STUDY / "figures",
+    STUDY / "paper_emc2",
     ROOT / "checkpoint8" / "test-results-and-graphs",
 )
 LU = "checkpoint8/test-results-and-graphs"
@@ -76,6 +77,23 @@ def position_orders(letter, n):
 
 # Current figures first, then the superseded ones, each group in reading order.
 FIGURES = [
+    {
+        "path": "checkpoint7/nfl-fourth-down/paper_emc2/figure3_449.png",
+        "title": "Win probability lost against cost, estimated energy and response time",
+        "shows": (
+            "The EMC2 paper's Figure 3, on all 449 plays: the 38 of 54 model/condition configurations that give "
+            "up less than 1 point per play, against cost per 1,000 calls, estimated energy per 1,000 calls and "
+            "response time. A gray line joins the configurations that no other one beats on both measures of a "
+            "panel."
+        ),
+        "data": (
+            "`checkpoint7/nfl-fourth-down/results/emc2_figure3_data_449.csv`, every play counting the same "
+            "(study log entries 81 and 82)."
+        ),
+        "drawn_by": "`checkpoint7/nfl-fourth-down/paper_emc2/figure3.py`",
+        "used_in": "The EMC2 paper's Figure 3.",
+        "status": "Current",
+    },
     {
         "path": f"{LU}/model_performance_tests_A_to_E.png",
         "title": "Small models in systems B, C, G, B+H and C+H",

@@ -1,0 +1,55 @@
+model,kind,condition,loss,loss_low,loss_high,reliably_below_1,cost_usd_per_1000,wh_per_1000_low,wh_per_1000_high,seconds,measured_on
+Gemma 3 4B,small,A,1.443,1.2454,1.6523,False,0.0184,6.12718,6.74552,3.37,OpenRouter
+Gemma 3 4B,small,B,1.1544,0.9755,1.3439,False,0.0204,6.02746,6.63574,2.99,OpenRouter
+Gemma 3 4B,small,C,0.8598,0.6989,1.033,False,0.0258,6.68098,7.35521,3.25,OpenRouter
+Gemma 3 4B,small,D,2.0566,1.836,2.2844,False,0.0333,6.05623,6.66741,2.46,OpenRouter
+Gemma 3 4B,small,E,2.0622,1.8533,2.2785,False,0.0355,6.46389,7.1162,2.56,OpenRouter
+Qwen 2.5 7B,small,A,3.1382,2.8994,3.3876,False,0.015,4.62189,5.08832,3.79,L4
+Qwen 2.5 7B,small,B,1.2727,1.0811,1.4766,False,0.015,4.38921,4.83216,3.62,L4
+Qwen 2.5 7B,small,C,0.7227,0.5817,0.8785,True,0.016,4.80799,5.2932,3.89,L4
+Qwen 2.5 7B,small,D,0.8336,0.6712,1.012,False,0.013,3.67074,4.04118,0.88,A100
+Qwen 2.5 7B,small,E,0.4918,0.3638,0.6419,True,0.013,3.78488,4.16684,0.88,A100
+Llama 3.1 8B,small,A,2.2081,2.0205,2.4161,False,0.0142,6.52371,7.18206,3.3,OpenRouter
+Llama 3.1 8B,small,B,1.1526,0.9958,1.3221,False,0.0166,6.32585,6.96424,2.8,OpenRouter
+Llama 3.1 8B,small,C,0.9313,0.7782,1.0991,False,0.0103,6.45751,7.10919,2.6,OpenRouter
+Llama 3.1 8B,small,D,1.8314,1.6304,2.0411,False,0.0148,6.26398,6.89613,3.22,OpenRouter
+Llama 3.1 8B,small,E,0.9023,0.7828,1.0389,False,0.0162,6.59029,7.25536,3.38,OpenRouter
+Ministral 8B,small,A,1.8996,1.7067,2.1023,False,0.0343,5.99179,6.59647,2.09,OpenRouter
+Ministral 8B,small,B,0.8011,0.6586,0.9614,False,0.0381,5.78176,6.36524,1.8,OpenRouter
+Ministral 8B,small,C,0.3226,0.2052,0.4642,True,0.0382,5.86152,6.45305,1.65,OpenRouter
+Ministral 8B,small,D,1.7872,1.5947,1.986,False,0.0586,5.86123,6.45273,1.69,OpenRouter
+Ministral 8B,small,E,1.0927,0.9231,1.2737,False,0.0623,6.082,6.69578,1.74,OpenRouter
+"Qwen3.5-9B, reasoning on",small,A,0.8974,0.764,1.0431,False,1.18,488.013,537.262,183.22,OpenRouter
+"Qwen3.5-9B, reasoning on",small,B,0.7191,0.6129,0.8324,True,0.949,397.798,437.943,183.41,OpenRouter
+"Qwen3.5-9B, reasoning on",small,C,0.3206,0.1989,0.4662,True,0.807,305.916,336.789,204.3,OpenRouter
+"Qwen3.5-9B, reasoning on",small,D,0.2786,0.1717,0.4129,True,0.37,223.09,245.603,80.39,Colab
+"Qwen3.5-9B, reasoning on",small,E,0.2645,0.1622,0.3946,True,0.37,237.472,261.438,87.15,Colab
+Granite 4.2 8B,small,A,1.4789,1.3216,1.6403,False,0.404,149.715,164.824,25.4,OpenRouter
+Granite 4.2 8B,small,B,0.8944,0.7492,1.0571,False,0.261,95.8072,105.476,17.53,OpenRouter
+Granite 4.2 8B,small,C,0.3257,0.204,0.4717,True,0.178,68.1782,75.0586,18.64,OpenRouter
+Granite 4.2 8B,small,D,0.2879,0.1799,0.4227,True,0.448,170.369,187.562,40.77,OpenRouter
+Granite 4.2 8B,small,E,0.2688,0.1661,0.3987,True,0.407,153.955,169.492,36.54,OpenRouter
+gpt-oss-20b,small,A,1.815,1.6176,2.022,False,0.143,52.0747,57.33,10.08,OpenRouter
+gpt-oss-20b,small,B,0.9553,0.817,1.1025,False,0.101,35.9135,39.5378,6.92,OpenRouter
+gpt-oss-20b,small,C,0.3353,0.2135,0.4809,True,0.0404,13.5941,14.9659,5.61,OpenRouter
+gpt-oss-20b,small,D,0.2788,0.1748,0.4099,True,0.0878,29.5556,32.5383,5.57,OpenRouter
+gpt-oss-20b,small,E,0.3016,0.1995,0.4313,True,0.0843,28.051,30.8819,5.48,OpenRouter
+Gemma 4 26B A4B,small,A,0.2974,0.2205,0.3861,True,0.308,57.1218,62.8863,16.48,OpenRouter
+Gemma 4 26B A4B,small,B,0.2513,0.189,0.3212,True,0.331,61.9766,68.2311,19.64,OpenRouter
+Gemma 4 26B A4B,small,C,0.1918,0.131,0.2639,True,0.264,46.7275,51.4431,13.45,OpenRouter
+Gemma 4 26B A4B,small,D,0.2646,0.1603,0.3961,True,0.241,39.6087,43.6059,12.23,OpenRouter
+Gemma 4 26B A4B,small,E,0.2648,0.1605,0.3963,True,0.277,46.0799,50.7302,14.41,OpenRouter
+Nemotron 3 Nano 30B A3B,small,A,0.9832,0.8636,1.1076,False,0.176,36.3636,40.0333,6.11,OpenRouter
+Nemotron 3 Nano 30B A3B,small,B,1.1424,0.9996,1.2969,False,0.149,29.9975,33.0248,5.11,OpenRouter
+Nemotron 3 Nano 30B A3B,small,C,0.3197,0.198,0.4653,True,0.0983,19.1925,21.1293,4.8,OpenRouter
+Nemotron 3 Nano 30B A3B,small,D,0.2735,0.1715,0.403,True,0.144,26.7609,29.4616,5.39,OpenRouter
+Nemotron 3 Nano 30B A3B,small,E,0.3011,0.1999,0.4299,True,0.152,28.2356,31.085,5.83,OpenRouter
+"Qwen3.5-9B, reasoning off",small,A,1.0966,0.9377,1.2696,False,0.0355,7.47369,8.22791,3.54,OpenRouter
+"Qwen3.5-9B, reasoning off",small,B,0.8682,0.7158,1.0394,False,0.0382,7.6705,8.44459,3.83,OpenRouter
+"Qwen3.5-9B, reasoning off",small,C,0.4121,0.3124,0.5268,True,0.0556,9.07835,9.99451,8.74,OpenRouter
+"Qwen3.5-9B, reasoning off",small,D,0.8402,0.6954,1.0009,False,0.0773,9.43903,10.3916,5.02,OpenRouter
+"Qwen3.5-9B, reasoning off",small,E,0.6337,0.5096,0.7776,True,0.0819,9.54046,10.5033,5.06,OpenRouter
+Claude Opus 5.5,large,A,0.1578,0.1117,0.2095,True,6.9841,973.621,1942.47,6.08,OpenRouter
+Claude Opus 5.5,large,B,0.1613,0.113,0.2161,True,8.0834,1118.05,2230.74,6.19,OpenRouter
+GPT-5.6 Sol,large,A,0.3092,0.2096,0.4238,True,2.6091,392.598,903.608,5.31,OpenRouter
+GPT-5.6 Sol,large,B,0.3009,0.2111,0.4024,True,3.2191,482.655,1113.24,4.54,OpenRouter

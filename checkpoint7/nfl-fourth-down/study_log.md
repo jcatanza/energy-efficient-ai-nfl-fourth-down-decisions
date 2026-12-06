@@ -56,6 +56,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 5 December 2026
 
+### 82. The EMC2 paper's programs join the repository
+
+On 5 December 2026 Joseph Catanzarite asked that the repository rebuild every number of the EMC2 paper and its Figure 3. Until then eight of the paper's programs lived outside the repository. They now live in `paper_emc2/`, whose [`README.md`](paper_emc2/README.md) lists them in the order they run.
+
+- **What each backs.** [`cost_tokens.py`](paper_emc2/cost_tokens.py) writes the paper's Table 2 and its cost sentences. [`notebook_values.py`](paper_emc2/notebook_values.py) records what Lu Zhu's notebooks draw, and Figure 3 takes its response times from it. [`figure3_data.py`](paper_emc2/figure3_data.py) and [`figure3.py`](paper_emc2/figure3.py) build Figure 3; [`figure3_condition_b_data.py`](paper_emc2/figure3_condition_b_data.py) checks its Condition B. [`c_and_e_against_b.py`](paper_emc2/c_and_e_against_b.py) backs the Results paragraph on Conditions C and E against Condition B. [`h1_limit_check.py`](paper_emc2/h1_limit_check.py) backs the sentence that H1's result holds for any limit from 0.20 to 0.73 points. [`order_shift_small_models.py`](paper_emc2/order_shift_small_models.py) backs the sentence that the order of the listed actions can influence a small model.
+- **The check.** Each program first ran with only its file paths changed, and its output matched the earlier output exactly: every character of each page and CSV, and every pixel of Figure 3. After each later change it matched again, apart from the opening lines of two pages, which now name files inside the repository.
+- **What changed.** Figure 3's loss values now come from [`results/equal_weights_scores_449.csv`](results/equal_weights_scores_449.csv) (entry 81) instead of a separate run. The H1 limit check uses the scorer's own bootstrap samples. The three checks that printed their results also write them as pages, and the order program is rewritten in the repository's style with the same logic. Two pages had table rows that fell apart: the Colab table of Table 2's page now writes its Conditions as "A, B, C" instead of "A | B | C", and a chart label with a line break now prints a space. No number changed.
+- **Two limits.** Table 2's program reads Lu Zhu's per-call table, which the repository does not keep (148 MB); her `model_performance.py --plays 449` writes it from the committed replies. Figure 3's cost for the Colab runs is typed from a hand calculation, which [`figure3_data.py`](paper_emc2/figure3_data.py) sets out session by session.
+
 ### 81. Every play counts the same
 
 On 2 December 2026 Joseph Catanzarite and Lu Zhu agreed that every play counts the same in the paper's figures. Joseph wrote: "I just want us to be consistent in applying it. So we will weight each play equally." Until then the figures of entry 73 counted close, between and clear plays one third each. On 5 December 2026 the programs below changed to match.

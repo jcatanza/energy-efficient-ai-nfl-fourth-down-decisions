@@ -1,0 +1,24 @@
+# The EMC2 paper's programs
+
+These programs rebuild the numbers of the EMC2 workshop paper and its Figure 3 from the saved replies, with no model
+calls (study log entry 82). Every figure counts every play the same (entry 81). Run them from the repository's root, in
+this order, with the packages of `tests/requirements.txt`; the notebook program also needs matplotlib, ipython and
+scipy, and Figure 3 needs matplotlib.
+
+| Step | Command | Writes | Backs in the paper |
+|---|---|---|---|
+| 1 | `python checkpoint7/nfl-fourth-down/equal_weights/score_equal_weights.py --plays 449` | `results/equal_weights_scores_449.csv` and `.md` | The reliability test, H1 and the benchmarks; the loss in Figure 3 |
+| 2 | `python checkpoint8/test-results-and-graphs/model_performance.py --plays 449` | Lu Zhu's per-call table, `plays_449/model_performance.csv` (148 MB, not kept in the repository) | The input of step 3 |
+| 3 | `python checkpoint7/nfl-fourth-down/paper_emc2/cost_tokens.py` | `results/emc2_cost_tokens_449.md` | Table 2 and the cost sentences |
+| 4 | `PLAYS=449 python checkpoint7/nfl-fourth-down/paper_emc2/notebook_values.py` | `results/emc2_notebook_values_449.md` | The response times in Figure 3 |
+| 5 | `python checkpoint7/nfl-fourth-down/paper_emc2/figure3_condition_b_data.py` | `results/emc2_figure3_condition_b_449.csv` | A check on step 6 |
+| 6 | `python checkpoint7/nfl-fourth-down/paper_emc2/figure3_data.py` | `results/emc2_figure3_data_449.csv` | Figure 3's numbers |
+| 7 | `python checkpoint7/nfl-fourth-down/paper_emc2/figure3.py` | `paper_emc2/figure3_449.png` and `.pdf` | Figure 3 |
+| 8 | `python checkpoint7/nfl-fourth-down/paper_emc2/c_and_e_against_b.py` | `results/emc2_c_and_e_against_b_449.md` | The Results paragraph on Conditions C and E against Condition B |
+| 9 | `python checkpoint7/nfl-fourth-down/paper_emc2/h1_limit_check.py` | `results/emc2_h1_limit_check_449.md` | "The result is the same for any limit from 0.20 to 0.73 points" |
+| 10 | `python checkpoint7/nfl-fourth-down/paper_emc2/order_shift_small_models.py` | `results/emc2_order_shift_small_models_449.md` | "The order of the listed actions can influence a small model" |
+
+Steps 8 to 10 need only step 1's inputs, the committed replies. The energy estimates come from
+`energy/estimate_energy.py --plays 449`, and Figures 1 and 2 come from Lu Zhu's own programs.
+
+The PDF of Figure 3 records the time it was drawn, so its bytes change with each run; its pixels and the PNG do not.

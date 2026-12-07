@@ -10,6 +10,8 @@ Run from the repo root:
 
 import csv
 import io
+import json
+import math
 import re
 import subprocess
 import sys
@@ -17,6 +19,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDY = ROOT / "checkpoint7" / "nfl-fourth-down"
@@ -34,7 +37,9 @@ except ImportError:
 
 import printed_page  # noqa: E402
 
-HELPERS = {"printed_page.py", "scores449.py"}
+HELPERS = {"colab_cost.py", "printed_page.py", "scores449.py"}
+CALLS_449 = (ROOT / "checkpoint8/test-results-and-graphs/plays_449/computational_effeciency_analysis"
+             / "computational_effeciency_analysis.csv")
 
 
 def page_block(name):
@@ -83,6 +88,81 @@ class TestFigure3Data(unittest.TestCase):
         self.assertEqual(sum(r["passes"] for r in scores), 27)
         for r, s in zip(rows, scores):
             self.assertAlmostEqual(float(r["loss"]), s["point"], places=4)
+
+
+class TestColabCost(unittest.TestCase):
+    """Each Colab session is priced at its own rate, and Figure 3 and Table 2's page give the same costs."""
+
+    @classmethod
+    def setUpClass(cls):
+        import colab_cost
+
+        cls.cc = colab_cost
+        cls.rows = colab_cost.sessions(CALLS_449)
+
+    def test_each_session_has_the_rate_its_records_give(self):
+        rates = {s["session"]: s["rate"] for s in self.rows}
+        self.assertEqual(rates, {"extra_qwen25_abc": 2.33, "extra_qwen25_de": 10.99, "extra_qwen35_de": 8.36,
+                                 "qwen25_expected_points": 2.33, "qwen25_l4": 2.33, "qwen25_rules": 6.73,
+                                 "qwen35_rules_first": None, "qwen35_rules_restart": 6.73})
+        self.assertEqual([s["session"] for s in self.rows if s["usd"] is None], ["qwen35_rules_first"])
+
+    def test_a_shared_session_counts_with_its_share(self):
+        rows = [dict(model_id="m", usd=0.3, calls=300, conditions=["A", "B", "C"], card="L4"),
+                dict(model_id="m", usd=1.0, calls=100, conditions=["C"], card="A100"),
+                dict(model_id="m", usd=None, calls=500, conditions=["C"], card="A100")]
+        self.assertAlmostEqual(self.cc.per_1000(rows, "m", ["A", "B"]), 1.0)          # 0.2 USD for 200 calls
+        self.assertAlmostEqual(self.cc.per_1000(rows, "m", ["C"]), 1000 * 1.1 / 200)  # 0.1 + 1.0 USD, 100 + 100 calls
+        self.assertAlmostEqual(self.cc.per_1000(rows, "m", ["C"], card="L4"), 1.0)
+        self.assertTrue(math.isnan(self.cc.per_1000(rows, "x", ["C"])))               # no session of that model
+
+    def test_a_session_with_a_time_but_no_rate_stops_the_program(self):
+        cols = ["row_type", "measurement_session", "model_id", "model_label", "source_files", "gpu",
+                "scenarios_covered", "measured_session_calls", "inference_time_s"]
+        with tempfile.TemporaryDirectory() as d:
+            no_key, empty = Path(d) / "session_no_key.json", Path(d) / "session_empty.json"
+            no_key.write_text(json.dumps({"hours": 1.0}), encoding="utf-8")
+            empty.write_text(json.dumps({"units_per_hour_typed": None}), encoding="utf-8")
+
+            def run(source, seconds):
+                calls = Path(d) / "calls.csv"
+                with calls.open("w", newline="", encoding="utf-8") as f:
+                    w = csv.writer(f)
+                    w.writerow(cols)
+                    w.writerow(["colab_session", "new_run", "m", "m", source, "NVIDIA A100", "D | E", "100", seconds])
+                return self.cc.sessions(calls)
+
+            for source in ("notes.csv", str(no_key), str(empty)):    # no session file, no rate key, an empty rate
+                with self.assertRaisesRegex(ValueError, r"'new_run' has an inference time but no recorded rate.*"
+                                                        r"RATE_FROM_LOG"):
+                    run(source, "500")
+            self.assertEqual([(s["rate"], s["usd"]) for s in run("notes.csv", "")], [(None, None)])  # no time: no cost
+            with mock.patch.dict(self.cc.RATE_FROM_LOG, {"new_run": 7.2}):                         # the log gives it
+                self.assertAlmostEqual(run(str(no_key), "500")[0]["usd"], 500 / 3600 * 7.2 * 0.10)
+            with self.assertRaisesRegex(ValueError, "not in the repository"):
+                run(str(Path(d) / "session_missing.json"), "500")
+            for bad in (0, "8.36", True):
+                (Path(d) / "session_bad.json").write_text(json.dumps({"units_per_hour_typed": bad}), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "not a positive number"):
+                    run(str(Path(d) / "session_bad.json"), "500")
+            (Path(d) / "session_typed.json").write_text(json.dumps({"units_per_hour_typed": 6.73}), encoding="utf-8")
+            with mock.patch.dict(self.cc.RATE_FROM_LOG, {"new_run": 6.77}), \
+                    self.assertRaisesRegex(ValueError, "in its session file and in RATE_FROM_LOG"):
+                run(str(Path(d) / "session_typed.json"), "500")
+
+    def test_figure3_and_the_cost_page_agree(self):
+        page = (RESULTS / "emc2_cost_tokens_449.md").read_text(encoding="utf-8")
+        quoted = dict(re.findall(r"^\| (Qwen[^|]+?) \| (\d\.\d{4}) \|$", page, flags=re.M))
+        d_and_e = "Qwen3.5-9B reasoning on, Conditions D and E, A100 (sessions with a recorded time)"
+        self.assertEqual(quoted[d_and_e], "0.3681")
+        self.assertEqual(quoted["Qwen 2.5 7B, Conditions D and E, A100"], "0.0127")
+        with (RESULTS / "emc2_figure3_data_449.csv").open(encoding="utf-8", newline="") as f:
+            figure = {(r["model"], r["condition"]): float(r["cost_usd_per_1000"]) for r in csv.DictReader(f)}
+        for model, cond, line in (("Qwen3.5-9B, reasoning on", "D", d_and_e),
+                                  ("Qwen3.5-9B, reasoning on", "E", d_and_e),
+                                  ("Qwen 2.5 7B", "D", "Qwen 2.5 7B, Conditions D and E, A100"),
+                                  ("Qwen 2.5 7B", "C", "Qwen 2.5 7B, Condition C, L4")):
+            self.assertEqual(figure[model, cond], float(f"{float(quoted[line]):.2g}"), (model, cond))
 
 
 class TestPages(unittest.TestCase):

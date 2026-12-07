@@ -12,13 +12,16 @@ Conditions A and B, for the limits paragraph of the cost subsection.
 
 The repository does not keep model_performance.csv (148 MB on 449 plays). Lu Zhu's
 checkpoint8/test-results-and-graphs/model_performance.py --plays 449 writes it from the committed replies.
-The Colab rows price each session's inference time at 0.10 USD a compute unit. Needs pandas.
+The Colab rows price each session's inference time at its own rate, 0.10 USD a compute unit (colab_cost.py).
+Needs pandas.
 """
 
 import sys
 from pathlib import Path
 
 import pandas as pd
+
+import colab_cost
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent.parent
@@ -145,37 +148,21 @@ lines += ["", "| Condition | Lowest mean input tokens | Highest |", "|---|---|--
 for cond in "ABCDE":
     lines.append(f"| {cond} | {min(ranges[cond]):,.0f} | {max(ranges[cond]):,.0f} |")
 
-# Colab: the time during which calls ran, priced at 0.10 USD per compute unit.
-RATE = {"L4": 2.33, "A100": 6.73}
-eff = pd.read_csv(results / ("plays_449/" if plays == 449 else "") / "computational_effeciency_analysis"
-                  / "computational_effeciency_analysis.csv", encoding="utf-8-sig", low_memory=False)
-col = eff[(eff["row_type"] == "colab_session") & ~eff["model_label"].astype(str).str.contains("4-bit")].copy()
-col["card"] = col["gpu"].astype(str).map(lambda g: "L4" if "L4" in g else "A100")
-col["usd"] = col["inference_time_s"] / 3600 * col["card"].map(RATE) * 0.10
-lines += ["", "## Colab sessions (inference time priced at 0.10 USD per unit)", "",
-          "| Model | Card | Card as recorded | Conditions | Calls | Inference seconds | USD |", "|---|---|---|---|---|---|---|"]
-for r in col.itertuples():
-    lines.append(f"| {r.model_label} | {r.card} | {r.gpu} | {', '.join(c.strip() for c in str(r.scenarios_covered).split('|'))} | {r.measured_session_calls:,.0f} | "
-                 f"{r.inference_time_s:,.1f} | {r.usd:.4f} |")
-
-
-def per_1000(model, conds, card):
-    """USD per 1,000 calls over the sessions that hold only these conditions or share them evenly."""
-    usd = calls = 0.0
-    for r in col[(col["model_label"] == model) & (col["card"] == card)].itertuples():
-        covered = [c.strip() for c in str(r.scenarios_covered).split("|")]
-        share = [c for c in covered if c in conds]
-        if not share or pd.isna(r.inference_time_s):
-            continue
-        usd += r.usd * len(share) / len(covered)
-        calls += r.measured_session_calls * len(share) / len(covered)
-    return usd / calls * 1000 if calls else float("nan")
-
-
+# Colab: the time during which calls ran, priced at each session's own rate (colab_cost.py).
+col = colab_cost.sessions(results / ("plays_449/" if plays == 449 else "") / "computational_effeciency_analysis"
+                          / "computational_effeciency_analysis.csv")
+lines += ["", "## Colab sessions (inference time priced at each session's own rate, 0.10 USD per unit)", "",
+          "| Model | Card | Card as recorded | Conditions | Calls | Inference seconds | Units an hour | USD |",
+          "|---|---|---|---|---|---|---|---|"]
+for r in col:
+    seconds, usd = ("not recorded", "not recorded") if r["usd"] is None else (f"{r['seconds']:,.1f}", f"{r['usd']:.4f}")
+    lines.append(f"| {r['model']} | {r['card']} | {r['card_recorded']} | {', '.join(r['conditions'])} | {r['calls']:,} | "
+                 f"{seconds} | {r['rate'] if r['rate'] is not None else 'not recorded'} | {usd} |")
+QWEN25, QWEN35 = "qwen/qwen-2.5-7b-instruct", "qwen/qwen3.5-9b"
 lines += ["", "| Quoted figure | USD per 1,000 calls |", "|---|---|",
-          f"| Qwen 2.5 7B, Condition C, L4 | {per_1000('qwen-2.5-7b-instruct', ['C'], 'L4'):.4f} |",
-          f"| Qwen 2.5 7B, Conditions D and E, A100 | {per_1000('qwen-2.5-7b-instruct', ['D', 'E'], 'A100'):.4f} |",
+          f"| Qwen 2.5 7B, Condition C, L4 | {colab_cost.per_1000(col, QWEN25, ['C'], 'L4'):.4f} |",
+          f"| Qwen 2.5 7B, Conditions D and E, A100 | {colab_cost.per_1000(col, QWEN25, ['D', 'E'], 'A100'):.4f} |",
           f"| Qwen3.5-9B reasoning on, Conditions D and E, A100 (sessions with a recorded time) | "
-          f"{per_1000('qwen3.5-9b', ['D', 'E'], 'A100'):.4f} |"]
+          f"{colab_cost.per_1000(col, QWEN35, ['D', 'E'], 'A100'):.4f} |"]
 out.write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("wrote", out)

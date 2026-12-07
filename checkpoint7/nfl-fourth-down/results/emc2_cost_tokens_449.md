@@ -53,21 +53,21 @@ Each cost per call is the mean billed price over the calls with a recorded price
 | D | 403 | 451 |
 | E | 432 | 484 |
 
-## Colab sessions (inference time priced at 0.10 USD per unit)
+## Colab sessions (inference time priced at each session's own rate, 0.10 USD per unit)
 
-| Model | Card | Card as recorded | Conditions | Calls | Inference seconds | USD |
-|---|---|---|---|---|---|---|
-| qwen-2.5-7b-instruct | L4 | NVIDIA L4 | A, B, C | 3,573 | 848.6 | 0.0549 |
-| qwen-2.5-7b-instruct | A100 | NVIDIA A100-SXM4-80GB | D, E | 2,382 | 123.3 | 0.0231 |
-| qwen3.5-9b | A100 | NVIDIA A100-SXM4-40GB | D, E | 2,382 | 3,840.6 | 0.7180 |
-| qwen-2.5-7b-instruct | L4 | NVIDIA L4 | C | 2,256 | 568.1 | 0.0368 |
-| qwen-2.5-7b-instruct | L4 | NVIDIA L4 | A, B, F | 4,968 | 1,146.4 | 0.0742 |
-| qwen-2.5-7b-instruct | A100 | NVIDIA A100 | D, E | 4,512 | 266.3 | 0.0498 |
-| qwen3.5-9b | A100 | NVIDIA A100-SXM4-40GB | D, E | 4,274 | nan | nan |
-| qwen3.5-9b | A100 | NVIDIA A100-SXM4-80GB | D, E | 238 | 388.8 | 0.0727 |
+| Model | Card | Card as recorded | Conditions | Calls | Inference seconds | Units an hour | USD |
+|---|---|---|---|---|---|---|---|
+| qwen-2.5-7b-instruct | L4 | NVIDIA L4 | A, B, C | 3,573 | 848.6 | 2.33 | 0.0549 |
+| qwen-2.5-7b-instruct | A100 | NVIDIA A100-SXM4-80GB | D, E | 2,382 | 123.3 | 10.99 | 0.0376 |
+| qwen3.5-9b | A100 | NVIDIA A100-SXM4-40GB | D, E | 2,382 | 3,840.6 | 8.36 | 0.8919 |
+| qwen-2.5-7b-instruct | L4 | NVIDIA L4 | C | 2,256 | 568.1 | 2.33 | 0.0368 |
+| qwen-2.5-7b-instruct | L4 | NVIDIA L4 | A, B, F | 4,968 | 1,146.4 | 2.33 | 0.0742 |
+| qwen-2.5-7b-instruct | A100 | NVIDIA A100 | D, E | 4,512 | 266.3 | 6.73 | 0.0498 |
+| qwen3.5-9b | A100 | NVIDIA A100-SXM4-40GB | D, E | 4,274 | not recorded | not recorded | not recorded |
+| qwen3.5-9b | A100 | NVIDIA A100-SXM4-80GB | D, E | 238 | 388.8 | 6.73 | 0.0727 |
 
 | Quoted figure | USD per 1,000 calls |
 |---|---|
 | Qwen 2.5 7B, Condition C, L4 | 0.0160 |
-| Qwen 2.5 7B, Conditions D and E, A100 | 0.0106 |
-| Qwen3.5-9B reasoning on, Conditions D and E, A100 (sessions with a recorded time) | 0.3018 |
+| Qwen 2.5 7B, Conditions D and E, A100 | 0.0127 |
+| Qwen3.5-9B reasoning on, Conditions D and E, A100 (sessions with a recorded time) | 0.3681 |

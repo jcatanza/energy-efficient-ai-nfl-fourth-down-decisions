@@ -15,7 +15,7 @@ This folder holds the study of National Football League (NFL) fourth-down decisi
 | The saved replies | `results/`; `all_replies/` gathers them into two tables |
 | The reliability test, H1 and the benchmarks | `equal_weights/score_equal_weights.py`, which writes `results/equal_weights_scores_449.md` |
 | The invalid replies | `equal_weights/invalid_as_worst_check.py`, which writes `results/invalid_as_worst_equal_weights_449.md` |
-| H2 against Condition A, and Figures 1 and 2 | Lu Zhu's programs in `checkpoint8/test-results-and-graphs/` |
+| H2 against Condition A, and Figures 1 and 2 | Lu Zhu's programs in `checkpoint8/test-results-and-graphs/`; `paper_emc2/README.md` names the notebook cells that draw the two figures |
 | Conditions C and E against Condition B, the H1 limit, cost, tokens, response times and Figure 3 | `paper_emc2/`, whose README gives the order of its programs |
 | The order of the listed actions | `paper_emc2/order_shift_small_models.py`; the large models: `equal_weights/score_order_test.py` |
 | Plays from the same game | `equal_weights/game_sampling_check.py`, which writes `results/game_sampling_check_449.md` |

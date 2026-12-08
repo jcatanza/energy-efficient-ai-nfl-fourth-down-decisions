@@ -10,7 +10,7 @@ scipy, and Figure 3 needs matplotlib.
 | 1 | `python checkpoint7/nfl-fourth-down/equal_weights/score_equal_weights.py --plays 449` | `results/equal_weights_scores_449.csv` and `.md` | The reliability test, H1 and the benchmarks; the loss in Figure 3 |
 | 2 | `python checkpoint8/test-results-and-graphs/model_performance.py --plays 449` | Lu Zhu's per-call table, `plays_449/model_performance.csv` (148 MB, not kept in the repository) | The input of step 3 |
 | 3 | `python checkpoint7/nfl-fourth-down/paper_emc2/cost_tokens.py` | `results/emc2_cost_tokens_449.md`, the cost page | The cost sentences and the costs in Figure 3 |
-| 4 | `PLAYS=449 python checkpoint7/nfl-fourth-down/paper_emc2/notebook_values.py` | `results/emc2_notebook_values_449.md` | The response times in Figure 3 |
+| 4 | `PLAYS=449 python checkpoint7/nfl-fourth-down/paper_emc2/notebook_values.py` | `results/emc2_notebook_values_449.md` | Every bar, point and whisker of Figures 1 and 2; the response times in Figure 3 |
 | 5 | `python checkpoint7/nfl-fourth-down/paper_emc2/figure3_condition_b_data.py` | `results/emc2_figure3_condition_b_449.csv` | A check on step 6 |
 | 6 | `python checkpoint7/nfl-fourth-down/paper_emc2/figure3_data.py` | `results/emc2_figure3_data_449.csv` | Figure 3's numbers |
 | 7 | `python checkpoint7/nfl-fourth-down/paper_emc2/figure3.py` | `paper_emc2/figure3_449.png` and `.pdf` | Figure 3 |
@@ -21,6 +21,8 @@ scipy, and Figure 3 needs matplotlib.
 | 12 | `python checkpoint7/nfl-fourth-down/paper_emc2/sample_prompts.py` | [`SAMPLE_PROMPTS.md`](SAMPLE_PROMPTS.md) | Table 1, the five prompt Conditions: one play's prompts, and the check that every saved reply answered a saved prompt |
 
 Steps 3 and 6 price the Colab runs with `colab_cost.py`, at each session's own rate (study log entry 84). Steps 8 to 10 need only step 1's inputs, the committed replies, and step 12 needs only the committed case files and replies. The energy estimates come from
-`energy/estimate_energy.py --plays 449`, and Figures 1 and 2 come from Lu Zhu's own programs.
+`energy/estimate_energy.py --plays 449`.
+
+Figures 1 and 2 come from Lu Zhu's notebook `checkpoint8/test-results-and-graphs/graphs.ipynb`, run with `PLAYS=449`. Figure 1 joins the pictures of cells 6 (the large models) and 7 (the small models). Figure 2 is the picture of cell 12, which saves `plays_449/model_improvement_A_reference.png`. The paper's copies of both were redrawn outside the notebook, with the paper's names and layout. Step 4 runs those cells unchanged and records what they plot. Its page numbers them as the team's longer working document did. There, Figures 1 and 2 make the paper's Figure 1, and Figure 3 is the paper's Figure 2 (study log entry 89).
 
 The PDF of Figure 3 records the time it was drawn, so its bytes change with each run; its pixels and the PNG do not.

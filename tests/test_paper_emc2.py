@@ -217,6 +217,20 @@ class TestPages(unittest.TestCase):
 
 
 class TestReadme(unittest.TestCase):
+    def test_the_readme_names_the_cells_that_draw_figures_1_and_2(self):
+        text = (PAPER / "README.md").read_text(encoding="utf-8")
+        self.assertIn("Figure 1 joins the pictures of cells 6 (the large models) and 7 (the small models)", text)
+        self.assertIn("Figure 2 is the picture of cell 12", text)
+        cells = json.loads((ROOT / "checkpoint8/test-results-and-graphs/graphs.ipynb").read_text(encoding="utf-8"))["cells"]
+        source = ["".join(c["source"]) for c in cells]
+        self.assertIn('ax.set_title("Large Models Baselines"', source[6])
+        self.assertIn("Small-model performance across Tests A–E", source[7])
+        self.assertIn('"model_improvement_A_reference.png"', source[12])
+        # notebook_values.py records the same cells as the framework document's Figures 1, 2 and 3
+        figures = re.search(r"FIGURES = \{(.*?)\n\}", (PAPER / "notebook_values.py").read_text(encoding="utf-8"), re.S).group(1)
+        for fig, cell in (("Figure 1", 6), ("Figure 2", 7), ("Figure 3", 12)):
+            self.assertIn(f'"{fig}": ("graphs.ipynb", {cell})', figures)
+
     def test_the_readme_names_every_program_and_each_output_exists(self):
         text = (PAPER / "README.md").read_text(encoding="utf-8")
         programs = {p.name for p in PAPER.glob("*.py")} - HELPERS

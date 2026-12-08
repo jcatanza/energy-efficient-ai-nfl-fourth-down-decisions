@@ -56,6 +56,14 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 8 December 2026
 
+### 86. Every prompt is saved word for word
+
+Entry 85 listed the full prompts of Conditions C to E as missing. They are not missing. Each play's `prompts` in the case files holds the prompt of every condition, Conditions C to E included, and the reordered case files hold the other orders of the actions.
+
+- **The check.** [`sample_prompts.py`](paper_emc2/sample_prompts.py) looks up the prompt checksum of every saved reply in Conditions A to E. All 217,942 match a saved prompt of their play and condition. On 8 December 2026 a check against Lu Zhu's per-call table also confirmed this for the 145 run files behind the paper's 177,738 calls.
+- **What it leaves out.** The judges' runs and the reason-first trial used other prompts by design. The NLI check and the Colab runs of Nimble and Tev1 record no checksum; none of them is in the paper.
+- **For a reader.** [`SAMPLE_PROMPTS.md`](paper_emc2/SAMPLE_PROMPTS.md) shows the five prompts of play c02, the first of the 200 plays with three actions. The supplement and this folder's README now point to the case files for every prompt.
+
 ### 85. Seven gaps of the public repository mended
 
 A review of the public repository on 8 December 2026 found twelve gaps that a reader would meet. Joseph Catanzarite approved fixing seven of them in one commit.

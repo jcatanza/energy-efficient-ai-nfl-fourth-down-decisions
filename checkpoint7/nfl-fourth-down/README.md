@@ -8,7 +8,7 @@ This folder holds the study of National Football League (NFL) fourth-down decisi
 |---|---|
 | The 449 plays | `cases_200/`, `cases_between/` and `cases_extra/`, each with `cases.json` and `chosen_cases.md`, built by `cases/build_cases.py` |
 | nfl4th, the reference (version 1.0.7) | `nfl4th_sources/` |
-| The prompts of Conditions A and B | The `cases.json` files |
+| The prompts of Conditions A to E, word for word | The case files of the three play folders, with the other orders of the actions in `position/` for the first 200 plays; `paper_emc2/SAMPLE_PROMPTS.md` shows one play's five prompts |
 | The expected points of Condition C | `system_g/`, from Lu Zhu's `checkpoint8/risk_assessment/` |
 | The heuristic rules of Conditions D and E, and the rules benchmark | `rules_page/` |
 | The model calls | `run_trial.py` (OpenRouter), `extra_runs/` (the 149 extra plays) and `colab/` (the Colab notebooks) |

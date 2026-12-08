@@ -18,8 +18,9 @@ scipy, and Figure 3 needs matplotlib.
 | 9 | `python checkpoint7/nfl-fourth-down/paper_emc2/h1_limit_check.py` | `results/emc2_h1_limit_check_449.md` | "The result is the same for any limit from 0.20 to 0.73 points" |
 | 10 | `python checkpoint7/nfl-fourth-down/paper_emc2/order_shift_small_models.py` | `results/emc2_order_shift_small_models_449.md` | "The order of the listed actions can influence a small model" |
 | 11 | `python checkpoint7/nfl-fourth-down/paper_emc2/supplement.py` | [`SUPPLEMENT.md`](SUPPLEMENT.md) | "The supplement in our public repository lists each model's identifier, host and settings" |
+| 12 | `python checkpoint7/nfl-fourth-down/paper_emc2/sample_prompts.py` | [`SAMPLE_PROMPTS.md`](SAMPLE_PROMPTS.md) | Table 1, the five prompt Conditions: one play's prompts, and the check that every saved reply answered a saved prompt |
 
-Steps 3 and 6 price the Colab runs with `colab_cost.py`, at each session's own rate (study log entry 84). Steps 8 to 10 need only step 1's inputs, the committed replies. The energy estimates come from
+Steps 3 and 6 price the Colab runs with `colab_cost.py`, at each session's own rate (study log entry 84). Steps 8 to 10 need only step 1's inputs, the committed replies, and step 12 needs only the committed case files and replies. The energy estimates come from
 `energy/estimate_energy.py --plays 449`, and Figures 1 and 2 come from Lu Zhu's own programs.
 
 The PDF of Figure 3 records the time it was drawn, so its bytes change with each run; its pixels and the PNG do not.

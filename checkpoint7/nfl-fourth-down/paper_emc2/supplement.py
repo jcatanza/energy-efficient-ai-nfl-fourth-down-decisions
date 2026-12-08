@@ -240,9 +240,12 @@ def main():
         "",
         "| What | Where |",
         "|---|---|",
-        "| The prompts of Conditions A and B, play by play | the `cases.json` files in `checkpoint7/nfl-fourth-down/`"
-        " `cases_200/`, `cases_between/` and `cases_extra/` |",
-        "| The programs that build the prompts of Conditions C to E | `checkpoint7/nfl-fourth-down/system_g/` and"
+        "| Every prompt of Conditions A to E, word for word, play by play | the case files in "
+        "`checkpoint7/nfl-fourth-down/` `cases_200/`, `cases_between/` and `cases_extra/`, with the other orders "
+        "of the actions in `position/` for the first 200 plays |",
+        "| One play's five prompts, and the check that every saved reply answered a saved prompt "
+        "| `checkpoint7/nfl-fourth-down/paper_emc2/SAMPLE_PROMPTS.md` |",
+        "| The programs that built the prompts of Conditions C to E | `checkpoint7/nfl-fourth-down/system_g/` and"
         " `checkpoint7/nfl-fourth-down/rules_page/` |",
         "| Every saved reply, with its prompt's checksum, host, settings and time | `checkpoint7/nfl-fourth-down/results/` |",
         "| The program that sent every call | `checkpoint7/nfl-fourth-down/run_trial.py` |",

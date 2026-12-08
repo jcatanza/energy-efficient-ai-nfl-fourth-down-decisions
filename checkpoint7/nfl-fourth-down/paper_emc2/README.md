@@ -19,7 +19,7 @@ scipy, and Figure 3 needs matplotlib.
 | 10 | `python checkpoint7/nfl-fourth-down/paper_emc2/order_shift_small_models.py` | `results/emc2_order_shift_small_models_449.md` | "The order of the listed actions can influence a small model" |
 | 11 | `python checkpoint7/nfl-fourth-down/paper_emc2/supplement.py` | [`SUPPLEMENT.md`](SUPPLEMENT.md) | "The supplement in our public repository lists each model's identifier, host and settings" |
 
-Steps 8 to 10 need only step 1's inputs, the committed replies. The energy estimates come from
+Steps 3 and 6 price the Colab runs with `colab_cost.py`, at each session's own rate (study log entry 84). Steps 8 to 10 need only step 1's inputs, the committed replies. The energy estimates come from
 `energy/estimate_energy.py --plays 449`, and Figures 1 and 2 come from Lu Zhu's own programs.
 
 The PDF of Figure 3 records the time it was drawn, so its bytes change with each run; its pixels and the PNG do not.

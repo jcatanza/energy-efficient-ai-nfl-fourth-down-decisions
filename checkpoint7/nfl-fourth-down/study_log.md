@@ -54,6 +54,16 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Every play the same:** from 2 December 2026 a figure is the mean over its plays, each play counting the same (entry 81). Until then close, between and clear plays counted one third each (entry 73).
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
 
+## 7 December 2026
+
+### 84. Each Colab session priced at its own rate
+
+On 7 December 2026 Joseph Catanzarite approved one program for the Colab costs of Table 2's page and of Figure 3. The page priced every A100 hour at 6.73 compute units. Figure 3's costs were typed from a hand calculation at each session's own rate (entry 82). The two disagreed for the runs in Conditions D and E.
+
+- **The rates.** Colab's rate per hour changed between sessions. The session files record the rate typed into each: 6.73 units an hour on an A100 with 80 GB on 22 November 2026, 10.99 on the same kind of card on 30 November, and 8.36 on an A100 with 40 GB on 30 November. Two earlier sessions have no such file. The L4 run of entry 43 takes the 2.33 typed into the later L4 sessions of entries 72 and 79, and the A100 run of entry 59 takes the 6.73 that entry gives.
+- **The program.** [`colab_cost.py`](paper_emc2/colab_cost.py) prices each session's inference time at its own rate and 0.10 USD a unit. It never guesses a rate: a session with an inference time but no recorded rate stops it, with a message that names the session. [`cost_tokens.py`](paper_emc2/cost_tokens.py) prints its figures on Table 2's page, now with each session's rate, and [`figure3_data.py`](paper_emc2/figure3_data.py) takes Figure 3's Colab costs from it.
+- **What changed.** On Table 2's page, Qwen3.5-9B with its reasoning on now costs 0.368 USD per 1,000 calls in Conditions D and E instead of 0.302, and Qwen 2.5 7B costs 0.0127 instead of 0.0106. Figure 3 and its data file did not change, because its costs, rounded to two significant figures, are the same. The paper's text quotes neither figure.
+
 ## 6 December 2026
 
 ### 83. A public copy without the oil-well work

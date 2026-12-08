@@ -6,18 +6,16 @@ Loss: results/equal_weights_scores_449.csv, every play counting the same (study 
 results/emc2_cost_tokens_449.md (Condition B is Table 2 of the paper) and, for the large models in Condition A, Lu Zhu's
 449-play efficiency file. Energy: results/energy_estimates_449.csv. Time: results/emc2_notebook_values_449.md.
 
-Colab runs have no bill per call. COLAB below holds their cost, the card's price for the inference time, typed from a
-hand calculation on the colab_session rows of the efficiency file at 0.10 USD a compute unit, with each session's rate
-in compute units per hour: Qwen 2.5 7B on the L4 (2.33) in Conditions A and B, 0.0149 and 0.0154 from its two sessions,
-0.0151 together; in C, 0.0163; in D and E, 0.0158 on an 80 GB A100 (10.99) and 0.0110 on an A100 at that week's rate
-(6.73), 0.0127 together; Qwen3.5-9B with reasoning on in D and E, 0.374 from its later 40 GB A100 session (8.36).
-All in USD per 1,000 calls; COLAB holds them rounded to two significant figures.
+Colab runs have no bill per call. Their cost is the card's price for the inference time, at each session's own rate
+(colab_cost.py, the program and rates of Table 2's page), rounded to two significant figures: Qwen 2.5 7B on the L4 in
+Conditions A to C and on the A100 in D and E, and Qwen3.5-9B with reasoning on in D and E.
 """
 import csv
 import re
 import sys
 from pathlib import Path
 
+import colab_cost
 import scores449
 
 HERE = Path(__file__).resolve().parent
@@ -37,11 +35,11 @@ NAMES = {"google/gemma-3-4b-it": "Gemma 3 4B", "qwen/qwen-2.5-7b-instruct": "Qwe
          "ibm-granite/granite-4.2-8b": "Granite 4.2 8B", "openai/gpt-oss-20b": "gpt-oss-20b",
          "google/gemma-4-26b-a4b-it": "Gemma 4 26B A4B", "nvidia/nemotron-3-nano-30b-a3b": "Nemotron 3 Nano 30B A3B",
          "openai/gpt-5.6-sol": "GPT-5.6 Sol", "anthropic/claude-opus-5.5": "Claude Opus 5.5"}
-# cost of the Colab runs, USD per 1,000 calls (D and E ran in the same sessions, so they share one figure)
-COLAB = {("Qwen 2.5 7B", "A"): 0.015, ("Qwen 2.5 7B", "B"): 0.015, ("Qwen 2.5 7B", "C"): 0.016, ("Qwen 2.5 7B", "D"): 0.013,
-         ("Qwen 2.5 7B", "E"): 0.013, ("Qwen3.5-9B, reasoning on", "D"): 0.37, ("Qwen3.5-9B, reasoning on", "E"): 0.37}
-
-cost = dict(COLAB)
+# cost of the Colab runs, USD per 1,000 calls, for each Condition a timed session covers
+sessions = colab_cost.sessions(CALLS)
+cost = {(NAMES[s["model_id"]], c): float(f"{colab_cost.per_1000(sessions, s['model_id'], [c]):.2g}")
+        for s in sessions if s["usd"] is not None for c in s["conditions"] if c in set("ABCDE")}
+assert len(cost) == 7, sorted(cost)
 part = open(COSTS, encoding="utf-8").read().split("## Small models by condition")[1].split("\n\n| Condition")[0]
 for line in part.splitlines():
     cells = [c.strip() for c in line.strip("|").split("|")]

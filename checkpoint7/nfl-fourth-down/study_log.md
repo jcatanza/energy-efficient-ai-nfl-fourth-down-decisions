@@ -56,6 +56,16 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 8 December 2026
 
+### 89. The notebook cells behind Figures 1 and 2
+
+The paper's Figures 1 and 2 are pictures of Lu Zhu's, redrawn outside the repository, and no file named the program behind them. On 8 December 2026 the pictures in the paper's draft of that day were compared with her notebook [`graphs.ipynb`](../../checkpoint8/test-results-and-graphs/graphs.ipynb), run with PLAYS=449 by [`notebook_values.py`](paper_emc2/notebook_values.py). The rerun reproduced [`emc2_notebook_values_449.md`](results/emc2_notebook_values_449.md) byte for byte.
+
+- **Figure 1** joins cells 6 (the two large models) and 7 (the ten small models). All 54 of its value labels equal the notebook's bars at two decimals.
+- **Figure 2** is cell 12, which saves `plays_449/model_improvement_A_reference.png`. Its 40 points equal the notebook's, 8 of them hollow. Three changes that the paper quotes agree with it: 2.42 and 2.65 points for Qwen 2.5 7B in Conditions C and E, and 1.58 for Ministral 8B in Condition C.
+- **The saved pictures.** The notebook's own saved outputs come from its default run on 300 plays: Qwen 2.5 7B gives up 2.96 points in Condition A there, against 3.14 on the 449 plays.
+
+The paper programs' README now names the cells.
+
 ### 88. Lu Zhu's folder README in the paper's terms
 
 On 8 December 2026 Joseph Catanzarite approved rewriting [`checkpoint8/README.md`](../../checkpoint8/README.md) in the paper's terms. It called the Conditions "Test A" to "Test E", and it said that the inputs of Test C held two risk labels. Condition C holds the expected points without those labels; the old System G held both. It also described a branch named checkpoint8, which the public repository does not have. The README now names Conditions A to E, says which Condition the expected points serve, and says that her programs still label the Conditions "Test A" to "Test E". Her programs are unchanged.

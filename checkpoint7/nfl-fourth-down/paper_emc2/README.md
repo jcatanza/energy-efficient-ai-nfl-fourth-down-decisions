@@ -9,7 +9,7 @@ scipy, and Figure 3 needs matplotlib.
 |---|---|---|---|
 | 1 | `python checkpoint7/nfl-fourth-down/equal_weights/score_equal_weights.py --plays 449` | `results/equal_weights_scores_449.csv` and `.md` | The reliability test, H1 and the benchmarks; the loss in Figure 3 |
 | 2 | `python checkpoint8/test-results-and-graphs/model_performance.py --plays 449` | Lu Zhu's per-call table, `plays_449/model_performance.csv` (148 MB, not kept in the repository) | The input of step 3 |
-| 3 | `python checkpoint7/nfl-fourth-down/paper_emc2/cost_tokens.py` | `results/emc2_cost_tokens_449.md` | Table 2 and the cost sentences |
+| 3 | `python checkpoint7/nfl-fourth-down/paper_emc2/cost_tokens.py` | `results/emc2_cost_tokens_449.md`, the cost page | The cost sentences and the costs in Figure 3 |
 | 4 | `PLAYS=449 python checkpoint7/nfl-fourth-down/paper_emc2/notebook_values.py` | `results/emc2_notebook_values_449.md` | The response times in Figure 3 |
 | 5 | `python checkpoint7/nfl-fourth-down/paper_emc2/figure3_condition_b_data.py` | `results/emc2_figure3_condition_b_449.csv` | A check on step 6 |
 | 6 | `python checkpoint7/nfl-fourth-down/paper_emc2/figure3_data.py` | `results/emc2_figure3_data_449.csv` | Figure 3's numbers |

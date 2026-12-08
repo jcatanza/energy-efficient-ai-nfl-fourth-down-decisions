@@ -1,6 +1,30 @@
-# NFL fourth-down scope
+# The NFL fourth-down study
 
-This folder holds the scope for National Football League (NFL) fourth-down decisions as a second domain. Joseph Catanzarite posted it on Teams on 8 November 2026.
+This folder holds the study of National Football League (NFL) fourth-down decisions behind the EMC2 workshop paper. It keeps the 449 plays, the prompts, the programs that sent the model calls, the saved replies, the scorers and the study's record, `study_log.md`. The repository's `README.md` maps the paper's Conditions A to E to the names in the code and in older files.
+
+## From the paper to its folders
+
+| Part of the paper | Where it is |
+|---|---|
+| The 449 plays | `cases_200/`, `cases_between/` and `cases_extra/`, each with `cases.json` and `chosen_cases.md`, built by `cases/build_cases.py` |
+| nfl4th, the reference (version 1.0.7) | `nfl4th_sources/` |
+| The prompts of Conditions A and B | The `cases.json` files |
+| The expected points of Condition C | `system_g/`, from Lu Zhu's `checkpoint8/risk_assessment/` |
+| The heuristic rules of Conditions D and E, and the rules benchmark | `rules_page/` |
+| The model calls | `run_trial.py` (OpenRouter), `extra_runs/` (the 149 extra plays) and `colab/` (the Colab notebooks) |
+| The saved replies | `results/`; `all_replies/` gathers them into two tables |
+| The reliability test, H1 and the benchmarks | `equal_weights/score_equal_weights.py`, which writes `results/equal_weights_scores_449.md` |
+| The invalid replies | `equal_weights/invalid_as_worst_check.py`, which writes `results/invalid_as_worst_equal_weights_449.md` |
+| H2 against Condition A, and Figures 1 and 2 | Lu Zhu's programs in `checkpoint8/test-results-and-graphs/` |
+| Conditions C and E against Condition B, the H1 limit, cost, tokens, response times and Figure 3 | `paper_emc2/`, whose README gives the order of its programs |
+| The order of the listed actions | `paper_emc2/order_shift_small_models.py`; the large models: `equal_weights/score_order_test.py` |
+| Plays from the same game | `equal_weights/game_sampling_check.py`, which writes `results/game_sampling_check_449.md` |
+| Estimated energy | `energy/estimate_energy.py`, which writes `results/energy_estimates_449.md` |
+| Each model's identifier, host and settings | `paper_emc2/SUPPLEMENT.md` |
+
+## Every file, from the start of the study
+
+The folder began as the scope for fourth-down decisions as a second domain, which Joseph Catanzarite posted on Teams on 8 November 2026. Many of the older files below describe plans that the paper replaced: three conditions, 50 cases, systems B to H, Table 4 and the Phase 2 report.
 
 | File | What it is |
 |---|---|
@@ -31,6 +55,14 @@ This folder holds the scope for National Football League (NFL) fourth-down decis
 | `ml_baseline/` | The trained-model baseline, with its own README. |
 | `colab/` | The Colab notebook for Qwen 2.5 7B, its generator, the comparison of the two servers, and `qwen_colab_run_figures.py`, which gives a run's energy, memory, tokens and times (study log entry 48). |
 | `judge/` | The judge of whether a reason argues for its choice, with its own README. |
+| `paper_emc2/` | The programs behind every number of the EMC2 paper and its Figure 3, and the supplement, with their own README (study log entries 82 and 84). |
+| `equal_weights/` | The scorer behind the paper's tests, every play counting the same (study log entries 80 and 81), and its checks: invalid replies scored as the worst action, plays redrawn by whole games, and the large models' order test. |
+| `energy/` | Estimated energy and carbon of the replies, from EcoLogits 0.12.0, beside the card energy measured on Colab. `save_host_list.py` saves where OpenRouter's public list places the hosts. |
+| `nfl4th_sources/` | The nfl4th files that the study pinned, behind the answer key and the success chances, with their own README. |
+| `openrouter_times/` | Three OpenRouter calls that show what OpenRouter's own call times measure (14 November 2026). |
+| `dates/` | A test of training data: does a model know the final score of a 2026 game? |
+| `exec_summary/` | Writes `results/at_a_glance.md`, the model results on one page (13 November 2026). |
+| `risk_labels/` | Tables for the risk and reward labels proposed for system G, from the 2025 season. |
 | `baseline/`, `costs/`, `facts/`, `figures/`, `large/`, `models/`, `nli/`, `ranges/`, `reason_first/`, `reasons/` | The analyses behind the Phase 2 report. Each script's opening comment says what it does. `figures/make_figures_table4.py` draws Figures 4 and 5 again from Table 4 (study log entry 57). |
 
 To rebuild the HTML after an edit, run `./make_report_html.sh scope_nfl_fourth_down_2026-11-07-rev38.md scope_nfl_fourth_down_2026-11-07-rev38.html` from this folder. The script needs pandoc. On 8 November 2026, with pandoc 3.1.3, the build reproduced the posted rev35 HTML byte for byte.

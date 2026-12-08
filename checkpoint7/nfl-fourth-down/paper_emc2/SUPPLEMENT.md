@@ -2,9 +2,25 @@
 
 This supplement belongs to the workshop paper "Toward Energy-Efficient AI: Quantitative and Heuristic Prompt Augmentation as an Alternative to Language Model Scale". The program `paper_emc2/supplement.py` writes it from the saved replies.
 
+## The names of the conditions
+
+The paper, the code and the study's older files name the conditions differently. Every prompt also gives the game state and lists the offered actions.
+
+| The paper | Added to the game state | `condition` in the saved replies | Older name (study log, early files) | Lu Zhu's programs |
+|---|---|---|---|---|
+| Condition A | nothing | `none` | system B | Test A |
+| Condition B | action-success probabilities | `components` | system C | Test B |
+| Condition C | action-success probabilities and expected points | `risk_no_labels` | system G without labels | Test C |
+| Condition D | heuristic rules | `heuristics_b` | system B+H | Test D |
+| Condition E | action-success probabilities and heuristic rules | `heuristics_c` | system C+H | Test E |
+| Condition A, large models | nothing | `none` | system E | Large Models Baseline 1 |
+| Condition B, large models | action-success probabilities | `components` | system F | Large Models Baseline 2 |
+
+The older letters differ from the paper's: system B is Condition A, and system C is Condition B. System G gave Condition C's inputs plus two risk labels; the paper does not use it. System H is the program that follows the six heuristic rules exactly, one of the paper's two benchmarks.
+
 ## The models, their hosts and their settings
 
-Each row counts the calls of the study design: for a small-model configuration, Conditions A to E on all 449 plays in every order the design asks for; for a large model, Large Models Baseline 2 in the usual order. Each prompt was sent three times, with seeds 1, 2 and 3. Every call to OpenRouter named the hosts it could run on, with fallbacks to other hosts switched off; the table names the hosts that answered. The number format is the one the host states for the weights; bf16 and fp8 use 16 and 8 bits per weight. The Colab runs served the weights with vLLM on the graphics card named. The last column gives the first and last start date of the run files that hold the configuration's calls.
+Each row counts the calls of the study design: for a small-model configuration, Conditions A to E on all 449 plays in every order the design asks for; for a large model, Conditions A and B on all 449 plays in the usual order. Each prompt was sent three times, with seeds 1, 2 and 3. Every call to OpenRouter named the hosts it could run on, with fallbacks to other hosts switched off; the table names the hosts that answered. The number format is the one the host states for the weights; bf16 and fp8 use 16 and 8 bits per weight. The Colab runs served the weights with vLLM on the graphics card named. The last column gives the first and last start date of the run files that hold the configuration's calls.
 
 | Configuration | Identifier | Host and number format (calls) | Temperature | Output limit (tokens) | Reasoning | Calls | Run files started |
 |---|---|---|---|---|---|---|---|
@@ -18,8 +34,10 @@ Each row counts the calls of the study design: for a small-model configuration, 
 | Gemma 4 26B A4B | `google/gemma-4-26b-a4b-it` | CoreWeave through OpenRouter, bf16 (17,202); Parasail through OpenRouter, bf16 (33) | 0.7 | 16,000 | on | 17,235 | 2026-11-10 to 2026-11-30 |
 | Qwen3.5-9B, reasoning on | `qwen/qwen3.5-9b` Colab: weights `Qwen/Qwen3.5-9B` (revision c202236235762e1c871ad0ccb60c8ee5ba337b9a), vLLM 0.31.0. | DeepInfra through OpenRouter, bf16 (10,121); Google Colab, NVIDIA A100-SXM4-80GB (4,512); Google Colab, NVIDIA A100-SXM4-40GB (2,382); Parasail through OpenRouter, bf16 (220) | 0.7 | 16,000 | on | 17,235 | 2026-11-10 to 2026-11-30 |
 | Qwen 2.5 7B | `qwen/qwen-2.5-7b-instruct` Colab: weights `Qwen/Qwen2.5-7B-Instruct` (revision not pinned), vLLM 0.31.0. | Google Colab, NVIDIA L4 (5,829); Google Colab, NVIDIA L4 (study log entry 79) (4,512); Google Colab, NVIDIA A100-SXM4-40GB (4,512); Google Colab, NVIDIA A100-SXM4-80GB (2,382) | 0.7 | 1,500 | none (not a reasoning model) | 17,235 | 2026-11-11 to 2026-12-01 |
-| GPT-5.6 Sol | `openai/gpt-5.6-sol` | OpenAI through OpenRouter, not stated (1,347) | not sent (the host's default) | 16,000 | the model's own (no switch sent) | 1,347 | 2026-11-10 to 2026-11-30 |
-| Claude Opus 5.5 | `anthropic/claude-opus-5.5` | Anthropic through OpenRouter, not stated (1,347) | not sent (the host's default) | 16,000 | the model's own (no switch sent) | 1,347 | 2026-11-10 to 2026-11-30 |
+| GPT-5.6 Sol | `openai/gpt-5.6-sol` | OpenAI through OpenRouter, not stated (2,694) | not sent (the host's default) | 16,000 | the model's own (no switch sent) | 2,694 | 2026-11-10 to 2026-11-30 |
+| Claude Opus 5.5 | `anthropic/claude-opus-5.5` | Anthropic through OpenRouter, not stated (2,694) | not sent (the host's default) | 16,000 | the model's own (no switch sent) | 2,694 | 2026-11-10 to 2026-11-30 |
+
+The rows add up to 177,738 calls. The page on invalid replies, `checkpoint7/nfl-fourth-down/results/invalid_as_worst_equal_weights_449.md`, counts the same 177,738 replies behind the paper's 54 configurations.
 
 ## How the H1 limit was chosen
 

@@ -3,11 +3,11 @@
     python paper_emc2/figure3_data.py        (writes results/emc2_figure3_data_449.csv; run figure3_condition_b_data.py first)
 
 Loss: results/equal_weights_scores_449.csv, every play counting the same (study log entry 81). Cost: billed prices of
-results/emc2_cost_tokens_449.md (Condition B is Table 2 of the paper) and, for the large models in Condition A, Lu Zhu's
+the cost page, results/emc2_cost_tokens_449.md, and, for the large models in Condition A, Lu Zhu's
 449-play efficiency file. Energy: results/energy_estimates_449.csv. Time: results/emc2_notebook_values_449.md.
 
 Colab runs have no bill per call. Their cost is the card's price for the inference time, at each session's own rate
-(colab_cost.py, the program and rates of Table 2's page), rounded to two significant figures: Qwen 2.5 7B on the L4 in
+(colab_cost.py, the program and rates of the cost page), rounded to two significant figures: Qwen 2.5 7B on the L4 in
 Conditions A to C and on the A100 in D and E, and Qwen3.5-9B with reasoning on in D and E.
 """
 import csv

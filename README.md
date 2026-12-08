@@ -19,6 +19,20 @@ The study's team is Joseph Catanzarite, Lu Zhu, Louis Pierre and Ian McCulloh, w
 | `checkpoint7/evaluation/` | Louis Pierre's evaluation checks, which put his framework document `checkpoint7/WORKFLOW_DECOMPOSITION_AND_VALIDATION.md` into practice |
 | `tests/` | The tests |
 
+## The names of the conditions
+
+The paper names five prompt Conditions, A to E. The code and the study's older files use other names, and the older letters differ from the paper's: system B is Condition A, and system C is Condition B. Every prompt also gives the game state and lists the offered actions. The supplement holds the same table.
+
+| The paper | Added to the game state | `condition` in the saved replies | Older name (study log, early files) | Lu Zhu's programs |
+|---|---|---|---|---|
+| Condition A | nothing | `none` | system B | Test A |
+| Condition B | action-success probabilities | `components` | system C | Test B |
+| Condition C | action-success probabilities and expected points | `risk_no_labels` | system G without labels | Test C |
+| Condition D | heuristic rules | `heuristics_b` | system B+H | Test D |
+| Condition E | action-success probabilities and heuristic rules | `heuristics_c` | system C+H | Test E |
+| Condition A, large models | nothing | `none` | system E | Large Models Baseline 1 |
+| Condition B, large models | action-success probabilities | `components` | system F | Large Models Baseline 2 |
+
 ## Running the tests
 
 The tests read the saved replies, so they call no language model. From the repository's root folder:
@@ -28,6 +42,15 @@ uvx --with-requirements tests/requirements.txt --with markdown python -m unittes
 ```
 
 One test rebuilds the 2026 plays from the NFL play-by-play data. It needs the setting `NFL_DATA` to name a folder that holds those data, and it skips without it.
+
+## Reproducing the study
+
+Rebuilding the paper's numbers needs no key and no model call. Sending the model calls again needs a key and money, and two configurations also need a rented graphics card.
+
+1. **The numbers.** The programs in `checkpoint7/nfl-fourth-down/paper_emc2/` rebuild every number of the paper and its Figure 3 from the saved replies. Their README gives the order. One step rebuilds Lu Zhu's per-call table (148 MB), which the repository does not keep. Figures 1 and 2 come from Lu Zhu's programs in `checkpoint8/test-results-and-graphs/`.
+2. **The plays.** `checkpoint7/nfl-fourth-down/cases/build_cases.py` builds the 449 plays again from the 2026 play-by-play data, in the folder that the setting `NFL_DATA` names.
+3. **The model calls.** `checkpoint7/nfl-fourth-down/run_trial.py` sent every OpenRouter call. It reads the key from the setting `OPENROUTER_API_KEY`, or from a JSON file with an `OPENROUTER_API_KEY` entry, named with `--key-file`. The calls cost money: `checkpoint7/nfl-fourth-down/results/emc2_cost_tokens_449.md` gives each model's cost per 1,000 calls. New replies will differ from the saved ones in detail, because the models sample their answers and the hosts can change.
+4. **The Colab runs.** Qwen 2.5 7B and, in Conditions D and E, Qwen3.5-9B with reasoning on ran on rented Google Colab graphics cards. `checkpoint7/nfl-fourth-down/colab/` holds the notebooks and the programs that make them. A rerun needs Colab compute units.
 
 ## Data from other sources
 

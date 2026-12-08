@@ -1,4 +1,4 @@
-# Table 2 rebuilt, 449 plays
+# Cost and tokens per call, 449 plays
 
 From checkpoint8/test-results-and-graphs/plays_449/model_performance.csv. Condition B for the small models, Large Models Baseline 2 for the large models.
 

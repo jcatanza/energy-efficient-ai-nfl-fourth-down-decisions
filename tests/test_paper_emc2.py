@@ -91,7 +91,7 @@ class TestFigure3Data(unittest.TestCase):
 
 
 class TestColabCost(unittest.TestCase):
-    """Each Colab session is priced at its own rate, and Figure 3 and Table 2's page give the same costs."""
+    """Each Colab session is priced at its own rate, and Figure 3 and the cost page give the same costs."""
 
     @classmethod
     def setUpClass(cls):
@@ -141,10 +141,14 @@ class TestColabCost(unittest.TestCase):
                 self.assertAlmostEqual(run(str(no_key), "500")[0]["usd"], 500 / 3600 * 7.2 * 0.10)
             with self.assertRaisesRegex(ValueError, "not in the repository"):
                 run(str(Path(d) / "session_missing.json"), "500")
-            for bad in (0, "8.36", True):
+            for bad in (0, "8.36", True, float("inf"), float("nan")):   # json writes Infinity and NaN, and reads them
                 (Path(d) / "session_bad.json").write_text(json.dumps({"units_per_hour_typed": bad}), encoding="utf-8")
-                with self.assertRaisesRegex(ValueError, "not a positive number"):
+                with self.assertRaisesRegex(ValueError, "not a positive, finite number"):
                     run(str(Path(d) / "session_bad.json"), "500")
+            (Path(d) / "session_good.json").write_text(json.dumps({"units_per_hour_typed": 6.73}), encoding="utf-8")
+            for bad in ("inf", "-inf", "-5"):
+                with self.assertRaisesRegex(ValueError, "not a finite number of seconds, 0 or more"):
+                    run(str(Path(d) / "session_good.json"), bad)
             (Path(d) / "session_typed.json").write_text(json.dumps({"units_per_hour_typed": 6.73}), encoding="utf-8")
             with mock.patch.dict(self.cc.RATE_FROM_LOG, {"new_run": 6.77}), \
                     self.assertRaisesRegex(ValueError, "in its session file and in RATE_FROM_LOG"):

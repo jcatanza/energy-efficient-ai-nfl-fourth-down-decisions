@@ -54,6 +54,22 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Every play the same:** from 2 December 2026 a figure is the mean over its plays, each play counting the same (entry 81). Until then close, between and clear plays counted one third each (entry 73).
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
 
+## 8 December 2026
+
+### 85. Seven gaps of the public repository mended
+
+A review of the public repository on 8 December 2026 found twelve gaps that a reader would meet. Joseph Catanzarite approved fixing seven of them in one commit.
+
+- **The names of the conditions.** The repository's [`README.md`](../../README.md) and [`SUPPLEMENT.md`](paper_emc2/SUPPLEMENT.md) map the paper's Conditions A to E to the code's `condition` values, the older system letters and Lu Zhu's Test names. [`supplement.py`](paper_emc2/supplement.py) writes the table, and a test checks that the README shows the same one.
+- **The study folder's README.** It opens with a table from each part of the paper to its folder. It now names `paper_emc2/`, `equal_weights/`, `energy/`, `nfl4th_sources/`, `openrouter_times/`, `dates/`, `exec_summary/` and `risk_labels/`.
+- **Table 2.** The paper has only Table 1 now. The programs, the page and the results index, revision 25, call [`results/emc2_cost_tokens_449.md`](results/emc2_cost_tokens_449.md) the cost page. Entries 82 and 84 keep the old name as records of their date.
+- **The large models' Condition A.** The supplement now counts the large models' calls in Conditions A and B, 2,694 each. Its rows add up to 177,738, the replies that the page on invalid replies counts; before, they added up to 175,044.
+- **Reproducing the study.** The repository's README says what needs no key: every number, rebuilt from the saved replies. It also says what needs a key, money or a Colab card: the model calls.
+- **Three scripts left out.** The scripts README says that `cost_check.py`, `cost_football.py` and `model_dates.py` stay in the team's private repository.
+- **Finite costs.** [`colab_cost.py`](paper_emc2/colab_cost.py) now stops on a rate or an inference time that is not a finite number, as an automated reviewer suggested. No saved session holds one, so no cost changed.
+
+Still open: the programs behind Figures 1 and 2, the full prompts of Conditions C to E as text, a citation file, Lu Zhu's "Test" names in [`checkpoint8/README.md`](../../checkpoint8/README.md), and 37 broken links in old records.
+
 ## 7 December 2026
 
 ### 84. Each Colab session priced at its own rate

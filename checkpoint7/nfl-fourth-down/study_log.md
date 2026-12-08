@@ -56,6 +56,17 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 8 December 2026
 
+### 88. Lu Zhu's folder README in the paper's terms
+
+On 8 December 2026 Joseph Catanzarite approved rewriting [`checkpoint8/README.md`](../../checkpoint8/README.md) in the paper's terms. It called the Conditions "Test A" to "Test E", and it said that the inputs of Test C held two risk labels. Condition C holds the expected points without those labels; the old System G held both. It also described a branch named checkpoint8, which the public repository does not have. The README now names Conditions A to E, says which Condition the expected points serve, and says that her programs still label the Conditions "Test A" to "Test E". Her programs are unchanged.
+
+### 87. A README for the paper folder
+
+The `paper/` folder held 95 files with no guide: 25 revisions of the results index in three formats, outlines, framework files, Methodology drafts, a note to Lu Zhu, the figure catalog and three programs. [`paper/README.md`](paper/README.md) names the newest index and its programs, and marks every other file as a record of its date. The records stay unchanged.
+
+- **Broken links.** The repository's Markdown files hold 37 links to files that are not there. Thirty-six sit in index revisions 1 to 8 and point to figures of Lu Zhu's that the repository no longer holds. One sits in Lu Zhu's efficiency page, which links to `final_report_results.csv` one folder up; that file is hers to fix.
+- **The tests.** A new test stops on a broken link anywhere else, and another checks that the paper folder's README names the newest index and every file of the folder.
+
 ### 86. Every prompt is saved word for word
 
 Entry 85 listed the full prompts of Conditions C to E as missing. They are not missing. Each play's `prompts` in the case files holds the prompt of every condition, Conditions C to E included, and the reordered case files hold the other orders of the actions.

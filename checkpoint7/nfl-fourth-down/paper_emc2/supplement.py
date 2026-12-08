@@ -4,7 +4,8 @@
 
 It reads Lu Zhu's per-call table, plays_449/model_performance.csv, the input of cost_tokens.py (step 3 of
 this folder's README), with the same calls of the study design: the ten small-model configurations in
-Conditions A to E, every order, and the two large models in Large Models Baseline 2, usual order. The host
+Conditions A to E, every order, and the two large models in Conditions A and B (Large Models Baselines 1 and 2 in
+Lu Zhu's table), usual order. The host
 of each call, its temperature and its output limit come from that table, and the reasoning switch from
 run_trial.py's model lists. A host's number format comes from the pin in run_trial.py. For the Colab runs,
 the graphics card comes from each run's session or CodeCarbon record (CARDS); the vLLM version and the
@@ -19,6 +20,7 @@ from collections import Counter
 from pathlib import Path
 
 import pandas as pd
+import re
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
@@ -34,7 +36,7 @@ import run_trial as rt  # noqa: E402
 CSV = REPO / "checkpoint8" / "test-results-and-graphs" / "plays_449" / "model_performance.csv"
 OUT = HERE / "SUPPLEMENT.md"
 FORMATS = ("bf16", "fp16", "fp8", "fp4", "int8", "int4")
-# The paper's configurations, in Table 2's order (cost_tokens.py).
+# The paper's configurations, in the order of the cost page (cost_tokens.py).
 CONFIGS = [
     ("Gemma 3 4B", "google/gemma-3-4b-it"),
     ("Llama 3.1 8B", "meta-llama/llama-3.1-8b-instruct"),
@@ -50,6 +52,18 @@ CONFIGS = [
     ("Claude Opus 5.5", "anthropic/claude-opus-5.5"),
 ]
 LARGE = {"openai/gpt-5.6-sol", "anthropic/claude-opus-5.5"}
+# The names of the conditions: the paper's name, what the prompt adds to the game state, the `condition` field of the
+# saved replies, the older name of the study log and early files, and the name in Lu Zhu's programs (scenario_labels.py).
+NAMES = [
+    ("Condition A", "nothing", "none", "system B", "Test A"),
+    ("Condition B", "action-success probabilities", "components", "system C", "Test B"),
+    ("Condition C", "action-success probabilities and expected points", "risk_no_labels", "system G without labels",
+     "Test C"),
+    ("Condition D", "heuristic rules", "heuristics_b", "system B+H", "Test D"),
+    ("Condition E", "action-success probabilities and heuristic rules", "heuristics_c", "system C+H", "Test E"),
+    ("Condition A, large models", "nothing", "none", "system E", "Large Models Baseline 1"),
+    ("Condition B, large models", "action-success probabilities", "components", "system F", "Large Models Baseline 2"),
+]
 COLAB_WEIGHTS = {
     "qwen/qwen-2.5-7b-instruct": (mq.MODEL_HF, "not pinned", mq.VLLM_VERSION),
     "qwen/qwen3.5-9b": (mq35.MODEL_HF, mq35.MODEL_REVISION, mq35.VLLM_VERSION),
@@ -77,15 +91,23 @@ def n_actions(text):
 
 
 def design_calls(d):
-    """The calls of the study design, as cost_tokens.py keeps them, for Conditions A to E and Baseline 2."""
+    """The calls of the study design, as cost_tokens.py keeps them: Conditions A to E, and A and B for the large models."""
     n = d["actions_offered"].map(n_actions)
     design = ((n == 2) & d["action_order"].isin(["usual", "reversed"])) | (
         (n == 3) & d["action_order"].isin(["usual", "rotation_2", "rotation_3"]))
     design &= ~d["run_file"].str.contains("usual_rerun") & ~d["run_file"].str.contains("colab_gemma4")
     design &= ~((d["model_id"] == "qwen/qwen-2.5-7b-instruct") & (d["run_file"] == "trial_200.jsonl"))
     small = design & d["scenario"].isin(list("ABCDE")) & ~d["model_id"].isin(LARGE)
-    large = d["model_id"].isin(LARGE) & (d["scenario"] == "Large Models Baseline 2") & (d["action_order"] == "usual")
+    large = (d["model_id"].isin(LARGE) & d["scenario"].isin(["Large Models Baseline 1", "Large Models Baseline 2"])
+             & (d["action_order"] == "usual"))
     return d[(small | large) & d["model_id"].isin([m for _, m in CONFIGS])]
+
+
+def names_lines():
+    """The table of the condition names, as SUPPLEMENT.md and the repository's README show it."""
+    lines = ["| The paper | Added to the game state | `condition` in the saved replies | Older name (study log, early files) "
+             "| Lu Zhu's programs |", "|---|---|---|---|---|"]
+    return lines + [f"| {paper} | {added} | `{cond}` | {old} | {lu} |" for paper, added, cond, old, lu in NAMES]
 
 
 def number_format(model, provider):
@@ -168,11 +190,22 @@ def main():
         "Prompt Augmentation as an Alternative to Language Model Scale\". The program "
         "`paper_emc2/supplement.py` writes it from the saved replies.",
         "",
+        "## The names of the conditions",
+        "",
+        "The paper, the code and the study's older files name the conditions differently. Every prompt also gives "
+        "the game state and lists the offered actions.",
+        "",
+        *names_lines(),
+        "",
+        "The older letters differ from the paper's: system B is Condition A, and system C is Condition B. System G "
+        "gave Condition C's inputs plus two risk labels; the paper does not use it. System H is the program that "
+        "follows the six heuristic rules exactly, one of the paper's two benchmarks.",
+        "",
         "## The models, their hosts and their settings",
         "",
         "Each row counts the calls of the study design: for a small-model configuration, Conditions A to E on "
-        "all 449 plays in every order the design asks for; for a large model, Large Models Baseline 2 in the "
-        "usual order. Each prompt was sent three times, with seeds 1, 2 and 3. Every call to OpenRouter named "
+        "all 449 plays in every order the design asks for; for a large model, Conditions A and B on all 449 "
+        "plays in the usual order. Each prompt was sent three times, with seeds 1, 2 and 3. Every call to OpenRouter named "
         "the hosts it could run on, with fallbacks to other hosts switched off; the table names the hosts that "
         "answered. The number format is the one the host states for the weights; bf16 and fp8 use 16 and 8 bits "
         "per weight. The Colab runs served the weights with vLLM on the graphics card named. The last column gives "
@@ -184,7 +217,16 @@ def main():
     ]
     for label, model in CONFIGS:
         lines.append(settings_row(label, model, d[d["model_id"] == model]))
+    invalid_page = (RESULTS / "invalid_as_worst_equal_weights_449.md").read_text(encoding="utf-8")
+    if f"Behind the 54 model+conditions lie {len(d):,} replies" not in invalid_page:
+        found = re.search(r"Behind the 54 model\+conditions lie ([\d,]+) replies", invalid_page)
+        raise ValueError(f"the supplement counts {len(d):,} calls, but the page on invalid replies counts "
+                         f"{found.group(1) if found else 'no number'}")
     lines += [
+        "",
+        f"The rows add up to {len(d):,} calls. The page on invalid replies, "
+        "`checkpoint7/nfl-fourth-down/results/invalid_as_worst_equal_weights_449.md`, counts the same "
+        f"{len(d):,} replies behind the paper's 54 configurations.",
         "",
         "## How the H1 limit was chosen",
         "",

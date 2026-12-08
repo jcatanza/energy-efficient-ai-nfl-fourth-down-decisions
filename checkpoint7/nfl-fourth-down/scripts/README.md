@@ -2,6 +2,8 @@
 
 These scripts produced the numbers in `../scope_nfl_fourth_down_2026-11-07-rev35.md`, the scope posted on Teams on 8 November 2026. They were written on 7 and 8 November 2026. Git does not store the downloaded data; the table under "Data the scripts read" says where to get it.
 
+Three scripts named below, `cost_check.py`, `cost_football.py` and `model_dates.py`, read results of the oil-well work. They stay in the team's private repository, and this public copy leaves them out.
+
 ## Before you run anything
 
 1. Make a data folder and point the setting `NFL_DATA` at it, for example `export NFL_DATA=~/nfl-data`. Every Python script that reads data stops with an error if `NFL_DATA` is not set.
@@ -52,9 +54,9 @@ The cost and date scripts read the oil results from this repository (`checkpoint
 | `python/spread_gaps.py`, `spread_sign.py`, `spread_example.py` | The 8.6 and 1.3 averages; the favorite and underdog averages; the two real spread plays. |
 | `python/timeouts_example.py` | The real timeouts play and the counts of 15 of 738 and 18 of 2,617. |
 | `python/count_tokens.py`, `count_tokens2.py` | Token counts of the draft prompt (the second uses all seven tokenizers). |
-| `python/cost_check.py` | Pricing of the 168 oil calls ($0.0484 at list prices against $0.0408 billed). Its football estimates for 800 and 1,500 input tokens are early versions; the scope does not use them. |
-| `python/cost_football.py` | The trial cost range of $0.13 to $0.50: 233 input tokens with 150-token replies, and 1,000 input tokens with replies as long as the oil work's. |
-| `python/model_dates.py`, `hf_dates.py` | OpenRouter listing dates of the 15 open-weight models; Hugging Face creation dates of the ten Colab models. |
+| `python/cost_check.py` (private repository only) | Pricing of the 168 oil calls ($0.0484 at list prices against $0.0408 billed). Its football estimates for 800 and 1,500 input tokens are early versions; the scope does not use them. |
+| `python/cost_football.py` (private repository only) | The trial cost range of $0.13 to $0.50: 233 input tokens with 150-token replies, and 1,000 input tokens with replies as long as the oil work's. |
+| `python/model_dates.py` (private repository only), `hf_dates.py` | OpenRouter listing dates of the 15 open-weight models; Hugging Face creation dates of the ten Colab models. |
 | `python/numbers_check.py` | Lists every number string of one revision of the scope that is missing from later ones: `python3 python/numbers_check.py OLD.md NEW.md`. |
 
 ## Checked when the scripts moved here

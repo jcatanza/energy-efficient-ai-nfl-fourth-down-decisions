@@ -2,8 +2,8 @@
 
     python paper_emc2/figure3_condition_b_data.py        (writes results/emc2_figure3_condition_b_449.csv)
 
-Loss: results/equal_weights_scores_449.csv, every play counting the same (study log entry 81). Cost: typed from Table 2
-of the paper (results/emc2_cost_tokens_449.md, Condition B), as printed there; Qwen 2.5 7B ran on Colab, 0.015 USD per
+Loss: results/equal_weights_scores_449.csv, every play counting the same (study log entry 81). Cost: typed from the cost
+page (results/emc2_cost_tokens_449.md, Condition B), as printed there; Qwen 2.5 7B ran on Colab, 0.015 USD per
 1,000 calls (see figure3_data.py). Energy: results/energy_estimates_449.csv. Time: the means behind Lu Zhu's
 response-time figure (results/emc2_notebook_values_449.md); Qwen 2.5 7B on the L4 card.
 """

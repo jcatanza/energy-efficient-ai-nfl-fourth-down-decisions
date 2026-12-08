@@ -1,4 +1,7 @@
-"""Rebuild the paper's Table 2 (mean tokens per call and cost, Condition B) from Lu Zhu's per-call table.
+"""Write the cost page (mean tokens per call and cost, Condition B) from Lu Zhu's per-call table.
+
+The page backs the paper's cost sentences and the costs in Figure 3. Older drafts of the paper printed this page's
+first table as their Table 2.
 
 Reads model_performance.csv, the per-call table Lu's model_performance.py writes
 (checkpoint8/test-results-and-graphs for 300 plays, its plays_449/ folder for 449 plays).
@@ -46,7 +49,7 @@ cols = ["scenario", "model_id", "actions_offered", "action_order", "decision_val
         "output_tokens", "reasoning_tokens", "api_cost_usd", "provider", "play_set", "run_file"]
 d = pd.read_csv(csv, encoding="utf-8-sig", low_memory=False, usecols=cols)
 
-# Models of the lineup, in Table 2's order (cheapest first, large models last).
+# Models of the lineup, in the page's order (cheapest first, large models last).
 ROWS = [
     ("Gemma 3 4B", "google/gemma-3-4b-it"),
     ("Llama 3.1 8B", "meta-llama/llama-3.1-8b-instruct"),
@@ -92,7 +95,7 @@ def sig3(x):
     return f"{x:#.3g}" if x < 1000 else f"{x:,.0f}"
 
 
-lines = [f"# Table 2 rebuilt, {plays} plays", "",
+lines = [f"# Cost and tokens per call, {plays} plays", "",
          f"From {shown(csv)}. Condition B for the small models, Large Models Baseline 2 for the large models.", "",
          "Each cost per call is the mean billed price over the calls with a recorded price. "
          "The cost per valid decision applies that mean to all calls and divides by the valid decisions. "
@@ -127,7 +130,7 @@ for label, model in ROWS:
         missing = int(rows["api_cost_usd"].isna().sum())
         if missing:
             lines.append(f"| {label} | {cond} | {len(rows):,} | {missing:,} |")
-# Paragraph after Table 2: cost and input tokens by condition (design calls, small models).
+# The second table: cost and input tokens by condition (design calls, small models).
 lines += ["", "## Small models by condition: mean input tokens and cost per 1,000 calls (mean of priced calls)", "",
           "| Model | " + " | ".join(f"{c} input | {c} cost" for c in "ABCDE") + " |",
           "|---|" + "---|---|" * 5]

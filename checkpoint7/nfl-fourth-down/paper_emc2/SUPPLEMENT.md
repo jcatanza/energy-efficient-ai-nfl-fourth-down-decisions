@@ -59,3 +59,7 @@ We set the 1-point cut-off of the reliability test on 7 November 2026, before an
 ## Checks of the models' rationales
 
 Every prompt also asks for a brief justification, its rationale. The study checked these rationales in four ways and also tested asking for the rationale first. The paper reports none of this. [A separate page](RATIONALE_CHECKS.md) restates this work under the paper's names, with the plays that each part covers.
+
+## Studies the paper does not report
+
+The study also ran nine side studies that the paper leaves out. Among them are trained models, two kinds of decision model and a check of the models' training dates. [A separate page](OTHER_STUDIES.md) restates them under the paper's names, with the plays that each one covers.

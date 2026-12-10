@@ -4,6 +4,8 @@ Joseph Catanzarite, with Claude Sonnet as research partner. 13 November 2026, fo
 
 **Note, 19 November 2026:** This summary was sent before the team began calling System H's six rules "heuristics" on 17 November. Here, "rules" and "the rules page" mean those six heuristics and the page that states them. The text below is unchanged.
 
+**Note, 10 December 2026:** Two more models, Llama 3.2 3B and Command R7B, left the study on 15 November, two days after this summary was sent. The paper keeps four small non-reasoning models. For them, 99.5% of 2,717 wrong choices come with a reason that argues for the choice, not 99.3% of 4,610 ([`results/judge_200_scores.md`](../results/judge_200_scores.md)). Louis Pierre's second labels cover 16 reasons from these models, not 27. On those 16, the judge agrees with Joseph on 15 and with Louis on 11, and Joseph and Louis agree on 12 ([`results/judge_scores.md`](../results/judge_scores.md)).
+
 A program that follows six plain-word rules now chooses better than every language model we tested except Claude Opus 5.5. Each saw only the game situation. "Points given up" below is the win probability a choice loses against nfl4th's best action, in percentage points, on the 200 test plays of 2026. No test of chance compared these figures.
 
 | Who chooses, given only the game situation | Points given up per play |

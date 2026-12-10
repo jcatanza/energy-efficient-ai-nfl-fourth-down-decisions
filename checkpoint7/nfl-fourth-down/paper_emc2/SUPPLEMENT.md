@@ -55,3 +55,7 @@ We set the 1-point cut-off of the reliability test on 7 November 2026, before an
 | The Colab notebooks and their makers | `checkpoint7/nfl-fourth-down/colab/` |
 | The programs behind every number of the paper | `checkpoint7/nfl-fourth-down/paper_emc2/` (its README gives the order) |
 | The study's record of every decision, run and check | `checkpoint7/nfl-fourth-down/study_log.md` |
+
+## Checks of the models' rationales
+
+Every prompt also asks for a brief justification, its rationale. The study checked these rationales in four ways and also tested asking for the rationale first. The paper reports none of this. [A separate page](RATIONALE_CHECKS.md) restates this work under the paper's names, with the plays that each part covers.

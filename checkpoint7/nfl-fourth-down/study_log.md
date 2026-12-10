@@ -54,6 +54,16 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Every play the same:** from 2 December 2026 a figure is the mean over its plays, each play counting the same (entry 81). Until then close, between and clear plays counted one third each (entry 73).
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
 
+## 10 December 2026
+
+### 90. Condition E against Condition D
+
+On 10 December 2026 Joseph Catanzarite asked for the comparison of Condition E with Condition D. A review of the paper's draft had found that no test showed what the success probabilities add to the heuristic rules. Condition E is Condition D plus the success probabilities, so this comparison shows that addition alone. It came after the main analysis, and the paper says so.
+
+- **The program.** [`e_against_d.py`](paper_emc2/e_against_d.py) uses the test of [`c_and_e_against_b.py`](paper_emc2/c_and_e_against_b.py) unchanged: paired by play, 100,000 bootstrap samples drawn within each kind of play, the same seed, two-sided p-values. Holm runs over its ten tests as their own family, so no adjusted p-value already in the paper changes. [`c_and_e_against_b.py`](paper_emc2/c_and_e_against_b.py) now writes its page only when it runs as a program; rerun, its page did not change by one byte.
+- **The result.** [`results/emc2_e_against_d_449.md`](results/emc2_e_against_d_449.md): adding the success probabilities lowered the loss for four configurations, by 0.21 to 0.93 points, each with an adjusted p-value of 0.0002. They are Llama 3.1 8B, Ministral 8B, Qwen 2.5 7B and Qwen3.5-9B with its reasoning off, and all four answer without reasoning. None of the five reasoning models changed clearly, and neither did Gemma 3 4B. The test was first run outside the repository on 10 December, with the same numbers.
+- **The index.** The results index, revision 26, lists the new page.
+
 ## 8 December 2026
 
 ### 89. The notebook cells behind Figures 1 and 2

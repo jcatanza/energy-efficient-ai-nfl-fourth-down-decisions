@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "12-08-2026-rev25"  # the UTC date, month first, and the revision
+REVISION = "12-10-2026-rev26"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "8 December 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "10 December 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -92,6 +92,13 @@ PAGES = {
         "section": f"{RESULTS}: paired improvements, Conditions C and E against Condition B",
         "writer": "paper_emc2/c_and_e_against_b.py",
         "holds": "Conditions C and E against Condition B for the ten small models, one Holm family of 20, every play counting the same: the EMC2 paper's Results paragraph (study log entry 82).",
+    },
+    "emc2_e_against_d_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{RESULTS}: paired improvements, Condition E against Condition D",
+        "writer": "paper_emc2/e_against_d.py",
+        "holds": "Condition E against Condition D for the ten small models, its own Holm family of 10, every play counting the same: the EMC2 paper's Results sentence on what the success probabilities add to the heuristic rules, a comparison added after the main analysis (study log entry 90).",
     },
     "emc2_h1_limit_check_449.md": {
         "status": "Current",

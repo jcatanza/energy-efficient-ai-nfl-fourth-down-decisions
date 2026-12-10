@@ -15,12 +15,13 @@ scipy, and Figure 3 needs matplotlib.
 | 6 | `python checkpoint7/nfl-fourth-down/paper_emc2/figure3_data.py` | `results/emc2_figure3_data_449.csv` | Figure 3's numbers |
 | 7 | `python checkpoint7/nfl-fourth-down/paper_emc2/figure3.py` | `paper_emc2/figure3_449.png` and `.pdf` | Figure 3 |
 | 8 | `python checkpoint7/nfl-fourth-down/paper_emc2/c_and_e_against_b.py` | `results/emc2_c_and_e_against_b_449.md` | The Results paragraph on Conditions C and E against Condition B |
-| 9 | `python checkpoint7/nfl-fourth-down/paper_emc2/h1_limit_check.py` | `results/emc2_h1_limit_check_449.md` | "The result is the same for any limit from 0.20 to 0.73 points" |
-| 10 | `python checkpoint7/nfl-fourth-down/paper_emc2/order_shift_small_models.py` | `results/emc2_order_shift_small_models_449.md` | "The order of the listed actions can influence a small model" |
-| 11 | `python checkpoint7/nfl-fourth-down/paper_emc2/supplement.py` | [`SUPPLEMENT.md`](SUPPLEMENT.md) | "The supplement in our public repository lists each model's identifier, host and settings" |
-| 12 | `python checkpoint7/nfl-fourth-down/paper_emc2/sample_prompts.py` | [`SAMPLE_PROMPTS.md`](SAMPLE_PROMPTS.md) | Table 1, the five prompt Conditions: one play's prompts, and the check that every saved reply answered a saved prompt |
+| 9 | `python checkpoint7/nfl-fourth-down/paper_emc2/e_against_d.py` | `results/emc2_e_against_d_449.md` | The Results sentence on Condition E against Condition D, a comparison added after the main analysis |
+| 10 | `python checkpoint7/nfl-fourth-down/paper_emc2/h1_limit_check.py` | `results/emc2_h1_limit_check_449.md` | "The result is the same for any limit from 0.20 to 0.73 points" |
+| 11 | `python checkpoint7/nfl-fourth-down/paper_emc2/order_shift_small_models.py` | `results/emc2_order_shift_small_models_449.md` | "The order of the listed actions can influence a small model" |
+| 12 | `python checkpoint7/nfl-fourth-down/paper_emc2/supplement.py` | [`SUPPLEMENT.md`](SUPPLEMENT.md) | "The supplement in our public repository lists each model's identifier, host and settings" |
+| 13 | `python checkpoint7/nfl-fourth-down/paper_emc2/sample_prompts.py` | [`SAMPLE_PROMPTS.md`](SAMPLE_PROMPTS.md) | Table 1, the five prompt Conditions: one play's prompts, and the check that every saved reply answered a saved prompt |
 
-Steps 3 and 6 price the Colab runs with `colab_cost.py`, at each session's own rate (study log entry 84). Steps 8 to 10 need only step 1's inputs, the committed replies, and step 12 needs only the committed case files and replies. The energy estimates come from
+Steps 3 and 6 price the Colab runs with `colab_cost.py`, at each session's own rate (study log entry 84). Steps 8 to 11 need only step 1's inputs, the committed replies, and step 13 needs only the committed case files and replies. The energy estimates come from
 `energy/estimate_energy.py --plays 449`.
 
 Figures 1 and 2 come from Lu Zhu's notebook `checkpoint8/test-results-and-graphs/graphs.ipynb`, run with `PLAYS=449`. Figure 1 joins the pictures of cells 6 (the large models) and 7 (the small models). Figure 2 is the picture of cell 12, which saves `plays_449/model_improvement_A_reference.png`. The paper's copies of both were redrawn outside the notebook, with the paper's names and layout. Step 4 runs those cells unchanged and records what they plot. Its page numbers them as the team's longer working document did. There, Figures 1 and 2 make the paper's Figure 1, and Figure 3 is the paper's Figure 2 (study log entry 89).

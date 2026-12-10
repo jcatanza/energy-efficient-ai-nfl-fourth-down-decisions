@@ -187,6 +187,21 @@ class TestPages(unittest.TestCase):
         self.assertEqual((round(min(better), 2), round(max(better), 2)), (0.23, 0.84))
         self.assertEqual({k: round(v, 2) for k, v in worse.items()}, {"Gemma 3 4B": 0.91, "Ministral 8B": 0.29})
 
+    def test_e_against_d_holds_the_results_sentence(self):
+        block = page_block("emc2_e_against_d_449.md")
+        rows = re.findall(r"^  (.+?)\s+([+-]\d\.\d{3}) .*Holm 10: (\d\.\d{4})( \*)?\s+(yes|no)\s", block, flags=re.M)
+        self.assertEqual(len(rows), 10)
+        # E lowers the loss for four configurations, by 0.21 to 0.93 (adjusted p < 0.001), all without reasoning.
+        better = {name.strip(): float(d) for name, d, h, star, _ in rows if star and float(d) > 0 and float(h) < 0.001}
+        self.assertEqual(set(better), {"Qwen 2.5 7B", "Llama 3.1 8B", "Ministral 8B",
+                                       "Qwen3.5-9B, reasoning off (control)"})
+        self.assertEqual((round(min(better.values()), 2), round(max(better.values()), 2)), (0.21, 0.93))
+        self.assertEqual({name.strip() for name, _, _, star, _ in rows if star}, set(better))
+        # None of the five reasoning models changes clearly.
+        reasoning = [name.strip() for name, _, _, star, r in rows if r == "yes"]
+        self.assertEqual(len(reasoning), 5)
+        self.assertTrue(all(not star for _, _, _, star, r in rows if r == "yes"))
+
     def test_h1_limit_holds_from_0_20_to_0_73(self):
         limits = [float(v) for v in re.findall(r"^  \S+\s+(\d\.\d\d)   differences", page_block(
             "emc2_h1_limit_check_449.md"), flags=re.M)]

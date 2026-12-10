@@ -37,7 +37,7 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "12-10-2026-rev26"  # the UTC date, month first, and the revision
+REVISION = "12-10-2026-rev27"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
 DATE_TEXT = "10 December 2026"  # the same UTC date as REVISION, written out
@@ -99,6 +99,13 @@ PAGES = {
         "section": f"{RESULTS}: paired improvements, Condition E against Condition D",
         "writer": "paper_emc2/e_against_d.py",
         "holds": "Condition E against Condition D for the ten small models, its own Holm family of 10, every play counting the same: the EMC2 paper's Results sentence on what the success probabilities add to the heuristic rules, a comparison added after the main analysis (study log entry 90).",
+    },
+    "emc2_paper_counts_449.md": {
+        "status": "Current",
+        "plays": P449,
+        "section": f"{RESULTS}: two counts in the paper",
+        "writer": "paper_emc2/paper_counts.py",
+        "holds": "Two counts that the EMC2 paper states: Conditions B to E improve the ten small models in 30 of Lu Zhu's 40 comparisons with Condition A and worsen them in 2; no configuration gives up no more than Gemma 4 26B A4B in Condition C for no more cost or estimated energy, and only Claude Opus 5.5 gives up less, at 26 to 31 times the cost (study log entry 91).",
     },
     "emc2_h1_limit_check_449.md": {
         "status": "Current",

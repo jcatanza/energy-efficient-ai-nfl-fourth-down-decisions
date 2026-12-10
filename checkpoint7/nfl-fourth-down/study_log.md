@@ -56,6 +56,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 10 December 2026
 
+### 91. Two counts in the paper
+
+On 10 December 2026 the paper gained two counts that no page in the repository stated, though both follow from committed files. Joseph Catanzarite asked for a page that states them.
+
+- **The program.** [`paper_counts.py`](paper_emc2/paper_counts.py) reads two committed files and makes no model calls. It writes [`results/emc2_paper_counts_449.md`](results/emc2_paper_counts_449.md).
+- **The comparisons with Condition A.** Lu Zhu's 40 comparisons (ten small models, Conditions B to E, Holm over 40) are in [`checkpoint8/test-results-and-graphs/plays_449/confidence_interval_analysis.csv`](../../checkpoint8/test-results-and-graphs/plays_449/confidence_interval_analysis.csv). With a Holm-adjusted p-value under 0.05, 30 lower the loss and 2 raise it: Gemma 3 4B in Conditions D and E. The Abstract and the Conclusion state this count.
+- **Gemma 4 in Condition C.** Of the other 53 configurations of Figure 3 ([`results/emc2_figure3_data_449.csv`](results/emc2_figure3_data_449.csv)), only Claude Opus 5.5 in Conditions A and B gives up less. They cost 26.45 and 30.62 times as much per call. No configuration gives up no more and also costs no more, or also uses no more estimated energy. The Results section states this.
+- **The index.** The results index, revision 27, lists the new page.
+
 ### 90. Condition E against Condition D
 
 On 10 December 2026 Joseph Catanzarite asked for the comparison of Condition E with Condition D. A review of the paper's draft had found that no test showed what the success probabilities add to the heuristic rules. Condition E is Condition D plus the success probabilities, so this comparison shows that addition alone. It came after the main analysis, and the paper says so.

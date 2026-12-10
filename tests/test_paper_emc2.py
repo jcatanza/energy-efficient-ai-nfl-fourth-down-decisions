@@ -202,6 +202,25 @@ class TestPages(unittest.TestCase):
         self.assertEqual(len(reasoning), 5)
         self.assertTrue(all(not star for _, _, _, star, r in rows if r == "yes"))
 
+    @unittest.skipUnless(HAVE_PACKAGES, "needs numpy and pandas")
+    def test_paper_counts_holds_the_two_counts(self):
+        import paper_counts
+
+        with redirect_stdout(io.StringIO()):
+            page = paper_counts.build()
+        # The committed page is what the program writes from the committed files now.
+        self.assertEqual((RESULTS / paper_counts.NAME).read_text(encoding="utf-8"), page.text())
+        block = page_block(paper_counts.NAME)
+        # Against Condition A: 30 of 40 comparisons better, two worse, both Gemma 3 4B (Conditions D and E).
+        self.assertRegex(block, re.compile(r"^  all\s+30\s+2\s+8$", re.M))
+        self.assertEqual(re.findall(r"worse: (.+) in Condition (\w)", block), [("Gemma 3 4B", "D"), ("Gemma 3 4B", "E")])
+        # Only Claude Opus 5.5 gives up less than Gemma 4 in Condition C, at 26 to 31 times the cost.
+        less = re.findall(r"gives up less: (.+) in Condition (\w), .*\((\d+\.\d+) times\)", block)
+        self.assertEqual([(m, c) for m, c, _ in less], [("Claude Opus 5.5", "A"), ("Claude Opus 5.5", "B")])
+        self.assertEqual([round(float(t)) for *_, t in less], [26, 31])
+        self.assertIn("gives up no more and costs no more: none", block)
+        self.assertRegex(block, r"uses no more energy \(.*\): none")
+
     def test_h1_limit_holds_from_0_20_to_0_73(self):
         limits = [float(v) for v in re.findall(r"^  \S+\s+(\d\.\d\d)   differences", page_block(
             "emc2_h1_limit_check_449.md"), flags=re.M)]

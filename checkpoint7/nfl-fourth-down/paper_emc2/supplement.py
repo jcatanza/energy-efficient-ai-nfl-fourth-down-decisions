@@ -260,6 +260,12 @@ def main():
         "[A separate page](RATIONALE_CHECKS.md) restates this work under the paper's names, with the plays that "
         "each part covers.",
         "",
+        "## Studies the paper does not report",
+        "",
+        "The study also ran nine side studies that the paper leaves out. Among them are trained models, two kinds "
+        "of decision model and a check of the models' training dates. [A separate page](OTHER_STUDIES.md) restates "
+        "them under the paper's names, with the plays that each one covers.",
+        "",
     ]
     OUT.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)}: {len(CONFIGS)} configurations, {len(d):,} calls")

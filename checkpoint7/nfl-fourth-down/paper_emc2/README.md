@@ -27,4 +27,4 @@ Figures 1 and 2 come from Lu Zhu's notebook `checkpoint8/test-results-and-graphs
 
 The PDF of Figure 3 records the time it was drawn, so its bytes change with each run; its pixels and the PNG do not.
 
-One page here has no program: [`RATIONALE_CHECKS.md`](RATIONALE_CHECKS.md). It restates the checks of the models' rationales, which the paper does not report. It copies each number by hand from the results pages it links. The test file `tests/test_rationale_checks.py` finds each copied number in its source page, so a changed source makes the test fail.
+Two pages here have no program: [`RATIONALE_CHECKS.md`](RATIONALE_CHECKS.md) and [`OTHER_STUDIES.md`](OTHER_STUDIES.md). The first restates the checks of the models' rationales, and the second the study's nine other side studies; the paper reports none of them. Each copies its numbers by hand from the results pages it links. The test files `tests/test_rationale_checks.py` and `tests/test_other_studies.py` find each copied number in its source page, so a changed source makes a test fail.

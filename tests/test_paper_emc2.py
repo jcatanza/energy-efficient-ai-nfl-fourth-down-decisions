@@ -274,5 +274,66 @@ class TestReadme(unittest.TestCase):
         self.assertTrue((PAPER / "figure3_449.png").exists())
 
 
+@unittest.skipUnless(HAVE_PACKAGES, "needs numpy and pandas")
+class TestFigure2(unittest.TestCase):
+    CSV = RESULTS / "emc2_figure2_data_449.csv"
+
+    def rows(self):
+        with self.CSV.open(encoding="utf-8", newline="") as f:
+            return list(csv.DictReader(f))
+
+    def test_the_committed_csv_equals_a_fresh_build(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out.csv"
+            subprocess.run([sys.executable, str(PAPER / "figure2_data.py"), str(out)], check=True,
+                           capture_output=True, cwd=ROOT)
+            self.assertEqual(out.read_bytes(), self.CSV.read_bytes())
+
+    def test_every_play_counts_the_same(self):
+        import pandas as pd
+        plays = pd.read_csv(ROOT / "checkpoint8/test-results-and-graphs/plays_449/differences_analysis.csv",
+                            encoding="utf-8-sig")
+        for r in self.rows():
+            differences = plays.loc[plays["model_id"].eq(r["model_id"]), r["comparison"]].dropna()
+            self.assertEqual(len(differences), int(r["matched_plays"]))
+            self.assertAlmostEqual(differences.mean(), float(r["mean_difference_pp"]), places=9)
+
+    def test_only_the_weight_moved(self):
+        rows = self.rows()
+        self.assertEqual(len(rows), 40)
+        moves = [abs(float(r["mean_difference_pp"]) - float(r["one_third_mean_difference_pp"])) for r in rows]
+        self.assertLess(max(moves), 0.006)
+        for r in rows:
+            self.assertEqual(r["significant_holm_0_05"] == "True", float(r["one_third_p_value_holm"]) < 0.05)
+        passed = [r for r in rows if r["significant_holm_0_05"] == "True"]
+        self.assertEqual((len(passed), sum(float(r["mean_difference_pp"]) < 0 for r in passed)), (32, 30))
+
+    def test_the_paper_quotes_the_rounded_ranges(self):
+        rows = {(r["model_id"], r["comparison"]): r for r in self.rows()}
+
+        def gain(key):  # A's loss minus the other Condition's, with its 95% range, as Figure 2 shows it
+            r = rows[key]
+            return tuple(round(-float(r[c]), 2) for c in ("mean_difference_pp", "ci95_upper_pp", "ci95_lower_pp"))
+        self.assertEqual(gain(("qwen/qwen-2.5-7b-instruct", "C-A")), (2.42, 2.16, 2.66))
+        self.assertEqual(gain(("mistralai/ministral-8b-2512", "C-A")), (1.58, 1.33, 1.83))
+        self.assertEqual(gain(("qwen/qwen-2.5-7b-instruct", "E-A")), (2.65, 2.39, 2.90))
+        self.assertEqual(gain(("google/gemma-3-4b-it", "D-A"))[0], -0.61)
+        self.assertEqual(gain(("google/gemma-3-4b-it", "E-A"))[0], -0.62)
+
+    def test_figure2_names_the_models_as_figure3_does(self):
+        import ast
+        import struct
+
+        def names(path):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            node = next(n for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "NAMES")
+            return ast.literal_eval(node.value)
+        small, every = names(PAPER / "figure2.py"), names(PAPER / "figure3_data.py")
+        self.assertEqual(len(small), 10)
+        self.assertEqual(small, {k: every[k] for k in small})
+        png = (PAPER / "figure2_449.png").read_bytes()
+        self.assertEqual(struct.unpack(">II", png[16:24]), (2100, 1500))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -37,10 +37,10 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "12-10-2026-rev27"  # the UTC date, month first, and the revision
+REVISION = "12-11-2026-rev28"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
-DATE_TEXT = "10 December 2026"  # the same UTC date as REVISION, written out
+DATE_TEXT = "11 December 2026"  # the same UTC date as REVISION, written out
 BYLINE = (
     "Joseph Catanzarite, with Claude as research partner. "
     f"{DATE_TEXT} (UTC), revision {int(REVISION.rsplit('rev', 1)[1])}."
@@ -629,6 +629,8 @@ PAGES = {
 
 # The paper section each figure of the figure reference serves.
 FIGURE_SECTIONS = {
+    "checkpoint7/nfl-fourth-down/paper_emc2/figure2_449.png": f"{RESULTS}: H2 and H3",
+    "checkpoint7/nfl-fourth-down/paper_emc2/figure2_as_drawn_449.png": NOT_CITED,
     "checkpoint7/nfl-fourth-down/paper_emc2/figure3_449.png": f"{RESULTS}: cost, energy and response time",
     "checkpoint7/nfl-fourth-down/figures/fig4_size_equal_weights.png": f"{RESULTS}: H2 and H3",
     "checkpoint7/nfl-fourth-down/figures/fig5_cost_equal_weights.png": f"{RESULTS}: H3",

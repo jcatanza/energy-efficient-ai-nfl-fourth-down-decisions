@@ -54,6 +54,18 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 - **Every play the same:** from 2 December 2026 a figure is the mean over its plays, each play counting the same (entry 81). Until then close, between and clear plays counted one third each (entry 73).
 - **Heuristic rules:** System H's six rules of thumb. Joseph Catanzarite chose the term on 21 November 2026; it replaces "heuristics" and "six rules". The two trials are "B plus the heuristic rules" (B+H) and "C plus the heuristic rules" (C+H): system B's or system C's prompt with the six heuristic rules added. Entries before 22 November say "heuristics", and the code keeps its names, such as the conditions `heuristics_b` and `heuristics_c`.
 
+## 11 December 2026
+
+### 92. Figure 2 counts every play the same
+
+Figure 2 was the last part of the paper that gave each kind of play one third of the weight. It was the picture of cell 12 of Lu Zhu's notebook, which reads her table of the 40 comparisons with Condition A, [`checkpoint8/test-results-and-graphs/plays_449/confidence_interval_analysis.csv`](../../checkpoint8/test-results-and-graphs/plays_449/confidence_interval_analysis.csv) (entry 89). Every other figure and test of the paper counts every play the same (entry 81). On 8 December the difference was left as it was, because no quoted number or test result depended on it. On 11 December 2026 Joseph Catanzarite asked for Figure 2 to count every play the same, to name the models as the paper does, and to add a legend entry for filled markers.
+
+- **The numbers.** [`figure2_data.py`](paper_emc2/figure2_data.py) imports Lu Zhu's program and changes only the weight: each kind of play gets its share of the plays. Her matched plays, seeds, resampling within each kind of play, intervals, p-values and Holm adjustment over 40 tests stay. It writes [`results/emc2_figure2_data_449.csv`](results/emc2_figure2_data_449.csv), with her one-third figures beside the new ones.
+- **What moved.** No difference moves by more than 0.0051 points (Qwen 2.5 7B in Condition E, 2.6515 to 2.6464), and no test result changes. 32 of the 40 comparisons pass: 30 lower the loss and 2 raise it, Gemma 3 4B in Conditions D and E. At two decimals, three ends of 95% ranges that the paper quotes move by 0.01. For Qwen 2.5 7B, Condition C's range becomes 2.16 to 2.66 (was 2.17 to 2.67), and Condition E's lower end becomes 2.39 (was 2.40). The paper's draft was changed to match.
+- **The picture.** [`figure2.py`](paper_emc2/figure2.py) draws Figure 2 with cell 12's layout at the paper's size of 2,100 by 1,500 pixels. With `--as-drawn` it reads Lu Zhu's table and reproduces the picture the paper had before ([`figure2_as_drawn_449.png`](paper_emc2/figure2_as_drawn_449.png)). The paper's version ([`figure2_449.png`](paper_emc2/figure2_449.png)) differs in the data, the model names and the legend, which adds "Filled: Holm-adjusted p < 0.05".
+- **Still on the one-third table.** [`paper_counts.py`](paper_emc2/paper_counts.py) (entry 91) counts from Lu Zhu's table. Its two counts, 30 and 2, are the same with either weighting.
+- **The index.** The figure catalog lists both pictures, and the results index, revision 28, lists them too.
+
 ## 10 December 2026
 
 ### 91. Two counts in the paper

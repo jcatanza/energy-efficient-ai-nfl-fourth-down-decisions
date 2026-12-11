@@ -78,6 +78,22 @@ def position_orders(letter, n):
 # Current figures first, then the superseded ones, each group in reading order.
 FIGURES = [
     {
+        "path": "checkpoint7/nfl-fourth-down/paper_emc2/figure2_449.png",
+        "title": "Reduction in win probability lost against Condition A",
+        "shows": (
+            "The EMC2 paper's Figure 2, on all 449 plays: for each of the ten small models, Condition A's loss minus "
+            "the loss in Conditions B to E, with pointwise 95% ranges. A filled marker passes the Holm-adjusted test "
+            "at 0.05, over all 40 comparisons. The models carry the paper's names."
+        ),
+        "data": (
+            "`checkpoint7/nfl-fourth-down/results/emc2_figure2_data_449.csv`, every play counting the same "
+            "(study log entry 92)."
+        ),
+        "drawn_by": "`checkpoint7/nfl-fourth-down/paper_emc2/figure2.py`",
+        "used_in": "The EMC2 paper's Figure 2, from 11 December 2026.",
+        "status": "Current",
+    },
+    {
         "path": "checkpoint7/nfl-fourth-down/paper_emc2/figure3_449.png",
         "title": "Win probability lost against cost, estimated energy and response time",
         "shows": (
@@ -225,6 +241,22 @@ FIGURES = [
         "drawn_by": "`checkpoint7/nfl-fourth-down/figures/make_figures_equal_weights.py`",
         "used_in": "Planned for the paper's H2 and H3 results; study log entry 74.",
         "status": "Current",
+    },
+    {
+        "path": "checkpoint7/nfl-fourth-down/paper_emc2/figure2_as_drawn_449.png",
+        "title": "Reduction in win probability lost against Condition A, as Lu Zhu drew it",
+        "shows": (
+            "The picture the EMC2 paper had as Figure 2 until 11 December 2026, redrawn from Lu Zhu's table to show "
+            "that the program reproduces it: each kind of play counting one third, the models' short identifiers "
+            "and no legend entry for filled markers."
+        ),
+        "data": (
+            "`checkpoint8/test-results-and-graphs/plays_449/confidence_interval_analysis.csv`, each kind of play "
+            "counting one third (study log entries 89 and 92)."
+        ),
+        "drawn_by": "`checkpoint7/nfl-fourth-down/paper_emc2/figure2.py --as-drawn`, after cell 12 of Lu Zhu's notebook",
+        "used_in": "No current document; the check behind the paper's new Figure 2.",
+        "status": "Superseded by the paper's Figure 2, which counts every play the same",
     },
     {
         "path": "checkpoint7/nfl-fourth-down/figures/fig4_size_table4.png",

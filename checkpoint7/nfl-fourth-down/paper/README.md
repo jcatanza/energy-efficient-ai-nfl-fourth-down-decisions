@@ -6,7 +6,7 @@ This folder holds the index of the study's results, the programs that build it, 
 
 | File | What it is |
 |---|---|
-| [`results-tables-documents-and-figures-index_12-11-2026-rev28.md`](results-tables-documents-and-figures-index_12-11-2026-rev28.md), with `.html` and `.csv` copies | The newest index of every results table, document and figure, revision 28 of 11 December 2026. It gives each page's plays, its status, the paper section it serves and the program that writes it. |
+| [`results-tables-documents-and-figures-index_12-11-2026-rev29.md`](results-tables-documents-and-figures-index_12-11-2026-rev29.md), with `.html` and `.csv` copies | The newest index of every results table, document and figure, revision 29 of 11 December 2026. It gives each page's plays, its status, the paper section it serves and the program that writes it. |
 | `build_results_index.py` | Writes the index in all three formats. Each new revision gets a new date and number, and the earlier revisions stay. |
 | [`figure_catalog.md`](figure_catalog.md) | Every figure in the repository: what it shows, its data, and whether it is current or superseded. |
 | `build_figure_catalog.py` | Writes the figure catalog. |

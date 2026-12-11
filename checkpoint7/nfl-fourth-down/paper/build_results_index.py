@@ -37,7 +37,7 @@ import build_figure_catalog as fc  # noqa: E402
 import table_csvs as tc  # noqa: E402
 
 BASE = "results-tables-documents-and-figures-index"
-REVISION = "12-11-2026-rev28"  # the UTC date, month first, and the revision
+REVISION = "12-11-2026-rev29"  # the UTC date, month first, and the revision
 OUT = {ext: HERE / f"{BASE}_{REVISION}.{ext}" for ext in ("md", "html", "csv")}
 TITLE = "Results tables, documents and figures: an index"
 DATE_TEXT = "11 December 2026"  # the same UTC date as REVISION, written out
@@ -105,7 +105,7 @@ PAGES = {
         "plays": P449,
         "section": f"{RESULTS}: two counts in the paper",
         "writer": "paper_emc2/paper_counts.py",
-        "holds": "Two counts that the EMC2 paper states: Conditions B to E improve the ten small models in 30 of Lu Zhu's 40 comparisons with Condition A and worsen them in 2; no configuration gives up no more than Gemma 4 26B A4B in Condition C for no more cost or estimated energy, and only Claude Opus 5.5 gives up less, at 26 to 31 times the cost (study log entry 91).",
+        "holds": "Two counts that the EMC2 paper states: Conditions B to E improve the ten small models in 30 of the 40 comparisons with Condition A and worsen them in 2, counted from Figure 2's table, where every play counts the same; no configuration gives up no more than Gemma 4 26B A4B in Condition C for no more cost or estimated energy, and only Claude Opus 5.5 gives up less, at 26 to 31 times the cost (study log entries 91 and 93).",
     },
     "emc2_h1_limit_check_449.md": {
         "status": "Current",

@@ -1,17 +1,17 @@
 # Two counts in the paper, 449 plays
 
-Written by `paper_emc2/paper_counts.py` (study log entry 91) from two committed files, with no model calls; the method is in its docstring. It backs two statements of the paper. The Abstract counts 30 of the 40 comparisons with Condition A as better and two as worse. The Results say that only Claude Opus 5.5 gives up less than Gemma 4 26B A4B in Condition C, at 26 to 31 times the cost.
+Written by `paper_emc2/paper_counts.py` (study log entries 91 and 93) from two committed files, with no model calls; the method is in its docstring. It backs two statements of the paper. The Abstract counts 30 of the 40 comparisons with Condition A as better and two as worse. The Results say that only Claude Opus 5.5 gives up less than Gemma 4 26B A4B in Condition C, at 26 to 31 times the cost.
 
 ```text
-1. Conditions B to E against Condition A, ten small models, Holm over 40 at 0.05 (Lu Zhu's comparisons)
+1. Conditions B to E against Condition A, ten small models, Holm over 40 at 0.05 (Figure 2, every play the same)
   condition  better  worse  no clear change
   B               6      0                4
   C               9      0                1
   D               7      1                2
   E               8      1                1
   all            30      2                8
-  worse: Gemma 3 4B in Condition D, +0.615 points per play (adjusted p 0.0008)
-  worse: Gemma 3 4B in Condition E, +0.621 points per play (adjusted p 0.0008)
+  worse: Gemma 3 4B in Condition D, +0.614 points per play (adjusted p 0.0008)
+  worse: Gemma 3 4B in Condition E, +0.619 points per play (adjusted p 0.0008)
 
 2. Gemma 4 26B A4B in Condition C against the other 53 configurations of Figure 3
   Gemma 4 26B A4B in Condition C: 0.192 points per play; per 1,000 calls 0.264 USD and 46.7 to 51.4 Wh

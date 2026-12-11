@@ -208,6 +208,8 @@ class TestPages(unittest.TestCase):
 
         with redirect_stdout(io.StringIO()):
             page = paper_counts.build()
+        # It counts from Figure 2's table, where every play counts the same (study log entry 93).
+        self.assertEqual(paper_counts.FIGURE2.name, "emc2_figure2_data_449.csv")
         # The committed page is what the program writes from the committed files now.
         self.assertEqual((RESULTS / paper_counts.NAME).read_text(encoding="utf-8"), page.text())
         block = page_block(paper_counts.NAME)

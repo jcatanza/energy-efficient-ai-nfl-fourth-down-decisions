@@ -56,6 +56,15 @@ Each entry names the files that hold its evidence. Paths are relative to `checkp
 
 ## 11 December 2026
 
+### 93. The paper's counts read Figure 2's table
+
+On 11 December 2026 Joseph Catanzarite asked for the page of the paper's counts to read the same table as Figure 2.
+
+- **The change.** [`paper_counts.py`](paper_emc2/paper_counts.py) (entry 91) now counts the 40 comparisons with Condition A from [`results/emc2_figure2_data_449.csv`](results/emc2_figure2_data_449.csv) (entry 92), where every play counts the same. Until then it read Lu Zhu's table, which counts each kind of play one third.
+- **What moved.** The counts stay: 30 better and 2 worse, by Condition 6, 9, 7 and 8 better. Gemma 3 4B gives up 0.614 more points in Condition D (was 0.615) and 0.619 in Condition E (was 0.621), each with an adjusted p-value of 0.0008. The paper rounds both to 0.61 and 0.62, as before. [`results/emc2_paper_counts_449.md`](results/emc2_paper_counts_449.md) shows the new figures.
+- **The order of the steps.** The paper folder's README now runs Figure 2's two programs as steps 14 and 15, and the counts page as step 16, because it needs step 14's output.
+- **The index.** The results index, revision 29, describes the page's new source.
+
 ### 92. Figure 2 counts every play the same
 
 Figure 2 was the last part of the paper that gave each kind of play one third of the weight. It was the picture of cell 12 of Lu Zhu's notebook, which reads her table of the 40 comparisons with Condition A, [`checkpoint8/test-results-and-graphs/plays_449/confidence_interval_analysis.csv`](../../checkpoint8/test-results-and-graphs/plays_449/confidence_interval_analysis.csv) (entry 89). Every other figure and test of the paper counts every play the same (entry 81). On 8 December the difference was left as it was, because no quoted number or test result depended on it. On 11 December 2026 Joseph Catanzarite asked for Figure 2 to count every play the same, to name the models as the paper does, and to add a legend entry for filled markers.
